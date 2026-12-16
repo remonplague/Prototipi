@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spyiconic · prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Silkscreen&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07080C;--ink2:#0A0C12;--pan:#12141B;--line:#2A2F3B;--line2:#1F232D;
+  --tx:#EDEFF4;--tx2:#B7BFCE;--mut:#9AA3B5;--dim:#8B94A7;
+  --red:#FF3B5C;--red2:#FF6B82;--lime:#B8FF3D;--sun:#FFD23F;--ice:#8FE6FF;--vio:#C58BFF;--ora:#FF7A3D;--teal:#34E0D2;--halo:#FFF3C4;
+}
+/* il sito non cambia larghezza quando si apre un pop-up: la barra di scorrimento resta sempre al suo posto */
+html{overflow-y:scroll;scrollbar-gutter:stable;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--tx);font:15px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+a{color:var(--red2)}a:hover{color:#fff}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;z-index:200;background:var(--sun);color:#000;padding:8px 12px;border-radius:8px}.skip:focus{left:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.mono{font-family:'Space Mono',monospace}.pix{font-family:Silkscreen,monospace;letter-spacing:.06em}
+.view{display:none}.view.on{display:block}
+.win{background:linear-gradient(180deg,#171A23,#101219);border:1px solid var(--line);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.45);overflow:hidden}
+.tb{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:9px 14px;background:linear-gradient(180deg,#242936,#1A1E28);border-bottom:1px solid var(--line);font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.06em;color:#C9D1E0;text-transform:uppercase}
+.tb .end{margin-left:auto}
+.dots{display:inline-flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;display:block}.dots i:nth-child(1){background:var(--red)}.dots i:nth-child(2){background:var(--sun)}.dots i:nth-child(3){background:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:800 14px Manrope,sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.b-red{background:var(--red);color:#0A0B10}.b-red:hover{color:#0A0B10}
+.b-light{background:var(--tx);color:#0A0B10}.b-light:hover{color:#0A0B10}
+.b-lime{background:var(--lime);color:#0A0B10}
+.b-ghost{background:transparent;border-color:#3A4152;color:var(--tx)}
+.kick{margin:0;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.08em;color:var(--red2);text-transform:uppercase}
+.h2{margin:6px 0 0;font:900 clamp(32px,4vw,44px)/1.1 Unbounded,sans-serif;letter-spacing:-.03em}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.sec-head p{margin:0;max-width:440px;color:var(--mut)}
+.lbl{margin:0 0 8px;font-family:Silkscreen,monospace;font-size:11px;color:var(--dim);letter-spacing:.04em}
+.chip{display:inline-block;padding:5px 11px;border-radius:999px;background:#1C202A;border:1px solid var(--line);font-size:13px}
+.chrome{background:linear-gradient(180deg,#FFFFFF 0%,#D5DBE6 36%,#737B8B 50%,#F1F4F8 64%,#A9B1BF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spark{position:absolute;pointer-events:none}
+/* barra di stato */
+.strip{border-bottom:1px solid #1C2029;background:#090A0F;position:relative;z-index:5}
+.strip-in{min-height:46px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo-s{font:900 17px Unbounded,sans-serif;letter-spacing:-.03em;color:#fff;text-decoration:none;font-style:normal}.logo-s span{color:var(--red)}
+.tick-box{flex:1 1 300px;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tick{display:flex;gap:48px;width:max-content;font:12px 'Space Mono',monospace;color:var(--tx2);white-space:nowrap;animation:tick 90s linear infinite}
+.tick b{color:var(--red);font-weight:400}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pill-sun{font-family:Silkscreen,monospace;font-size:11px;color:#07080C;background:var(--sun);padding:3px 10px;border-radius:999px}
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #1C2029;isolation:isolate}
+.hero-ph{position:absolute;inset:0;z-index:-3;background:#090B11 center 60%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,8,12,.95) 0%,rgba(7,8,12,.8) 42%,rgba(7,8,12,.3) 100%),linear-gradient(0deg,#07080C 0%,rgba(7,8,12,0) 45%)}
+.stripes{position:absolute;z-index:-1;top:-160px;left:66%;height:1500px;display:flex;gap:16px;transform:rotate(-22deg);transform-origin:top left}
+.stripes i{width:44px;display:block}.stripes i:nth-child(1){background:var(--red)}.stripes i:nth-child(2){background:var(--lime)}.stripes i:nth-child(3){background:var(--sun)}
+.hero-in{position:relative;padding-top:78px;padding-bottom:130px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-tags{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+.hero-tags span{padding:4px 10px;border:1px solid #3A4152;border-radius:999px;color:#C9D1E0;font-family:Silkscreen,monospace;font-size:11px;letter-spacing:.06em;background:rgba(7,8,12,.5)}
+.hero h1{margin:0;font:900 clamp(52px,7.4vw,112px)/.95 Unbounded,sans-serif;letter-spacing:-.04em;transform:skewX(-8deg);transform-origin:left bottom;filter:drop-shadow(4px 4px 0 var(--red))}
+.call{position:relative;z-index:2;text-align:center}
+.ring-ico{width:96px;height:96px;margin:0 auto 18px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(160deg,#2B3140,#14171F);border:1px solid #3A4152;box-shadow:0 0 0 8px rgba(184,255,61,.08),0 0 0 18px rgba(184,255,61,.04);animation:ring 1.4s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(-10deg)}20%{transform:rotate(10deg)}30%{transform:rotate(-8deg)}40%{transform:rotate(6deg)}}
+.postit{position:absolute;z-index:3;left:-150px;top:56%;width:180px;padding:16px 16px 18px;background:var(--sun);color:#1A1405;transform:rotate(-6deg);box-shadow:0 12px 24px rgba(0,0,0,.45);font:19px/1.3 'Nothing You Could Do',cursive}
+/* stato */
+.status{position:relative;z-index:4;margin-top:-52px}
+.status-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.big{margin:0;font:700 34px/1.1 Unbounded,sans-serif}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px}.seg span{height:8px;border-radius:4px;background:var(--line)}.seg .on{background:var(--sun)}
+.bar{height:8px;border-radius:4px;background:var(--line)}.bar>i{display:block;height:8px;border-radius:4px}
+.ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1A1E28;font:800 12px Manrope,sans-serif;color:var(--tx);text-decoration:none;border:2px solid var(--c,#4A5163)}
+/* armeria */
+.gads{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.gad{display:flex;flex-direction:column;text-decoration:none;color:var(--tx);transition:transform .2s,border-color .2s}
+.gad:hover{transform:translateY(-4px);border-color:#4A5163;color:var(--tx)}
+.gad-top{position:relative;height:140px;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:#0C0E14}
+.gad-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.32) contrast(1.1);transition:filter .3s}
+.gad:hover .gad-top img{filter:grayscale(.2) brightness(.42)}
+.gad-top svg{position:relative;filter:drop-shadow(0 0 14px var(--c))}
+.gad-no{position:absolute;left:12px;top:10px;font-family:Silkscreen,monospace;font-size:10px;color:#B7BFCE}
+.gad-name{position:absolute;right:12px;top:9px;font:11px 'Space Mono',monospace;color:#C9D1E0}
+.gad-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.gad-b b{font:700 18px Unbounded,sans-serif}
+.gad-b span{font-size:13px;color:#A7AFBF;line-height:1.45;flex:1}
+.gad-b small{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line);font:11px 'Space Mono',monospace;color:var(--mut)}
+/* mappa */
+.map-row{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.map-win{flex:999 1 620px;min-width:0;display:flex;flex-direction:column}
+.map-box{position:relative;margin:12px;border-radius:10px;overflow:hidden;border:1px solid #222733;background:#081119;aspect-ratio:5/3}
+.map-box svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.md{fill:var(--dc);fill-opacity:.13;stroke:#07080C;stroke-width:5;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s}
+.md:hover{fill-opacity:.28}.md.on{fill-opacity:.5}
+.mlab{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 11px;border-radius:10px;border:1px solid #3A4152;background:rgba(10,12,18,.86);color:var(--tx);cursor:pointer;white-space:nowrap;transition:border-color .2s,box-shadow .2s}
+.mlab b{font:700 12px Unbounded,sans-serif}.mlab small{font:10px 'Space Mono',monospace;color:var(--mut)}
+.mlab:hover{border-color:var(--dc)}.mlab.on{border-color:var(--dc);box-shadow:0 0 0 1px var(--dc),0 0 22px var(--dc)}
+.mlab.hq{background:var(--halo);color:#1A1405;border-color:var(--halo)}.mlab.hq small{color:#5B4E1E}
+.halo-pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(2.4)}}
+.map-chips{padding:12px 12px 0;display:flex;gap:8px;flex-wrap:wrap}
+.mchip{padding:8px 14px;border-radius:999px;border:1px solid #3A4152;background:#151821;color:var(--tx);cursor:pointer;font:700 12px Unbounded,sans-serif}
+.mchip.on{border-color:var(--dc);box-shadow:0 0 0 1px var(--dc)}
+.live-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#12141B;color:var(--tx);cursor:pointer}.live-b b{font-size:13px;display:flex;align-items:center;gap:8px}.live-b b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dc);box-shadow:0 0 8px var(--dc);flex:none}.live-b small{font-size:11px;color:var(--mut)}.live-b:hover,.live-b.on{background:#1A1E28}
+.fasc{flex:1 1 340px;min-width:0;display:flex;flex-direction:column}
+.fasc-ph{position:relative;height:150px;overflow:hidden;background:#0C0E14}
+.fasc-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.8)}
+.fasc-ph::after{content:"";position:absolute;inset:0;background:var(--dc);mix-blend-mode:multiply;opacity:.85}
+.fasc-ph span{position:absolute;left:14px;bottom:10px;z-index:1;font-family:Silkscreen,monospace;font-size:11px;color:#fff;text-shadow:0 1px 2px #000}
+.fasc-b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
+.fasc h3{margin:0 0 2px;font:900 28px/1.15 Unbounded,sans-serif;letter-spacing:-.02em}
+.mis{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);text-decoration:none;color:var(--tx)}
+.mis b{font-weight:700}.mis span{font:12px 'Space Mono',monospace;white-space:nowrap}
+/* trasmissioni */
+.feed-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line2)}
+.feed-row:last-child{border-bottom:0}
+.arch-row{padding:9px 0;border-bottom:1px solid var(--line2)}.arch-row:last-child{border-bottom:0}
+/* missione */
+.m-hero{position:relative;overflow:hidden;border-bottom:1px solid #1C2029;isolation:isolate}
+.m-hero .hero-ph{filter:grayscale(.3)}
+.post-row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.badge-col{flex:1 1 220px;max-width:250px;min-width:0;margin:0 auto}
+.lanyard{width:16px;height:34px;margin:0 auto;border-radius:0 0 3px 3px;background:var(--c)}
+.clip{width:46px;height:12px;margin:-2px auto 0;border-radius:6px;background:#9AA3B5;border:2px solid #4A5163}
+.badge{margin-top:6px;border-radius:14px;background:#EDEFF4;color:#0A0B10;padding:10px 10px 12px;box-shadow:0 18px 36px rgba(0,0,0,.5)}
+.badge-top{display:flex;justify-content:space-between;align-items:center;font-family:Silkscreen,monospace;font-size:10px;margin-bottom:8px}
+.portrait{position:relative;width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 39%,rgba(10,11,16,.62) 0 17%,transparent 17.6%),radial-gradient(ellipse 48% 30% at 50% 100%,rgba(10,11,16,.62) 0 98%,transparent 100%),var(--c)}
+.portrait::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.4px);background-size:6px 6px}
+.portrait em{position:absolute;left:8px;top:8px;font:700 10px Manrope,sans-serif;font-style:normal;color:#0A0B10;background:rgba(255,255,255,.7);padding:2px 6px;border-radius:4px}
+.holo{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:conic-gradient(from 0deg,#8FE6FF,#C58BFF,#FFD23F,#B8FF3D,#8FE6FF);opacity:.85;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.bx{display:flex;gap:3px;flex-wrap:wrap}.bx i{width:14px;height:14px;border-radius:3px;border:1.5px solid #0A0B10;display:block}
+.barcode{margin-top:12px;height:22px;background:repeating-linear-gradient(90deg,#0A0B10 0 2px,transparent 2px 4px,#0A0B10 4px 5px,transparent 5px 8px,#0A0B10 8px 11px,transparent 11px 12px)}
+.tag{padding:2px 9px;border-radius:999px;font:800 11px Manrope,sans-serif}
+.post{flex:999 1 520px;min-width:0}
+.post-body{padding:24px 30px 30px}
+.post-text{font-size:16px;line-height:1.75;color:#D9DEE8}.post-text p{margin:0 0 14px}.post-text p:last-child{margin:0}
+.roll{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px;padding:10px 12px;border-radius:12px;background:#0C0E14;border:1px solid var(--line)}
+.die{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font:700 15px 'Space Mono',monospace;background:#EDEFF4;color:#0A0B10}
+.field{width:100%;border-radius:12px;border:1px solid #2F3544;background:#0C0E14;color:var(--tx);padding:12px 14px}
+/* dossier */
+.dos-grid{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.dos-badge{flex:0 1 320px;min-width:260px;margin:0 auto}
+.dos-main{flex:999 1 560px;min-width:0}
+.dos-badge .badge{padding:14px 14px 16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:24px 0}
+.facts div{background:var(--pan);padding:12px 14px}.facts dt{font-family:Silkscreen,monospace;font-size:10px;color:var(--dim)}.facts dd{margin:3px 0 0;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs button{border:0;background:transparent;color:var(--mut);padding:12px 16px;cursor:pointer;font:700 13px Unbounded,sans-serif;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--tx);border-color:var(--red)}
+.attrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.act{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2)}.act:last-child{border-bottom:0}
+.pips{display:flex;gap:4px}.pips i{width:12px;height:12px;border-radius:50%;border:1.5px solid #4A5163;display:block}.pips i.f{background:var(--c);border-color:var(--c)}
+.trk{display:flex;gap:4px;flex-wrap:wrap}.trk i{width:22px;height:22px;border-radius:5px;border:1.5px solid #4A5163;display:block}.trk i.f{background:var(--c);border-color:var(--c)}
+.tal{padding:14px 16px;border-radius:12px;background:#0C0E14;border:1px solid var(--line)}
+.tal b{font:700 14px Unbounded,sans-serif}.tal small{font:11px 'Space Mono',monospace;color:var(--c);margin-left:8px}.tal p{margin:6px 0 0;font-size:14px;color:var(--tx2)}
+.cctv{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#0C0E14;border:1px solid var(--line)}
+.cctv img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.85) sepia(.25) hue-rotate(60deg)}
+.cctv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.cctv span{position:absolute;z-index:1;font:11px 'Space Mono',monospace;color:#D9FFD0;text-shadow:0 1px 2px #000}
+.cctv .tl{left:10px;top:8px}.cctv .br{right:10px;bottom:8px}.cctv .rec{right:10px;top:8px;color:#FF6B82}
+/* manuale */
+.man{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.man-nav{flex:1 1 240px;max-width:280px;min-width:0}
+.man-nav a{display:flex;gap:12px;align-items:baseline;padding:12px 14px;border-radius:12px;text-decoration:none;color:var(--tx2);border:1px solid transparent}
+.man-nav a b{font:900 13px Unbounded,sans-serif;color:var(--dim)}
+.man-nav a:hover{background:#12141B;color:var(--tx)}
+.man-nav a.on{background:#12141B;border-color:var(--line);color:var(--tx)}.man-nav a.on b{color:var(--red)}
+.man-main{flex:999 1 600px;min-width:0}
+.man-page{display:none}.man-page.on{display:block}
+.prose{max-width:760px}.prose p{color:#D0D5DF;margin:0 0 14px;font-size:16px;line-height:1.7}
+.prose h3{margin:34px 0 10px;font:900 22px/1.2 Unbounded,sans-serif;letter-spacing:-.01em}
+.prose ul{margin:0 0 14px;padding-left:20px;color:#D0D5DF}.prose li{margin:6px 0}
+.lead{font-size:19px!important;color:var(--tx)!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:16px 0 8px}
+.card{padding:16px 18px;border-radius:14px;background:#12141B;border:1px solid var(--line)}
+.card h4{margin:0 0 6px;font:700 16px Unbounded,sans-serif;color:var(--c,#fff)}
+.card p{margin:0;font-size:14px;color:var(--tx2)}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--tx2)}
+.roller{margin:18px 0 8px}
+.nbtn{width:44px;height:44px;border-radius:12px;border:1px solid #3A4152;background:#151821;color:var(--tx);cursor:pointer;font:700 16px 'Space Mono',monospace}
+.nbtn[aria-pressed=true]{background:var(--sun);color:#0A0B10;border-color:var(--sun)}
+.bigdie{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font:700 24px 'Space Mono',monospace;background:#EDEFF4;color:#0A0B10;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.bigdie.best{box-shadow:0 0 0 3px var(--c),inset 0 -4px 0 rgba(0,0,0,.15)}
+.code{background:#0C0E14;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:13px/1.7 'Space Mono',monospace;color:#C9D1E0;white-space:pre-wrap;overflow-x:auto}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 6px}
+.ladder span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#12141B;font-weight:800;font-size:13px}
+/* footer */
+.foot{margin-top:96px;border-top:1px solid #1C2029;background:#090A0F}
+.foot .wrap{padding-top:28px;padding-bottom:150px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:13px;color:var(--mut)}
+/* telefono */
+#phone{position:fixed;right:16px;bottom:18px;z-index:50}
+.ph-closed{display:block;position:relative;width:82px;height:150px;padding:0;border:0;border-radius:22px 22px 26px 26px;cursor:pointer;background:linear-gradient(150deg,#4A5163,#1A1E28 62%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 30px rgba(0,0,0,.55),0 0 0 1px #4A5163;animation:wob 3.2s ease-in-out infinite}
+@keyframes wob{0%,84%,100%{transform:rotate(-8deg)}88%{transform:rotate(-15deg)}92%{transform:rotate(-1deg)}96%{transform:rotate(-12deg)}}
+.ph-closed .ant{position:absolute;right:10px;top:-22px;width:8px;height:28px;border-radius:4px;background:#2A2F3B}
+.ph-closed .lcd{position:absolute;left:11px;right:11px;top:16px;height:52px;border-radius:8px;background:var(--lime);box-shadow:inset 0 0 0 2px #6E9A1E;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Silkscreen,monospace;color:#1A2A05;font-size:9px;line-height:1.2}
+.ph-closed .lcd b{font-size:17px;font-weight:400}
+.ph-closed .cam{position:absolute;left:50%;top:80px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2px solid #9AA3B5}
+.ph-closed .grill{position:absolute;left:14px;right:14px;bottom:16px;height:30px;background-image:radial-gradient(#8B94A7 1.5px,transparent 2px);background-size:9px 9px}
+.ph-closed .charm{position:absolute;left:-10px;bottom:22px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #0A0B10}
+.ph-open{width:316px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.ph-top{border-radius:30px 30px 12px 12px;padding:12px 14px 16px;background:linear-gradient(160deg,#4A5163,#1A1E28 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px #4A5163}
+.ph-scr{height:min(388px,calc(100vh - 330px));min-height:250px;border-radius:12px;background:#0B0D12;border:2px solid #05060A;overflow:hidden;display:flex;flex-direction:column}
+.ph-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-family:Silkscreen,monospace;font-size:10px;color:var(--lime);background:#12151C}
+.ph-head{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-bottom:1px solid var(--line2);min-height:46px}
+.ph-head b{font:700 14px Unbounded,sans-serif}
+.ph-ib{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#151821;color:var(--tx);cursor:pointer;display:grid;place-items:center}
+.ph-body{flex:1;min-height:0;overflow:auto}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:10px 8px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:12px;border:0;background:transparent;color:var(--tx);cursor:pointer;font:700 11px Manrope,sans-serif;text-decoration:none;position:relative}
+.app:hover{background:rgba(255,255,255,.08);color:#fff}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 10px rgba(0,0,0,.22)}
+.badge-n{position:absolute;top:4px;right:14px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--sun);color:#0A0B10;font:800 10px/18px Manrope,sans-serif}
+.bub-w{display:flex;flex-direction:column;gap:2px;max-width:82%}
+.bub-w.me{align-self:flex-end;align-items:flex-end}
+.bub{padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.35;background:#1C202A;border-bottom-left-radius:4px}
+.me .bub{background:var(--red);color:#0A0B10;border-radius:14px;border-bottom-right-radius:4px}
+.ph-send{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line2);background:#0F1218}
+.ph-send input{flex:1;min-width:0;height:36px;border-radius:18px;border:1px solid #2F3544;background:#12151C;padding:0 12px;font-size:13px}
+.ph-hinge{height:12px;margin:0 26px;background:linear-gradient(180deg,#2A2F3B,#12141B);border-radius:0 0 6px 6px}
+.ph-bot{margin-top:-2px;border-radius:12px 12px 34px 34px;padding:12px 22px 18px;background:linear-gradient(200deg,#353B4A,#12141B 72%);box-shadow:0 0 0 1px #4A5163}
+.key{height:24px;border-radius:8px;background:linear-gradient(180deg,#323848,#1E222C);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);display:grid;place-items:center;font:700 11px 'Space Mono',monospace;color:var(--tx2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* briefing */
+#brief{position:fixed;inset:0;z-index:80;background:rgba(4,5,8,.8);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#brief[hidden]{display:none}
+.vid{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#0B0D12;border:1px solid var(--line);display:grid;place-items:center}
+.vid::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+@media (max-width:1020px){.postit{position:relative;left:auto;top:auto;display:block;margin:-14px 0 0 24px}.status{margin-top:0}.hero-in{padding-bottom:70px}}
+@media (max-width:700px){
+  .wrap{padding:0 18px}
+  .post-body{padding:20px}
+  #phone{right:12px;bottom:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  .tick,.ring-ico,.ph-closed,.halo-pulse{animation:none}
+  .gad,.btn,.md,.mlab{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="strip">
+<div class="wrap strip-in">
+<a class="logo-s" href="#home" aria-label="Spyiconic, home">Spyiconic<span>.</span></a>
+<span class="pix" style="font-size:11px;color:var(--mut)">ANGEL OS 2.0</span>
+<div class="tick-box" aria-label="Voci di Velvet City"><div class="tick" id="tick"></div></div>
+<span class="mono" style="font-size:12px;color:#C9D1E0">Velvet City · <span id="clock">23:14</span> · 17° sereno</span>
+<span class="pill-sun">Allerta 3</span>
+</div>
+</header>
+
+<div id="main">
+
+<!-- ============ HOME ============ -->
+<main class="view" id="v-home">
+<section class="hero">
+<div class="hero-ph" style="background-image:url('https://images.unsplash.com/photo-1602513531640-f41c6939e38b?w=2000&q=60&auto=format&fit=crop')"></div>
+<div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="spark" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="left:6%;top:56px"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#EDEFF4"/></svg>
+<svg class="spark" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="left:47%;top:120px"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#FFD23F"/></svg>
+<svg class="spark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="left:38%;top:62%"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#8FE6FF"/></svg>
+<div class="wrap hero-in">
+<div style="flex:999 1 560px;min-width:0">
+<p class="hero-tags"><span>GDR play by forum</span><span>Velvet City</span><span>Y2K · spy-fi</span></p>
+<h1 class="chrome">Spyiconic</h1>
+<p style="margin:24px 0 10px;font:500 22px/1.3 Unbounded,sans-serif;color:#fff">Missioni segrete, lusso, rivalità e identità sotto copertura.</p>
+<p style="margin:0;max-width:560px;color:var(--tx2);font-size:16px">In una metropoli dove moda, potere e segreti si intrecciano, una rete clandestina recluta giovani adulti destinati a diventare le nuove icone dello spionaggio. Sotto le gallerie del Seraph Mall c’è The Halo, il quartier generale di ANGEL. Il telefono può squillare in qualsiasi momento: durante un casting, a lezione, a cena con chi non deve sapere niente.</p>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn b-red" href="#dossier">Crea il tuo agente</a>
+<a class="btn b-light" href="#manuale">Il Manuale</a>
+<a class="btn b-ghost" href="#manuale/dossier">Prenota un volto</a>
+</div>
+</div>
+<div style="flex:1 1 340px;min-width:0;max-width:420px;position:relative">
+<div class="win call">
+<div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>ANGEL · linea criptata</span><span class="end" style="color:var(--red2)">● REC</span></div>
+<div style="padding:28px 26px 26px">
+<div class="ring-ico" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B8FF3D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a1 1 0 0 1 1 1v8H7V3a1 1 0 0 1 1-1z M7 11l-1 1v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9l-1-1 M10 5h4 M9 15h.01 M12 15h.01 M15 15h.01 M9 18h.01 M12 18h.01 M15 18h.01"/></svg></div>
+<p class="pix" style="margin:0;font-size:11px;color:var(--mut)">CHIAMATA IN ARRIVO</p>
+<p style="margin:6px 0 2px;font:700 28px Unbounded,sans-serif;color:#fff">ANGEL</p>
+<p class="mono" style="margin:0;font-size:12px;color:var(--mut)">numero privato · Velvet City</p>
+<div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<button type="button" class="btn b-lime" id="answer">Rispondi</button>
+<button type="button" class="btn b-ghost" id="refuse">Rifiuta</button>
+</div>
+<p id="refused" hidden style="margin:14px 0 0;font-size:13px;color:#FF8FA1">Una chiamata di ANGEL non si rifiuta. Riprova.</p>
+</div>
+</div>
+<div class="postit">Stanotte, Hotel Belladonna. Dress code: deadly.</div>
+</div>
+</div>
+</section>
+
+<section class="wrap status">
+<div class="status-g">
+<div class="win"><div class="tb"><span>Velvet City</span><span class="end" style="color:var(--ice)">pacifico</span></div>
+<div style="padding:16px 18px 18px"><p class="big" id="clock2">23:14</p><p style="margin:6px 0 0;font-size:14px;color:var(--tx2)">Cielo sereno · 17°C</p><p style="margin:2px 0 0;font-size:13px;color:var(--dim)">Vento dal mare, 9 km/h</p></div></div>
+<div class="win"><div class="tb"><span>Livello di allerta</span><span class="end" style="color:var(--sun)">3/5</span></div>
+<div style="padding:16px 18px 18px"><p class="big" style="color:var(--sun)">Allerta</p><div class="seg"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div><p class="mono" style="margin:8px 0 0;font-size:11px;color:var(--dim)">Quiete → Codice rosa</p></div></div>
+<div class="win"><div class="tb"><span>Velvet List</span><span class="end" style="color:var(--red2)">criptata</span></div>
+<div style="padding:16px 18px 18px"><p class="big">47 <span style="font-size:15px;color:var(--mut);font-weight:500">nomi</span></p><div class="bar" style="margin-top:12px"><i style="width:26%;background:var(--red)"></i></div><p style="margin:8px 0 0;font-size:13px;color:var(--tx2)">12 decriptati. Il prossimo potrebbe essere il tuo.</p></div></div>
+<div class="win"><div class="tb"><span>Agenti in linea</span><span class="end" style="color:var(--lime)">● 9</span></div>
+<div style="padding:16px 18px 18px"><div style="display:flex;gap:6px;flex-wrap:wrap">
+<a class="ava" href="#dossier" style="--c:#FF3B5C" title="Cherry">CH</a><span class="ava" style="--c:#34E0D2" title="Static">ST</span><span class="ava" style="--c:#FFC23D" title="Speedline">SP</span><span class="ava" style="--c:#A9A3D6" title="Pearl">PE</span><span class="ava" style="border-style:dashed;color:var(--mut)">+5</span>
+</div><p style="margin:10px 0 0;font-size:13px;color:var(--tx2)">Linea aperta: 3 messaggi nuovi sul telefono.</p></div></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:96px">
+<div class="sec-head"><div><p class="kick">Fuori dal gioco</p><h2 class="h2">L’armeria</h2></div><p>Ogni gadget di ANGEL apre una sezione fuori servizio. Rossetti, occhiali da sole e chewing gum: qui niente è quello che sembra.</p></div>
+<div class="gads" id="gads"></div>
+</section>
+
+<section class="wrap" style="padding-top:96px">
+<div class="sec-head"><div><p class="kick">Il gioco</p><h2 class="h2">Mappa operativa</h2></div><p>Otto distretti, una città che non dorme mai. Scegli dove andare: il fascicolo si apre qui accanto.</p></div>
+<div class="map-row">
+<div class="win map-win">
+<div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Velvet City · vista satellite</span><span class="end" style="color:var(--dim)">lat 34.0 · lon -118.4</span></div>
+<div class="map-chips"><button type="button" class="mchip" data-d="mondo" style="--dc:#EDEFF4">Missioni nel mondo</button></div>
+<div class="map-box" id="mapbox"></div>
+<div style="margin:auto 12px 12px;padding:14px 16px;border-radius:10px;background:#0C0E14;border:1px solid var(--line)">
+<p class="lbl" style="display:flex;justify-content:space-between;gap:10px"><span>IN CORSO ADESSO</span><span style="color:var(--lime)">● 3 missioni live · 5 aperte</span></p>
+<div id="live" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px"></div>
+</div>
+</div>
+<div class="win fasc" id="fasc"></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:96px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div class="win" style="flex:999 1 560px;min-width:0">
+<div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Ultime trasmissioni</span><span class="end" style="color:var(--lime)">● in onda</span></div>
+<div id="feed"></div>
+</div>
+<div class="win" style="flex:1 1 380px;min-width:0">
+<div class="tb"><span>Archetipi in servizio</span><span class="end" style="color:var(--mut)">32 agenti</span></div>
+<div style="padding:10px 20px 16px" id="arch"></div>
+</div>
+</section>
+</main>
+
+<!-- ============ MISSIONE ============ -->
+<main class="view" id="v-missione">
+<section class="m-hero">
+<div class="hero-ph" style="background-image:url('https://images.unsplash.com/photo-1762637447266-38b3eb04f72c?w=2000&q=60&auto=format&fit=crop')"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,8,12,.96) 0%,rgba(7,8,12,.82) 55%,rgba(7,8,12,.55) 100%)"></div>
+<div class="stripes" aria-hidden="true" style="left:80%"><i></i><i></i><i></i></div>
+<div class="wrap" style="padding-top:28px;padding-bottom:56px">
+<nav aria-label="Percorso" class="mono" style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--dim);margin-bottom:34px"><a href="#home" style="color:var(--tx2);text-decoration:none">Mappa operativa</a><span>/</span><span style="color:var(--tx2)">Velvet Heights</span><span>/</span><span style="color:var(--tx)">Dress code: deadly</span></nav>
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0">
+<p class="kick">Missione · VC-04 · <span style="color:var(--lime)">● in corso</span></p>
+<h1 style="margin:10px 0 14px;font:900 clamp(40px,6vw,72px)/1 Unbounded,sans-serif;letter-spacing:-.04em;color:#fff">Dress code: deadly</h1>
+<p style="margin:0;max-width:620px;font-size:17px;color:var(--tx2)">Una festa all’Hotel Belladonna, una chiave elettronica da recuperare e un’asta che non deve cominciare.</p>
+<dl style="margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
+<div><dt class="pix" style="font-size:10px;color:var(--dim)">LUOGO</dt><dd style="margin:4px 0 0;font-weight:700">Hotel Belladonna, Velvet Heights</dd></div>
+<div><dt class="pix" style="font-size:10px;color:var(--dim)">QUANDO</dt><dd style="margin:4px 0 0;font-weight:700">Sabato, dalle 23:00</dd></div>
+<div><dt class="pix" style="font-size:10px;color:var(--dim)">HANDLER</dt><dd style="margin:4px 0 0;font-weight:700">Ambrose Vale</dd></div>
+<div><dt class="pix" style="font-size:10px;color:var(--dim)">SQUADRA</dt><dd style="margin:6px 0 0;display:flex;gap:6px;flex-wrap:wrap"><a href="#dossier" class="chip" style="border-color:#FF3B5C;color:#FF6B82;text-decoration:none;font-weight:700;padding:3px 10px;background:transparent">Cherry</a><span class="chip" style="border-color:#34E0D2;color:#34E0D2;font-weight:700;padding:3px 10px;background:transparent">Static</span><span class="chip" style="border-color:#FFC23D;color:#FFC23D;font-weight:700;padding:3px 10px;background:transparent">Speedline</span></dd></div>
+</dl>
+</div>
+<div style="flex:1 1 340px;min-width:0;max-width:420px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2">
+<div class="win"><div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Obiettivo</span></div><p style="margin:0;padding:16px 18px">Recuperare la chiave elettronica della suite 1201 prima che Lucien Sorel apra l’asta, a mezzanotte.</p></div>
+<div class="win"><div class="tb"><span>Orologi di missione</span></div>
+<div style="padding:16px 18px;display:flex;gap:18px;align-items:center">
+<svg width="92" height="92" viewBox="0 0 100 100" role="img" aria-label="Sicurezza del Belladonna: 4 segmenti su 6"><g stroke="#0A0B10" stroke-width="2.5"><path d="M50 50L50 6A44 44 0 0 1 88.1 28Z" fill="#FF3B5C"/><path d="M50 50L88.1 28A44 44 0 0 1 88.1 72Z" fill="#FF3B5C"/><path d="M50 50L88.1 72A44 44 0 0 1 50 94Z" fill="#FF3B5C"/><path d="M50 50L50 94A44 44 0 0 1 11.9 72Z" fill="#FF3B5C"/><path d="M50 50L11.9 72A44 44 0 0 1 11.9 28Z" fill="#232835"/><path d="M50 50L11.9 28A44 44 0 0 1 50 6Z" fill="#232835"/></g></svg>
+<div style="min-width:0"><p style="margin:0;font-weight:800">Sicurezza del Belladonna</p><p class="mono" style="margin:2px 0 10px;font-size:12px;color:var(--red2)">4 su 6 · quando si chiude, scatta l’allarme</p>
+<p style="margin:0;font-weight:800">Esposizione della squadra</p>
+<div style="margin-top:6px;display:flex;gap:4px;align-items:center"><span style="width:28px;height:8px;border-radius:4px;background:var(--sun)"></span><span style="width:28px;height:8px;border-radius:4px;background:var(--sun)"></span><span style="width:28px;height:8px;border-radius:4px;background:var(--line)"></span><span style="width:28px;height:8px;border-radius:4px;background:var(--line)"></span><span class="mono" style="margin-left:6px;font-size:12px;color:var(--sun)">2/4</span></div></div>
+</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="wrap" style="padding-top:48px;display:flex;flex-direction:column;gap:40px">
+
+<div class="post-row">
+<aside class="badge-col" style="--c:#FF3B5C">
+<div class="lanyard" aria-hidden="true"></div><div class="clip" aria-hidden="true"></div>
+<div class="badge">
+<div class="badge-top"><span>ANGEL</span><span style="color:#5B6273">ID 0419</span></div>
+<div class="portrait" role="img" aria-label="Spazio per il prestavolto di Cherry"><em>prestavolto</em><span class="holo"></span></div>
+<p style="margin:10px 0 0;font:900 22px Unbounded,sans-serif;letter-spacing:-.02em"><a href="#dossier" style="color:#0A0B10;text-decoration:none">CHERRY</a></p>
+<p style="margin:0;font-size:13px;color:#3A4152">Celeste Moreau · 23 anni</p>
+<div style="display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap"><span class="tag" style="background:#FF3B5C">Face</span><span class="tag" style="background:#0A0B10;color:#EDEFF4">Agente scelta</span></div>
+<p class="pix" style="margin:0 0 4px;font-size:9px;color:#5B6273">PRESSIONE 3/9</p>
+<div class="bx"><i style="background:#FF3B5C"></i><i style="background:#FF3B5C"></i><i style="background:#FF3B5C"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="pix" style="margin:8px 0 4px;font-size:9px;color:#5B6273">ESPOSIZIONE 1/4</p>
+<div class="bx"><i style="background:#0A0B10"></i><i></i><i></i><i></i></div>
+<div class="barcode" aria-hidden="true"></div>
+</div>
+</aside>
+<article class="win post">
+<div class="tb"><span style="color:var(--red2)">#1</span><span>sabato · 23:04 · salone delle feste</span><span class="end" style="display:flex;gap:12px;color:var(--dim)"><span>cita</span><span>modifica</span></span></div>
+<div class="post-body">
+<div class="roll"><span class="pix" style="font-size:10px;color:var(--dim)">AZIONE</span><b>Incantare</b><span class="mono" style="font-size:12px;color:var(--red2)">●●●○</span><span style="display:flex;gap:5px"><span class="die" style="background:var(--lime)">6</span><span class="die">5</span><span class="die">2</span></span><span class="pix" style="margin-left:auto;font-size:11px;color:var(--lime)">SUCCESSO PIENO</span></div>
+<div class="post-text">
+<p>Il salone delle feste dell’Hotel Belladonna profuma di gigli e di soldi vecchi. Cherry prende un flûte dal vassoio senza guardare il cameriere e lascia che il vestito faccia il resto: rosso, la schiena scoperta, uno spacco che a ogni passo distrae qualcuno.</p>
+<p><b style="color:#FF6B82">«Linea aperta»</b> sussurra al bicchiere. L’orecchino gracchia una volta, poi tace.</p>
+<p>La suite 1201 è tre piani più su. La chiave elettronica, invece, è proprio qui: appesa alla cintura di Lucien Sorel, l’erede che si è comprato mezza Velvet Heights e stanotte mette all’asta l’altra metà.</p>
+<p>Cherry gli si ferma davanti con il sorriso da copertina che ha imparato a diciassette anni, quando pensava ancora che le servisse solo per lavorare.</p>
+<p><b style="color:#FF6B82">«Mi hanno detto che lei è l’uomo più interessante della festa. Mi dimostri che hanno ragione.»</b></p>
+<p>Sorel ride e le offre il braccio. Mentre lei lo prende, la sua mano gli sfiora la cintura, leggera come una carezza.</p>
+</div>
+</div>
+</article>
+</div>
+
+<div class="post-row">
+<aside class="badge-col" style="--c:#34E0D2">
+<div class="lanyard" aria-hidden="true"></div><div class="clip" aria-hidden="true"></div>
+<div class="badge">
+<div class="badge-top"><span>ANGEL</span><span style="color:#5B6273">ID 0388</span></div>
+<div class="portrait" role="img" aria-label="Spazio per il prestavolto di Static"><em>prestavolto</em><span class="holo"></span></div>
+<p style="margin:10px 0 0;font:900 22px Unbounded,sans-serif;letter-spacing:-.02em">STATIC</p>
+<p style="margin:0;font-size:13px;color:#3A4152">Kai Okafor · 24 anni</p>
+<div style="display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap"><span class="tag" style="background:#34E0D2">Glitch</span><span class="tag" style="background:#0A0B10;color:#EDEFF4">Agente</span></div>
+<p class="pix" style="margin:0 0 4px;font-size:9px;color:#5B6273">PRESSIONE 5/9</p>
+<div class="bx"><i style="background:#1FA79C"></i><i style="background:#1FA79C"></i><i style="background:#1FA79C"></i><i style="background:#1FA79C"></i><i style="background:#1FA79C"></i><i></i><i></i><i></i><i></i></div>
+<p class="pix" style="margin:8px 0 4px;font-size:9px;color:#5B6273">ESPOSIZIONE 0/4</p>
+<div class="bx"><i></i><i></i><i></i><i></i></div>
+<div class="barcode" aria-hidden="true" style="background:repeating-linear-gradient(90deg,#0A0B10 0 3px,transparent 3px 5px,#0A0B10 5px 6px,transparent 6px 9px,#0A0B10 9px 10px,transparent 10px 12px)"></div>
+</div>
+</aside>
+<article class="win post">
+<div class="tb"><span style="color:#34E0D2">#2</span><span>sabato · 23:09 · furgone, secondo interrato</span><span class="end" style="display:flex;gap:12px;color:var(--dim)"><span>cita</span><span>modifica</span></span></div>
+<div class="post-body">
+<div class="roll"><span class="pix" style="font-size:10px;color:var(--dim)">AZIONE</span><b>Hackerare</b><span class="mono" style="font-size:12px;color:#34E0D2">●●○○</span><span style="display:flex;gap:5px"><span class="die" style="background:var(--sun)">5</span><span class="die">3</span></span><span class="pix" style="margin-left:auto;font-size:11px;color:var(--sun)">SUCCESSO CON COMPLICAZIONE</span></div>
+<div class="post-text">
+<p>Nel furgone parcheggiato al secondo piano interrato, Static ha tre monitor, due lattine vuote e zero pazienza.</p>
+<p><b style="color:#34E0D2">«Bella mossa. Davvero. Adesso però sorridi meno: sopra il bar c’è una telecamera nuova, nella planimetria non c’era.»</b></p>
+<p>Le dita corrono sulla tastiera. Sugli schermi il salone trema e si ripete: lo stesso cameriere attraversa la sala due volte, poi tre. <b style="color:#34E0D2">«Loop di novanta secondi. Non uno di più.»</b></p>
+<p>Sul quarto monitor, quello che non dovrebbe nemmeno essere acceso, scorre la lista degli ospiti. A metà c’è un nome che conosce fin troppo bene.</p>
+<p><b style="color:#34E0D2">«Cherry.»</b> Gli si abbassa la voce. <b style="color:#34E0D2">«Vespera Corp ha mandato qualcuno. Tavolo sei, capelli argento. Non ti girare.»</b></p>
+<p>Lei, naturalmente, si gira.</p>
+</div>
+</div>
+</article>
+</div>
+
+<div style="display:flex;justify-content:center">
+<div class="win" style="width:100%;max-width:560px">
+<div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Evento · dallo staff</span><span class="end" style="color:var(--red2)">23:11</span></div>
+<div style="padding:22px 24px 24px;text-align:center">
+<p style="margin:0 0 14px;color:var(--tx2)">Il telefono di Cherry vibra nella pochette. Numero sconosciuto, due parole.</p>
+<p style="display:inline-block;margin:0;padding:14px 22px;border-radius:18px 18px 18px 4px;background:var(--red);color:#0A0B10;font:700 20px 'Space Mono',monospace;letter-spacing:.04em">COVER COMPROMISED</p>
+<div class="mono" style="margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:12px">
+<span style="padding:6px 12px;border-radius:999px;border:1px solid var(--sun);color:var(--sun)">Esposizione della squadra 1 → 2</span>
+<span style="padding:6px 12px;border-radius:999px;border:1px solid var(--red);color:var(--red2)">Sicurezza del Belladonna 3 → 4</span>
+</div>
+</div>
+</div>
+</div>
+
+<section class="win" aria-label="Rispondi alla missione">
+<div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Rispondi come</span><span style="color:var(--red2)">Cherry</span><span class="end" style="color:var(--dim)">prossimo turno: Speedline</span></div>
+<div style="padding:20px;display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<label for="m-post" class="lbl" style="margin:0">IL TUO POST</label>
+<textarea id="m-post" class="field" rows="6" placeholder="Cherry si gira, ovviamente…" style="resize:vertical;line-height:1.6"></textarea>
+</div>
+<div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<label for="m-act" class="lbl" style="margin:0">AZIONE</label>
+<select id="m-act" class="field" style="height:46px;padding:0 10px;font-weight:600"><optgroup label="Stile"><option>Incantare (3)</option><option>Recitare (2)</option><option>Intuire (1)</option></optgroup><optgroup label="Ingegno"><option>Osservare (2)</option><option>Indagare (1)</option></optgroup><optgroup label="Azione"><option>Infiltrarsi (2)</option><option>Acrobazie (1)</option><option>Combattere (1)</option></optgroup><option>Nessun tiro</option></select>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--tx2)"><input type="checkbox" style="margin-top:3px;accent-color:#FF3B5C"><span>Spingiti: un dado in più, due punti di Pressione</span></label>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto"><button type="button" class="btn" style="background:var(--sun);color:#0A0B10">Tira i dadi</button><button type="button" class="btn b-red">Invia</button></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+<!-- ============ DOSSIER ============ -->
+<main class="view" id="v-dossier">
+<div class="wrap" style="padding-top:28px">
+<nav aria-label="Percorso" class="mono" style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--dim);margin-bottom:34px"><a href="#home" style="color:var(--tx2);text-decoration:none">Archivio agenti</a><span>/</span><span style="color:var(--tx2)">Dossier approvati</span><span>/</span><span style="color:var(--tx)">Cherry</span></nav>
+<div class="dos-grid">
+<aside class="dos-badge" style="--c:#FF3B5C">
+<div class="lanyard" aria-hidden="true" style="height:48px;width:20px"></div><div class="clip" aria-hidden="true"></div>
+<div class="badge">
+<div class="badge-top" style="font-size:11px"><span>ANGEL · VELVET CITY</span><span style="color:#5B6273">ID 0419</span></div>
+<div class="portrait" role="img" aria-label="Spazio per il prestavolto di Cherry"><em>prestavolto</em><span class="holo" style="width:44px;height:44px"></span></div>
+<p style="margin:12px 0 0;font:900 28px Unbounded,sans-serif;letter-spacing:-.02em">CHERRY</p>
+<p style="margin:0;font-size:14px;color:#3A4152">Celeste Moreau</p>
+<div style="display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap"><span class="tag" style="background:#FF3B5C">Face</span><span class="tag" style="background:#0A0B10;color:#EDEFF4">Agente scelta</span><span class="tag" style="background:#C9CED8">Trio Belladonna</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;color:#3A4152"><span><b style="color:#0A0B10">Accesso</b> livello -9</span><span><b style="color:#0A0B10">Rilascio</b> 03.2026</span></div>
+<div class="barcode" aria-hidden="true"></div>
+</div>
+</aside>
+<div class="dos-main">
+<p class="kick">Dossier approvato · Face</p>
+<h1 style="margin:8px 0 6px;font:900 clamp(56px,8vw,104px)/.95 Unbounded,sans-serif;letter-spacing:-.04em;color:#fff;transform:skewX(-6deg);transform-origin:left bottom;filter:drop-shadow(3px 3px 0 #FF3B5C)">Cherry</h1>
+<p style="margin:14px 0 0;font:500 19px/1.4 Unbounded,sans-serif;color:var(--tx2)">«Il trucco è farsi guardare nel posto sbagliato.»</p>
+<dl class="facts">
+<div><dt>NOME</dt><dd>Celeste Moreau</dd></div>
+<div><dt>ETÀ</dt><dd>23 anni</dd></div>
+<div><dt>COPERTURA</dt><dd>Modella, studentessa di moda</dd></div>
+<div><dt>RESIDENZA</dt><dd>Mirror District</dd></div>
+<div><dt>SQUADRA</dt><dd>Trio Belladonna</dd></div>
+<div><dt>HANDLER</dt><dd>Ambrose Vale</dd></div>
+<div><dt>SFOGO</dt><dd>Shopping notturno al Seraph Mall</dd></div>
+<div><dt>INTERPRETATA DA</dt><dd>[nome utente]</dd></div>
+</dl>
+<div class="tabs" role="tablist" aria-label="Sezioni del dossier">
+<button type="button" role="tab" aria-selected="true" data-tab="proto">Protocollo</button>
+<button type="button" role="tab" aria-selected="false" data-tab="racc">Racconto</button>
+<button type="button" role="tab" aria-selected="false" data-tab="leg">Legami</button>
+<button type="button" role="tab" aria-selected="false" data-tab="rip">Riprese</button>
+</div>
+
+<div class="tabp" data-p="proto">
+<div class="attrs" id="attrs"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px">
+<div class="card"><p class="lbl">PRESSIONE · 3/9</p><div class="trk" style="--c:#FF3B5C"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p style="margin-top:8px;font-size:13px">Con 9 crolli: una Cicatrice e si riparte da zero.</p></div>
+<div class="card"><p class="lbl">ESPOSIZIONE · 1/4</p><div class="trk" style="--c:#FFD23F"><i class="f"></i><i></i><i></i><i></i></div><p style="margin-top:8px;font-size:13px">Con 4 la copertura salta.</p></div>
+<div class="card"><p class="lbl">CICATRICI · 0/4</p><div class="trk" style="--c:#C58BFF"><i></i><i></i><i></i><i></i></div><p style="margin-top:8px;font-size:13px">Nessuna, per ora.</p></div>
+</div>
+<h3 style="margin:30px 0 12px;font:900 20px Unbounded,sans-serif">Talenti</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;--c:#FF6B82">
+<div class="tal"><b>Tutti gli occhi su di me</b><small>scena</small><p>Quando prendi la scena, un alleato agisce non visto con un dado in più.</p></div>
+<div class="tal"><b>Il numero giusto</b><small>missione</small><p>Una volta per missione conosci già qualcuno alla festa, all’evento o in ufficio.</p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:22px">
+<div><p class="lbl">SPECIALITÀ</p><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Danza classica</span><span class="chip">Francese</span><span class="chip">Fotografia</span></div></div>
+<div><p class="lbl">GADGET</p><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">Rossetto laser</span><span class="chip">Orecchini-auricolare</span><span class="chip">Pochette con rampino</span></div></div>
+</div>
+</div>
+
+<div class="tabp prose" data-p="racc" hidden>
+<h3 style="margin-top:0">Aspetto</h3>
+<p>Un metro e settantacinque di tacchi e sicurezza, capelli scuri sempre al posto giusto e un neo sotto l’occhio sinistro che i fotografi adorano. Si veste di rosso come se fosse un’armatura, e lo sa.</p>
+<h3>Carattere</h3>
+<p>Brillante, teatrale, generosa con gli amici e spietata con chi la sottovaluta. Ride forte, ascolta più di quanto sembri e non dimentica niente. L’unica cosa che non sa fare è stare ferma.</p>
+<h3>Storia</h3>
+<p>Cresciuta tra i camerini di una madre attrice e i corridoi di un collegio svizzero, a diciassette anni era già sulla copertina di Mirror Magazine. ANGEL l’ha chiamata a vent’anni, nel mezzo di un casting: il telefono ha squillato e l’ascensore è sceso più in basso del previsto. Da allora vive due vite e le recita benissimo tutte e due.</p>
+<h3>Copertura</h3>
+<p>Per Velvet City è una modella che studia moda e va a troppe feste. Per sua madre è una figlia che non richiama mai. Per Mirror Magazine ha un fidanzato misterioso che nessuno ha mai visto. Non esiste.</p>
+</div>
+
+<div class="tabp" data-p="leg" hidden>
+<div class="cards" style="margin-top:0">
+<div class="card" style="--c:#34E0D2"><p class="lbl">PARTNER IN MISSIONE</p><h4>Static</h4><p>L’unico che riesce a farla ridere in cuffia mentre qualcuno le punta una pistola.</p></div>
+<div class="card" style="--c:#FFC23D"><p class="lbl">AUTISTA DI FIDUCIA</p><h4>Speedline</h4><p>Guida troppo veloce. Lei non si è mai lamentata.</p></div>
+<div class="card" style="--c:#FF6B82"><p class="lbl">BERSAGLIO</p><h4>Lucien Sorel</h4><p>Pericoloso, ricchissimo e, purtroppo, interessante.</p></div>
+<div class="card" style="--c:#8FE6FF"><p class="lbl">HANDLER</p><h4>Ambrose Vale</h4><p>Le ha salvato la copertura due volte. Lei gli ha rovinato tre cravatte.</p></div>
+</div>
+</div>
+
+<div class="tabp" data-p="rip" hidden>
+<p style="margin:0 0 14px;color:var(--mut)">Le telecamere di Vespera Corp vedono tutto. Il moodboard di Cherry, come lo vedrebbero loro.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px" id="cctv"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<!-- ============ MANUALE ============ -->
+<main class="view" id="v-manuale">
+<div class="wrap" style="padding-top:28px">
+<nav aria-label="Percorso" class="mono" style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--dim);margin-bottom:34px"><a href="#home" style="color:var(--tx2);text-decoration:none">Home</a><span>/</span><span style="color:var(--tx)">Il Manuale</span></nav>
+<div class="man">
+<nav class="man-nav" aria-label="Pagine del manuale">
+<p class="kick" style="margin:0 0 12px 14px">Il Manuale</p>
+<a href="#manuale/citta" data-mp="citta"><b>01</b><span>Benvenuti a Velvet City</span></a>
+<a href="#manuale/sistema" data-mp="sistema"><b>02</b><span>Protocollo Angel</span></a>
+<a href="#manuale/dossier" data-mp="dossier"><b>03</b><span>Il dossier</span></a>
+<a href="#manuale/regole" data-mp="regole"><b>04</b><span>Regolamento</span></a>
+<div class="win" style="margin-top:20px;padding:16px">
+<p class="lbl">IN BREVE</p>
+<p style="margin:0;font-size:13px;color:var(--tx2)">Pagine personalizzate di ForumFree, non discussioni: si aggiornano senza perdere niente nei commenti.</p>
+</div>
+</nav>
+<div class="man-main">
+
+<article class="man-page prose" data-mp="citta">
+<p class="kick">Pagina 01</p>
+<h1 class="h2" style="margin-bottom:18px">Benvenuti a Velvet City</h1>
+<p class="lead">Di giorno hai una vita normale. Poi, a metà di un casting o di una lezione, il telefono squilla.</p>
+<p>Velvet City è una metropoli sulla costa del Pacifico dove moda, potere e segreti si intrecciano. Qui una rete clandestina recluta giovani adulti con talenti utili e li trasforma nelle nuove icone dello spionaggio. Si chiama ANGEL, e come ogni agenzia che si rispetti ti convoca nel momento peggiore.</p>
+<h3>ANGEL e The Halo</h3>
+<p>Il quartier generale di ANGEL si chiama The Halo e sta sotto le gallerie del Seraph Mall. Ci si arriva con un ascensore di servizio che scende più in basso del previsto, o con lo scivolo, quando ANGEL ha fretta. Lì aspettano l’handler, il laboratorio dei gadget e l’armadio delle coperture.</p>
+<h3>La Velvet List</h3>
+<p>È la trama principale: un elenco di identità segrete, debiti e ricatti. Sono 47 nomi e ne sono stati decriptati 12. Se il tuo nome è lì sopra, non puoi più fidarti nemmeno di chi conosce la tua vita privata.</p>
+<h3>Chi comanda in città</h3>
+<div class="cards">
+<div class="card" style="--c:#8FE6FF"><h4>Vespera Corp</h4><p>Le torri di Vespera Plaza raccolgono dati con la sorveglianza. Ogni telecamera della città, prima o poi, finisce lì.</p></div>
+<div class="card" style="--c:#FF7A3D"><h4>Headlock</h4><p>Il circuito di combattimenti clandestini di Lowline. Le regole non sono scritte: le scrive chi resta in piedi.</p></div>
+<div class="card" style="--c:#FF3B5C"><h4>Le vecchie famiglie</h4><p>Ville a Velvet Heights e feste all’Hotel Belladonna, dove si entra solo con l’invito giusto.</p></div>
+</div>
+<h3>Il tono</h3>
+<p>Spyiconic è divertente, glamour e pieno di gadget, ma le missioni hanno conseguenze vere: coperture che saltano, cicatrici, tradimenti. Ci sono rivalità e storie d’amore, e tutti possono giocare chi vogliono: a Velvet City le coperture si scelgono, le identità no.</p>
+</article>
+
+<article class="man-page prose" data-mp="sistema">
+<p class="kick">Pagina 02</p>
+<h1 class="h2" style="margin-bottom:18px">Protocollo Angel</h1>
+<p class="lead">Un regolamento casalingo basato su Blades in the Dark. Si tira una manciata di dadi a sei facce e conta il risultato più alto.</p>
+<h3>Tre attributi, dodici azioni</h3>
+<p>Ogni azione va da 0 a 4. Quando fai qualcosa di rischioso, tiri tanti dadi quanti sono i punti di quell’azione.</p>
+<div class="cards" id="m-attrs"></div>
+<h3>Il tiro</h3>
+<p>Il dado più alto decide com’è andata. Con un 6 ce la fai e basta; con due 6 è un critico. Con 4 o 5 ce la fai, ma qualcosa si complica. Con 1, 2 o 3 sono guai. Senza punti nell’azione tiri due dadi e tieni il più basso.</p>
+<div class="win roller">
+<div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Prova un tiro</span></div>
+<div style="padding:18px 20px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="lbl" style="margin:0 8px 0 0">PUNTI NELL’AZIONE</span><span id="nbtns" style="display:flex;gap:6px"></span></div>
+<label style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--tx2)"><input type="checkbox" id="push" style="accent-color:#FF3B5C;width:18px;height:18px">Spingiti: un dado in più, al costo di due punti di Pressione</label>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button type="button" class="btn" id="rollbtn" style="background:var(--sun);color:#0A0B10">Tira i dadi</button><div id="dice" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+<div id="outcome" aria-live="polite" style="min-height:48px"></div>
+</div>
+</div>
+<h3>Pressione, Esposizione, Cicatrici</h3>
+<div class="cards">
+<div class="card" style="--c:#FF3B5C"><h4>Pressione · 0–9</h4><p>La spendi per spingerti (un dado in più) o per resistere a una conseguenza. A 9 crolli: prendi una Cicatrice e riparti da zero.</p></div>
+<div class="card" style="--c:#FFD23F"><h4>Esposizione · 0–4</h4><p>Quanto è in pericolo la tua copertura. A 4 salta: qualcuno sa chi sei davvero, e la tua vita normale ne paga il prezzo.</p></div>
+<div class="card" style="--c:#C58BFF"><h4>Cicatrici · fino a 4</h4><p>Segni che restano: una paura, un nome, un tic. Alla quarta l’agente si ritira dal servizio.</p></div>
+</div>
+<h3>Sette archetipi</h3>
+<p>L’archetipo dà due punti nell’azione principale, uno nella secondaria e un talento a scelta tra sei.</p>
+<div class="cards" id="m-arch"></div>
+<h3>Gradi</h3>
+<div class="ladder"><span>Recluta</span><span>Agente</span><span>Agente scelto</span><span>Élite</span><span style="background:var(--halo);color:#1A1405;border-color:var(--halo)">Icona</span></div>
+<p>Ogni missione conclusa vale un punto azione in più (fino a 3, o 4 da Élite) oppure un nuovo talento, anche di un altro archetipo.</p>
+<p style="font-size:13px;color:var(--dim)">Protocollo Angel è basato su Blades in the Dark (bladesinthedark.com), un prodotto di One Seven Design, sviluppato e scritto da John Harper, usato secondo la licenza Creative Commons Attribuzione 3.0 Unported.</p>
+</article>
+
+<article class="man-page prose" data-mp="dossier">
+<p class="kick">Pagina 03</p>
+<h1 class="h2" style="margin-bottom:18px">Il dossier</h1>
+<p class="lead">Scrivi righe semplici: la skin costruisce il fascicolo da sola, con il tesserino, il Protocollo Angel e le riprese delle telecamere.</p>
+<div class="cards">
+<div class="card" style="--c:#FF3B5C"><h4>1 · Prenota il volto</h4><p>Prima di tutto, in Prestavolti. Volti reali e maggiorenni.</p></div>
+<div class="card" style="--c:#B8FF3D"><h4>2 · Copia il modello</h4><p>Lo trovi qui sotto. I campi che non ti servono si possono togliere.</p></div>
+<div class="card" style="--c:#FFD23F"><h4>3 · Apri la discussione</h4><p>In Dossier in revisione, con il nome del personaggio come titolo.</p></div>
+<div class="card" style="--c:#8FE6FF"><h4>4 · Aspetta lo staff</h4><p>Quando il dossier è approvato passa in Dossier approvati, e arriva la prima convocazione.</p></div>
+</div>
+<h3>Creazione</h3>
+<ul>
+<li><b>Archetipo:</b> due punti nell’azione principale e uno nella secondaria.</li>
+<li><b>Punti liberi:</b> altri 4 a scelta. All’inizio nessuna azione supera 2, tranne quella principale, che può arrivare a 3.</li>
+<li><b>Stato:</b> Pressione ed Esposizione partono da 0, o da 1 se la tua storia lo giustifica.</li>
+<li><b>Il resto:</b> un talento, fino a tre specialità dalla vita di copertura, due o tre gadget, uno sfogo.</li>
+</ul>
+<h3>Il modello</h3>
+<div class="code">Nome: Celeste Moreau
+Nome in codice: Cherry
+Ritratto: [link al ritratto]
+Volto: [prestavolto]
+Archetipo: Face
+Grado: Agente scelta
+Copertura: modella, studentessa di moda
+Età: 23
+Residenza: Mirror District
+Squadra: Trio Belladonna
+Handler: Ambrose Vale
+Sfogo: shopping notturno al Seraph Mall
+Incantare: 3 · Recitare: 2 · Intuire: 1 · Imporsi: 0
+Hackerare: 0 · Indagare: 1 · Congegnare: 0 · Osservare: 2
+Combattere: 1 · Acrobazie: 1 · Guidare: 0 · Infiltrarsi: 2
+Pressione: 3 · Esposizione: 1 · Cicatrici: nessuna
+Talenti: Tutti gli occhi su di me, Il numero giusto
+Specialità: danza classica, francese, fotografia
+Gadget: rossetto laser, orecchini-auricolare, pochette con rampino
+Citazione: Il trucco è farsi guardare nel posto sbagliato.</div>
+</article>
+
+<article class="man-page prose" data-mp="regole">
+<p class="kick">Pagina 04</p>
+<h1 class="h2" style="margin-bottom:18px">Regolamento</h1>
+<p class="lead">Poche regole, chiare, perché il gioco resti divertente per tutti.</p>
+<ul>
+<li><b>Agenti adulti.</b> Tutti i personaggi hanno almeno 18 anni, e anche i prestavolti.</li>
+<li><b>Fino a 6 agenti</b> per account, con prestavolti diversi.</li>
+<li><b>Niente obbligo di ritmo.</b> Nelle missioni si risponde a turno; se passano 7 giorni il turno passa al prossimo.</li>
+<li><b>Gioco libero.</b> Le giocate in Vita di copertura e nei distretti non hanno bisogno di un master: i dadi servono solo quando c’è un rischio.</li>
+<li><b>Romance sì, scene esplicite no.</b> Si sfuma prima e ci si ritrova dopo.</li>
+<li><b>Rispetto.</b> In gioco i personaggi possono odiarsi; fuori gioco, mai.</li>
+<li><b>Niente metagame.</b> Quello che sai tu non lo sa per forza il tuo agente.</li>
+</ul>
+</article>
+
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<footer class="foot">
+<div class="wrap">
+<span><b style="color:var(--tx)">38</b> agenti · <b style="color:var(--tx)">1.204</b> messaggi · ultima recluta: <a href="#dossier">Pearl</a></span>
+<span>Prototipo della skin Spyiconic · ANGEL OS 2.0 · Foto da Unsplash</span>
+</div>
+</footer>
+
+<!-- ============ TELEFONO (menu del forum) ============ -->
+<div id="phone">
+<button type="button" class="ph-closed" id="ph-open" aria-label="Apri il telefono: menu del forum" aria-expanded="false">
+<span class="ant" aria-hidden="true"></span><span class="lcd" aria-hidden="true">ANGEL<b>3</b>msg</span><span class="cam" aria-hidden="true"></span><span class="grill" aria-hidden="true"></span><span class="charm" aria-hidden="true"></span>
+</button>
+<div class="ph-open" id="ph-panel" hidden>
+<div class="ph-top">
+<div aria-hidden="true" style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px"><span style="width:6px;height:6px;border-radius:50%;background:#0E1016"></span><span style="width:56px;height:6px;border-radius:3px;background:#0E1016"></span></div>
+<div class="ph-scr">
+<div class="ph-bar"><span>ANGEL</span><span id="ph-clock">23:14</span><span aria-label="segnale pieno">▮▮▮▮</span></div>
+<div class="ph-head">
+<button type="button" class="ph-ib" id="ph-back" aria-label="Indietro" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<b id="ph-title">ANGEL OS</b>
+<button type="button" class="ph-ib" id="ph-close" aria-label="Chiudi il telefono" style="margin-left:auto"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="ph-body" id="ph-body"></div>
+<form class="ph-send" id="ph-send" hidden><label for="ph-msg" class="sr">Scrivi in Linea aperta</label><input id="ph-msg" type="text" placeholder="Scrivi in Linea aperta…" autocomplete="off"><button type="submit" aria-label="Invia" style="width:36px;height:36px;border-radius:50%;border:0;background:var(--lime);cursor:pointer;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0B10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15 M13 6l6 6-6 6"/></svg></button></form>
+</div>
+</div>
+<div class="ph-hinge" aria-hidden="true"></div>
+<div class="ph-bot" aria-hidden="true">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span style="width:46px;height:20px;border-radius:10px;background:#6E9A1E"></span><span style="width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#3A4152,#1A1E28);box-shadow:inset 0 0 0 2px #4A5163,inset 0 0 0 12px #232835"></span><span style="width:46px;height:20px;border-radius:10px;background:#A3243A"></span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><span class="key">1</span><span class="key">2</span><span class="key">3</span><span class="key">4</span><span class="key">5</span><span class="key">6</span><span class="key">7</span><span class="key">8</span><span class="key">9</span><span class="key">*</span><span class="key">0</span><span class="key">#</span></div>
+</div>
+</div>
+</div>
+
+<!-- ============ BRIEFING (la chiamata) ============ -->
+<div id="brief" hidden>
+<div class="win" role="dialog" aria-modal="true" aria-labelledby="brief-t" style="width:100%;max-width:800px">
+<div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Lo scivolo · The Halo, livello -9</span><button type="button" class="ph-ib end" id="brief-x" aria-label="Riaggancia" style="width:32px;height:32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div style="display:flex;flex-wrap:wrap;gap:26px;padding:26px">
+<div style="flex:1 1 200px;min-width:0;max-width:240px">
+<div class="vid"><span aria-hidden="true" style="font:900 56px Unbounded,sans-serif;color:#2E3442">AV</span><span class="pix" style="position:absolute;left:10px;top:10px;font-size:10px;color:var(--red2)">● REC <span id="rec">00:00:00</span></span></div>
+<p style="margin:10px 0 0;font-weight:800">Ambrose Vale</p><p style="margin:0;font-size:13px;color:var(--mut)">handler di turno</p>
+</div>
+<div style="flex:999 1 340px;min-width:0">
+<p class="mono" style="margin:0;font-size:13px;color:var(--lime)">«Scusa per lo scivolo. È il modo più veloce per arrivare quaggiù.»</p>
+<h2 id="brief-t" style="margin:10px 0 8px;font:900 30px/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Ti stavamo aspettando.</h2>
+<p style="margin:0 0 18px;color:var(--tx2)">ANGEL recluta giovani adulti con talenti utili. Di giorno resti chi sei; quando il telefono squilla, scendi qui. Prima della prima missione servono tre cose.</p>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+<li style="display:flex;gap:14px"><span style="font:900 15px Unbounded,sans-serif;color:var(--red)">01</span><span><b>Prenota un volto</b> in Prestavolti, prima di tutto.</span></li>
+<li style="display:flex;gap:14px"><span style="font:900 15px Unbounded,sans-serif;color:var(--lime)">02</span><span><b>Scrivi il dossier</b>: archetipo, copertura e Protocollo Angel.</span></li>
+<li style="display:flex;gap:14px"><span style="font:900 15px Unbounded,sans-serif;color:var(--sun)">03</span><span><b>Aspetta la convocazione</b>: lo staff approva il dossier e ti assegna una squadra.</span></li>
+</ol>
+<div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn b-red" href="#manuale/dossier" data-close>Scrivi il dossier</a>
+<a class="btn b-light" href="#manuale" data-close>Apri il Manuale</a>
+<button type="button" class="btn b-ghost" data-close>Riaggancia</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var photo = function (id, w) { return "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=62&auto=format&fit=crop"; };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- ora di Velvet City (costa del Pacifico) ---------- */
+  function vcTime() {
+    try { return new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "America/Los_Angeles" }); }
+    catch (e) { return "23:14"; }
+  }
+  function tickClock() { var t = vcTime(); ["#clock", "#clock2", "#ph-clock"].forEach(function (s) { var el = $(s); if (el) el.textContent = t; }); }
+  tickClock(); setInterval(tickClock, 20000);
+
+  /* ---------- voci di città ---------- */
+  var RUMORS = [
+    "Limousine senza targa davanti all’Hotel Belladonna",
+    "Vespera Corp assume «consulenti per la sicurezza» al Seraph Mall",
+    "Headlock: stanotte tre incontri al ring, ingresso solo su invito",
+    "Mirror Magazine cerca un volto nuovo per la copertina di gennaio",
+    "Blackout di quattro minuti a Vespera Plaza: «manutenzione programmata»",
+    "Qualcuno giura di aver visto un ascensore del Seraph Mall scendere al livello -9"
+  ];
+  $("#tick").innerHTML = RUMORS.concat(RUMORS).map(function (r) { return "<span><b>●</b> " + esc(r) + "</span>"; }).join("");
+
+  /* ---------- l'armeria (sezioni fuori gioco) ---------- */
+  var GADGETS = [
+    { no: "01", g: "Auricolare", n: "Trasmissioni", d: "Annunci, eventi e assenze. Lo staff legge tutto, anche quello che cancelli.", m: "14 discussioni · ultimo: Handler Vale", c: "#FF3B5C", img: "1563912966-72b4b2bb0e4a", href: "#home", p: "M6 12a6 6 0 1 1 12 0v3a4 4 0 0 1-4 4h-1 M12 19v2 M9 12a3 3 0 0 1 6 0" },
+    { no: "02", g: "Rossetto laser", n: "Presentazioni", d: "Ciao, nuova recluta. Il tuo vero nome resta tra noi.", m: "3 reclute questa settimana", c: "#FF7A3D", img: "1543332164-6e82f355badc", href: "#home", p: "M9 22h6V12H9z M9 12V8l5-5v9 M8 22h8 M12 15v4" },
+    { no: "03", g: "Occhiali da sole", n: "Il Manuale", d: "Città, Protocollo Angel, dossier e regolamento: il briefing che nessuno può saltare.", m: "4 pagine personalizzate", c: "#FFD23F", img: "1583521214690-73421a1829a9", href: "#manuale", p: "M2 9h20 M3.5 9l1 5.5a3 3 0 0 0 6 0V9 M13.5 9v5.5a3 3 0 0 0 6 0l1-5.5 M10.5 11.5h3" },
+    { no: "04", g: "Keycard", n: "Dossier", d: "Ogni agente ha un fascicolo. Alcuni ne hanno due.", m: "38 approvati · 4 in revisione", c: "#8FE6FF", img: "1526656001029-20a71b17f7ba", href: "#dossier", p: "M3 6h18v12H3z M3 10h18 M6 14h6 M16 14h2" },
+    { no: "05", g: "Specchietto", n: "Prestavolti", d: "Un volto per ogni identità, e uno per ogni copertura.", m: "112 volti prenotati", c: "#EDEFF4", img: "1626951239445-2cac7065acda", href: "#manuale/dossier", p: "M12 2.5a5 5 0 1 0 0 10a5 5 0 0 0 0-10z M12 12.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9z M10 6.5l1.5-1.5 M10 9l3.5-3.5" },
+    { no: "06", g: "Orologio", n: "Richieste e legami", d: "Squilla il telefono: qualcuno cerca proprio te.", m: "9 richieste aperte", c: "#B8FF3D", img: "1731909008517-e8ece183974d", href: "#home", p: "M8 2h8l1 4H7z M7 18h10l-1 4H8z M12 7a5 5 0 1 0 0 10a5 5 0 0 0 0-10z M12 9.5V12l1.8 1.5" },
+    { no: "07", g: "Chewing gum", n: "Fuori servizio", d: "Serie, musica, teorie, giochi e il gossip vero.", m: "213 messaggi questa settimana", c: "#C58BFF", img: "1562541996-dc329febcdbc", href: "#home", p: "M3 8h18v8H3z M7.5 8v8 M16.5 8v8 M10 11h4" },
+    { no: "08", g: "Sneakers a razzo", n: "Alleanze", d: "Brindisi, banner e patti tra agenzie amiche.", m: "12 forum affiliati", c: "#34E0D2", img: "1580657274234-7339717f4541", href: "#home", p: "M2 17h20v3H2z M3 17v-5l6-1 3 3 5 1 4 2 M5 12V9 M15 20l1 2 M8 20l-1 2" }
+  ];
+  $("#gads").innerHTML = GADGETS.map(function (g) {
+    return '<a class="gad win" href="' + g.href + '" style="--c:' + g.c + '">' +
+      '<div class="gad-top"><img src="' + photo(g.img, 600) + '" alt="" loading="lazy">' +
+      '<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="' + g.c + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + g.p + '"/></svg>' +
+      '<span class="gad-no">N.' + g.no + '</span><span class="gad-name">' + esc(g.g) + "</span></div>" +
+      '<div class="gad-b"><b>' + esc(g.n) + "</b><span>" + esc(g.d) + "</span><small>" + esc(g.m) + "</small></div></a>";
+  }).join("");
+
+  /* ---------- la mappa operativa ---------- */
+  var DIST = [
+    { id: "heights", n: "Velvet Heights", k: "Le colline · nord-ovest", c: "#FF3B5C", x: 16.5, y: 18.5, img: "1762637447266-38b3eb04f72c", code: "VC-04",
+      d: "Ville con piscina a sfioro, cancelli che si aprono solo su invito e feste che finiscono all’alba, o in cronaca. Qui i segreti costano più delle case.",
+      p: ["Hotel Belladonna", "Villa Sinclair", "Il belvedere di mezzanotte"], ctl: "Le vecchie famiglie", r: 3,
+      ms: [["Dress code: deadly", "In corso · 3 agenti", 1], ["Il gioiello di famiglia", "Aperta · 0/2"]],
+      path: "M0 0H330L360 120L300 210L160 225L0 240Z" },
+    { id: "vespera", n: "Vespera Plaza", k: "Centro direzionale · nord", c: "#8FE6FF", x: 53, y: 9.5, img: "1585349781000-d086e113b2a2", code: "VC-05",
+      d: "Torri di vetro, maxischermi e la sede della Vespera Corp. Ogni lampione ha una telecamera, ogni telecamera ha un archivio, e qualcuno lo sta leggendo.",
+      p: ["Torre Vespera", "La piazza degli schermi", "Sky lounge al sessantesimo piano"], ctl: "Vespera Corp", r: 4,
+      ms: [["Punto cieco", "Aperta · 0/2"]],
+      path: "M330 0H700L720 150L560 95L360 120Z" },
+    { id: "vita", n: "Vita di copertura", k: "Campus e quartieri · est", c: "#9ED55A", x: 82, y: 28, img: "1697899245842-b75fee1ba17c", code: "VC-00",
+      d: "Lezioni, turni al bar, coinquilini e cene di famiglia: la vita che gli agenti devono proteggere. È il distretto più tranquillo, finché qualcuno non suona al citofono.",
+      p: ["Velvet University", "Il caffè sotto casa", "Appartamenti condivisi"], ctl: "Nessuno, per ora", r: 1,
+      ms: [["Lunedì c’è l’esame", "Giocata libera"]],
+      path: "M700 0H1000V330C960 348 910 380 860 410L740 330L640 220L720 150Z" },
+    { id: "seraph", n: "Seraph Mall", k: "Il cuore della città", c: "#FFD23F", x: 47, y: 25, img: "1772760224872-db7c8f49404a", code: "VC-01",
+      d: "Boutique, fontane e maxischermi: migliaia di persone ogni giorno, e nessuna sa cosa c’è sotto i loro piedi. Il posto perfetto per un incontro che deve sembrare casuale.",
+      p: ["Fontana degli Angeli", "Food court", "Boutique Seraphine"], ctl: "ANGEL, in incognito", r: 2,
+      ms: [["Saldi di mezzanotte", "Aperta · 1/3"]],
+      path: "M360 120L560 95L720 150L640 220L580 300L430 310L350 300L300 210Z" },
+    { id: "halo", n: "The Halo", k: "Sotto il Seraph Mall", c: "#FFF3C4", x: 52, y: 51, img: "1791782060424-ec94ef00ce2a", code: "HQ", hq: 1,
+      d: "Il quartier generale di ANGEL, sotto le gallerie commerciali. Si entra da un ascensore che scende più in basso del previsto. Qui aspettano l’handler, i gadget e l’incarico.",
+      p: ["Sala briefing", "Laboratorio gadget", "Armadio delle coperture"], ctl: "ANGEL", r: 1,
+      ms: [["Briefing del lunedì", "Giocata libera"]] },
+    { id: "mirror", n: "Mirror District", k: "Moda e redazioni · ovest", c: "#C58BFF", x: 17, y: 66, img: "1758613655322-8dc7822353f0", code: "VC-02",
+      d: "Passerelle, atelier e redazioni: tra un casting e un servizio fotografico una voce fa il giro della città in poche ore. Ogni foto è un indizio, ogni flash un rischio.",
+      p: ["La passerella del Mirror", "Redazione di Mirror Magazine", "Atelier e showroom"], ctl: "Le riviste", r: 2,
+      ms: [["Copertina rubata", "Aperta · 2/3"]],
+      path: "M0 240L160 225L300 210L350 300L430 310L330 410L360 600H0Z" },
+    { id: "lowline", n: "Lowline", k: "Il circuito · sud-est", c: "#FF7A3D", x: 71, y: 61, img: "1552072092-7f9b8d63efcb", code: "VC-06",
+      d: "Parcheggi sotterranei, garage senza insegna e il circuito clandestino di Headlock. Le regole non sono scritte: le scrive chi resta in piedi.",
+      p: ["Il ring di Headlock", "Garage 13", "Il club senza nome"], ctl: "Headlock", r: 5,
+      ms: [["Tre round con Headlock", "In corso · 2 agenti", 1]],
+      path: "M640 220L740 330L860 410C800 445 720 462 650 476L560 420L580 300Z" },
+    { id: "harbor", n: "Neon Harbor", k: "Il porto · sud", c: "#34E0D2", x: 48, y: 76, img: "1759793431168-ab4f211308c7", code: "VC-03",
+      d: "Gli yacht attraccano accanto ai magazzini del porto. Container, scambi notturni e feste in barca che non finiscono mai sul giornale.",
+      p: ["Molo 9", "Yacht club", "Magazzini doganali"], ctl: "Contrabbandieri e armatori", r: 4,
+      ms: [["Container 0447", "In corso · 2 agenti", 1]],
+      path: "M430 310L580 300L560 420L650 476C590 500 520 545 470 600H360L330 410Z" },
+    { id: "mondo", n: "Missioni nel mondo", k: "Ovunque ti mandi ANGEL", c: "#EDEFF4", img: "1781041004619-66bb30a23859", code: "VC-∞",
+      d: "Settimane della moda, treni notturni, neon e isole che non esistono sulle mappe. Lo scivolo può portarti ovunque, con il volo prenotato ieri sera.",
+      p: ["Parigi, settimana della moda", "Tokyo a mezzanotte", "Un’isola senza nome"], ctl: "Dipende da dove atterri", r: 3,
+      ms: [["Monte Carlo, ore 4", "Aperta · 1/3"]] }
+  ];
+  var byId = {}; DIST.forEach(function (d) { byId[d.id] = d; });
+  var land = "M0 0H1000V330C960 348 910 380 860 410C800 445 720 462 650 476C590 500 520 545 470 600H0Z";
+  var coast = "M1000 330C960 348 910 380 860 410C800 445 720 462 650 476C590 500 520 545 470 600";
+  var svg = '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<defs><pattern id="wv" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M0 5c3-3 8-3 11 0s8 3 11 0" fill="none" stroke="#17384A" stroke-width="1.2"/></pattern>' +
+    '<pattern id="grd" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1A1E28" stroke-width="1"/></pattern>' +
+    '<clipPath id="landclip"><path d="' + land + '"/></clipPath></defs>' +
+    '<rect width="1000" height="600" fill="#081119"/><rect width="1000" height="600" fill="url(#wv)"/>' +
+    '<path d="' + land + '" fill="#0E1118"/><rect width="1000" height="600" fill="url(#grd)" clip-path="url(#landclip)"/>' +
+    DIST.filter(function (d) { return d.path; }).map(function (d) {
+      return '<path class="md" data-d="' + d.id + '" d="' + d.path + '" style="--dc:' + d.c + '"/>';
+    }).join("") +
+    '<path d="' + coast + '" fill="none" stroke="#2A6A80" stroke-width="2"/>' +
+    '<g clip-path="url(#landclip)" fill="none" stroke="#262B37" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"><path d="M0 245C200 230 420 150 1000 120"/><path d="M290 0C330 200 430 330 520 600"/><path d="M560 0C600 160 700 260 1000 250"/></g>' +
+    '<circle cx="520" cy="246" r="26" fill="none" stroke="#FFF3C4" stroke-width="3"/><circle class="halo-pulse" cx="520" cy="246" r="26" fill="none" stroke="#FFF3C4" stroke-width="2"/>' +
+    '<text x="968" y="580" fill="#4A6272" font-family="Space Mono" font-size="14" text-anchor="end">OCEANO PACIFICO</text>' +
+    '<g transform="translate(950 40)" fill="none" stroke="#4A5163" stroke-width="2"><circle r="18"/><path d="M0 -14L5 0L0 14L-5 0Z" fill="#4A5163"/></g><text x="950" y="16" fill="#8B94A7" font-family="Space Mono" font-size="12" text-anchor="middle">N</text>' +
+    "</svg>";
+  var labels = DIST.filter(function (d) { return d.x !== undefined; }).map(function (d) {
+    return '<button type="button" class="mlab' + (d.hq ? " hq" : "") + '" data-d="' + d.id + '" style="left:' + d.x + "%;top:" + d.y + "%;--dc:" + d.c + '"><b>' + esc(d.n) + "</b><small>" + (d.hq ? "quartier generale" : "rischio " + dots(d.r)) + "</small></button>";
+  }).join("");
+  $("#mapbox").innerHTML = svg + labels;
+  function dots(r) { var s = ""; for (var i = 0; i < 5; i++) s += i < r ? "●" : "○"; return s; }
+
+  function pick(id) {
+    var d = byId[id] || byId.heights;
+    $$("[data-d]").forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-d") === d.id); });
+    $("#fasc").style.setProperty("--dc", d.c);
+    $("#fasc").innerHTML =
+      '<div class="tb"><span class="dots"><i></i><i></i><i></i></span><span>Fascicolo · ' + esc(d.code) + '</span><span class="end" style="color:' + d.c + '">' + esc(d.k) + "</span></div>" +
+      '<div class="fasc-ph"><img src="' + photo(d.img, 800) + '" alt="' + esc(d.n) + '"><span>CAM ' + esc(d.code) + " · " + vcTime() + "</span></div>" +
+      '<div class="fasc-b"><div><h3>' + esc(d.n) + '</h3><p style="margin:6px 0 0;color:var(--tx2)">' + esc(d.d) + "</p></div>" +
+      '<dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px">' +
+      '<dt class="pix" style="font-size:11px;color:var(--dim);padding-top:3px">CONTROLLO</dt><dd style="margin:0">' + esc(d.ctl) + "</dd>" +
+      '<dt class="pix" style="font-size:11px;color:var(--dim);padding-top:3px">RISCHIO</dt><dd class="mono" style="margin:0;color:' + d.c + '">' + dots(d.r) + "</dd></dl>" +
+      '<div><p class="lbl">LUOGHI</p><div style="display:flex;flex-wrap:wrap;gap:6px">' + d.p.map(function (p) { return '<span class="chip">' + esc(p) + "</span>"; }).join("") + "</div></div>" +
+      '<div><p class="lbl" style="margin-bottom:2px">MISSIONI</p>' + d.ms.map(function (m) {
+        return '<a class="mis" href="#missione"><b>' + esc(m[0]) + '</b><span style="color:' + (m[2] ? "var(--lime)" : "var(--mut)") + '">' + esc(m[1]) + "</span></a>";
+      }).join("") + "</div>" +
+      '<div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#missione" style="background:' + d.c + ';color:#0A0B10">Entra</a><a class="btn b-ghost" href="#missione">Apri una missione</a></div></div>';
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-d]");
+    if (t && (t.closest("#mapbox") || t.closest(".map-chips") || t.closest("#live"))) pick(t.getAttribute("data-d"));
+  });
+  pick("heights");
+  $("#live").innerHTML = [["heights", "Dress code: deadly", "Hotel Belladonna"], ["lowline", "Tre round con Headlock", "Il ring di Headlock"], ["harbor", "Container 0447", "Molo 9"]].map(function (m) {
+    var d = byId[m[0]];
+    return '<button type="button" data-d="' + m[0] + '" class="live-b" style="--dc:' + d.c + '"><b>' + esc(m[1]) + '</b><small>' + esc(d.n) + " · " + esc(m[2]) + "</small></button>";
+  }).join("");
+
+  /* ---------- trasmissioni e archetipi ---------- */
+  var FEED = [
+    ["23:12", "Velvet Heights · Hotel Belladonna", "Dress code: deadly", "Cherry", "#FF6B82", "#missione"],
+    ["22:47", "Lowline · Il ring di Headlock", "Tre round con Headlock", "Speedline", "#FFC23D", "#missione"],
+    ["22:03", "Dossier in revisione", "Pearl Ashby", "Pearl", "#A9A3D6", "#dossier"],
+    ["21:30", "Neon Harbor · Molo 9", "Container 0447", "Static", "#34E0D2", "#missione"],
+    ["20:05", "Trasmissioni", "Aperte le missioni di dicembre", "Handler Vale", "#8FE6FF", "#home"]
+  ];
+  $("#feed").innerHTML = FEED.map(function (f) {
+    return '<div class="feed-row"><span class="mono" style="font-size:13px;color:var(--mut)">' + f[0] + '</span><span style="min-width:0"><a href="' + f[5] + '" style="color:var(--tx);text-decoration:none;font-weight:800">' + esc(f[2]) + '</a><span style="display:block;font-size:12px;color:var(--dim)">' + esc(f[1]) + '</span></span><a href="#dossier" class="mono" style="font-size:12px;text-decoration:none;color:' + f[4] + '">' + esc(f[3]) + "</a></div>";
+  }).join("");
+
+  var ARCH = [
+    { n: "Face", c: "#FF3B5C", d: "Il volto: fascino, copertura e infiltrazione sociale", k: 7, t: ["Tutti gli occhi su di me", "Mille facce"] },
+    { n: "Glitch", c: "#34E0D2", d: "La rete: hacking, segnali e sorveglianza", k: 5, t: ["Occhio nel cielo", "Deepfake"] },
+    { n: "Ghost", c: "#A9A3D6", d: "L’ombra: furti, scassi e passi che nessuno sente", k: 4, t: ["Passo di velluto", "Già dentro"] },
+    { n: "Striker", c: "#FF7A3D", d: "Il colpo: combattimento, protezione e prove di forza", k: 6, t: ["Guardia del corpo", "Tacchi da combattimento"] },
+    { n: "Driver", c: "#FFC23D", d: "La fuga: guida, inseguimenti e uscite di scena", k: 3, t: ["Motore acceso", "Garage segreto"] },
+    { n: "Gadget", c: "#9ED55A", d: "Il congegno: invenzioni, laboratorio ed esplosivi", k: 5, t: ["Prototipo", "Kaboom"] },
+    { n: "Mastermind", c: "#D4D4DC", d: "La mente: piani, contatti e persone da leggere", k: 2, t: ["Il piano", "In cuffia"] }
+  ];
+  $("#arch").innerHTML = ARCH.map(function (a) {
+    return '<div class="arch-row"><div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 14px Unbounded,sans-serif;color:' + a.c + '">' + a.n + '</span><span style="font-size:12px;color:var(--dim);flex:1">' + esc(a.d.split(": ")[1]) + '</span><span class="mono" style="font-size:13px">' + a.k + '</span></div><div class="bar" style="margin-top:6px;height:4px"><i style="height:4px;width:' + Math.round(a.k / 7 * 100) + "%;background:" + a.c + '"></i></div></div>';
+  }).join("");
+  $("#m-arch").innerHTML = ARCH.map(function (a) {
+    return '<div class="card" style="--c:' + a.c + '"><h4>' + a.n + "</h4><p>" + esc(a.d) + "</p><ul><li>" + esc(a.t[0]) + "</li><li>" + esc(a.t[1]) + "</li></ul></div>";
+  }).join("");
+
+  /* ---------- Protocollo Angel: attributi ---------- */
+  var ATTR = [
+    { n: "Stile", c: "#FF3B5C", a: [["Incantare", 3, "sedurre, convincere, farsi amare"], ["Recitare", 2, "fingere, mentire, cambiare identità"], ["Intuire", 1, "leggere persone e situazioni"], ["Imporsi", 0, "minacciare, comandare, tenere il punto"]] },
+    { n: "Ingegno", c: "#8FE6FF", a: [["Hackerare", 0, "sistemi, telefoni, telecamere"], ["Indagare", 1, "indizi, archivi, pettegolezzi"], ["Congegnare", 0, "costruire, riparare, sabotare"], ["Osservare", 2, "notare dettagli, sorvegliare"]] },
+    { n: "Azione", c: "#FFD23F", a: [["Combattere", 1, "corpo a corpo e armi"], ["Acrobazie", 1, "correre, saltare, arrampicarsi"], ["Guidare", 0, "tutto ciò che ha un motore"], ["Infiltrarsi", 2, "muoversi senza farsi vedere"]] }
+  ];
+  function pips(n, c) { var s = '<span class="pips" style="--c:' + c + '" aria-label="' + n + ' su 4">'; for (var i = 0; i < 4; i++) s += '<i class="' + (i < n ? "f" : "") + '"></i>'; return s + "</span>"; }
+  $("#attrs").innerHTML = ATTR.map(function (at) {
+    return '<div class="card" style="--c:' + at.c + '"><h4>' + at.n + "</h4>" + at.a.map(function (x) {
+      return '<div class="act"><span style="font-weight:700">' + x[0] + "</span>" + pips(x[1], at.c) + "</div>";
+    }).join("") + "</div>";
+  }).join("");
+  $("#m-attrs").innerHTML = ATTR.map(function (at) {
+    return '<div class="card" style="--c:' + at.c + '"><h4>' + at.n + "</h4><ul>" + at.a.map(function (x) { return "<li><b>" + x[0] + "</b>: " + x[2] + "</li>"; }).join("") + "</ul></div>";
+  }).join("");
+
+  /* ---------- riprese (moodboard del dossier) ---------- */
+  var CCTV = [["1762637447266-38b3eb04f72c", "CAM 04 · Hotel Belladonna", "23:12:07"], ["1772760224872-db7c8f49404a", "CAM 11 · Seraph Mall", "02:40:51"], ["1758613655322-8dc7822353f0", "CAM 02 · Mirror District", "18:05:33"], ["1759793431168-ab4f211308c7", "CAM 07 · Neon Harbor", "04:17:19"], ["1552072092-7f9b8d63efcb", "CAM 09 · Lowline", "01:58:02"], ["1697899245842-b75fee1ba17c", "CAM 01 · Velvet University", "09:30:44"]];
+  $("#cctv").innerHTML = CCTV.map(function (c) {
+    return '<figure class="cctv" style="margin:0"><img src="' + photo(c[0], 600) + '" alt="' + esc(c[1]) + '" loading="lazy"><span class="tl">' + esc(c[1]) + '</span><span class="rec">● REC</span><span class="br">' + c[2] + "</span></figure>";
+  }).join("");
+
+  /* ---------- schede del dossier ---------- */
+  $$(".tabs [data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$(".tabs [data-tab]").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      $$(".tabp").forEach(function (p) { p.hidden = p.getAttribute("data-p") !== b.getAttribute("data-tab"); });
+    });
+  });
+
+  /* ---------- il tiro di dadi ---------- */
+  var nDice = 2;
+  $("#nbtns").innerHTML = [0, 1, 2, 3, 4].map(function (n) { return '<button type="button" class="nbtn" data-n="' + n + '" aria-pressed="' + (n === nDice) + '">' + n + "</button>"; }).join("");
+  $$("#nbtns .nbtn").forEach(function (b) {
+    b.addEventListener("click", function () { nDice = +b.getAttribute("data-n"); $$("#nbtns .nbtn").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); });
+  });
+  $("#rollbtn").addEventListener("click", function () {
+    var push = $("#push").checked, k = nDice + (push ? 1 : 0), zero = k === 0, cnt = zero ? 2 : k, r = [];
+    for (var i = 0; i < cnt; i++) r.push(1 + Math.floor(Math.random() * 6));
+    var best = zero ? Math.min.apply(null, r) : Math.max.apply(null, r);
+    var six = r.filter(function (x) { return x === 6; }).length;
+    var o = (!zero && six >= 2) ? ["CRITICO", "Successo pieno, e in più un vantaggio: più effetto o una sorpresa a tuo favore.", "#B8FF3D"]
+      : best === 6 ? ["SUCCESSO PIENO", "Fai quello che volevi, senza conseguenze.", "#B8FF3D"]
+      : best >= 4 ? ["SUCCESSO CON COMPLICAZIONE", "Ce la fai, ma qualcosa si complica: arriva un problema, un costo o un sospetto.", "#FFD23F"]
+      : ["GUAI", "Non ce la fai, o ce la fai a un prezzo alto. Arriva una conseguenza.", "#FF3B5C"];
+    var shown = false;
+    $("#dice").innerHTML = r.map(function (x) { var isB = x === best && !shown; if (isB) shown = true; return '<span class="bigdie' + (isB ? " best" : "") + '" style="--c:' + o[2] + '">' + x + "</span>"; }).join("");
+    $("#outcome").innerHTML = '<p class="pix" style="margin:0;font-size:13px;color:' + o[2] + '">' + o[0] + '</p><p style="margin:4px 0 0;color:var(--tx2)">' + o[1] + (push ? " Ti sei spinto: +2 Pressione." : "") + (zero ? " (Zero punti: due dadi, vale il più basso.)" : "") + "</p>";
+  });
+
+  /* ---------- la chiamata e il briefing (la pagina non si blocca: la barra di scorrimento resta) ---------- */
+  var brief = $("#brief"), recT = null, lastFocus = null;
+  function openBrief() {
+    lastFocus = document.activeElement; brief.hidden = false; $("#refused").hidden = true;
+    var s = 0; clearInterval(recT);
+    recT = setInterval(function () { s++; $("#rec").textContent = "00:00:" + (s < 10 ? "0" : "") + (s % 60); }, 1000);
+    $("#brief-x").focus();
+  }
+  function closeBrief() { brief.hidden = true; clearInterval(recT); if (lastFocus) lastFocus.focus(); }
+  $("#answer").addEventListener("click", openBrief);
+  $("#refuse").addEventListener("click", function () { $("#refused").hidden = false; });
+  $("#brief-x").addEventListener("click", closeBrief);
+  $$("#brief [data-close]").forEach(function (b) { b.addEventListener("click", closeBrief); });
+
+  /* ---------- il telefono: tutto il menu del forum ---------- */
+  var phApp = "home", mine = [];
+  var CHAT = [["Static", "qualcuno ha visto il mio auricolare? quello verde", "#34E0D2"], ["Pearl", "è nel freezer della sala relax. non chiedere.", "#A9A3D6"], ["Cherry", "stanotte Belladonna. chi viene?", "#FF6B82", 1], ["Speedline", "io guido. come sempre", "#FFC23D"], ["Handler Vale", "Promemoria per tutti: lo scivolo non è un’attrazione.", "#8FE6FF"]];
+  var ICO = {
+    linea: '<path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12h5"/>', msg: '<path d="M3 6h18v12H3z M3 7l9 6 9-6"/>', prof: '<path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+    cerca: '<path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13z M15.5 15.5L21 21"/>', man: '<path d="M4 5h6a3 3 0 0 1 2 1a3 3 0 0 1 2-1h6v14h-6a2 2 0 0 0-2 1a2 2 0 0 0-2-1H4z M12 6v14"/>',
+    online: '<path d="M12 12h.01 M8.5 8.5a5 5 0 0 0 0 7 M15.5 8.5a5 5 0 0 1 0 7 M5.6 5.6a9 9 0 0 0 0 12.8 M18.4 5.6a9 9 0 0 1 0 12.8"/>', home: '<path d="M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6"/>',
+    mis: '<path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M12 11.5v1"/>', esci: '<path d="M12 3v8 M7 6.5a7.5 7.5 0 1 0 10 0"/>'
+  };
+  function app(kind, label, bg, ico, extra, dark) {
+    var inner = '<span class="ico" style="background:' + bg + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="' + (dark ? "#EDEFF4" : "#0A0B10") + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[ico] + "</svg></span>" + label + (extra || "");
+    return kind.charAt(0) === "#" ? '<a class="app" href="' + kind + '">' + inner + "</a>" : '<button type="button" class="app" data-app="' + kind + '">' + inner + "</button>";
+  }
+  function renderPhone() {
+    var titles = { home: "ANGEL OS", linea: "Linea aperta", msg: "Messaggi", online: "In linea", cerca: "Cerca" };
+    $("#ph-title").textContent = titles[phApp];
+    $("#ph-back").hidden = phApp === "home";
+    $("#ph-send").hidden = phApp !== "linea";
+    var b = $("#ph-body"), h = "";
+    if (phApp === "home") {
+      h = '<div class="apps">' + app("linea", "Linea aperta", "#B8FF3D", "linea") + app("msg", "Messaggi", "#FF3B5C", "msg", '<span class="badge-n">3</span>') + app("#dossier", "Profilo", "#8FE6FF", "prof") +
+        app("cerca", "Cerca", "#FFD23F", "cerca") + app("#manuale", "Manuale", "#EDEFF4", "man") + app("online", "In linea", "#C58BFF", "online") +
+        app("#home", "Home", "#FF7A3D", "home") + app("#missione", "Missioni", "#9AA3B5", "mis") + app("#home", "Esci", "#3A4152", "esci", "", 1) + "</div>";
+    } else if (phApp === "linea") {
+      h = '<div style="display:flex;flex-direction:column;gap:8px;padding:12px">' + CHAT.concat(mine.map(function (t) { return ["Cherry", t, "#FF6B82", 1]; })).map(function (c) {
+        return '<div class="bub-w' + (c[3] ? " me" : "") + '"><span class="mono" style="font-size:10px;color:' + c[2] + '">' + esc(c[0]) + '</span><span class="bub">' + esc(c[1]) + "</span></div>";
+      }).join("") + "</div>";
+    } else if (phApp === "msg") {
+      h = [["Numero sconosciuto", "COVER COMPROMISED", "adesso", "#FF3B5C", "#FF6B82"], ["Handler Vale", "Rapporto sulla missione entro domani, grazie.", "22:40", "#FFD23F", "#EDEFF4"], ["Speedline", "ho rigato la macchina. di nuovo. non dirlo a Vale", "21:15", "#FFD23F", "#EDEFF4"]].map(function (s) {
+        return '<div style="display:flex;gap:10px;padding:12px;border-bottom:1px solid var(--line2)"><span style="width:10px;height:10px;margin-top:5px;border-radius:50%;flex:none;background:' + s[3] + '"></span><span style="min-width:0"><b style="display:block;font-size:13px;color:' + s[4] + '">' + esc(s[0]) + '</b><span style="display:block;font-size:13px;color:var(--tx2)">' + esc(s[1]) + '</span><span class="mono" style="display:block;font-size:10px;color:var(--dim)">' + s[2] + "</span></span></div>";
+      }).join("");
+    } else if (phApp === "online") {
+      h = '<div style="padding:6px 12px">' + [["CH", "Cherry", "Face · Velvet Heights", "#FF3B5C"], ["ST", "Static", "Glitch · furgone, secondo interrato", "#34E0D2"], ["SP", "Speedline", "Driver · Lowline", "#FFC23D"], ["PE", "Pearl", "Ghost · dossier in revisione", "#A9A3D6"]].map(function (o) {
+        return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)"><span class="ava" style="width:30px;height:30px;font-size:10px;--c:' + o[3] + '">' + o[0] + '</span><span><b style="display:block;font-size:13px">' + o[1] + '</b><span style="display:block;font-size:11px;color:var(--mut)">' + esc(o[2]) + "</span></span></div>";
+      }).join("") + '<p style="margin:10px 0 4px;font-size:12px;color:var(--dim)">e 5 ospiti senza dossier</p></div>';
+    } else if (phApp === "cerca") {
+      h = '<div style="padding:14px 12px;display:flex;flex-direction:column;gap:12px"><label for="ph-q" class="lbl" style="margin:0">CERCA NEL FORUM</label><input id="ph-q" type="search" placeholder="Velvet List, Headlock…" class="field" style="height:40px;padding:0 12px;font-size:14px"><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip" style="font-size:12px">Velvet List</span><span class="chip" style="font-size:12px">Hotel Belladonna</span><span class="chip" style="font-size:12px">Headlock</span></div></div>';
+    }
+    b.innerHTML = h;
+    if (phApp === "linea") b.scrollTop = b.scrollHeight;
+  }
+  function setPhone(open) {
+    $("#ph-open").hidden = open; $("#ph-panel").hidden = !open;
+    $("#ph-open").setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) { renderPhone(); $("#ph-close").focus(); } else { phApp = "home"; $("#ph-open").focus(); }
+  }
+  $("#ph-open").addEventListener("click", function () { setPhone(true); });
+  $("#ph-close").addEventListener("click", function () { setPhone(false); });
+  $("#ph-back").addEventListener("click", function () { phApp = "home"; renderPhone(); });
+  $("#ph-body").addEventListener("click", function (e) {
+    var a = e.target.closest("[data-app]"); if (a) { phApp = a.getAttribute("data-app"); renderPhone(); }
+  });
+  $("#ph-send").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = $("#ph-msg").value.trim(); if (!v) return;
+    mine.push(v); $("#ph-msg").value = ""; renderPhone(); $("#ph-msg").focus();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!brief.hidden) closeBrief(); else if (!$("#ph-panel").hidden) setPhone(false);
+  });
+
+  /* ---------- le pagine (indirizzi con #) ---------- */
+  var TITLES = { home: "Spyiconic · prototipo", missione: "Dress code: deadly · Spyiconic", dossier: "Cherry · Spyiconic", manuale: "Il Manuale · Spyiconic" };
+  function route() {
+    var h = (location.hash || "#home").slice(1).split("/"), v = h[0], sub = h[1];
+    if (!$("#v-" + v)) v = "home";
+    $$(".view").forEach(function (el) { el.classList.toggle("on", el.id === "v-" + v); });
+    document.title = TITLES[v];
+    if (v === "manuale") {
+      var mp = $('.man-page[data-mp="' + sub + '"]') ? sub : "citta";
+      $$(".man-page").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-mp") === mp); });
+      $$(".man-nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-mp") === mp); });
+    }
+    if (v === "home" && sub && byId[sub]) { pick(sub); var mb = $("#mapbox"); if (mb) mb.scrollIntoView({ block: "center" }); }
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+  if (reduce) $("#tick").style.animation = "none";
+})();
+</script>
+</body>
+</html>
