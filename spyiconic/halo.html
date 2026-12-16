@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE HALO · Spyiconic · prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Michroma&family=VT323&family=Manrope:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--w:#F2F5F9;--pearl:#E3E9F0;--steel:#B7C1CF;--ink:#0A0F18;--soft:#56627A;--cyan:#00C2FF;--ice:#8FE9FF;--lime:#C6FF00;--red:#FF2D55;--amber:#FFB01F;--green:#3DFF8A;--deep:#04070C}
+/* la barra di scorrimento resta sempre al suo posto: i pop-up non cambiano la larghezza del sito */
+html{overflow-y:scroll;scrollbar-gutter:stable;background:var(--deep)}
+body{margin:0;background:var(--deep);color:#E6EDF5;font:15px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.view{display:none;overflow-x:clip}.view.on{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.mic{font-family:Michroma,sans-serif;font-weight:400}.led{font-family:VT323,monospace}.mono{font-family:'Space Mono',monospace}
+.chr{background:linear-gradient(180deg,#FFFFFF 0%,#DCE3EC 38%,#7D8798 52%,#F4F7FA 64%,#AEB8C6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chr-dk{background:linear-gradient(180deg,#6F7A8C 0%,#1C2433 45%,#0A0F18 52%,#4B5568 70%,#8E99AA 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k{margin:0;font:400 10.5px/1.4 Michroma,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c,var(--cyan))}
+.tube{position:absolute;left:0;right:0;top:0;height:4px;background:var(--c);box-shadow:0 0 12px var(--c),0 0 34px var(--c)}
+.glass{position:relative;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(222,236,250,.5));border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 18px 40px rgba(10,30,60,.16);color:var(--ink)}
+.glass.dk{background:linear-gradient(160deg,rgba(38,56,82,.6),rgba(8,13,22,.78));border:1px solid rgba(143,233,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.45);color:#E6EDF5}
+.gel{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(0,40,80,.35);background:linear-gradient(180deg,#A6F2FF 0%,#18BCF2 50%,#0A90D0 51%,#3CCBF6 100%);color:#00131F;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 14px rgba(0,90,150,.3);font:400 11px Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:box-shadow .2s,transform .15s}
+.gel:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 3px rgba(0,194,255,.35),0 8px 18px rgba(0,90,150,.35)}
+.gel.lime{background:linear-gradient(180deg,#F2FFB8 0%,#B9EE00 50%,#94CC00 51%,#D2FF45 100%);color:#122000;border-color:rgba(60,90,0,.4)}
+.gel.red{background:linear-gradient(180deg,#FFB0C0 0%,#FF2D55 50%,#D0123A 51%,#FF5577 100%);color:#fff;border-color:rgba(120,0,20,.45)}
+.gel.steel{background:linear-gradient(180deg,#FFFFFF 0%,#DCE3EC 50%,#C2CBD8 51%,#EEF2F7 100%);color:var(--ink);border-color:#8E99AA}
+.gel.ghost{background:transparent;border-color:rgba(143,233,255,.4);color:#E6EDF5;box-shadow:none}
+
+/* ---------- pulsantiera dell'ascensore ---------- */
+#lift{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 9px;border-radius:44px;background:linear-gradient(90deg,#8D98A8,#F0F3F7 32%,#B2BCC9 62%,#F3F6F9);box-shadow:inset 0 1px 0 #fff,0 14px 30px rgba(0,0,0,.45),0 0 0 1px #6E7A8C}
+#lift .disp{width:58px;height:46px;border-radius:12px;background:#09090C;display:grid;place-items:center;font:36px/1 VT323,monospace;color:var(--amber);text-shadow:0 0 8px rgba(255,176,31,.85);box-shadow:inset 0 2px 8px rgba(0,0,0,.9)}
+#lift .arrow{font:12px/1 VT323;color:var(--amber);height:10px;text-shadow:0 0 6px rgba(255,176,31,.9)}
+#lift button{width:44px;height:44px;border-radius:50%;border:1px solid #7E8898;background:radial-gradient(circle at 35% 30%,#fff 0,#D3DAE4 45%,#97A2B1 100%);font:400 10px Michroma,sans-serif;color:#1A2230;cursor:pointer;box-shadow:inset 0 -2px 4px rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.25);transition:box-shadow .2s}
+#lift button.on{background:radial-gradient(circle at 35% 30%,#FFF4D0 0,#FFB01F 50%,#C77A00 100%);color:#1A0E00;box-shadow:0 0 14px rgba(255,176,31,.85),inset 0 -2px 4px rgba(0,0,0,.2)}
+#lift small{font:400 7px Michroma;letter-spacing:.14em;color:#4A5568;text-transform:uppercase}
+
+/* ---------- superficie: Seraph Mall ---------- */
+.surface{position:relative;min-height:100vh;padding:26px 0 90px;isolation:isolate;overflow:hidden}
+.surface .bg{position:absolute;inset:0;z-index:-2;background:#101218 center 40%/cover no-repeat}
+.surface::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,7,12,.66) 0%,rgba(4,7,12,.3) 38%,rgba(4,7,12,.88) 100%)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{margin:0;font:900 34px/1 Unbounded,sans-serif;letter-spacing:-.04em}
+.logo small{display:block;font:400 9px Michroma;letter-spacing:.22em;color:#C8D3E0;-webkit-text-fill-color:#C8D3E0;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(205,216,230,.85));color:var(--ink);font:400 10px Michroma;letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(0,0,0,.3)}
+.pill b{font:22px/1 VT323;letter-spacing:0;color:#0A0F18}
+.hello{margin:56px 0 30px;max-width:780px}
+.hello h1{margin:12px 0 0;font:900 clamp(46px,6.4vw,92px)/.95 Unbounded,sans-serif;letter-spacing:-.045em}
+.hello p{margin:16px 0 0;font-size:18px;color:#D2DCE7;max-width:620px}
+.surf-in{display:flex;flex-wrap:wrap;gap:28px;align-items:stretch}
+.kiosk{flex:999 1 640px;min-width:0;border-radius:32px;padding:14px;background:linear-gradient(160deg,#F8FBFE,#C3CEDB);box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 rgba(0,0,0,.14),0 30px 60px rgba(0,0,0,.55)}
+.k-scr{border-radius:22px;background:linear-gradient(180deg,#F4FAFF,#D9E8F8);color:var(--ink);padding:20px 22px 22px;box-shadow:inset 0 0 0 1px rgba(0,60,120,.16)}
+.k-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.k-head h2{margin:0;font:700 22px/1 Unbounded,sans-serif;letter-spacing:-.02em}
+.here{display:inline-flex;align-items:center;gap:8px;font:400 9.5px Michroma;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.here i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,45,85,.22);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,45,85,0)}}
+.k-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:16px}
+.shop{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:rgba(255,255,255,.72);border:1px solid rgba(0,60,120,.12);text-decoration:none;color:inherit;transition:transform .15s,box-shadow .2s,background .2s}
+.shop:hover{background:#fff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,60,120,.16)}
+.ic{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff 0 14%,var(--c) 17% 62%,rgba(0,0,0,.35) 150%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.2),0 4px 10px rgba(0,0,0,.18)}
+.ic svg{width:22px;height:22px}
+.shop b{display:block;font:700 14px/1.2 Unbounded,sans-serif}
+.shop small{display:block;font:400 8.5px Michroma;letter-spacing:.12em;color:var(--soft);text-transform:uppercase;margin:3px 0 2px}
+.shop span{display:block;font-size:12.5px;line-height:1.35;color:#3E4A5E}
+.door{flex:1 1 300px;min-width:0;position:relative;border-radius:32px;overflow:hidden;padding:18px;display:flex;flex-direction:column;background:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 1px,transparent 1px 3px),linear-gradient(90deg,#7F8A9A,#E3E8EE 28%,#9EA9B7 50%,#E3E8EE 72%,#7F8A9A);color:var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 30px 60px rgba(0,0,0,.55)}
+.door::before{content:"";position:absolute;left:50%;top:120px;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(180deg,#3E4756,#1D232D)}
+.plate{position:relative;z-index:1;border-radius:14px;background:#0A0B0E;color:#E6EDF5;padding:12px 14px;text-align:center;box-shadow:inset 0 0 0 1px #2A2F38}
+.plate p{margin:0;font:400 9px Michroma;letter-spacing:.18em;text-transform:uppercase;color:#9AA6B8}
+.plate b{display:block;font:30px/1 VT323;color:var(--amber);text-shadow:0 0 8px rgba(255,176,31,.8);margin:4px 0}
+.pad{position:relative;z-index:1;margin:auto auto 0;width:100%;max-width:240px;border-radius:22px;padding:16px;background:linear-gradient(180deg,#1A1F28,#0C0F14);box-shadow:inset 0 0 0 1px #2E3542,0 14px 30px rgba(0,0,0,.4);text-align:center;color:#E6EDF5}
+.finger{width:88px;height:88px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,194,255,.25),rgba(0,194,255,0) 70%);position:relative;overflow:hidden}
+.finger svg{width:60px;height:60px}
+.finger::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{0%,100%{top:8%}50%{top:88%}}
+.pad p{margin:0 0 12px;font:400 9px Michroma;letter-spacing:.14em;text-transform:uppercase;color:#9AA6B8}
+
+/* ---------- il pozzo dell'ascensore ---------- */
+.shaft{position:relative;height:170vh;background:#030508}
+.shaft-in{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.lights{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 120px,rgba(143,233,255,.0) 120px,rgba(143,233,255,.6) 124px,rgba(143,233,255,0) 130px,transparent 130px 260px);background-size:100% 260px;background-position:0 calc(var(--p,0) * -2600px);opacity:calc(.2 + var(--p,0))}
+.rails{position:absolute;top:0;bottom:0;left:18%;right:18%;border-left:2px solid rgba(0,194,255,.35);border-right:2px solid rgba(0,194,255,.35);box-shadow:inset 30px 0 60px -30px rgba(0,194,255,.25),inset -30px 0 60px -30px rgba(0,194,255,.25)}
+.doors{position:absolute;inset:0;display:flex;z-index:3;pointer-events:none}
+.doors i{flex:1;display:block;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px),linear-gradient(90deg,#77828F,#DDE3EA 40%,#98A3B1 100%);box-shadow:inset -2px 0 0 #2A3038}
+.doors i:first-child{transform:translateX(calc(var(--d,0) * -101%))}
+.doors i:last-child{transform:translateX(calc(var(--d,0) * 101%));background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 3px),linear-gradient(90deg,#98A3B1,#DDE3EA 60%,#77828F 100%);box-shadow:inset 2px 0 0 #2A3038}
+.descent{position:relative;z-index:2;text-align:center;padding:0 24px}
+.descent .big{font:clamp(150px,26vw,300px)/.8 VT323,monospace;color:var(--amber);text-shadow:0 0 18px rgba(255,176,31,.75),0 0 60px rgba(255,176,31,.35)}
+.descent .arr{font:40px/1 VT323;color:var(--amber);letter-spacing:.3em;animation:down 1s steps(3) infinite}
+@keyframes down{0%{opacity:.2}50%{opacity:1}}
+.descent p{margin:10px 0 0;font:400 11px Michroma;letter-spacing:.2em;text-transform:uppercase;color:#9AB3C8}
+.descent .warn{display:inline-block;margin-top:22px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,176,31,.45);font:500 14px Manrope;letter-spacing:0;text-transform:none;color:#FFD48A}
+
+/* ---------- i livelli ---------- */
+.lvl{position:relative;padding:110px 0 120px;overflow:hidden}
+.lvl-h{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin-bottom:44px}
+.lvl-n{font:900 clamp(96px,13vw,180px)/.78 Unbounded,sans-serif;letter-spacing:-.07em}
+.lvl-t{flex:1 1 420px;min-width:0;padding-bottom:6px}
+.lvl-t h2{margin:8px 0 0;font:700 clamp(30px,3.6vw,50px)/1.05 Unbounded,sans-serif;letter-spacing:-.025em}
+.lvl-t p{margin:12px 0 0;max-width:560px;font-size:16px}
+.l1{background:radial-gradient(900px 500px at 75% 0%,#FFFFFF,rgba(255,255,255,0) 65%),repeating-linear-gradient(90deg,rgba(10,30,60,.05) 0 1px,transparent 1px 200px),#ECF1F6;color:var(--ink)}
+.l1 .lvl-t p{color:#3E4A5E}
+.l3{background:repeating-linear-gradient(90deg,rgba(10,30,60,.06) 0 1px,transparent 1px 200px),linear-gradient(180deg,#DCE3EB,#C5CFDB);color:var(--ink)}
+.l3 .lvl-t p{color:#3E4A5E}
+.l5{background:linear-gradient(rgba(143,233,255,.04) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(143,233,255,.04) 1px,transparent 1px) 0 0/48px 48px,#101824}
+.l5 .lvl-t p,.l7 .lvl-t p{color:#A9B8C9}
+.l7{background:radial-gradient(800px 400px at 50% 100%,rgba(198,255,0,.08),rgba(198,255,0,0) 70%),#09101A}
+.l9{background:#020406}
+.l9 .lvl-t p{color:#7FA88F}
+
+/* -1 controllo identità */
+.l1-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+.scanbox{padding:26px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.eye{position:relative;width:210px;height:210px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#0A0F18 0 14%,#0B5D7A 15% 26%,#19A9D8 27% 34%,#0A3D55 35% 46%,#DCEBF7 47% 60%,#F2F7FB 61%);box-shadow:inset 0 0 0 3px #fff,0 0 0 8px rgba(0,194,255,.15),0 0 40px rgba(0,194,255,.35)}
+.eye::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.18) 0 2deg,transparent 2deg 9deg);-webkit-mask:radial-gradient(circle,transparent 0 14%,#000 15% 46%,transparent 47%);mask:radial-gradient(circle,transparent 0 14%,#000 15% 46%,transparent 47%)}
+.eye::after{content:"";position:absolute;left:-10%;right:-10%;height:4px;top:10%;background:var(--red);box-shadow:0 0 14px var(--red);animation:scan 2.6s ease-in-out infinite}
+.eye-c{position:absolute;inset:-14px;border-radius:50%;border:2px dashed rgba(0,194,255,.6);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steps{list-style:none;margin:18px 0 0;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px;width:100%}
+.steps li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(0,60,120,.1);font-size:14px}
+.steps b{font:20px/1 VT323;color:#0A90D0;min-width:28px}
+.mons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mon{position:relative;border-radius:22px;padding:14px;background:linear-gradient(180deg,#F7FAFD,#C7D1DD);box-shadow:inset 0 2px 0 #fff,0 14px 30px rgba(10,30,60,.18)}
+.mon-s{border-radius:14px;background:radial-gradient(120% 90% at 30% 10%,#17212F,#06090E);padding:14px 16px;min-height:150px;color:#DCE6F0;box-shadow:inset 0 0 0 1px #1C2633,inset 0 4px 20px rgba(0,0,0,.6)}
+.mon-s::after{content:"";position:absolute;inset:14px;border-radius:14px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.m-l{margin:0;font:400 9px Michroma;letter-spacing:.16em;text-transform:uppercase;color:#7F90A6}
+.m-v{margin:6px 0 2px;font:68px/.9 VT323,monospace;color:var(--ice);text-shadow:0 0 12px rgba(143,233,255,.55)}
+.m-s{margin:0;font-size:13px;color:#9FB0C3}
+.segs{display:flex;gap:4px;margin:8px 0 6px}.segs i{flex:1;height:10px;border-radius:2px;background:#1C2633}.segs i.on{background:var(--amber);box-shadow:0 0 8px rgba(255,176,31,.7)}
+.faces{display:flex;margin:8px 0 4px}.faces img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #06090E;margin-right:-8px}
+.bubble{grid-column:1/-1;display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:22px;background:linear-gradient(180deg,#E9F8FF,#BFE9FB);border:1px solid rgba(0,120,180,.25);box-shadow:inset 0 1px 0 #fff}
+.bubble img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.bubble p{margin:0;font-size:15px}.bubble b{font:700 13px Unbounded}
+
+/* -3 sala operativa */
+.op{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.table{flex:999 1 640px;min-width:0;border-radius:34px;padding:16px;background:linear-gradient(160deg,#F6F9FC,#AEB9C7);box-shadow:inset 0 2px 0 #fff,0 30px 60px rgba(10,30,60,.3)}
+.holo{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:5/3;background:radial-gradient(circle at 50% 50%,#0E2133,#050A12 75%);box-shadow:inset 0 0 0 1px rgba(143,233,255,.25),inset 0 0 60px rgba(0,194,255,.2)}
+.holo svg{position:absolute;inset:0;width:100%;height:100%}
+.holo::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(143,233,255,.07) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(143,233,255,.07) 1px,transparent 1px) 0 0/40px 40px}
+.sweep{position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;margin:-80% 0 0 -80%;border-radius:50%;background:conic-gradient(from 0deg,rgba(0,194,255,0) 0deg,rgba(0,194,255,.28) 50deg,rgba(0,194,255,0) 52deg);animation:spin 5s linear infinite;pointer-events:none}
+.md{fill:var(--dc);fill-opacity:.12;stroke:var(--dc);stroke-width:2;stroke-linejoin:round;cursor:pointer;transition:fill-opacity .2s}
+.md:hover{fill-opacity:.25}.md.on{fill-opacity:.45;filter:drop-shadow(0 0 10px var(--dc))}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(205,218,232,.9));color:var(--ink);cursor:pointer;font:700 11.5px Unbounded,sans-serif;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.35);transition:transform .15s}
+.pin i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 14%,var(--dc) 18% 62%,#000 150%);display:block}
+.pin:hover{transform:translate(-50%,-50%) scale(1.06)}.pin.on{box-shadow:0 0 0 3px var(--dc),0 0 22px var(--dc)}
+.hq{position:absolute;transform:translate(-50%,-50%);font:400 9px Michroma;letter-spacing:.16em;color:#FFF3C4;text-shadow:0 0 8px #FFF3C4;text-align:center;pointer-events:none}
+.hq::before{content:"";display:block;width:46px;height:14px;margin:0 auto 6px;border-radius:50%;border:2px solid #FFF3C4;box-shadow:0 0 12px #FFF3C4}
+.dcard{flex:1 1 340px;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.dcard .ph{position:relative;height:160px;overflow:hidden}
+.dcard .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.85)}
+.dcard .ph::after{content:"";position:absolute;inset:0;background:var(--dc);mix-blend-mode:color;opacity:.8}
+.dcard .ph span{position:absolute;left:14px;bottom:10px;z-index:1;font:20px VT323;color:#fff;text-shadow:0 0 6px #000}
+.dcard .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.dcard h3{margin:0;font:700 26px/1.1 Unbounded,sans-serif;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:5px 11px;border-radius:999px;background:rgba(10,30,60,.07);border:1px solid rgba(10,30,60,.14);font-size:12.5px}
+.mis{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(10,30,60,.2);text-decoration:none}
+.mis b{font-size:14px}.mis span{font:18px/1 VT323;white-space:nowrap}
+.wchip{margin:12px 2px 0;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid rgba(10,30,60,.25);background:rgba(255,255,255,.6);cursor:pointer;font:700 12px Unbounded}
+.wchip.on{box-shadow:0 0 0 3px var(--dc)}
+
+/* -5 briefing: tabellone e trasmissioni */
+.board{position:relative;border-radius:20px;padding:16px 18px;background:#08090B;box-shadow:inset 0 0 0 1px #2A2E36,inset 0 2px 24px rgba(0,0,0,.9),0 24px 50px rgba(0,0,0,.45);font-family:VT323,monospace;color:var(--amber)}
+.board::before{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.45) 1px,transparent 1.3px);background-size:4px 4px}
+.b-title{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 12px;border-bottom:1px solid #20242C;margin-bottom:4px}
+.b-title b{font:400 12px Michroma;letter-spacing:.24em;color:#C8CDD6}
+.b-row{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1.6fr) 44px 104px;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid #16191F;font-size:23px;line-height:1;text-shadow:0 0 6px rgba(255,176,31,.7);text-decoration:none;color:inherit;text-transform:uppercase;transition:background .2s}
+a.b-row:hover{background:rgba(255,176,31,.06)}
+.b-row.h{font:400 9.5px Michroma;letter-spacing:.16em;color:#7E8594;text-shadow:none}
+.b-row span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.st-live{color:var(--lime);text-shadow:0 0 8px rgba(198,255,0,.7)}
+.st-gate{color:var(--ice);text-shadow:0 0 8px rgba(143,233,255,.8);animation:down 1.2s steps(2) infinite}
+.brief{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.log{padding:6px 0}
+.tx{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid rgba(143,233,255,.1);text-decoration:none}
+.tx:last-child{border-bottom:0}
+.tx img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--c)}
+.tx b{display:block;font-size:14px}.tx small{display:block;font:400 8.5px Michroma;letter-spacing:.12em;color:#8EA0B4;text-transform:uppercase;margin-top:3px}
+.wave{display:block;height:16px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--c) 0 2px,transparent 2px 4px);-webkit-mask:linear-gradient(180deg,transparent 35%,#000 35% 65%,transparent 65%),radial-gradient(ellipse 30% 100% at 20% 50%,#000,transparent),radial-gradient(ellipse 20% 100% at 55% 50%,#000,transparent),radial-gradient(ellipse 25% 100% at 85% 50%,#000,transparent);opacity:.8}
+
+/* -7 laboratorio: capsule e calibrazione */
+.caps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.cap{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;background:transparent;cursor:pointer;color:#E6EDF5}
+.tubeg{position:relative;width:100%;max-width:120px;height:230px;border-radius:60px;overflow:hidden;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.04) 30%,rgba(255,255,255,.02) 70%,rgba(255,255,255,.14));box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 0 0 4px rgba(30,40,55,.9),0 0 0 5px rgba(180,190,205,.4)}
+.tubeg .liq{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,var(--c),rgba(0,0,0,.4));opacity:.72;transition:height .5s}
+.tubeg .liq::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;border-radius:50%;background:var(--c);filter:brightness(1.3)}
+.tubeg .bub{position:absolute;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);animation:rise 3.4s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-140px);opacity:0}}
+.tubeg svg{position:absolute;left:50%;top:44%;width:42px;height:42px;margin:-21px 0 0 -21px;stroke:#fff;filter:drop-shadow(0 0 6px var(--c))}
+.cap:hover .liq,.cap.on .liq{height:84%}
+.cap.on .tubeg{box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),0 0 0 4px rgba(30,40,55,.9),0 0 0 5px var(--c),0 0 40px var(--c)}
+.cap b{font:700 13px Unbounded}
+.cap-d{margin-top:22px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.cap-d h3{margin:0;font:700 30px/1 Unbounded;color:var(--c)}
+.cap-d p{margin:8px 0 0;max-width:520px;color:#BFCBD9}
+.tal{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(143,233,255,.14);font-size:13.5px;color:#BFCBD9;max-width:300px}
+.tal b{display:block;font:700 13px Unbounded;color:#fff;margin-bottom:3px}
+.calib{margin-top:24px;padding:24px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
+.q h4{margin:0 0 10px;font:700 14px/1.35 Unbounded}
+.opt{display:block;margin:0 0 7px}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;padding:9px 14px;border-radius:999px;border:1px solid rgba(143,233,255,.22);background:rgba(255,255,255,.04);font-size:13.5px;cursor:pointer;transition:background .15s}
+.opt input:checked+span{background:linear-gradient(180deg,#F2FFB8,#B9EE00 50%,#94CC00 51%,#D2FF45);color:#122000;border-color:transparent}
+.opt input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:2px}
+.prog{height:10px;border-radius:5px;background:#132030;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));box-shadow:0 0 12px var(--cyan);transition:width .9s}
+
+/* -9 archivio */
+.term{border-radius:18px;overflow:hidden;background:#010302;box-shadow:inset 0 0 0 1px #13351F,0 0 60px rgba(61,255,138,.08)}
+.term-bar{display:flex;justify-content:space-between;padding:9px 16px;background:#0A1A10;font:400 9.5px Michroma;letter-spacing:.16em;color:#5FC687;text-transform:uppercase}
+.term-b{position:relative;padding:18px 22px 24px;font:21px/1.35 VT323,monospace;color:var(--green);text-shadow:0 0 6px rgba(61,255,138,.6);min-height:420px}
+.term-b::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.term-b p{margin:0}.term-b .dim{color:#2F8F57;text-shadow:none}.term-b .hot{color:#FFE45E;text-shadow:0 0 6px rgba(255,228,94,.6)}
+.vl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 36px;margin:12px 0}
+.vl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cur::after{content:"█";animation:down 1s steps(1) infinite}
+
+/* ---------- pagine interne ---------- */
+.inner{padding:34px 0 120px;min-height:100vh;background:linear-gradient(rgba(143,233,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(143,233,255,.035) 1px,transparent 1px) 0 0/48px 48px,#0B121C}
+.crumb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:400 9.5px Michroma;letter-spacing:.16em;text-transform:uppercase;color:#8EA0B4;margin-bottom:26px}
+.crumb a{text-decoration:none;color:#C9D6E4}.crumb a:hover{color:var(--cyan)}
+.ttl{margin:10px 0 0;font:900 clamp(44px,6vw,86px)/.95 Unbounded,sans-serif;letter-spacing:-.045em}
+.hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:30px 0 40px}
+.hud .glass{padding:18px 20px}
+.gauge{display:flex;gap:16px;align-items:center}
+.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.ag{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1}
+.ag img{width:100%;height:100%;object-fit:cover}
+.ag span{position:absolute;left:6px;right:6px;bottom:5px;font:400 7.5px Michroma;letter-spacing:.1em;color:#fff;text-shadow:0 1px 3px #000;text-transform:uppercase}
+.ag::before{content:"● REC";position:absolute;left:6px;top:5px;z-index:1;font:14px/1 VT323;color:var(--red);text-shadow:0 0 4px #000}
+.txp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:28px;margin-bottom:26px}
+.cam{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#000}
+.cam img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(.9)}
+.cam::before{content:"";position:absolute;inset:10px;z-index:1;pointer-events:none;background:linear-gradient(#fff,#fff) 0 0/18px 2px no-repeat,linear-gradient(#fff,#fff) 0 0/2px 18px no-repeat,linear-gradient(#fff,#fff) 100% 0/18px 2px no-repeat,linear-gradient(#fff,#fff) 100% 0/2px 18px no-repeat,linear-gradient(#fff,#fff) 0 100%/18px 2px no-repeat,linear-gradient(#fff,#fff) 0 100%/2px 18px no-repeat,linear-gradient(#fff,#fff) 100% 100%/18px 2px no-repeat,linear-gradient(#fff,#fff) 100% 100%/2px 18px no-repeat;opacity:.85}
+.cam::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.cam .rec{position:absolute;left:18px;top:16px;z-index:2;font:18px/1 VT323;color:var(--red);text-shadow:0 0 6px rgba(0,0,0,.8)}
+.cam .ts{position:absolute;right:18px;bottom:14px;z-index:2;font:18px/1 VT323;color:#FFB01F;text-shadow:0 0 6px rgba(0,0,0,.8)}
+.cam .nm{position:absolute;left:18px;bottom:14px;z-index:2;font:700 15px Unbounded;color:#fff;text-shadow:0 1px 4px #000}
+.txh{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font:400 9.5px Michroma;letter-spacing:.14em;text-transform:uppercase;color:#8EA0B4;margin-bottom:14px}
+.out{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(143,233,255,.14);margin-bottom:18px}
+.die{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font:24px/1 VT323;background:#0A0B0E;color:var(--amber);box-shadow:inset 0 0 0 1px #2A2F38;text-shadow:0 0 6px rgba(255,176,31,.7)}
+.die.ok{color:var(--lime);text-shadow:0 0 6px rgba(198,255,0,.8);box-shadow:inset 0 0 0 1px var(--lime)}
+.prose p{margin:0 0 14px;font-size:16.5px;line-height:1.75;color:#D5DFEA}
+.say{font-weight:800;color:var(--c,#FF6B85)}
+.alert{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:center;padding:18px 22px;margin-bottom:26px;border-radius:18px;background:repeating-linear-gradient(135deg,rgba(255,45,85,.16) 0 14px,rgba(255,45,85,.06) 14px 28px),#1A0710;border:1px solid rgba(255,45,85,.55);box-shadow:0 0 40px rgba(255,45,85,.2)}
+.alert b{font:30px/1 VT323;color:#FF6B85;text-shadow:0 0 8px rgba(255,45,85,.8);letter-spacing:.06em;animation:down 1.1s steps(2) infinite}
+.alert span{font:400 9.5px Michroma;letter-spacing:.14em;text-transform:uppercase;color:#FFB3C2}
+.field{width:100%;border-radius:16px;border:1px solid rgba(143,233,255,.22);background:rgba(0,0,0,.35);color:#E6EDF5;padding:12px 14px}
+
+/* armadietto */
+.locker{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:26px}
+.ldoor{position:relative;border-radius:28px;padding:22px;background:linear-gradient(160deg,rgba(143,233,255,.22),rgba(40,60,90,.35));border:1px solid rgba(143,233,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 60px rgba(0,0,0,.45)}
+.vents{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}.vents i{height:6px;border-radius:3px;background:rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.15)}
+.idc{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#F7FAFD,#CCD6E2);color:var(--ink);padding:14px;transform-style:preserve-3d;transition:transform .15s;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.idc::after{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(from var(--a,120deg) at 50% 50%,rgba(120,240,255,.0),rgba(120,240,255,.35),rgba(255,150,250,.3),rgba(200,255,120,.3),rgba(120,240,255,0));mix-blend-mode:overlay;opacity:.9}
+.idc .pic{border-radius:12px;overflow:hidden;aspect-ratio:4/5}
+.idc .pic img{width:100%;height:100%;object-fit:cover}
+.idc h2{margin:12px 0 0;font:900 34px/1 Unbounded;letter-spacing:-.04em}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font:400 8.5px Michroma;letter-spacing:.12em;text-transform:uppercase}
+.chip{position:absolute;right:20px;top:20px;width:42px;height:32px;border-radius:7px;background:linear-gradient(135deg,#F4D98A,#B8913A);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.br{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:14px}
+.lb{display:flex;gap:3px}.lb i{width:20px;height:10px;border-radius:2px;background:#162231}.lb i.on{background:var(--c);box-shadow:0 0 8px var(--c)}
+.ring{width:96px;height:96px}
+.case{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px;border-radius:20px;background:#121212;box-shadow:inset 0 0 0 2px #2A2A2A,inset 0 6px 20px rgba(0,0,0,.8)}
+.slot{border-radius:16px;padding:14px 10px;text-align:center;background:radial-gradient(circle at 50% 35%,#2B2B2B,#1A1A1A);box-shadow:inset 0 4px 10px rgba(0,0,0,.9)}
+.slot svg{width:44px;height:44px;margin:0 auto 8px;display:block;stroke:#E6EDF5}
+.slot b{display:block;font:700 11.5px Unbounded;color:#fff}.slot small{display:block;font:400 8px Michroma;letter-spacing:.1em;color:var(--lime);text-transform:uppercase;margin-top:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border-radius:999px;border:1px solid rgba(143,233,255,.25);background:rgba(255,255,255,.04);color:#C9D6E4;padding:9px 16px;cursor:pointer;font:400 9.5px Michroma;letter-spacing:.14em;text-transform:uppercase}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,#A6F2FF,#18BCF2 50%,#0A90D0 51%,#3CCBF6);color:#00131F;border-color:transparent}
+.cctv{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.cctv img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.85) sepia(.3) hue-rotate(150deg) saturate(1.6)}
+.cctv span{position:absolute;left:10px;top:8px;font:17px VT323;color:#CFFFE0;text-shadow:0 0 4px #000}
+
+/* addestramento */
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 30px}
+.mod{display:block;padding:16px 18px;border-radius:20px;text-decoration:none;background:linear-gradient(160deg,rgba(38,56,82,.6),rgba(8,13,22,.78));border:1px solid rgba(143,233,255,.16)}
+.mod.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 0 24px rgba(198,255,0,.25)}
+.mod b{display:block;font:700 15px Unbounded;margin-top:4px}
+.mod-p{display:none}.mod-p.on{display:block}
+.mod-p h3{margin:30px 0 10px;font:700 22px Unbounded;color:var(--ice)}
+.mod-p p,.mod-p li{color:#C9D6E4;font-size:16px;line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0}
+.card{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(143,233,255,.14)}
+.card h4{margin:0 0 6px;font:700 16px Unbounded;color:var(--c,var(--ice))}
+.card p,.card li{margin:0;font-size:14px!important;color:#BFCBD9!important}
+.card ul{margin:6px 0 0;padding-left:18px}
+.nb{width:46px;height:46px;border-radius:50%;border:1px solid rgba(143,233,255,.3);background:rgba(255,255,255,.04);color:#E6EDF5;cursor:pointer;font:24px VT323}
+.nb[aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#FFF4D0,#FFB01F 50%,#C77A00);color:#1A0E00}
+.bigdie{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font:38px/1 VT323;background:#0A0B0E;color:var(--amber);box-shadow:inset 0 0 0 1px #2A2F38;text-shadow:0 0 8px rgba(255,176,31,.8)}
+.bigdie.best{color:var(--dc);box-shadow:inset 0 0 0 2px var(--dc),0 0 16px var(--dc);text-shadow:0 0 8px var(--dc)}
+.code{border-radius:16px;background:#010302;padding:16px 18px;font:19px/1.35 VT323;color:var(--green);text-shadow:0 0 5px rgba(61,255,138,.5);white-space:pre-wrap;box-shadow:inset 0 0 0 1px #13351F}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid #142031;background:#020406}
+.foot .wrap{padding-top:28px;padding-bottom:150px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font:400 9.5px Michroma;letter-spacing:.12em;text-transform:uppercase;color:#6F8197}
+.foot b{color:#C9D6E4}
+
+/* ---------- telefono ---------- */
+#phone{position:fixed;right:16px;bottom:16px;z-index:90}
+.ph-closed{display:block;position:relative;width:78px;height:146px;padding:0;border:0;border-radius:22px 22px 26px 26px;cursor:pointer;background:linear-gradient(150deg,#D7DEE7,#8E99A8 55%,#5E6878);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 16px 30px rgba(0,0,0,.55),0 0 0 1px #5E6878;animation:wob 3.2s ease-in-out infinite}
+@keyframes wob{0%,84%,100%{transform:rotate(-8deg)}88%{transform:rotate(-15deg)}92%{transform:rotate(-1deg)}96%{transform:rotate(-12deg)}}
+.ph-closed .ant{position:absolute;right:10px;top:-22px;width:8px;height:28px;border-radius:4px;background:#5E6878}
+.ph-closed .lcd{position:absolute;left:10px;right:10px;top:16px;height:52px;border-radius:8px;background:#9FE7FF;box-shadow:inset 0 0 0 2px #2E8FB5;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 9px/1.2 'Space Mono',monospace;color:#062636}
+.ph-closed .lcd b{font-size:17px}
+.ph-closed .cam{position:absolute;left:50%;top:80px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:2px solid #4E5868}
+.ph-closed .grill{position:absolute;left:14px;right:14px;bottom:16px;height:30px;background-image:radial-gradient(#4E5868 1.5px,transparent 2px);background-size:9px 9px}
+.ph-open{width:312px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+.ph-top{border-radius:30px 30px 12px 12px;padding:12px 14px 16px;background:linear-gradient(160deg,#E2E8EF,#8E99A8 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px #5E6878}
+.ph-scr{height:min(380px,calc(100vh - 320px));min-height:240px;border-radius:12px;background:#06121A;border:2px solid #02070B;overflow:hidden;display:flex;flex-direction:column;color:#E6EDF5}
+.ph-bar{display:flex;justify-content:space-between;padding:6px 12px;font:700 10px 'Space Mono',monospace;color:var(--ice);background:#0B1B26}
+.ph-head{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-bottom:1px solid #13283A;min-height:46px}
+.ph-head b{font:700 14px Unbounded}
+.ph-ib{width:30px;height:30px;border-radius:50%;border:1px solid #1C3A50;background:#0B1B26;color:#E6EDF5;cursor:pointer;display:grid;place-items:center}
+.ph-body{flex:1;min-height:0;overflow:auto}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:10px 8px}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border:0;border-radius:14px;background:transparent;color:#E6EDF5;cursor:pointer;font:700 11px Manrope;text-decoration:none;position:relative}
+.app:hover{background:rgba(255,255,255,.08)}
+.app .ic{width:44px;height:44px}
+.badge-n{position:absolute;top:4px;right:14px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font:800 10px/18px Manrope}
+.bub-w{display:flex;flex-direction:column;gap:2px;max-width:82%}.bub-w.me{align-self:flex-end;align-items:flex-end}
+.bub{padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.35;background:#12283A;border-bottom-left-radius:4px}
+.me .bub{background:linear-gradient(180deg,#A6F2FF,#18BCF2);color:#00131F;border-radius:14px;border-bottom-right-radius:4px}
+.ph-send{display:flex;gap:6px;padding:8px;border-top:1px solid #13283A;background:#081620}
+.ph-send input{flex:1;min-width:0;height:36px;border-radius:18px;border:1px solid #1C3A50;background:#0B1B26;padding:0 12px;font-size:13px}
+.ph-hinge{height:12px;margin:0 26px;background:linear-gradient(180deg,#8E99A8,#5E6878);border-radius:0 0 6px 6px}
+.ph-bot{margin-top:-2px;border-radius:12px 12px 34px 34px;padding:12px 22px 18px;background:linear-gradient(200deg,#D7DEE7,#7E8999 72%);box-shadow:0 0 0 1px #5E6878}
+.key{height:22px;border-radius:8px;background:linear-gradient(180deg,#F3F6F9,#BCC6D2);display:grid;place-items:center;font:700 11px 'Space Mono',monospace;color:#2A3342;box-shadow:inset 0 -1px 0 rgba(0,0,0,.2)}
+
+/* ---------- schermi piccoli e movimento ridotto ---------- */
+@media (max-width:1360px){
+  #lift{left:12px;top:auto;bottom:16px;transform:none;flex-direction:row;padding:6px 8px;border-radius:999px;gap:6px}
+  #lift button{width:36px;height:36px;font-size:9px}#lift .disp{width:46px;height:36px;font-size:28px}#lift .arrow,#lift small{display:none}
+}
+@media (max-width:980px){
+  .wrap{padding:0 20px}.l1-grid,.brief,.locker,.txp{grid-template-columns:minmax(0,1fr)}
+  .caps{grid-template-columns:repeat(4,minmax(0,1fr))}.bars{grid-template-columns:minmax(0,1fr)}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b-row{grid-template-columns:58px minmax(0,1fr) 92px;font-size:21px}.b-row>span:nth-child(3),.b-row>span:nth-child(4){display:none}
+  .vl{grid-template-columns:minmax(0,1fr)}.case{grid-template-columns:repeat(2,minmax(0,1fr))}.txp{padding:18px}.cam{max-width:260px}
+}
+@media (max-width:620px){#lift button{display:none}.mons{grid-template-columns:minmax(0,1fr)}.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion: reduce){
+  .ph-closed,.here i,.finger::after,.eye::after,.eye-c,.sweep,.tubeg .bub,.st-gate,.alert b,.descent .arr,.cur::after{animation:none}
+  .gel,.shop,.pin,.tubeg .liq{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- pulsantiera dell'ascensore: il menu dei livelli -->
+<nav id="lift" aria-label="Livelli di The Halo">
+<span class="arrow" id="arrow" aria-hidden="true">▼</span>
+<span class="disp" id="disp" aria-live="polite">0</span>
+<button type="button" data-go="l0" aria-label="Livello 0, Seraph Mall">0</button>
+<button type="button" data-go="l1" aria-label="Livello meno 1, controllo identità">-1</button>
+<button type="button" data-go="l3" aria-label="Livello meno 3, sala operativa">-3</button>
+<button type="button" data-go="l5" aria-label="Livello meno 5, sala briefing">-5</button>
+<button type="button" data-go="l7" aria-label="Livello meno 7, laboratorio">-7</button>
+<button type="button" data-go="l9" aria-label="Livello meno 9, archivio">-9</button>
+<small>Halo</small>
+</nav>
+
+<!-- ===================== HOME: la discesa ===================== -->
+<main class="view" id="v-halo">
+
+<section class="surface" id="l0" data-level="0">
+<div class="bg" style="background-image:url('https://images.unsplash.com/photo-1772760224872-db7c8f49404a?w=2000&q=65&auto=format&fit=crop')"></div>
+<div class="wrap">
+<div class="topbar">
+<p class="logo chr">SPYICONIC<small>Seraph Mall · Velvet City</small></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill">Velvet City <b id="clock">23:14</b></span><span class="pill">17° · sereno</span><span class="pill" style="color:#7A4A00">Allerta <b style="color:#B86A00">3</b></span></div>
+</div>
+<div class="hello">
+<p class="k" style="--c:#8FE9FF">Livello 0 · superficie</p>
+<h1 class="chr">Benvenuti al Seraph Mall.</h1>
+<p>Boutique, fontane e maxischermi: migliaia di persone ogni giorno, e nessuna sa cosa c’è sotto i loro piedi. Il gioco è sotto. Quassù trovi tutto il resto.</p>
+</div>
+<div class="surf-in">
+<div class="kiosk" aria-label="Mappa del centro: sezioni fuori gioco">
+<div class="k-scr">
+<div class="k-head"><h2>Mappa del centro</h2><span class="here"><i></i>Tu sei qui · piano terra</span></div>
+<div class="k-grid" id="shops"></div>
+</div>
+</div>
+<div class="door">
+<div class="plate"><p>Ascensore di servizio</p><b>0</b><p>Solo personale autorizzato</p></div>
+<div class="pad">
+<div class="finger" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#8FE9FF" stroke-width="1.2" stroke-linecap="round"><path d="M12 3a8 8 0 0 0-8 8v2 M20 13v-2a8 8 0 0 0-3-6.2 M8 21c-1-2-1.5-4-1.5-7a5.5 5.5 0 0 1 11 0c0 1 0 2-.2 3 M12 21c-.8-2.2-1.2-4.4-1.2-7a1.2 1.2 0 0 1 2.4 0c0 2.5.3 4.6 1 6.6 M16 21c.4-1 .6-2 .8-3"/></svg></div>
+<p>Appoggia il badge</p>
+<button type="button" class="gel" id="descend">Scendi</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="shaft" id="shaft" aria-label="Discesa con l’ascensore di servizio">
+<div class="shaft-in">
+<div class="lights" aria-hidden="true"></div>
+<div class="rails" aria-hidden="true"></div>
+<div class="descent">
+<p>Ascensore di servizio · in discesa</p>
+<div class="big" id="sfloor">0</div>
+<div class="arr" aria-hidden="true">▼ ▼ ▼</div>
+<p id="sdepth">Profondità 0 m</p>
+<p class="warn">Tieni braccia e gambe dentro lo scivolo. ANGEL declina ogni responsabilità per le acconciature.</p>
+</div>
+<div class="doors" aria-hidden="true"><i></i><i></i></div>
+</div>
+</section>
+
+<!-- -1 controllo identità -->
+<section class="lvl l1" id="l1" data-level="-1" style="--c:#00C2FF">
+<div class="tube"></div>
+<div class="wrap">
+<header class="lvl-h"><span class="lvl-n chr-dk">-1</span><div class="lvl-t"><p class="k">Livello -1 · controllo identità</p><h2>Ti stavamo aspettando.</h2><p>ANGEL recluta giovani adulti con talenti utili. Di giorno resti chi sei. Quando il telefono squilla, scendi qui: l’handler, i gadget e l’incarico ti aspettano.</p></div></header>
+<div class="l1-grid">
+<div class="glass scanbox">
+<div style="position:relative"><div class="eye-c" aria-hidden="true"></div><div class="eye" role="img" aria-label="Scanner della retina"></div></div>
+<p class="k" style="margin-top:22px;color:#0A90D0">Scansione retina in corso</p>
+<p style="margin:6px 0 16px;color:#3E4A5E">Identità non riconosciuta. Sei nuovo?</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="gel" href="#addestramento/dossier">Arruolati</a><a class="gel steel" href="#halo">Entra</a></div>
+<ol class="steps">
+<li><b>01</b><span><strong>Prenota un volto</strong> allo studio fotografico del Mall.</span></li>
+<li><b>02</b><span><strong>Scrivi il dossier</strong>: archetipo, copertura, Protocollo Angel.</span></li>
+<li><b>03</b><span><strong>Aspetta la convocazione</strong>: lo staff ti assegna una squadra.</span></li>
+</ol>
+</div>
+<div class="mons">
+<div class="mon"><div class="mon-s"><p class="m-l">Ora a Velvet City</p><p class="m-v" id="clock2">23:14</p><p class="m-s">17° · cielo sereno sulla costa</p></div></div>
+<div class="mon"><div class="mon-s"><p class="m-l">Livello di allerta</p><p class="m-v" style="color:var(--amber);text-shadow:0 0 12px rgba(255,176,31,.6)">3/5</p><div class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><p class="m-s">Allerta · quiete → codice rosa</p></div></div>
+<div class="mon"><div class="mon-s"><p class="m-l">Velvet List</p><p class="m-v" style="color:#FF6B85;text-shadow:0 0 12px rgba(255,45,85,.6)">12/47</p><p class="m-s">nomi decriptati · <a href="#halo/l9" style="color:#FF9AAE">archivio -9</a></p></div></div>
+<div class="mon"><div class="mon-s"><p class="m-l">Agenti in linea</p><p class="m-v" style="color:var(--lime);text-shadow:0 0 12px rgba(198,255,0,.55)">09</p><div class="faces"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=100&h=100&fit=crop&crop=faces&q=60&auto=format" alt="Cherry"><img src="https://images.unsplash.com/photo-1572937108730-1281d9e01a5f?w=100&h=100&fit=crop&crop=faces&q=60&auto=format" alt="Static"><img src="https://images.unsplash.com/photo-1666735547793-d12ddb9185b3?w=100&h=100&fit=crop&crop=faces&q=60&auto=format" alt="Speedline"><img src="https://images.unsplash.com/photo-1513517178-1aca306e52a9?w=100&h=100&fit=crop&crop=faces&q=60&auto=format" alt="Pearl"></div></div></div>
+<div class="bubble"><img src="https://images.unsplash.com/photo-1776781205743-33b4c1106adc?w=100&h=100&fit=crop&crop=faces&q=60&auto=format" alt="Ambrose Vale"><p><b>Ambrose Vale · handler di turno</b><br>Benvenuto. Il caffè è al livello -2. Non chiedere del livello -8.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- -3 sala operativa -->
+<section class="lvl l3" id="l3" data-level="-3" style="--c:#00A6E0">
+<div class="tube"></div>
+<div class="wrap">
+<header class="lvl-h"><span class="lvl-n chr-dk">-3</span><div class="lvl-t"><p class="k">Livello -3 · sala operativa</p><h2>Velvet City, in tempo reale.</h2><p>Sette distretti sul tavolo olografico, più The Halo sotto i vostri piedi. Tocca un distretto: il fascicolo si apre qui accanto.</p></div></header>
+<div class="op">
+<div class="table"><div class="holo" id="holo"><div class="sweep" aria-hidden="true"></div></div><button type="button" class="wchip" data-d="mondo" style="--dc:#8FE9FF">Missioni nel mondo</button></div>
+<div class="glass dcard" id="dcard"></div>
+</div>
+</div>
+</section>
+
+<!-- -5 sala briefing -->
+<section class="lvl l5" id="l5" data-level="-5" style="--c:#FFB01F">
+<div class="tube"></div>
+<div class="wrap">
+<header class="lvl-h"><span class="lvl-n chr">-5</span><div class="lvl-t"><p class="k">Livello -5 · sala briefing</p><h2>Partenze di stanotte.</h2><p>Le missioni aperte e quelle in corso, aggiornate in tempo reale. Scegli un volo e presentati al gate.</p></div></header>
+<div class="brief">
+<div class="board" role="table" aria-label="Missioni">
+<div class="b-title"><b>ANGEL · partenze</b><span id="bclock" style="font-size:24px">23:14</span></div>
+<div id="board"></div>
+</div>
+<div class="glass dk" style="overflow:hidden">
+<div style="padding:14px 18px;border-bottom:1px solid rgba(143,233,255,.12);display:flex;justify-content:space-between;align-items:center"><p class="k" style="--c:#8FE9FF">Trasmissioni in arrivo</p><span class="led" style="font-size:18px;color:var(--lime)">● live</span></div>
+<div class="log" id="log"></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- -7 laboratorio -->
+<section class="lvl l7" id="l7" data-level="-7" style="--c:#C6FF00">
+<div class="tube"></div>
+<div class="wrap">
+<header class="lvl-h"><span class="lvl-n chr">-7</span><div class="lvl-t"><p class="k">Livello -7 · laboratorio</p><h2>Sette archetipi, sette capsule.</h2><p>Ogni agente nasce da una capsula. Toccane una per vedere cosa contiene, oppure lascia che sia la calibrazione a scegliere per te.</p></div></header>
+<div class="caps" id="caps"></div>
+<div class="glass dk cap-d" id="capd"></div>
+<div class="glass dk calib">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end"><div><p class="k">Test di calibrazione</p><h3 style="margin:6px 0 0;font:700 26px Unbounded">Quale capsula è la tua?</h3></div><a class="gel lime" href="#addestramento/dossier">Crea il tuo agente</a></div>
+<div class="qs" id="qs"></div>
+<div class="prog" aria-hidden="true"><i id="progi"></i></div>
+<p id="qres" aria-live="polite" style="margin:12px 0 0;color:#BFCBD9;min-height:24px"></p>
+</div>
+</div>
+</section>
+
+<!-- -9 archivio -->
+<section class="lvl l9" id="l9" data-level="-9" style="--c:#3DFF8A">
+<div class="tube"></div>
+<div class="wrap">
+<header class="lvl-h"><span class="lvl-n chr">-9</span><div class="lvl-t"><p class="k">Livello -9 · archivio</p><h2 style="color:#DFFFE9">La Velvet List.</h2><p>Un elenco di identità segrete, debiti e ricatti: è la trama principale del gioco. Se il tuo nome è lì sopra, non puoi fidarti di nessuno.</p></div></header>
+<div class="term">
+<div class="term-bar"><span>ANGEL OS 2.0 · terminale archivio</span><span>accesso livello -9</span></div>
+<div class="term-b" id="term"></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"><a class="gel ghost" href="#halo/l0" style="border-color:rgba(61,255,138,.4)">Fine corsa: torna in superficie</a><a class="gel lime" href="#missione">Apri la missione in corso</a></div>
+</div>
+</section>
+</main>
+
+<!-- ===================== MISSIONE ===================== -->
+<main class="view" id="v-missione">
+<div class="inner"><div class="wrap">
+<nav class="crumb" aria-label="Percorso"><a href="#halo/l5">Livello -5 · sala briefing</a><span>/</span><span>Canale di missione VC-04</span></nav>
+<p class="k" style="--c:#C6FF00">● In onda · Velvet Heights · Hotel Belladonna</p>
+<h1 class="ttl chr">Dress code: deadly</h1>
+<div class="hud">
+<div class="glass dk"><p class="k">Obiettivo</p><p style="margin:8px 0 0;font-size:15px">Recuperare la chiave elettronica della suite 1201 prima che Lucien Sorel apra l’asta, a mezzanotte.</p></div>
+<div class="glass dk"><p class="k">Orologi</p><div class="gauge" style="margin-top:10px">
+<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Sicurezza del Belladonna: 4 su 6"><circle cx="50" cy="50" r="40" fill="none" stroke="#162231" stroke-width="12"/><circle cx="50" cy="50" r="40" fill="none" stroke="#FF2D55" stroke-width="12" stroke-dasharray="167.5 251.3" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px #FF2D55)"/><text x="50" y="58" text-anchor="middle" font-family="VT323" font-size="28" fill="#FF6B85">4/6</text></svg>
+<div><p style="margin:0;font-weight:800">Sicurezza del Belladonna</p><p style="margin:2px 0 8px;font-size:13px;color:#8EA0B4">A 6 scatta l’allarme.</p><p style="margin:0;font-weight:800">Esposizione squadra <span class="led" style="font-size:22px;color:var(--amber)">2/4</span></p></div></div></div>
+<div class="glass dk"><p class="k">Squadra</p><div class="agents">
+<a class="ag" href="#agente"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=240&h=240&fit=crop&crop=faces&q=60&auto=format" alt="Cherry"><span>Cherry · in scena</span></a>
+<div class="ag"><img src="https://images.unsplash.com/photo-1572937108730-1281d9e01a5f?w=240&h=240&fit=crop&crop=faces&q=60&auto=format" alt="Static"><span>Static · in ascolto</span></div>
+<div class="ag"><img src="https://images.unsplash.com/photo-1666735547793-d12ddb9185b3?w=240&h=240&fit=crop&crop=faces&q=60&auto=format" alt="Speedline"><span>Speedline · motore acceso</span></div>
+</div></div>
+</div>
+
+<article class="glass dk txp" style="--c:#FF6B85">
+<div class="cam"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=520&h=700&fit=crop&crop=faces&q=68&auto=format" alt="Cherry, ripresa dalla bodycam"><span class="rec">● REC</span><span class="nm">Cherry</span><span class="ts">23:04:12</span></div>
+<div>
+<div class="txh"><span style="color:#FF6B85">TX 01</span><span>sabato · 23:04:12</span><span>salone delle feste</span><span>canale criptato</span></div>
+<div class="out"><span class="k" style="--c:#8EA0B4">Azione</span><b>Incantare</b><span style="display:flex;gap:5px"><span class="die ok">6</span><span class="die">5</span><span class="die">2</span></span><span class="k" style="margin-left:auto;--c:#C6FF00">Successo pieno</span></div>
+<div class="prose">
+<p>Il salone delle feste dell’Hotel Belladonna profuma di gigli e di soldi vecchi. Cherry prende un flûte dal vassoio senza guardare il cameriere e lascia che il vestito faccia il resto: rosso, la schiena scoperta, uno spacco che a ogni passo distrae qualcuno.</p>
+<p><span class="say">«Linea aperta»</span> sussurra al bicchiere. L’orecchino gracchia una volta, poi tace.</p>
+<p>La suite 1201 è tre piani più su. La chiave elettronica, invece, è proprio qui: appesa alla cintura di Lucien Sorel, l’erede che si è comprato mezza Velvet Heights e stanotte mette all’asta l’altra metà.</p>
+<p>Cherry gli si ferma davanti con il sorriso da copertina che ha imparato a diciassette anni. <span class="say">«Mi hanno detto che lei è l’uomo più interessante della festa. Mi dimostri che hanno ragione.»</span></p>
+<p>Sorel ride e le offre il braccio. Mentre lei lo prende, la sua mano gli sfiora la cintura, leggera come una carezza.</p>
+</div>
+</div>
+</article>
+
+<article class="glass dk txp" style="--c:#34E0D2">
+<div class="cam"><img src="https://images.unsplash.com/photo-1572937108730-1281d9e01a5f?w=520&h=700&fit=crop&crop=faces&q=68&auto=format" alt="Static, ripresa dalla webcam del furgone"><span class="rec">● REC</span><span class="nm">Static</span><span class="ts">23:09:47</span></div>
+<div>
+<div class="txh"><span style="color:#34E0D2">TX 02</span><span>sabato · 23:09:47</span><span>furgone, secondo interrato</span><span>canale criptato</span></div>
+<div class="out"><span class="k" style="--c:#8EA0B4">Azione</span><b>Hackerare</b><span style="display:flex;gap:5px"><span class="die">5</span><span class="die">3</span></span><span class="k" style="margin-left:auto;--c:#FFB01F">Successo con complicazione</span></div>
+<div class="prose">
+<p>Nel furgone parcheggiato al secondo piano interrato, Static ha tre monitor, due lattine vuote e zero pazienza.</p>
+<p><span class="say">«Bella mossa. Davvero. Adesso però sorridi meno: sopra il bar c’è una telecamera nuova, nella planimetria non c’era.»</span></p>
+<p>Le dita corrono sulla tastiera. Sugli schermi il salone trema e si ripete: lo stesso cameriere attraversa la sala due volte, poi tre. <span class="say">«Loop di novanta secondi. Non uno di più.»</span></p>
+<p>Sul quarto monitor scorre la lista degli ospiti. A metà c’è un nome che conosce fin troppo bene. <span class="say">«Cherry. Vespera Corp ha mandato qualcuno. Tavolo sei, capelli argento. Non ti girare.»</span></p>
+<p>Lei, naturalmente, si gira.</p>
+</div>
+</div>
+</article>
+
+<div class="alert" role="status"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF6B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 21h20z M12 10v5 M12 18h.01"/></svg><b>COVER COMPROMISED</b><span>23:11 · SMS intercettato sul telefono di Cherry</span><span>Esposizione squadra 1 → 2 · Sicurezza 3 → 4</span></div>
+
+<section class="glass dk txp" aria-label="Trasmetti" style="grid-template-columns:minmax(0,1fr)">
+<div style="display:flex;flex-wrap:wrap;gap:18px">
+<div style="flex:999 1 420px;min-width:0"><p class="k" style="margin-bottom:10px">Trasmetti · prossimo turno: Speedline</p><label for="r-post" class="sr">La tua trasmissione</label><textarea id="r-post" class="field" rows="6" placeholder="Speedline accende il motore…" style="resize:vertical;line-height:1.6"></textarea></div>
+<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<label for="r-act" class="k">Azione</label>
+<select id="r-act" class="field" style="height:48px"><option>Guidare (3)</option><option>Acrobazie (2)</option><option>Osservare (1)</option><option>Nessun tiro</option></select>
+<label style="display:flex;gap:10px;font-size:14px;color:#C9D6E4"><input type="checkbox" style="accent-color:#C6FF00">Spingiti: un dado in più, +2 Pressione</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto"><button type="button" class="gel steel">Tira i dadi</button><button type="button" class="gel lime">Trasmetti</button></div>
+</div>
+</div>
+</section>
+</div></div>
+</main>
+
+<!-- ===================== ARMADIETTO (profilo) ===================== -->
+<main class="view" id="v-agente">
+<div class="inner"><div class="wrap">
+<nav class="crumb" aria-label="Percorso"><a href="#halo/l7">Livello -7 · armadietti</a><span>/</span><span>Armadietto 0419</span></nav>
+<div class="locker">
+<div class="ldoor">
+<div class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="idc" id="idc">
+<span class="chip" aria-hidden="true"></span>
+<p class="k" style="--c:#0A90D0">ANGEL · badge 0419</p>
+<div class="pic" style="margin-top:10px"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=600&h=750&fit=crop&crop=faces&q=70&auto=format" alt="Cherry"></div>
+<h2 class="chr-dk">CHERRY</h2>
+<p style="margin:2px 0 10px;color:#3E4A5E">Celeste Moreau · 23 anni</p>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag" style="background:#FF2D55;color:#fff">Face</span><span class="tag" style="background:#0A0F18;color:#fff">Agente scelta</span><span class="tag" style="background:#BFE9FB;color:#00131F">Trio Belladonna</span></div>
+</div>
+<p class="k" style="margin-top:18px;--c:#8FE9FF">Accesso: livello -9 · handler A. Vale</p>
+</div>
+<div>
+<p class="k" style="--c:#C6FF00">Armadietto 0419 · dossier approvato</p>
+<h1 class="ttl chr" style="font-size:clamp(48px,6vw,90px)">Cherry</h1>
+<p style="margin:10px 0 24px;font:500 19px/1.4 Unbounded;color:#C9D6E4">«Il trucco è farsi guardare nel posto sbagliato.»</p>
+<div class="glass dk" style="padding:20px 22px"><p class="k">Calibrazione · Protocollo Angel</p><div class="bars" id="bars" style="margin-top:12px"></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px">
+<div class="glass dk" style="padding:16px;text-align:center"><svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Pressione 3 su 9"><circle cx="50" cy="50" r="40" fill="none" stroke="#162231" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="#FF2D55" stroke-width="10" stroke-dasharray="83.8 251.3" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px #FF2D55)"/><text x="50" y="58" text-anchor="middle" font-family="VT323" font-size="28" fill="#FF6B85">3/9</text></svg><p class="k" style="margin-top:6px">Pressione</p></div>
+<div class="glass dk" style="padding:16px;text-align:center"><svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Esposizione 1 su 4"><circle cx="50" cy="50" r="40" fill="none" stroke="#162231" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="#FFB01F" stroke-width="10" stroke-dasharray="62.8 251.3" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px #FFB01F)"/><text x="50" y="58" text-anchor="middle" font-family="VT323" font-size="28" fill="#FFD48A">1/4</text></svg><p class="k" style="margin-top:6px">Esposizione</p></div>
+<div class="glass dk" style="padding:16px;text-align:center"><svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Cicatrici 0 su 4"><circle cx="50" cy="50" r="40" fill="none" stroke="#162231" stroke-width="10"/><text x="50" y="58" text-anchor="middle" font-family="VT323" font-size="28" fill="#8EA0B4">0/4</text></svg><p class="k" style="margin-top:6px">Cicatrici</p></div>
+</div>
+</div>
+</div>
+
+<h2 style="margin:44px 0 14px;font:700 24px Unbounded">La valigetta</h2>
+<div class="case">
+<div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 22h6V12H9z M9 12V8l5-5v9 M8 22h8"/></svg><b>Rossetto Velvet Red</b><small>laser a corto raggio</small></div>
+<div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M8 3v5 M16 3v5 M8 13a3 3 0 1 0 0 6a3 3 0 0 0 0-6z M16 13a3 3 0 1 0 0 6a3 3 0 0 0 0-6z M8 8v5 M16 8v5"/></svg><b>Orecchini Halo</b><small>auricolari criptati</small></div>
+<div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2 10H5z M8 9a4 4 0 0 1 8 0 M3 9l3-3h12l3 3"/></svg><b>Pochette Belladonna</b><small>rampino da 30 metri</small></div>
+<div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c4 0 7-2 9-6l2 3c1 2 3 3 7 3v2H3z M12 11l-2-5"/></svg><b>Tacchi Stiletto 12</b><small>apre le serrature</small></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:14px">
+<div class="tal" style="max-width:none"><b>Tutti gli occhi su di me · scena</b>Quando prendi la scena, un alleato agisce non visto con un dado in più.</div>
+<div class="tal" style="max-width:none"><b>Il numero giusto · missione</b>Una volta per missione conosci già qualcuno alla festa, all’evento o in ufficio.</div>
+</div>
+
+<h2 style="margin:44px 0 14px;font:700 24px Unbounded">Il fascicolo</h2>
+<div class="tabs" role="tablist" aria-label="Fascicolo">
+<button type="button" role="tab" aria-selected="true" data-tab="cop">Copertura</button>
+<button type="button" role="tab" aria-selected="false" data-tab="sto">Storia</button>
+<button type="button" role="tab" aria-selected="false" data-tab="leg">Legami</button>
+<button type="button" role="tab" aria-selected="false" data-tab="rip">Riprese</button>
+</div>
+<div class="glass dk" style="padding:22px 24px">
+<div class="tabp prose" data-p="cop">
+<p><b>Modella e studentessa di moda</b> alla Velvet University, vive nel Mirror District. Per Velvet City va a troppe feste; per sua madre non richiama mai; per i giornali ha un fidanzato misterioso che nessuno ha mai visto. Non esiste.</p>
+<p><b>Sfogo:</b> shopping notturno al Seraph Mall. <b>Specialità:</b> danza classica, francese, fotografia. <b>Interpretata da:</b> [nome utente].</p>
+</div>
+<div class="tabp prose" data-p="sto" hidden>
+<p>Un metro e settantacinque di tacchi e sicurezza, capelli scuri sempre al posto giusto. Si veste di rosso come se fosse un’armatura, e lo sa. Brillante, teatrale, generosa con gli amici e spietata con chi la sottovaluta.</p>
+<p>Cresciuta tra i camerini di una madre attrice e i corridoi di un collegio svizzero, a diciassette anni era già in copertina. ANGEL l’ha chiamata a vent’anni, nel mezzo di un casting: il telefono ha squillato e l’ascensore è sceso più in basso del previsto.</p>
+</div>
+<div class="tabp" data-p="leg" hidden>
+<div class="cards" style="margin:0">
+<div class="card" style="--c:#34E0D2"><h4>Static</h4><p>Partner in missione. L’unico che riesce a farla ridere in cuffia mentre qualcuno le punta una pistola.</p></div>
+<div class="card" style="--c:#FFB01F"><h4>Speedline</h4><p>Autista di fiducia. Guida troppo veloce; lei non si è mai lamentata.</p></div>
+<div class="card" style="--c:#FF6B85"><h4>Lucien Sorel</h4><p>Bersaglio. Pericoloso, ricchissimo e, purtroppo, interessante.</p></div>
+<div class="card" style="--c:#8FE9FF"><h4>Ambrose Vale</h4><p>Handler. Le ha salvato la copertura due volte. Lei gli ha rovinato tre cravatte.</p></div>
+</div>
+</div>
+<div class="tabp" data-p="rip" hidden>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">
+<figure class="cctv" style="margin:0"><img src="https://images.unsplash.com/photo-1762637447266-38b3eb04f72c?w=500&h=380&fit=crop&q=60&auto=format" alt="Hotel Belladonna" loading="lazy"><span>CAM 04 · BELLADONNA · 23:12</span></figure>
+<figure class="cctv" style="margin:0"><img src="https://images.unsplash.com/photo-1772760224872-db7c8f49404a?w=500&h=380&fit=crop&q=60&auto=format" alt="Seraph Mall" loading="lazy"><span>CAM 11 · SERAPH MALL · 02:40</span></figure>
+<figure class="cctv" style="margin:0"><img src="https://images.unsplash.com/photo-1758613655322-8dc7822353f0?w=500&h=380&fit=crop&q=60&auto=format" alt="Mirror District" loading="lazy"><span>CAM 02 · MIRROR · 18:05</span></figure>
+<figure class="cctv" style="margin:0"><img src="https://images.unsplash.com/photo-1759793431168-ab4f211308c7?w=500&h=380&fit=crop&q=60&auto=format" alt="Neon Harbor" loading="lazy"><span>CAM 07 · NEON HARBOR · 04:17</span></figure>
+</div>
+</div>
+</div>
+</div></div>
+</main>
+
+<!-- ===================== ADDESTRAMENTO (manuale) ===================== -->
+<main class="view" id="v-addestramento">
+<div class="inner"><div class="wrap">
+<nav class="crumb" aria-label="Percorso"><a href="#halo/l1">Livello -1</a><span>/</span><span>Simulatore di addestramento</span></nav>
+<p class="k" style="--c:#C6FF00">ANGEL OS 2.0 · programma reclute</p>
+<h1 class="ttl chr">Simulatore di addestramento</h1>
+<div class="mods" role="tablist" aria-label="Moduli">
+<a class="mod" href="#addestramento/citta" data-m="citta"><span class="k">Modulo 01 · 100%</span><b>Velvet City</b><div class="prog"><i style="width:100%"></i></div></a>
+<a class="mod" href="#addestramento/sistema" data-m="sistema"><span class="k">Modulo 02 · 60%</span><b>Protocollo Angel</b><div class="prog"><i style="width:60%"></i></div></a>
+<a class="mod" href="#addestramento/dossier" data-m="dossier"><span class="k">Modulo 03 · 30%</span><b>Il dossier</b><div class="prog"><i style="width:30%"></i></div></a>
+<a class="mod" href="#addestramento/regole" data-m="regole"><span class="k">Modulo 04 · 0%</span><b>Regolamento</b><div class="prog"><i style="width:2%"></i></div></a>
+</div>
+
+<section class="mod-p" data-m="citta">
+<p>Di giorno hai una vita normale. Poi, a metà di un casting o di una lezione, il telefono squilla. Velvet City è una metropoli sulla costa del Pacifico dove moda, potere e segreti si intrecciano; qui una rete clandestina recluta giovani adulti con talenti utili. Si chiama ANGEL, e come ogni agenzia che si rispetti ti convoca nel momento peggiore.</p>
+<h3>The Halo</h3>
+<p>Il quartier generale sta sotto il Seraph Mall, nove livelli più in basso: controllo identità, sala operativa, briefing, laboratorio e archivio. Ci si arriva con l’ascensore di servizio, o con lo scivolo quando ANGEL ha fretta.</p>
+<div class="cards">
+<div class="card" style="--c:#8FE9FF"><h4>Vespera Corp</h4><p>Le torri di Vespera Plaza raccolgono dati con la sorveglianza.</p></div>
+<div class="card" style="--c:#FF8A3D"><h4>Headlock</h4><p>Il circuito di combattimenti clandestini di Lowline.</p></div>
+<div class="card" style="--c:#FF6B85"><h4>Le vecchie famiglie</h4><p>Ville a Velvet Heights e feste all’Hotel Belladonna.</p></div>
+</div>
+</section>
+
+<section class="mod-p" data-m="sistema">
+<p>Il Protocollo Angel è un regolamento casalingo basato su Blades in the Dark: si tira una manciata di dadi a sei facce e conta il più alto. Tre attributi, dodici azioni da 0 a 4.</p>
+<div class="cards" id="m-attrs"></div>
+<h3>Simulazione di tiro</h3>
+<div class="glass dk" style="padding:20px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="k" style="margin-right:8px">Punti nell’azione</span><span id="nbtns" style="display:flex;gap:6px"></span></div>
+<label style="display:flex;gap:10px;align-items:center;margin:14px 0;font-size:14px;color:#C9D6E4"><input type="checkbox" id="push" style="width:18px;height:18px;accent-color:#C6FF00">Spingiti: un dado in più, al costo di due punti di Pressione</label>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button type="button" class="gel lime" id="rollbtn">Avvia simulazione</button><div id="dice" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+<div id="outcome" aria-live="polite" style="min-height:52px;margin-top:12px"></div>
+</div>
+<h3>Pressione, Esposizione, Cicatrici</h3>
+<div class="cards">
+<div class="card" style="--c:#FF6B85"><h4>Pressione 0–9</h4><p>La spendi per spingerti o per resistere. A 9 crolli: una Cicatrice e si riparte da zero.</p></div>
+<div class="card" style="--c:#FFB01F"><h4>Esposizione 0–4</h4><p>Quanto è in pericolo la tua copertura. A 4 salta.</p></div>
+<div class="card" style="--c:#C6FF00"><h4>Cicatrici fino a 4</h4><p>Segni che restano. Alla quarta l’agente si ritira.</p></div>
+</div>
+<p style="font-size:13px!important;color:#6F8197!important">Protocollo Angel è basato su Blades in the Dark (bladesinthedark.com), un prodotto di One Seven Design, sviluppato e scritto da John Harper, usato secondo la licenza Creative Commons Attribuzione 3.0 Unported.</p>
+</section>
+
+<section class="mod-p" data-m="dossier">
+<p>Prenota un volto allo studio fotografico del Mall, poi scrivi righe semplici: la skin costruisce da sola il badge, la calibrazione e la valigetta.</p>
+<div class="code">Nome: Celeste Moreau
+Nome in codice: Cherry
+Ritratto: [link al ritratto]
+Archetipo: Face · Grado: Agente scelta
+Copertura: modella, studentessa di moda
+Squadra: Trio Belladonna · Handler: Ambrose Vale
+Incantare 3 · Recitare 2 · Intuire 1 · Imporsi 0
+Hackerare 0 · Indagare 1 · Congegnare 0 · Osservare 2
+Combattere 1 · Acrobazie 1 · Guidare 0 · Infiltrarsi 2
+Pressione 3 · Esposizione 1 · Cicatrici: nessuna
+Talenti: Tutti gli occhi su di me, Il numero giusto
+Valigetta: Rossetto Velvet Red = laser; Orecchini Halo = auricolari</div>
+</section>
+
+<section class="mod-p" data-m="regole">
+<ul>
+<li><b>Agenti adulti.</b> Personaggi e prestavolti hanno almeno 18 anni.</li>
+<li><b>Fino a 6 agenti</b> per account, con volti diversi.</li>
+<li><b>Niente obbligo di ritmo.</b> Nelle missioni si risponde a turno; dopo 7 giorni il turno passa al prossimo.</li>
+<li><b>Gioco libero.</b> Nei distretti e nella vita di copertura non serve un master: i dadi solo quando c’è un rischio.</li>
+<li><b>Romance sì, scene esplicite no.</b> Si sfuma prima e ci si ritrova dopo.</li>
+<li><b>Rispetto.</b> In gioco i personaggi possono odiarsi; fuori gioco, mai.</li>
+</ul>
+</section>
+</div></div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<span><b>Spyiconic</b> · ANGEL OS 2.0 · The Halo, livelli 0 / -9</span>
+<span><b>38</b> agenti · <b>1.204</b> trasmissioni · ultima recluta: Pearl</span>
+<span>Foto Unsplash · Protocollo Angel basato su Blades in the Dark (CC BY 3.0)</span>
+</div></footer>
+
+<!-- ===================== TELEFONO ===================== -->
+<div id="phone">
+<button type="button" class="ph-closed" id="ph-open" aria-label="Apri il telefono: menu del forum" aria-expanded="false"><span class="ant"></span><span class="lcd">ANGEL<b>3</b>msg</span><span class="cam"></span><span class="grill"></span></button>
+<div class="ph-open" id="ph-panel" hidden>
+<div class="ph-top">
+<div aria-hidden="true" style="display:flex;justify-content:center;gap:8px;margin-bottom:10px"><span style="width:6px;height:6px;border-radius:50%;background:#3E4756"></span><span style="width:56px;height:6px;border-radius:3px;background:#3E4756"></span></div>
+<div class="ph-scr">
+<div class="ph-bar"><span>ANGEL</span><span id="ph-clock">23:14</span><span aria-label="segnale pieno">▮▮▮▮</span></div>
+<div class="ph-head">
+<button type="button" class="ph-ib" id="ph-back" aria-label="Indietro" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<b id="ph-title">ANGEL OS</b>
+<button type="button" class="ph-ib" id="ph-close" aria-label="Chiudi il telefono" style="margin-left:auto"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="ph-body" id="ph-body"></div>
+<form class="ph-send" id="ph-send" hidden><label for="ph-msg" class="sr">Scrivi in Linea aperta</label><input id="ph-msg" type="text" placeholder="Scrivi in Linea aperta…" autocomplete="off"><button type="submit" aria-label="Invia" style="width:36px;height:36px;border-radius:50%;border:0;background:var(--lime);cursor:pointer;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15 M13 6l6 6-6 6"/></svg></button></form>
+</div>
+</div>
+<div class="ph-hinge" aria-hidden="true"></div>
+<div class="ph-bot" aria-hidden="true">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span style="width:46px;height:18px;border-radius:9px;background:#62C44A"></span><span style="width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#B7C1CF 60%,#7E8999)"></span><span style="width:46px;height:18px;border-radius:9px;background:#E0344F"></span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><span class="key">1</span><span class="key">2</span><span class="key">3</span><span class="key">4</span><span class="key">5</span><span class="key">6</span><span class="key">7</span><span class="key">8</span><span class="key">9</span><span class="key">*</span><span class="key">0</span><span class="key">#</span></div>
+</div>
+</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var ph = function (id, w, h, face) { return "https://images.unsplash.com/photo-" + id + "?w=" + w + (h ? "&h=" + h : "") + "&fit=crop" + (face ? "&crop=faces" : "") + "&q=62&auto=format"; };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var IC = {
+    info: '<path d="M12 8h.01 M11 12h1v5h1 M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z"/>', hand: '<path d="M7 11V6a1.5 1.5 0 0 1 3 0v5 M10 10V4.5a1.5 1.5 0 0 1 3 0V10 M13 10V5.5a1.5 1.5 0 0 1 3 0V12 M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7c-3 0-4.5-1.5-6.5-4L3 13.5a1.5 1.5 0 0 1 2.3-1.9L7 13.5"/>',
+    cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z M12 11a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"/>', star: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>',
+    phone: '<path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/>', joy: '<path d="M6 9h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6l-1-1.1h-4l-1 1.1A4 4 0 0 1 2 14v-1a4 4 0 0 1 4-4z M7 12v3 M5.5 13.5h3 M16 13h.01 M18 15h.01"/>',
+    paper: '<path d="M4 5h13v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z M17 9h3v10a2 2 0 0 1-2 2 M7 9h7 M7 13h7 M7 17h4"/>', box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/>',
+    face: '<path d="M3 12c2-3 4.5-4 6-4 1 0 2 .6 3 1.4C13 8.6 14 8 15 8c1.5 0 4 1 6 4-2 3-5 5-9 5s-7-2-9-5z"/><path d="M3 12h18"/>',
+    glitch: '<path d="M8 6 3 12l5 6M16 6l5 6-5 6"/><path d="M13.5 4.5 10.5 19.5"/>',
+    ghost: '<path d="M2 9c3-2 6-2 10 0 4-2 7-2 10 0-.5 4-2.5 7-5 7-2 0-3-2-5-2s-3 2-5 2c-2.5 0-4.5-3-5-7z"/><circle cx="7.5" cy="11" r="1.3"/><circle cx="16.5" cy="11" r="1.3"/>',
+    striker: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    driver: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M3.6 10.4c3 .9 5.3 1.4 6.1 1.6M20.4 10.4c-3 .9-5.3 1.4-6.1 1.6M12 14.4V21"/>',
+    gadget: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    mastermind: '<path d="M3.5 18 2.5 7.5l5 4 4.5-7 4.5 7 5-4-1 10.5z"/><path d="M3.5 21h17"/>'
+  };
+  var svg = function (k, st) { return '<svg viewBox="0 0 24 24" fill="none" stroke="' + (st || "#0A0F18") + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + "</svg>"; };
+
+  /* ---------- ora ---------- */
+  function vcTime() { try { return new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "America/Los_Angeles" }); } catch (e) { return "23:14"; } }
+  function tick() { var t = vcTime(); ["#clock", "#clock2", "#ph-clock", "#bclock"].forEach(function (s) { var el = $(s); if (el) el.textContent = t; }); }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- superficie: la mappa del centro (sezioni fuori gioco) ---------- */
+  var SHOPS = [
+    ["Info point", "Piano terra · 01", "Annunci, eventi e assenze dello staff.", "#8FE9FF", "info"],
+    ["Ufficio accoglienza", "Piano terra · 02", "Nuovo in città? Presentati qui.", "#C6FF00", "hand"],
+    ["Studio fotografico", "Piano 1 · 14", "Prenota il volto per il tuo agente.", "#FFB01F", "cam"],
+    ["Velvet Talent", "Piano 1 · 18", "L’agenzia che raccoglie i dossier.", "#FF6B85", "star"],
+    ["Cabine telefoniche", "Piano 1 · 22", "Richieste di legami, rivalità, vecchie fiamme.", "#B9A8FF", "phone"],
+    ["Sala giochi Hi-Score", "Piano 2 · 31", "Off-game, chiacchiere, giochi e gossip.", "#34E0D2", "joy"],
+    ["Edicola", "Piano 2 · 35", "Alleanze e pubblicità con altri forum.", "#FFD23F", "paper"],
+    ["Oggetti smarriti", "Piano -1 · 00", "Archivio, numeri arretrati e casi chiusi.", "#B7C1CF", "box"]
+  ];
+  $("#shops").innerHTML = SHOPS.map(function (s) {
+    return '<a class="shop" href="#halo"><span class="ic" style="--c:' + s[3] + '">' + svg(s[4]) + "</span><span><b>" + esc(s[0]) + "</b><small>" + esc(s[1]) + "</small><span>" + esc(s[2]) + "</span></span></a>";
+  }).join("");
+
+  /* ---------- la discesa: porte, luci e contapiani ---------- */
+  var shaft = $("#shaft"), sfloor = $("#sfloor"), sdepth = $("#sdepth"), ticking = 0;
+  function onScroll() {
+    ticking = 0;
+    if (!$("#v-halo").classList.contains("on")) return;
+    var r = shaft.getBoundingClientRect(), span = r.height - window.innerHeight;
+    var p = Math.max(0, Math.min(1, -r.top / span));
+    shaft.style.setProperty("--p", p.toFixed(3));
+    shaft.style.setProperty("--d", Math.min(1, p * 3).toFixed(3));
+    sfloor.textContent = p < .55 ? "0" : "-1";
+    sdepth.textContent = "Profondità " + Math.round(p * 48) + " m";
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = 1; requestAnimationFrame(onScroll); } }, { passive: true });
+  $("#descend").addEventListener("click", function () { $("#l1").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+
+  /* ---------- pulsantiera: in quale livello sei ---------- */
+  var disp = $("#disp"), arrow = $("#arrow"), last = 0;
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var lv = e.target.getAttribute("data-level");
+      arrow.textContent = (+lv < last) ? "▼" : (+lv > last ? "▲" : "•"); last = +lv;
+      disp.textContent = lv;
+      $$("#lift [data-go]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-go") === e.target.id); });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  $$("[data-level]").forEach(function (s) { io.observe(s); });
+  $$("#lift [data-go]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = b.getAttribute("data-go");
+      if (!$("#v-halo").classList.contains("on")) { location.hash = "#halo/" + id; return; }
+      $("#" + id).scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+
+  /* ---------- -3 sala operativa: la mappa olografica ---------- */
+  var DIST = [
+    { id: "heights", n: "Velvet Heights", c: "#FF6B85", x: 16.5, y: 18.5, img: "1762637447266-38b3eb04f72c", d: "Ville con piscina a sfioro, cancelli che si aprono solo su invito e feste che finiscono all’alba, o in cronaca.", p: ["Hotel Belladonna", "Villa Sinclair", "Il belvedere"], ctl: "Le vecchie famiglie", r: 3, ms: [["Dress code: deadly", "IN SCENA 3/3", 1], ["Il gioiello di famiglia", "APERTO 0/2"]], path: "M0 0H330L360 120L300 210L160 225L0 240Z" },
+    { id: "vespera", n: "Vespera Plaza", c: "#8FE9FF", x: 53, y: 9.5, img: "1585349781000-d086e113b2a2", d: "Torri di vetro e la sede della Vespera Corp. Ogni lampione ha una telecamera, e qualcuno guarda.", p: ["Torre Vespera", "Piazza degli schermi", "Sky lounge"], ctl: "Vespera Corp", r: 4, ms: [["Punto cieco", "APERTO 0/2"]], path: "M330 0H700L720 150L560 95L360 120Z" },
+    { id: "vita", n: "Vita di copertura", c: "#C6FF00", x: 82, y: 28, img: "1697899245842-b75fee1ba17c", d: "Lezioni, turni al bar, coinquilini e cene di famiglia: la vita che gli agenti devono proteggere.", p: ["Velvet University", "Il caffè sotto casa", "Appartamenti"], ctl: "Nessuno, per ora", r: 1, ms: [["Lunedì c’è l’esame", "GIOCATA LIBERA"]], path: "M700 0H1000V330C960 348 910 380 860 410L740 330L640 220L720 150Z" },
+    { id: "seraph", n: "Seraph Mall", c: "#FFD23F", x: 46, y: 25, img: "1772760224872-db7c8f49404a", d: "Boutique, fontane e maxischermi. Il posto perfetto per un incontro che deve sembrare casuale.", p: ["Fontana degli Angeli", "Food court", "Boutique Seraphine"], ctl: "ANGEL, in incognito", r: 2, ms: [["Saldi di mezzanotte", "APERTO 1/3"]], path: "M360 120L560 95L720 150L640 220L580 300L430 310L350 300L300 210Z" },
+    { id: "mirror", n: "Mirror District", c: "#B9A8FF", x: 17, y: 66, img: "1758613655322-8dc7822353f0", d: "Passerelle, atelier e redazioni: ogni foto è un indizio, ogni flash un rischio.", p: ["La passerella", "Mirror Magazine", "Atelier Noir"], ctl: "Le riviste", r: 2, ms: [["Copertina rubata", "APERTO 2/3"]], path: "M0 240L160 225L300 210L350 300L430 310L330 410L360 600H0Z" },
+    { id: "lowline", n: "Lowline", c: "#FF8A3D", x: 71, y: 61, img: "1552072092-7f9b8d63efcb", d: "Garage senza insegna e il circuito clandestino di Headlock. Le regole le scrive chi resta in piedi.", p: ["Il ring di Headlock", "Garage 13", "Il club senza nome"], ctl: "Headlock", r: 5, ms: [["Tre round con Headlock", "IN SCENA 2/2", 1]], path: "M640 220L740 330L860 410C800 445 720 462 650 476L560 420L580 300Z" },
+    { id: "harbor", n: "Neon Harbor", c: "#34E0D2", x: 48, y: 76, img: "1759793431168-ab4f211308c7", d: "Yacht accanto ai magazzini del porto. Container, scambi notturni e feste in barca.", p: ["Molo 9", "Yacht club", "Magazzini doganali"], ctl: "Contrabbandieri", r: 4, ms: [["Container 0447", "IN SCENA 2/2", 1]], path: "M430 310L580 300L560 420L650 476C590 500 520 545 470 600H360L330 410Z" },
+    { id: "mondo", n: "Missioni nel mondo", c: "#8FE9FF", img: "1781041004619-66bb30a23859", d: "Settimane della moda, treni notturni, isole che non esistono sulle mappe. Il jet è già sulla pista.", p: ["Parigi", "Tokyo", "Monte Carlo"], ctl: "Dipende da dove atterri", r: 3, ms: [["Monte Carlo, ore 4", "IMBARCO 1/3"]] }
+  ];
+  var byId = {}; DIST.forEach(function (d) { byId[d.id] = d; });
+  var dots = function (r) { var s = ""; for (var i = 0; i < 5; i++) s += i < r ? "●" : "○"; return s; };
+  var land = "M0 0H1000V330C960 348 910 380 860 410C800 445 720 462 650 476C590 500 520 545 470 600H0Z";
+  $("#holo").insertAdjacentHTML("afterbegin",
+    '<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="' + land + '" fill="rgba(143,233,255,.05)" stroke="rgba(143,233,255,.5)" stroke-width="2"/>' +
+    DIST.filter(function (d) { return d.path; }).map(function (d) { return '<path class="md" data-d="' + d.id + '" d="' + d.path + '" style="--dc:' + d.c + '"/>'; }).join("") +
+    '<text x="960" y="575" fill="rgba(143,233,255,.55)" font-family="Michroma" font-size="14" letter-spacing="4" text-anchor="end">OCEANO PACIFICO</text></svg>');
+  $("#holo").insertAdjacentHTML("beforeend", DIST.filter(function (d) { return d.x !== undefined; }).map(function (d) {
+    return '<button type="button" class="pin" data-d="' + d.id + '" style="left:' + d.x + "%;top:" + d.y + "%;--dc:" + d.c + '"><i></i>' + esc(d.n) + "</button>";
+  }).join("") + '<span class="hq" style="left:52%;top:46%">THE HALO<br>-9</span>');
+  function pick(id) {
+    var d = byId[id] || byId.heights;
+    $$("[data-d]").forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-d") === d.id); });
+    var c = $("#dcard"); c.style.setProperty("--dc", d.c);
+    c.innerHTML = '<div class="ph"><img src="' + ph(d.img, 800, 340) + '" alt="' + esc(d.n) + '"><span>CAM · ' + esc(d.n.toUpperCase()) + " · " + vcTime() + "</span></div>" +
+      '<div class="bd"><div><p class="k" style="--c:#0A90D0">Fascicolo distretto</p><h3>' + esc(d.n) + '</h3><p style="margin:8px 0 0;color:#3E4A5E">' + esc(d.d) + "</p></div>" +
+      '<div style="display:flex;gap:24px;flex-wrap:wrap"><div><p class="k" style="--c:#56627A">Controllo</p><p style="margin:2px 0 0;font-weight:700">' + esc(d.ctl) + '</p></div><div><p class="k" style="--c:#56627A">Rischio</p><p class="led" style="margin:0;font-size:24px;color:#D0123A">' + dots(d.r) + "</p></div></div>" +
+      '<div class="chips">' + d.p.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") + "</div>" +
+      "<div>" + d.ms.map(function (m) { return '<a class="mis" href="#missione"><b>' + esc(m[0]) + '</b><span style="color:' + (m[2] ? "#2E7D00" : "#B86A00") + '">' + esc(m[1]) + "</span></a>"; }).join("") + "</div>" +
+      '<div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap"><a class="gel" href="#missione">Entra nel distretto</a></div></div>';
+  }
+  document.addEventListener("click", function (e) { var t = e.target.closest("[data-d]"); if (t && t.closest("#l3")) pick(t.getAttribute("data-d")); });
+  pick("heights");
+
+  /* ---------- -5 tabellone e trasmissioni ---------- */
+  var BOARD = [
+    ["23:00", "Belladonna", "Dress code: deadly", "3/3", "In scena", "st-live"],
+    ["01:00", "Lowline", "Tre round", "2/2", "In scena", "st-live"],
+    ["03:00", "Neon Harbor", "Container 0447", "2/2", "In scena", "st-live"],
+    ["00:00", "Seraph Mall", "Saldi di mezzanotte", "1/3", "Aperto", ""],
+    ["18:00", "Mirror", "Copertina rubata", "2/3", "Aperto", ""],
+    ["22:00", "Vespera", "Punto cieco", "0/2", "Aperto", ""],
+    ["04:00", "Monte Carlo", "Volo privato", "1/3", "Imbarco", "st-gate"]
+  ];
+  $("#board").innerHTML = '<div class="b-row h" role="row"><span role="columnheader">Ora</span><span role="columnheader">Destinazione</span><span role="columnheader">Missione</span><span role="columnheader">Posti</span><span role="columnheader">Stato</span></div>' +
+    BOARD.map(function (b) { return '<a class="b-row" role="row" href="#missione"><span class="fl">' + b[0] + '</span><span class="fl">' + esc(b[1]) + '</span><span class="fl">' + esc(b[2]) + '</span><span class="fl">' + b[3] + '</span><span class="fl ' + b[5] + '">' + b[4] + "</span></a>"; }).join("");
+  (function () {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var done = false, CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:/";
+    var o = new IntersectionObserver(function (en) {
+      if (done || !en[0].isIntersecting) return; done = true; o.disconnect();
+      $$("#board .fl").forEach(function (c, i) {
+        var fin = c.textContent, n = 0, steps = 10 + (i % 7) * 2;
+        var t = setInterval(function () { n++; if (n >= steps) { clearInterval(t); c.textContent = fin; return; } c.textContent = fin.split("").map(function (ch, k) { return ch === " " || k < (n / steps) * fin.length ? ch : CH[Math.floor(Math.random() * CH.length)]; }).join(""); }, 45);
+      });
+    }, { threshold: .3 });
+    o.observe($("#board"));
+  })();
+  var LOG = [
+    ["1727341557146-4abab94d0812", "#FF6B85", "Dress code: deadly", "Cherry · TX 01 · 23:12 · Velvet Heights"],
+    ["1666735547793-d12ddb9185b3", "#FFB01F", "Tre round con Headlock", "Speedline · 22:47 · Lowline"],
+    ["1513517178-1aca306e52a9", "#B9A8FF", "Pearl Ashby · dossier", "Pearl · 22:03 · in revisione"],
+    ["1572937108730-1281d9e01a5f", "#34E0D2", "Container 0447", "Static · 21:30 · Neon Harbor"],
+    ["1776781205743-33b4c1106adc", "#8FE9FF", "Aperte le missioni di dicembre", "Handler Vale · 20:05 · annunci"]
+  ];
+  $("#log").innerHTML = LOG.map(function (l) { return '<a class="tx" href="#missione" style="--c:' + l[1] + '"><img src="' + ph(l[0], 100, 100, 1) + '" alt=""><span><b>' + esc(l[2]) + "</b><small>" + esc(l[3]) + '</small><span class="wave" aria-hidden="true"></span></span></a>'; }).join("");
+
+  /* ---------- -7 capsule e calibrazione ---------- */
+  var ARCH = {
+    face: { n: "Face", c: "#FF6B85", t: "Il volto: fascino, copertura e infiltrazione sociale. Entri in una stanza e la stanza si gira.", a: "Incantare, Recitare", tal: [["Tutti gli occhi su di me", "Quando prendi la scena, un alleato agisce non visto con un dado in più."], ["Mille facce", "Una volta per missione l’Esposizione finisce su un’identità di riserva."]] },
+    glitch: { n: "Glitch", c: "#34E0D2", t: "La rete: hacking, segnali e sorveglianza. Il tuo telefono sa più cose di te.", a: "Hackerare, Osservare", tal: [["Occhio nel cielo", "Osservi attraverso le telecamere della città come se fossi sul posto."], ["Deepfake", "Al telefono puoi usare Hackerare al posto di Recitare."]] },
+    ghost: { n: "Ghost", c: "#B9A8FF", t: "L’ombra: furti, scassi e passi che nessuno sente. Le serrature sono un suggerimento.", a: "Infiltrarsi, Osservare", tal: [["Passo di velluto", "Più effetto quando ti muovi senza farti vedere."], ["Già dentro", "Una volta per missione, un flashback per essere già nel posto giusto."]] },
+    striker: { n: "Striker", c: "#FF8A3D", t: "Il colpo: combattimento, protezione e prove di forza. Quando le parole finiscono, cominci tu.", a: "Combattere, Imporsi", tal: [["Guardia del corpo", "Prendi tu una conseguenza al posto di un alleato."], ["Tacchi da combattimento", "Qualsiasi oggetto in mano tua è un’arma."]] },
+    driver: { n: "Driver", c: "#FFD23F", t: "La fuga: guida, inseguimenti e uscite di scena. Tutto ciò che ha un motore ti obbedisce.", a: "Guidare, Acrobazie", tal: [["Motore acceso", "Si parte al volo, sempre: nessun tiro per salire e scappare."], ["Garage segreto", "Un mezzo nascosto in ogni quartiere di Velvet City."]] },
+    gadget: { n: "Gadget", c: "#C6FF00", t: "Il congegno: invenzioni, laboratorio ed esplosivi. Con una forcina costruisci quello che serve.", a: "Congegnare, Indagare", tal: [["Prototipo", "Una volta per missione tiri fuori un gadget che non era nella lista."], ["Kaboom", "Più effetto con esplosivi, fumogeni e cortocircuiti."]] },
+    mastermind: { n: "Mastermind", c: "#E3E8EF", t: "La mente: piani, contatti e persone da leggere. Il piano dietro al piano è sempre il tuo.", a: "Intuire, Indagare", tal: [["Il piano", "I tuoi flashback costano un punto di Pressione in meno."], ["In cuffia", "Da remoto guidi un alleato: per un tiro usa il tuo Intuire."]] }
+  };
+  $("#caps").innerHTML = Object.keys(ARCH).map(function (k, i) {
+    var A = ARCH[k];
+    return '<button type="button" class="cap" data-a="' + k + '" style="--c:' + A.c + '" aria-label="Capsula ' + A.n + '"><span class="tubeg"><span class="liq"></span><span class="bub" style="left:30%;bottom:20px;animation-delay:' + (i * .4) + 's"></span><span class="bub" style="left:60%;bottom:40px;animation-delay:' + (i * .4 + 1.3) + 's"></span>' + svg(k, "#fff").replace('stroke-width="1.7"', 'stroke-width="1.5"') + "</span><b>" + A.n + "</b></button>";
+  }).join("");
+  function showArch(k) {
+    var A = ARCH[k]; $$(".cap").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-a") === k); });
+    var d = $("#capd"); d.style.setProperty("--c", A.c);
+    d.innerHTML = '<div style="flex:1 1 320px"><p class="k">Capsula · ' + A.n + "</p><h3>" + A.n + "</h3><p>" + esc(A.t) + '</p><p style="margin-top:10px"><b style="color:#fff">Azioni principali:</b> ' + A.a + "</p></div>" + A.tal.map(function (t) { return '<div class="tal"><b>' + esc(t[0]) + "</b>" + esc(t[1]) + "</div>"; }).join("");
+  }
+  $("#caps").addEventListener("click", function (e) { var c = e.target.closest(".cap"); if (c) showArch(c.getAttribute("data-a")); });
+  showArch("face");
+  var QUIZ = [
+    ["Festa all’Hotel Belladonna. Tu sei…", [["al centro della pista", "face"], ["vicino alle uscite, a contarle", "mastermind"], ["in terrazza, pronto a sparire", "ghost"], ["in garage, accanto alla macchina", "driver"]]],
+    ["Il gadget che non lasci mai a casa?", [["un rossetto che dice tutto", "face"], ["un telefono con tre schede", "glitch"], ["scarpe per correre", "striker"], ["una borsa di cose costruite da te", "gadget"]]],
+    ["Qualcuno ti pesta un piede. Tu…", [["sorridi: te lo ricorderai", "mastermind"], ["gli rendi il favore, più forte", "striker"], ["sei già altrove", "ghost"], ["gli hai già clonato il telefono", "glitch"]]],
+    ["Il tuo angolo di Velvet City?", [["Mirror District, sotto i flash", "face"], ["Lowline, a bordo ring", "striker"], ["l’ultimo piano di Vespera Plaza", "glitch"], ["Neon Harbor con il motore acceso", "driver"]]]
+  ];
+  var ans = [];
+  $("#qs").innerHTML = QUIZ.map(function (q, i) {
+    return '<fieldset class="q" style="border:0;margin:0;padding:0"><legend class="sr">Domanda ' + (i + 1) + "</legend><h4>" + (i + 1) + ". " + esc(q[0]) + "</h4>" + q[1].map(function (o) { return '<label class="opt"><input type="radio" name="q' + i + '" value="' + o[1] + '"><span>' + esc(o[0]) + "</span></label>"; }).join("") + "</fieldset>";
+  }).join("");
+  $("#qs").addEventListener("change", function (e) {
+    var m = /^q(\d)$/.exec(e.target.name || ""); if (!m) return;
+    ans[+m[1]] = e.target.value;
+    var got = ans.filter(Boolean).length; $("#progi").style.width = (got / QUIZ.length * 100) + "%";
+    if (got < QUIZ.length) { $("#qres").textContent = "Calibrazione al " + Math.round(got / QUIZ.length * 100) + "%…"; return; }
+    var sc = {}; ans.forEach(function (a, i) { sc[a] = (sc[a] || 0) + 1 + (i === 0 ? .5 : 0); });
+    var best = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a]; })[0];
+    $("#qres").innerHTML = 'Calibrazione completata: la tua capsula è <b style="color:' + ARCH[best].c + '">' + ARCH[best].n + "</b>.";
+    showArch(best); $("#caps").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  });
+
+  /* ---------- -9 archivio: la Velvet List ---------- */
+  var VL = [["03", "L. SOREL", "debito con Headlock"], ["07", "M. VANCE", "falsa identità · Vespera"], ["11", "\"PEARL\"", "dossier in revisione"], ["12", "O. LAURENT", "[RISERVATO]"], ["15", "R. KAINE", "ricatto · Mirror District"], ["19", "I. SINCLAIR", "eredità contesa"], ["22", "D. RUIZ", "corse clandestine"], ["26", "T. OKONJO", "ex agente ANGEL"], ["30", "A. VALE", "[ACCESSO NEGATO]"], ["33", "S. MOREAU", "madre di un’agente"], ["41", "J. CROSS", "testimone scomparso"], ["44", "?????", "il tuo nome?"]];
+  var term = $("#term");
+  function scr(n) { var C = "#@$%*+=?!/01ABCDEFXZ", s = ""; for (var i = 0; i < n; i++) s += C[Math.floor(Math.random() * C.length)]; return s; }
+  function drawTerm(full) {
+    var enc = ""; for (var i = 0; i < 10; i++) enc += "<span class=\"dim\">#" + String(i * 3 + 2).padStart(2, "0") + " · " + scr(9) + " · " + scr(14) + "</span>";
+    term.innerHTML = "<p>&gt; accesso archivio · livello -9 · identità confermata</p><p>&gt; apertura file VELVET_LIST.DAT …… ok</p><p class=\"hot\">&gt; 47 voci · 12 decriptate · 35 cifrate</p>" +
+      '<div class="vl">' + VL.map(function (v) { return "<span>#" + v[0] + " · " + esc(v[1]) + " · " + esc(v[2]) + "</span>"; }).join("") + enc + "</div>" +
+      '<p class="cur">&gt; prossima decrittazione tra 06:14:22 </p>';
+  }
+  drawTerm();
+  if (!reduce) setInterval(function () { $$("#term .dim").forEach(function (s) { var p = s.textContent.split(" · "); s.textContent = p[0] + " · " + scr(9) + " · " + scr(14); }); }, 900);
+
+  /* ---------- armadietto ---------- */
+  var ATTR = [
+    ["Stile", "#FF6B85", [["Incantare", 3, "sedurre, convincere, farsi amare"], ["Recitare", 2, "fingere, mentire, cambiare identità"], ["Intuire", 1, "leggere persone e situazioni"], ["Imporsi", 0, "minacciare, comandare"]]],
+    ["Ingegno", "#8FE9FF", [["Hackerare", 0, "sistemi, telefoni, telecamere"], ["Indagare", 1, "indizi, archivi, pettegolezzi"], ["Congegnare", 0, "costruire, riparare, sabotare"], ["Osservare", 2, "notare dettagli, sorvegliare"]]],
+    ["Azione", "#C6FF00", [["Combattere", 1, "corpo a corpo e armi"], ["Acrobazie", 1, "correre, saltare, arrampicarsi"], ["Guidare", 0, "tutto ciò che ha un motore"], ["Infiltrarsi", 2, "muoversi senza farsi vedere"]]]
+  ];
+  $("#bars").innerHTML = ATTR.map(function (a) {
+    return '<div style="--c:' + a[1] + '"><p class="k" style="--c:' + a[1] + '">' + a[0] + "</p>" + a[2].map(function (x) { var s = ""; for (var i = 0; i < 4; i++) s += '<i class="' + (i < x[1] ? "on" : "") + '"></i>'; return '<div class="br"><span>' + x[0] + '</span><span class="lb" role="img" aria-label="' + x[1] + ' su 4">' + s + "</span></div>"; }).join("") + "</div>";
+  }).join("");
+  $("#m-attrs").innerHTML = ATTR.map(function (a) { return '<div class="card" style="--c:' + a[1] + '"><h4>' + a[0] + "</h4><ul>" + a[2].map(function (x) { return "<li><b>" + x[0] + "</b>: " + x[2] + "</li>"; }).join("") + "</ul></div>"; }).join("");
+  var idc = $("#idc");
+  if (!reduce) {
+    idc.addEventListener("mousemove", function (e) { var r = idc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; idc.style.transform = "perspective(800px) rotateY(" + (x * 14) + "deg) rotateX(" + (-y * 14) + "deg)"; idc.style.setProperty("--a", (x * 180 + 120) + "deg"); });
+    idc.addEventListener("mouseleave", function () { idc.style.transform = ""; });
+  }
+  $$(".tabs [data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$(".tabs [data-tab]").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      $$(".tabp").forEach(function (p) { p.hidden = p.getAttribute("data-p") !== b.getAttribute("data-tab"); });
+    });
+  });
+
+  /* ---------- simulazione di tiro ---------- */
+  var nDice = 2;
+  $("#nbtns").innerHTML = [0, 1, 2, 3, 4].map(function (n) { return '<button type="button" class="nb" data-n="' + n + '" aria-pressed="' + (n === nDice) + '">' + n + "</button>"; }).join("");
+  $("#nbtns").addEventListener("click", function (e) { var b = e.target.closest(".nb"); if (!b) return; nDice = +b.getAttribute("data-n"); $$("#nbtns .nb").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); });
+  $("#rollbtn").addEventListener("click", function () {
+    var push = $("#push").checked, k = nDice + (push ? 1 : 0), zero = k === 0, cnt = zero ? 2 : k, r = [];
+    for (var i = 0; i < cnt; i++) r.push(1 + Math.floor(Math.random() * 6));
+    var best = zero ? Math.min.apply(null, r) : Math.max.apply(null, r), six = r.filter(function (x) { return x === 6; }).length;
+    var o = (!zero && six >= 2) ? ["Critico", "Successo pieno, e in più un vantaggio a tuo favore.", "#C6FF00"] : best === 6 ? ["Successo pieno", "Fai quello che volevi, senza conseguenze.", "#C6FF00"] : best >= 4 ? ["Successo con complicazione", "Ce la fai, ma arriva un problema, un costo o un sospetto.", "#FFB01F"] : ["Guai", "Non ce la fai, o ce la fai a un prezzo alto.", "#FF6B85"];
+    var shown = false;
+    $("#dice").innerHTML = r.map(function (x) { var b = x === best && !shown; if (b) shown = true; return '<span class="bigdie' + (b ? " best" : "") + '" style="--dc:' + o[2] + '">' + x + "</span>"; }).join("");
+    $("#outcome").innerHTML = '<p class="k" style="--c:' + o[2] + ';font-size:13px">' + o[0] + '</p><p style="margin:4px 0 0;color:#C9D6E4;font-size:14px">' + o[1] + (push ? " Ti sei spinto: +2 Pressione." : "") + (zero ? " (Zero punti: due dadi, vale il più basso.)" : "") + "</p>";
+  });
+
+  /* ---------- telefono ---------- */
+  var phApp = "home", mine = [];
+  var CHAT = [["Static", "qualcuno ha visto il mio auricolare? quello verde", "#34E0D2"], ["Pearl", "è nel freezer della sala relax al -2. non chiedere.", "#B9A8FF"], ["Cherry", "stanotte Belladonna. chi viene?", "#FF6B85", 1], ["Speedline", "io guido. come sempre", "#FFD23F"], ["Handler Vale", "Promemoria: lo scivolo non è un’attrazione.", "#8FE9FF"]];
+  var PICO = { linea: '<path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12h5"/>', msg: '<path d="M3 6h18v12H3z M3 7l9 6 9-6"/>', prof: '<path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M4 21c1-4 4-6 8-6s7 2 8 6"/>', cerca: '<path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13z M15.5 15.5L21 21"/>', man: '<path d="M4 5h6a3 3 0 0 1 2 1a3 3 0 0 1 2-1h6v14h-6a2 2 0 0 0-2 1a2 2 0 0 0-2-1H4z M12 6v14"/>', online: '<path d="M12 12h.01 M8.5 8.5a5 5 0 0 0 0 7 M15.5 8.5a5 5 0 0 1 0 7 M5.6 5.6a9 9 0 0 0 0 12.8 M18.4 5.6a9 9 0 0 1 0 12.8"/>', home: '<path d="M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6"/>', mis: '<path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M12 11.5v1"/>', esci: '<path d="M12 3v8 M7 6.5a7.5 7.5 0 1 0 10 0"/>' };
+  function app(kind, label, bg, ico, extra) {
+    var inner = '<span class="ic" style="--c:' + bg + '"><svg viewBox="0 0 24 24" fill="none" stroke="#0A0F18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + PICO[ico] + "</svg></span>" + label + (extra || "");
+    return kind.charAt(0) === "#" ? '<a class="app" href="' + kind + '">' + inner + "</a>" : '<button type="button" class="app" data-app="' + kind + '">' + inner + "</button>";
+  }
+  function renderPhone() {
+    var titles = { home: "ANGEL OS", linea: "Linea aperta", msg: "Messaggi", online: "In linea", cerca: "Cerca" };
+    $("#ph-title").textContent = titles[phApp]; $("#ph-back").hidden = phApp === "home"; $("#ph-send").hidden = phApp !== "linea";
+    var b = $("#ph-body"), h = "";
+    if (phApp === "home") h = '<div class="apps">' + app("linea", "Linea aperta", "#C6FF00", "linea") + app("msg", "Messaggi", "#FF6B85", "msg", '<span class="badge-n">3</span>') + app("#agente", "Armadietto", "#8FE9FF", "prof") + app("cerca", "Cerca", "#FFD23F", "cerca") + app("#addestramento", "Manuale", "#E3E8EF", "man") + app("online", "In linea", "#B9A8FF", "online") + app("#halo", "Superficie", "#FFB01F", "home") + app("#missione", "Missioni", "#34E0D2", "mis") + app("#halo", "Esci", "#B7C1CF", "esci") + "</div>";
+    else if (phApp === "linea") h = '<div style="display:flex;flex-direction:column;gap:8px;padding:12px">' + CHAT.concat(mine.map(function (t) { return ["Cherry", t, "#FF6B85", 1]; })).map(function (c) { return '<div class="bub-w' + (c[3] ? " me" : "") + '"><span class="mono" style="font-size:10px;color:' + c[2] + '">' + esc(c[0]) + '</span><span class="bub">' + esc(c[1]) + "</span></div>"; }).join("") + "</div>";
+    else if (phApp === "msg") h = [["Numero sconosciuto", "COVER COMPROMISED", "adesso", "#FF2D55"], ["Handler Vale", "Rapporto sulla missione entro domani.", "22:40", "#FFB01F"], ["Speedline", "ho rigato la macchina. di nuovo.", "21:15", "#FFB01F"]].map(function (s) { return '<div style="display:flex;gap:10px;padding:12px;border-bottom:1px solid #13283A"><span style="width:10px;height:10px;margin-top:5px;border-radius:50%;flex:none;background:' + s[3] + '"></span><span><b style="display:block;font-size:13px">' + esc(s[0]) + '</b><span style="display:block;font-size:13px;color:#A9B8C9">' + esc(s[1]) + '</span><span class="mono" style="font-size:10px;color:#6F8197">' + s[2] + "</span></span></div>"; }).join("");
+    else if (phApp === "online") h = '<div style="padding:6px 12px">' + [["1727341557146-4abab94d0812", "Cherry", "Face · Velvet Heights"], ["1572937108730-1281d9e01a5f", "Static", "Glitch · furgone"], ["1666735547793-d12ddb9185b3", "Speedline", "Driver · Lowline"], ["1513517178-1aca306e52a9", "Pearl", "Ghost · in revisione"]].map(function (o) { return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #13283A"><img src="' + ph(o[0], 80, 80, 1) + '" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover"><span><b style="display:block;font-size:13px">' + o[1] + '</b><span style="display:block;font-size:11px;color:#8EA0B4">' + esc(o[2]) + "</span></span></div>"; }).join("") + "</div>";
+    else if (phApp === "cerca") h = '<div style="padding:14px 12px"><label for="ph-q" class="k" style="display:block;margin-bottom:8px">Cerca nel forum</label><input id="ph-q" type="search" placeholder="Velvet List, Headlock…" class="field" style="height:40px"></div>';
+    b.innerHTML = h; if (phApp === "linea") b.scrollTop = b.scrollHeight;
+  }
+  function setPhone(open) { $("#ph-open").hidden = open; $("#ph-panel").hidden = !open; $("#ph-open").setAttribute("aria-expanded", open ? "true" : "false"); if (open) { renderPhone(); $("#ph-close").focus(); } else { phApp = "home"; $("#ph-open").focus(); } }
+  $("#ph-open").addEventListener("click", function () { setPhone(true); });
+  $("#ph-close").addEventListener("click", function () { setPhone(false); });
+  $("#ph-back").addEventListener("click", function () { phApp = "home"; renderPhone(); });
+  $("#ph-body").addEventListener("click", function (e) { var a = e.target.closest("[data-app]"); if (a) { phApp = a.getAttribute("data-app"); renderPhone(); } });
+  $("#ph-send").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#ph-msg").value.trim(); if (!v) return; mine.push(v); $("#ph-msg").value = ""; renderPhone(); $("#ph-msg").focus(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("#ph-panel").hidden) setPhone(false); });
+
+  /* ---------- pagine ---------- */
+  var TITLES = { halo: "THE HALO · Spyiconic · prototipo", missione: "Dress code: deadly · THE HALO", agente: "Armadietto 0419 · THE HALO", addestramento: "Simulatore di addestramento · THE HALO" };
+  var LV = { missione: "-5", agente: "-7", addestramento: "-1" };
+  function route() {
+    var h = (location.hash || "#halo").slice(1).split("/"), v = h[0], sub = h[1];
+    if (!$("#v-" + v)) v = "halo";
+    $$(".view").forEach(function (el) { el.classList.toggle("on", el.id === "v-" + v); });
+    document.title = TITLES[v];
+    if (v === "addestramento") {
+      var m = $('.mod-p[data-m="' + sub + '"]') ? sub : "citta";
+      $$(".mod-p").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-m") === m); });
+      $$(".mod").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-m") === m); });
+    }
+    if (v !== "halo") { disp.textContent = LV[v]; $$("#lift [data-go]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-go") === "l" + LV[v].slice(1)); }); }
+    var target = v === "halo" && sub ? $("#" + sub) : null;
+    if (target) target.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+    onScroll();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
