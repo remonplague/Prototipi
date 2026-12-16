@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spyiconic · Couture · prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,700&family=Michroma&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pearl:#FBF8FA;--mist:#F3EDF2;--blush:#F7DDE8;--powder:#F0C4D7;--lilac:#DED8F6;--sky:#D3E8FA;--aqua:#8FCBF5;--champ:#F1E6D8;
+  --ink:#1D1520;--ink2:#3E2F3D;--muted:#7A6878;--hair:rgba(29,21,32,.13);--laser:#FF2E88;--laser2:#FF7AB8;
+  --irid:linear-gradient(100deg,#FF8DBE 0%,#C9A8FF 40%,#8FCBF5 75%,#FF8DBE 100%);
+}
+/* la barra di scorrimento resta sempre al suo posto: telefono, notifiche e anteprime non cambiano la larghezza del sito */
+html{overflow-y:scroll;scrollbar-gutter:stable;background:var(--pearl)}
+body{margin:0;color:var(--ink);font:15px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(60vw 46vw at 0% 0%,#F9DDE9 0,transparent 62%),radial-gradient(50vw 50vw at 100% 18%,#E3DDF8 0,transparent 62%),radial-gradient(70vw 50vw at 50% 100%,#D8EBFB 0,transparent 62%),var(--pearl);background-attachment:fixed}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--laser);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.view{display:none;overflow-x:clip}.view.on{display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.lab{margin:0;font:400 10px/1.4 Michroma,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.lab.pk{color:var(--laser)}
+.bod{font-family:'Bodoni Moda',Didot,serif}.mono{font-family:'Space Mono',monospace}.mic{font-family:Michroma,sans-serif}
+.h2{margin:10px 0 0;font:400 clamp(46px,6vw,92px)/.92 'Bodoni Moda',serif;letter-spacing:-.035em}
+.h2 em,.h1 em{font-style:italic;background:var(--irid);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec{padding:130px 0 0;position:relative}
+.sec-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:40px}
+.sec-h .d{margin:0;max-width:420px;color:var(--ink2);font-size:15.5px}
+.glass{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.85);box-shadow:0 20px 50px rgba(60,30,70,.1)}
+
+/* foto con la gradazione pastello e il mirino */
+.gr{position:relative;overflow:hidden;background:var(--blush)}
+.gr img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(.93) brightness(1.05)}
+.gr::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,165,205,.3),rgba(195,190,255,.2) 55%,rgba(190,228,255,.28));mix-blend-mode:screen;pointer-events:none}
+.hud{position:absolute;inset:14px;pointer-events:none;z-index:2;--hc:rgba(255,255,255,.95);--hl:22px;
+  background:linear-gradient(var(--hc),var(--hc)) top left/var(--hl) 1.5px no-repeat,linear-gradient(var(--hc),var(--hc)) top left/1.5px var(--hl) no-repeat,linear-gradient(var(--hc),var(--hc)) top right/var(--hl) 1.5px no-repeat,linear-gradient(var(--hc),var(--hc)) top right/1.5px var(--hl) no-repeat,linear-gradient(var(--hc),var(--hc)) bottom left/var(--hl) 1.5px no-repeat,linear-gradient(var(--hc),var(--hc)) bottom left/1.5px var(--hl) no-repeat,linear-gradient(var(--hc),var(--hc)) bottom right/var(--hl) 1.5px no-repeat,linear-gradient(var(--hc),var(--hc)) bottom right/1.5px var(--hl) no-repeat}
+.ret{position:absolute;z-index:3;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(255,46,136,.25),0 0 22px rgba(255,46,136,.35);pointer-events:none}
+.ret::before{content:"";position:absolute;inset:-12px;background:linear-gradient(#fff,#fff) 50% 0/1.5px 16px no-repeat,linear-gradient(#fff,#fff) 50% 100%/1.5px 16px no-repeat,linear-gradient(#fff,#fff) 0 50%/16px 1.5px no-repeat,linear-gradient(#fff,#fff) 100% 50%/16px 1.5px no-repeat}
+.ret::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--laser);box-shadow:0 0 10px var(--laser)}
+.ret.l b{left:auto;right:calc(100% + 16px)}.ret b{position:absolute;left:calc(100% + 16px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:5px 9px;background:rgba(29,21,32,.72);color:#fff;font:400 9px/1.4 Michroma;letter-spacing:.18em;text-transform:uppercase}
+.ret b small{display:block;color:var(--laser2);font-size:8px}
+.co{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;white-space:nowrap;font:400 9px/1.3 Michroma;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(29,21,32,.55);pointer-events:none}
+.co::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,46,136,.45)}
+.co i{flex:none;width:46px;height:1px;background:#fff}
+.co.r{flex-direction:row-reverse}
+
+/* bottoni gel, come in Messenger */
+.gel{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid rgba(190,20,100,.4);background:linear-gradient(180deg,#FFE0EE 0%,#FF7DB6 48%,#F2488F 52%,#FF9BCB 100%);color:#fff;text-shadow:0 1px 1px rgba(120,0,50,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 18px rgba(242,72,143,.28);font:700 14px Manrope;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.gel:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 4px rgba(255,141,190,.28),0 10px 22px rgba(242,72,143,.32)}
+.gel.sky{border-color:rgba(30,90,150,.32);background:linear-gradient(180deg,#F1F9FF 0%,#9ED3F8 48%,#6FBAF0 52%,#BFE3FF 100%);color:#0D3658;text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(80,150,220,.22)}
+.gel.pearl{border-color:rgba(29,21,32,.18);background:linear-gradient(180deg,#fff 0%,#F7F2F6 48%,#ECE3EA 52%,#fff 100%);color:var(--ink);text-shadow:none;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(60,30,70,.1)}
+.gel.sm{min-height:34px;padding:0 15px;font-size:12.5px}
+
+/* finestre di ANGEL Messenger */
+.msn{position:relative;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(70,120,175,.28),0 24px 50px rgba(40,30,70,.16)}
+.msn-t{display:flex;align-items:center;gap:9px;height:31px;padding:0 10px 0 11px;background:linear-gradient(180deg,#FDFEFF 0%,#E2F1FD 46%,#C2E1FA 54%,#E8F5FF 100%);border-bottom:1px solid #B5D6F1;font:700 12px/1 Manrope;color:#1D4A72}
+.msn-t .ttl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msn-t .end{margin-left:auto;display:flex;gap:4px}
+.msn-t .end i{width:17px;height:15px;border-radius:4px;background:linear-gradient(180deg,#fff,#D6EAFA);box-shadow:inset 0 0 0 1px #A9CBE8}
+.msn-t .end i:last-child{background:linear-gradient(180deg,#FFE3EE,#FF8BBE);box-shadow:inset 0 0 0 1px #E26C9F}
+.dots{display:inline-flex;gap:5px;flex:none}.dots i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:inset 0 -2px 2px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.85)}
+.dots i:nth-child(1){background:#FF8CC4}.dots i:nth-child(2){background:#FFE07A}.dots i:nth-child(3){background:#8BE3C3}
+.halo-ico{flex:none;width:16px;height:16px}
+.msn-bar{display:flex;flex-wrap:wrap;gap:2px;padding:5px 8px;background:linear-gradient(180deg,#F8FCFF,#EAF4FC);border-bottom:1px solid #D2E6F6}
+.tbtn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid transparent;border-radius:6px;background:transparent;cursor:pointer;font:600 12px Manrope;color:#1D4A72}
+.tbtn:hover{border-color:#B5D6F1;background:linear-gradient(180deg,#fff,#E4F2FD)}
+.dp{display:block;flex:none;position:relative;border-radius:8px;padding:3px;background:linear-gradient(180deg,#fff,#E3F0FB);box-shadow:0 0 0 1px #A9CBE8,0 2px 6px rgba(40,80,130,.15)}
+.dp img{border-radius:5px;object-fit:cover;width:100%;height:100%}
+.dp.on{box-shadow:0 0 0 2px #7DDB9E,0 2px 6px rgba(40,80,130,.15)}
+.dp.aw{box-shadow:0 0 0 2px #FFC65A,0 2px 6px rgba(40,80,130,.15)}
+.dp.bz{box-shadow:0 0 0 2px #FF6FA5,0 2px 6px rgba(40,80,130,.15)}
+.st{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;box-shadow:inset 0 -1px 2px rgba(0,0,0,.2),0 0 0 1.5px #fff}
+.st.on{background:#46C978}.st.aw{background:#F5B13D}.st.bz{background:#FF4F93}.st.off{background:#C9C2CC}
+
+/* ---------- copertina ---------- */
+.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0 0}
+.logo{margin:0;text-decoration:none;display:block}
+.logo b{display:block;font:400 19px/1 Michroma;letter-spacing:.34em;color:var(--ink)}
+.logo small{display:block;margin-top:7px;font:400 8.5px Michroma;letter-spacing:.3em;color:var(--muted)}
+.menu{display:flex;gap:26px;flex-wrap:wrap}
+.menu a{font:400 9.5px Michroma;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent}
+.menu a:hover{border-color:var(--laser);color:var(--ink)}
+.signin{display:inline-flex;align-items:center;gap:8px;font:400 9.5px Michroma;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px var(--hair)}
+.hero{position:relative;min-height:max(720px,min(100vh,960px));padding-bottom:60px}
+.hero-in{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center;padding-top:44px}
+.h1{margin:16px 0 0;font:400 clamp(64px,8.4vw,136px)/.93 'Bodoni Moda',serif;letter-spacing:-.045em}
+.h1 span{display:block}
+.h1 em{padding-right:.06em}
+.lede{margin:26px 0 0;max-width:500px;font-size:17px;color:var(--ink2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px}
+.meta span{font:400 9.5px Michroma;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:400}
+.hp{position:relative;max-width:470px;margin-left:auto;margin-right:20px}
+.hp .gr{aspect-ratio:4/5;border-radius:3px;box-shadow:0 40px 80px rgba(70,30,70,.22)}
+.hp .cap{display:flex;justify-content:space-between;margin-top:12px}
+.hero .msn{position:absolute;left:-118px;bottom:-34px;width:300px;z-index:4}
+.cl{max-height:none}
+.cl-me{display:flex;gap:10px;align-items:center;padding:10px 12px;background:linear-gradient(180deg,#fff,#F4F9FE);border-bottom:1px solid #E2EEF8}
+.cl-me .dp{width:48px;height:48px}
+.cl-me b{display:block;font-size:13.5px}
+.cl-me b small{font-weight:600;color:#3C8F5E;font-size:11.5px}
+.cl-me i{display:block;font-size:12px;color:var(--muted)}
+.cl-me .np{font-style:normal;color:#2B79B8;font-size:11.5px}
+.cl-grp{margin:0;padding:7px 12px 3px;font:700 11.5px Manrope;color:#1D4A72}
+.cl-c{display:flex;align-items:center;gap:9px;padding:5px 12px;text-decoration:none;font-size:13px}
+.cl-c:hover{background:linear-gradient(90deg,#EAF4FD,#fff)}
+.cl-c .dp{width:28px;height:28px;padding:2px;border-radius:6px}
+.cl-c b{font-weight:700}
+.cl-c span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12px}
+.cl-f{display:block;padding:9px 12px;border-top:1px solid #E2EEF8;font:700 12px Manrope;color:#2B79B8;text-decoration:none;background:#F8FBFE}
+
+/* laser */
+.lz{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.beam{position:absolute;left:-20%;width:140%;height:2px;top:var(--y);opacity:.82;background:linear-gradient(90deg,transparent,rgba(255,46,136,.85) 12%,#FF74B4 50%,rgba(255,46,136,.85) 88%,transparent);box-shadow:0 0 6px #FF2E88,0 0 18px rgba(255,46,136,.55);animation:sweep var(--d) ease-in-out infinite alternate;transition:opacity .7s,filter .3s;mix-blend-mode:multiply}
+@keyframes sweep{from{transform:rotate(calc(var(--a) - 2.2deg))}to{transform:rotate(calc(var(--a) + 2.2deg))}}
+.hero.off .beam{opacity:0}
+.hero.alarm::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;box-shadow:inset 0 0 0 3px var(--laser),inset 0 0 120px rgba(255,46,136,.35);animation:al .6s ease-out}
+@keyframes al{from{opacity:1}to{opacity:0}}
+.sensor{position:absolute;z-index:5;left:40px;bottom:22px;display:flex;align-items:center;gap:12px}
+.sensor .rd{font:400 9.5px Michroma;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sensor .rd b{font:700 12px 'Space Mono';letter-spacing:0;color:var(--laser)}
+.sw{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.7);cursor:pointer;font:400 9px Michroma;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.sw i{position:relative;width:38px;height:22px;border-radius:999px;background:linear-gradient(180deg,#FF9BCB,#F2488F);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+.sw i::after{content:"";position:absolute;top:2px;left:18px;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#fff,#EEE6EC);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw[aria-checked=false] i{background:linear-gradient(180deg,#E9E3E8,#CFC6CD)}
+.sw[aria-checked=false] i::after{left:2px}
+
+/* ---------- la sfilata ---------- */
+.run{position:relative;margin-top:110px}
+.run-pin{position:relative;overflow:hidden;padding:40px 0 60px}
+.js-run .run-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0}
+.run-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:0 6vw;margin-bottom:30px}
+.run-track{position:relative;z-index:1;display:flex;gap:48px;align-items:flex-end;padding:0 6vw 10px;will-change:transform}
+html:not(.js-run) .run-track{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.lk{flex:none;width:calc(min(48vh,470px)*.75);scroll-snap-align:center;text-decoration:none;color:var(--ink);position:relative}
+.lk .gr{aspect-ratio:3/4;border-radius:2px;box-shadow:0 30px 60px rgba(70,30,70,.18);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lk:hover .gr,.lk:focus-visible .gr{transform:translateY(-8px)}
+.lk .scan{position:absolute;left:0;right:0;top:-10%;height:2px;z-index:3;background:var(--laser);box-shadow:0 0 12px var(--laser);opacity:0}
+.lk:hover .scan{animation:scan 1.6s ease-in-out infinite;opacity:1}
+@keyframes scan{from{top:0}to{top:100%}}
+.lk .no{display:flex;justify-content:space-between;margin-bottom:12px}
+.lk h3{margin:16px 0 0;font:400 34px/1 'Bodoni Moda';letter-spacing:-.02em}
+.lk h3 em{font-style:italic}
+.lk p.dc{margin:8px 0 0;font-size:13.5px;color:var(--ink2);min-height:42px}
+.lk .ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--hair)}
+.risk{display:inline-flex;gap:3px}.risk i{width:12px;height:4px;background:rgba(29,21,32,.15)}.risk i.on{background:var(--laser);box-shadow:0 0 6px rgba(255,46,136,.6)}
+.lk .co{opacity:0;transition:opacity .3s}.lk:hover .co{opacity:1}
+.lk.txt{width:min(380px,80vw);align-self:center;padding-bottom:60px}
+.run-floor{position:absolute;left:0;right:0;bottom:0;height:30%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(255,255,255,.55))}
+.js-run .run-floor{bottom:0;height:24vh}
+.run-prog{height:2px;margin:30px 6vw 0;background:var(--hair)}
+.run-prog i{display:block;height:100%;width:0;background:var(--laser);box-shadow:0 0 8px var(--laser)}
+html:not(.js-run) .run-prog{display:none}
+
+/* ---------- agenda ---------- */
+.ag{border-bottom:1px solid var(--hair)}
+.ag-row{display:grid;grid-template-columns:118px minmax(0,1fr) 130px 210px 170px;gap:24px;align-items:center;padding:22px 16px;border-top:1px solid var(--hair);text-decoration:none;color:var(--ink);position:relative;transition:background .3s,padding .3s}
+.ag-row:hover,.ag-row:focus-visible{background:linear-gradient(90deg,rgba(255,255,255,.85),rgba(247,221,232,.5));padding-left:26px}
+.ag-t{font:400 22px/1 Michroma;letter-spacing:.04em}
+.ag-t small{display:block;margin-top:8px;font-size:9px;letter-spacing:.22em;color:var(--muted)}
+.ag-n{font:400 33px/1.05 'Bodoni Moda';letter-spacing:-.02em}
+.ag-n small{display:block;margin-top:8px}
+.team{display:flex}.team img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px;box-shadow:0 3px 8px rgba(60,30,70,.15)}.team img:first-child{margin-left:0}
+.ag-dc{font:400 12px/1.5 'Space Mono';color:var(--ink2)}
+.ag-s{text-align:right}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font:400 8.5px Michroma;letter-spacing:.16em;text-transform:uppercase}
+.pill.go{background:#D5F3E3;color:#1D7A4A}.pill.op{background:var(--sky);color:#1D4A72}.pill.bo{background:var(--champ);color:#8A5A12}
+.cd{display:block;margin-top:7px;font:400 12px 'Space Mono';color:var(--muted)}
+.ag-prev{position:fixed;left:0;top:0;z-index:40;width:240px;aspect-ratio:4/5;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.92) rotate(-3deg);transition:opacity .25s,transform .25s;box-shadow:0 30px 60px rgba(60,30,70,.28)}
+.ag-prev.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+
+/* ---------- la collezione ---------- */
+.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.g{position:relative;padding:22px 22px 24px;border-radius:18px;transition:background .45s,color .45s,box-shadow .45s;overflow:hidden}
+.g .top{display:flex;justify-content:space-between}
+.g svg{display:block;width:100%;height:210px;margin:8px 0 6px}
+.g .sk{transition:opacity .45s}
+.g .xr{fill:none;stroke:var(--laser);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .45s;filter:drop-shadow(0 0 3px rgba(255,46,136,.7))}
+.g h3{margin:0;font:400 29px/1.05 'Bodoni Moda';letter-spacing:-.02em}
+.g h3 em{font-style:italic}
+.g .cv{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.g .sc{display:none;margin:8px 0 0}
+.g .sc p{margin:0;font:400 9.5px Michroma;letter-spacing:.16em;text-transform:uppercase;color:var(--laser2)}
+.g .sc ul{margin:10px 0 0;padding:0;list-style:none;font:400 12px/1.7 'Space Mono';color:#F3DDE9}
+.g.x,.col.x .g{background:#1D1520;color:#FBEAF2;border-color:rgba(255,46,136,.35);box-shadow:0 20px 50px rgba(29,21,32,.35);background-image:linear-gradient(rgba(255,46,136,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,136,.07) 1px,transparent 1px);background-size:18px 18px}
+.g.x .sk,.col.x .g .sk{opacity:.13}
+.g.x .xr,.col.x .g .xr{opacity:1}
+.g.x .cv,.col.x .g .cv{display:none}
+.g.x .sc,.col.x .g .sc{display:block}
+.g.x .lab,.col.x .g .lab{color:#C9A9BC}
+
+/* ---------- il casting ---------- */
+.cast{display:flex;gap:10px;height:540px}
+.ar{position:relative;flex:1 1 0;min-width:0;border-radius:18px;overflow:hidden;background:var(--bg);transition:flex .6s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.ar.on{flex:9 1 0}
+.ar-tog{position:absolute;inset:0;z-index:2;width:100%;border:0;background:transparent;cursor:pointer;padding:0}
+.ar.on .ar-tog{display:none}
+.ar .num{position:absolute;left:18px;top:12px;font:400 64px/1 'Bodoni Moda';color:var(--ac);opacity:.55}
+.ar .vn{position:absolute;left:50%;bottom:24px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font:400 12px Michroma;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);white-space:nowrap;transition:opacity .3s}
+.ar.on .vn{opacity:0}
+.ar .bd{position:absolute;left:34px;right:34px;bottom:30px;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
+.ar.on .bd{opacity:1;transform:none;transition-delay:.25s;pointer-events:auto}
+.ar .bd h3{margin:6px 0 0;font:400 clamp(44px,4.6vw,70px)/.95 'Bodoni Moda';letter-spacing:-.03em}
+.ar .bd h3 em{font-style:italic;color:var(--ac)}
+.ar .bd p.l{margin:10px 0 0;max-width:520px;font-size:15.5px;color:var(--ink2)}
+.ar .tal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 22px;max-width:760px}
+.ar .tal div{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.6);font-size:13px;line-height:1.45}
+.ar .tal b{display:block;margin-bottom:3px;font-size:13.5px}
+.ar .ic{position:absolute;right:26px;top:24px;width:46px;height:46px;opacity:0;transition:opacity .3s}
+.ar.on .ic{opacity:.9}
+
+/* ---------- la Velvet List ---------- */
+.vl{position:relative;padding:28px 30px;border-radius:22px;overflow:hidden}
+.vl::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--laser);box-shadow:0 0 14px var(--laser);animation:vscan 7s linear infinite;pointer-events:none;opacity:.7}
+@keyframes vscan{from{top:0}to{top:100%}}
+.vl-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--hair);margin-bottom:8px}
+.vl-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:30px}
+.ve{position:relative;display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--hair)}
+.ve .n{flex:none;width:24px;font:400 11px 'Space Mono';color:var(--muted)}
+.ve .nm{font:400 18px/1.2 'Bodoni Moda'}
+.ve .nm small{display:block;margin-top:3px;font:400 8.5px/1.4 Michroma;letter-spacing:.14em;text-transform:uppercase;color:var(--laser)}
+.ve.lk2 .nm{filter:blur(5px);user-select:none;opacity:.7}
+.ve.lk2::after{content:"Accesso negato · livello 5";position:absolute;left:38px;top:50%;transform:translateY(-50%);padding:4px 9px;background:var(--ink);color:#fff;font:400 8.5px Michroma;letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:opacity .2s}
+.ve.lk2:hover::after{opacity:1}
+
+/* ---------- backstage ---------- */
+.bs{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}
+.bk a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 6px;border-top:1px solid var(--hair);text-decoration:none;position:relative;overflow:hidden}
+.bk a:last-child{border-bottom:1px solid var(--hair)}
+.bk a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--blush),var(--lilac) 60%,var(--sky));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bk{position:relative;z-index:0}
+.bk a:hover::before,.bk a:focus-visible::before{transform:scaleX(1)}
+.bk .n{font:400 11px 'Space Mono';color:var(--muted)}
+.bk b{display:block;font:400 31px/1.05 'Bodoni Moda';letter-spacing:-.02em;transition:font-style .2s}
+.bk a:hover b{font-style:italic}
+.bk span.d{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
+.bk .c{font:400 9px Michroma;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);white-space:nowrap}
+.log{padding:6px 0 4px;max-height:430px;overflow:auto}
+.log .it{display:flex;gap:10px;padding:9px 12px}
+.log .it .dp{width:38px;height:38px;padding:2px;border-radius:7px}
+.log .it p{margin:0;font-size:13px;line-height:1.45}
+.log .it a{color:#2B79B8;font-weight:700;text-decoration:none}
+.log .it time{display:block;font:400 11px 'Space Mono';color:var(--muted)}
+.log .sys{padding:6px 12px;font-size:12px;color:var(--muted);font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #E2EEF8;background:#F8FBFE}
+.stats div{padding:12px;text-align:center}
+.stats b{display:block;font:400 24px 'Bodoni Moda'}
+
+/* ---------- pagine interne ---------- */
+.inner{padding:30px 0 140px}
+.crumb{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 26px}
+.crumb a,.crumb span{font:400 9.5px Michroma;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.crumb a{color:var(--laser)}
+.mh{position:relative;height:min(64vh,620px);min-height:440px;border-radius:4px;overflow:hidden}
+.mh .gr{position:absolute;inset:0}
+.mh .plate{position:absolute;left:28px;bottom:28px;z-index:4;max-width:640px;padding:24px 28px;border-radius:16px}
+.mh .plate h1{margin:8px 0 0;font:400 clamp(40px,5vw,74px)/.95 'Bodoni Moda';letter-spacing:-.035em}
+.mh .plate h1 em{font-style:italic}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:16px 0 0;padding:0}
+.facts div{margin:0}.facts dt{font:400 8.5px Michroma;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}.facts dd{margin:3px 0 0;font-weight:700;font-size:14px}
+.mh .clk{position:absolute;right:28px;top:28px;z-index:4;display:flex;gap:12px}
+.clock{padding:14px 16px;border-radius:14px;text-align:center;width:146px}
+.clock svg{width:74px;height:74px;display:block;margin:6px auto 4px}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;margin-top:40px;align-items:start}
+.cv-win .body{padding:6px 0 0}
+.post{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;padding:22px 24px;border-bottom:1px solid #EEF4FA}
+.post .dp{width:112px;height:112px;border-radius:12px;padding:4px}
+.post .who{margin-top:9px;text-align:center}
+.post .who b{display:block;font:700 13.5px Manrope}
+.post .who small{display:block;font:400 8px Michroma;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.post .ph{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+.post .says{font:700 13px Manrope;color:#2B79B8}
+.post .says span{font-weight:500;color:var(--muted)}
+.wear{font:400 11.5px 'Space Mono';color:var(--muted)}
+.roll{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;background:linear-gradient(100deg,#FFE3EF,#EAE3FF 50%,#DDF0FF);font-size:12.5px}
+.die{width:25px;height:25px;border-radius:7px;display:grid;place-items:center;background:#fff;font:700 13px 'Space Mono';box-shadow:0 1px 3px rgba(60,30,70,.18)}
+.die.ok{background:var(--laser);color:#fff;box-shadow:0 0 10px rgba(255,46,136,.5)}
+.txt{font:400 17.5px/1.75 'Bodoni Moda',serif;color:#271C27}
+.txt p{margin:0 0 14px}
+.say{font-weight:700}
+.sysl{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid #EEF4FA;background:linear-gradient(90deg,#FFF1F7,#fff);font-size:13.5px}
+.sysl .warn{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--laser);color:#fff;font:700 16px 'Space Mono';box-shadow:0 0 14px rgba(255,46,136,.5)}
+.sysl b{font-family:'Space Mono';color:var(--laser)}
+.compose{padding:14px 16px 16px;background:#F6FAFE}
+.compose textarea,.field{width:100%;border-radius:8px;border:1px solid #B5D6F1;background:#fff;padding:12px 14px;color:var(--ink)}
+.compose textarea{resize:vertical;font:400 16px/1.6 'Bodoni Moda',serif}
+.compose .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.compose .row .field{width:auto;flex:1 1 180px;height:40px;padding:0 12px;font-size:13.5px}
+.side .msn{margin-bottom:16px}
+.side .pp{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #EEF4FA}
+.side .pp .dp{width:54px;height:54px}
+.side .pp b{display:block;font-size:13.5px}.side .pp small{display:block;color:var(--muted);font-size:12px}
+.side ul{margin:0;padding:10px 14px 12px 32px;font-size:13px}
+.side li{margin:4px 0}
+.side li.done{color:var(--muted);text-decoration:line-through}
+@keyframes nudge{0%,100%{transform:translate(0,0)}10%{transform:translate(-8px,2px)}20%{transform:translate(7px,-3px)}30%{transform:translate(-6px,3px)}40%{transform:translate(6px,1px)}50%{transform:translate(-4px,-2px)}60%{transform:translate(4px,2px)}70%{transform:translate(-2px,0)}}
+.nudge{animation:nudge .6s ease-in-out}
+
+.ag-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:46px;align-items:start}
+.ag-ph{position:sticky;top:20px}
+.ag-ph .gr{aspect-ratio:4/5;border-radius:3px;box-shadow:0 40px 80px rgba(70,30,70,.22)}
+.code{margin:0;font:400 clamp(72px,9vw,148px)/.82 'Bodoni Moda';letter-spacing:-.05em}
+.code em{padding-right:.12em;font-style:italic;background:var(--irid);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px 20px;margin:0;padding:14px 16px}
+.dl dt{font:400 8.5px Michroma;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.dl dd{margin:3px 0 0;font-weight:700;font-size:14px}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sline{display:grid;grid-template-columns:minmax(0,1fr) 88px 14px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.segs i{height:6px;background:rgba(29,21,32,.12)}.segs i.on{background:var(--c);box-shadow:0 0 6px var(--c)}
+.sline b{font:700 12px 'Space Mono';text-align:right}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.gauges>div{padding:14px 16px;border-radius:14px}
+.gauges .segs{grid-template-columns:repeat(var(--n),1fr);margin-top:10px}
+.tals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tals>div{padding:16px 18px;border-radius:14px}
+.tals b{display:block;font:400 24px/1.1 'Bodoni Moda';margin:6px 0 6px}
+.minig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.minig a{display:block;padding:14px;border-radius:14px;text-decoration:none}
+.minig svg{width:100%;height:96px}.minig .xr{display:none}
+.minig b{display:block;font:400 19px 'Bodoni Moda'}
+.tabs{display:flex;gap:2px;padding:6px 8px 0;background:linear-gradient(180deg,#F8FCFF,#EAF4FC);border-bottom:1px solid #D2E6F6}
+.tabs button{padding:8px 16px;border:1px solid transparent;border-bottom:0;border-radius:7px 7px 0 0;background:transparent;cursor:pointer;font:700 12.5px Manrope;color:#1D4A72}
+.tabs button[aria-selected=true]{background:#fff;border-color:#D2E6F6;margin-bottom:-1px}
+.tabp{padding:20px 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cards>div{padding:16px 18px;border-radius:14px}
+.cards h4{margin:0 0 6px;font:400 22px/1.1 'Bodoni Moda'}
+.cards p{margin:0;font-size:14px;color:var(--ink2)}
+.man-t{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 34px}
+.man-t a{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px var(--hair);text-decoration:none;font:400 9px Michroma;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.man-t a.on{background:var(--ink);color:#fff;box-shadow:none}
+.man-p{display:none;max-width:980px}.man-p.on{display:block}
+.man-p>p,.man-p li{font-size:16px;line-height:1.75}
+.man-p h3{margin:40px 0 14px;font:400 40px/1 'Bodoni Moda';letter-spacing:-.02em}
+.man-p h3 em{font-style:italic}
+.nb{width:46px;height:46px;border-radius:12px;border:1px solid var(--hair);background:#fff;cursor:pointer;font:700 16px 'Space Mono'}
+.nb[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bigdie{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#fff,#F3ECF2);font:700 24px 'Space Mono';box-shadow:0 0 0 1px var(--hair),0 8px 16px rgba(60,30,70,.1)}
+.bigdie.best{background:var(--dc);color:#fff;box-shadow:0 0 18px var(--dc)}
+.pre{border-radius:12px;background:#fff;padding:16px 18px;font:13.5px/1.75 'Space Mono',monospace;white-space:pre-wrap;box-shadow:0 0 0 1px #B5D6F1}
+.archl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.archl>div{padding:18px 20px;border-radius:16px}
+.archl h4{margin:0;font:400 28px/1 'Bodoni Moda'}
+.archl h4 em{font-style:italic;color:var(--ac)}
+.archl ul{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px}
+.archl li{padding:5px 0;border-top:1px solid var(--hair)}
+
+.foot{margin-top:130px;border-top:1px solid var(--hair);background:rgba(255,255,255,.55)}
+.foot .wrap{padding-top:30px;padding-bottom:160px;display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between}
+.foot span{font:400 8.5px Michroma;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- notifica di Messenger ---------- */
+.toast{position:fixed;left:20px;bottom:20px;z-index:80;width:286px;visibility:hidden;transform:translateY(calc(100% + 40px));transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+.toast.on{visibility:visible;transform:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.toast .bd{display:flex;gap:12px;padding:12px 14px;background:linear-gradient(180deg,#fff,#F3F9FE)}
+.toast .dp{width:52px;height:52px}
+.toast p{margin:0;font-size:13px;line-height:1.4}
+.toast a{color:#2B79B8;font-weight:700;text-decoration:none}
+.toast .x{margin-left:auto;align-self:flex-start;border:0;background:transparent;cursor:pointer;color:var(--muted);font-size:16px;line-height:1;padding:0 2px}
+
+/* ---------- il Razr ---------- */
+#phone{position:fixed;right:18px;bottom:18px;z-index:90}
+.rz{display:block;position:relative;width:64px;height:150px;padding:0;border:0;border-radius:16px 16px 14px 14px;cursor:pointer;
+  background:linear-gradient(100deg,#EFB3CC 0%,#FCE6EF 20%,#E39CBC 42%,#F7D0E1 64%,#D687AB 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 3px rgba(120,30,70,.25),0 18px 30px rgba(120,40,80,.3),0 0 0 1px #C77A9C;transition:transform .25s}
+.rz:hover{transform:translateY(-3px) rotate(-3deg)}
+.rz .ex{position:absolute;left:9px;right:9px;top:14px;height:46px;border-radius:7px;background:linear-gradient(180deg,#1B1220,#2B1D2F);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 7px Michroma;letter-spacing:.14em;color:#9ED3F8}
+.rz .ex b{font:700 15px 'Space Mono';color:#FF8CC4;text-shadow:0 0 8px rgba(255,140,196,.8);letter-spacing:0}
+.rz .cam{position:absolute;left:50%;top:70px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7FA8D8,#1B1220 60%);box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.rz .lg{position:absolute;left:0;right:0;top:96px;text-align:center;font:400 7px Michroma;letter-spacing:.3em;color:rgba(120,30,70,.55)}
+.rz .hg{position:absolute;left:6px;right:6px;bottom:10px;height:12px;border-radius:6px;background:linear-gradient(180deg,#B9B0BC,#F1ECF2 50%,#9E94A2)}
+.rz .nt{position:absolute;right:-5px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--laser);box-shadow:0 0 0 2px #fff,0 0 10px var(--laser);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 2px #fff,0 0 2px var(--laser)}}
+.rzo{width:304px;filter:drop-shadow(0 26px 40px rgba(120,40,80,.35))}
+.rzo-top{padding:12px 12px 14px;border-radius:26px 26px 8px 8px;background:linear-gradient(100deg,#EFB3CC 0%,#FCE6EF 22%,#E39CBC 48%,#F7D0E1 70%,#D687AB 100%);box-shadow:inset 0 1px 0 #fff,0 0 0 1px #C77A9C}
+.rzo-spk{display:block;width:60px;height:5px;margin:0 auto 10px;border-radius:3px;background:rgba(80,20,50,.35)}
+.rzo-scr{height:min(390px,calc(100vh - 330px));min-height:240px;border-radius:10px;background:#FBF8FA;border:3px solid #1B1220;overflow:hidden;display:flex;flex-direction:column}
+.rz-bar{display:flex;justify-content:space-between;padding:6px 12px;font:700 10px 'Space Mono';color:#fff;background:linear-gradient(90deg,#1B1220,#3A2240)}
+.rz-head{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-bottom:1px solid var(--hair);min-height:46px}
+.rz-head b{font:400 11px Michroma;letter-spacing:.18em;text-transform:uppercase}
+.rz-ib{width:30px;height:30px;border-radius:50%;border:1px solid var(--hair);background:#fff;cursor:pointer;display:grid;place-items:center}
+.rz-body{flex:1;min-height:0;overflow:auto}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:10px 8px}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px 2px;border:0;border-radius:12px;background:transparent;cursor:pointer;font:600 11px Manrope;text-decoration:none;color:var(--ink);position:relative}
+.app:hover{background:rgba(255,46,136,.06)}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -8px 12px rgba(0,0,0,.05),0 3px 8px rgba(60,30,70,.12)}
+.badge-n{position:absolute;top:4px;right:16px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--laser);color:#fff;font:800 10px/18px Manrope}
+.bub-w{display:flex;flex-direction:column;gap:2px;max-width:82%}.bub-w.me{align-self:flex-end;align-items:flex-end}
+.bb{padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.35;background:#fff;box-shadow:0 1px 3px rgba(60,30,70,.12);border-bottom-left-radius:4px}
+.me .bb{background:linear-gradient(180deg,#FF7DB6,#F2488F);color:#fff;border-radius:14px;border-bottom-right-radius:4px}
+.rz-send{display:flex;gap:6px;padding:8px;border-top:1px solid var(--hair);background:#fff}
+.rz-send input{flex:1;min-width:0;height:36px;border-radius:18px;border:1px solid var(--hair);background:#fff;padding:0 12px;font-size:13px}
+.rzo-hinge{height:14px;margin:0 10px;border-radius:7px;background:linear-gradient(180deg,#B9B0BC,#F1ECF2 50%,#9E94A2)}
+.rzo-bot{padding:14px 18px 18px;border-radius:8px 8px 26px 26px;background:linear-gradient(100deg,#EFB3CC 0%,#FCE6EF 22%,#E39CBC 48%,#F7D0E1 70%,#D687AB 100%);box-shadow:0 0 0 1px #C77A9C}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(120,30,70,.25)}
+.keys span{height:24px;display:grid;place-items:center;font:700 11px 'Space Mono';color:#CFE9FF;text-shadow:0 0 6px #5FB6FF,0 0 2px #9ED3F8;background:rgba(80,20,50,.08);box-shadow:inset -1px -1px 0 rgba(120,30,70,.2)}
+.nav5{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.nav5 i{width:50px;height:12px;border-radius:6px;background:rgba(80,20,50,.15);box-shadow:inset 0 0 0 1px rgba(120,30,70,.2)}
+.nav5 b{width:44px;height:30px;border-radius:50%;background:rgba(80,20,50,.1);box-shadow:inset 0 0 0 1px rgba(120,30,70,.25),0 0 8px rgba(95,182,255,.35)}
+
+@media (max-width:1100px){.ag-row{grid-template-columns:96px minmax(0,1fr) 120px 150px}.ag-dc{display:none}}
+@media (max-width:980px){
+  .wrap{padding:0 20px}.menu{display:none}
+  .hero-in,.bs,.conv,.ag-top{grid-template-columns:minmax(0,1fr)}
+  .hp{margin:30px auto 20px;max-width:420px}.hero .msn{position:relative;left:auto;bottom:auto;width:auto;margin:-50px 10px 0}
+  .vl-g{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:16px}.ve .nm{font-size:15px}.ve .nm small{display:none}
+  .signin{display:none}.sensor{position:relative;left:auto;bottom:auto;margin:30px 20px 0}
+  .col{grid-template-columns:minmax(0,1fr)}
+  .cast{flex-direction:column;height:auto}.ar{flex:none;height:74px;transition:height .5s}.ar.on{flex:none;height:auto}.ar .vn{writing-mode:horizontal-tb;transform:none;left:96px;bottom:auto;top:28px}.ar .num{font-size:44px}
+  .ar .bd{position:relative;left:auto;right:auto;bottom:auto;padding:80px 22px 24px;display:none}.ar.on .bd{display:block}.ar .tal{grid-template-columns:minmax(0,1fr)}
+  .ag-row{grid-template-columns:72px minmax(0,1fr);gap:14px}.ag-row .team,.ag-s{display:none}.ag-t{font-size:16px}.ag-n{font-size:26px}
+  .mh .clk{position:static;padding:14px;flex-wrap:wrap}.mh{height:auto;min-height:0}.mh .gr{position:relative;height:340px}.mh .plate{position:relative;left:auto;bottom:auto;margin:-80px 14px 0}
+  .post{grid-template-columns:minmax(0,1fr)}.post .dp{width:72px;height:72px}.post .who{display:flex;gap:10px;align-items:center;text-align:left;margin:0}
+  .stat3,.gauges,.tals,.minig{grid-template-columns:minmax(0,1fr)}.ag-ph{position:relative;top:0}
+  .sensor{left:20px}
+}
+@media (max-width:620px){.ret b,.gr .co{display:none}#phone{transform:scale(.78);transform-origin:100% 100%;right:12px;bottom:12px}.toast{left:10px;width:250px}.h1{font-size:58px}}
+@media (prefers-reduced-motion: reduce){.beam,.vl::after,.rz .nt,.lk:hover .scan{animation:none}.beam{transform:rotate(var(--a))}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="gIrid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD3E6"/><stop offset=".38" stop-color="#E4DAFF"/><stop offset=".68" stop-color="#CDE9FF"/><stop offset="1" stop-color="#FFF0DA"/></linearGradient>
+<linearGradient id="gChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#E9DFE8"/><stop offset=".52" stop-color="#A597A7"/><stop offset=".7" stop-color="#F3ECF2"/><stop offset="1" stop-color="#CBBFCB"/></linearGradient>
+<radialGradient id="gPearl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F6EEF4"/><stop offset="1" stop-color="#DCCFE0"/></radialGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#D8E9FF" stop-opacity=".6"/></linearGradient>
+<linearGradient id="gLens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8DBE" stop-opacity=".75"/><stop offset=".55" stop-color="#C9A8FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FCBF5" stop-opacity=".7"/></linearGradient>
+<linearGradient id="gMirror" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#DCE9F7"/><stop offset="1" stop-color="#F6E7F1"/></linearGradient>
+<linearGradient id="gOnyx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A3550"/><stop offset=".5" stop-color="#1D1520"/><stop offset="1" stop-color="#3A2840"/></linearGradient>
+</defs>
+</svg>
+
+<!-- ===================== LA MAISON ===================== -->
+<main class="view" id="v-couture">
+
+<header class="hero" id="hero">
+<div class="lz" id="lz" aria-hidden="true"></div>
+<div class="wrap">
+<nav class="nav" aria-label="Principale">
+<a class="logo" href="#couture"><b>SPYICONIC</b><small>Maison Seraph · Velvet City</small></a>
+<div class="menu"><a href="#couture/s-sfilata">La sfilata</a><a href="#couture/s-agenda">Agenda</a><a href="#couture/s-collezione">Collezione</a><a href="#couture/s-casting">Casting</a><a href="#couture/s-lista">Velvet List</a><a href="#couture/s-backstage">Backstage</a></div>
+<a class="signin" href="#agente"><span class="st on" aria-hidden="true"></span>Cherry · in linea</a>
+</nav>
+<div class="hero-in">
+<div>
+<p class="lab pk">Collezione inverno 2027 · solo su invito</p>
+<h1 class="h1"><span>Tutti ti</span><span>guardano.</span><span><em>Nessuno</em></span><span><em>ti vede.</em></span></h1>
+<p class="lede">Di giorno Maison Seraph veste Velvet City. Di notte presta i suoi abiti ad ANGEL, l’agenzia che lavora sotto il Seraph Mall. Scegli una copertura, entra alla festa, esci prima che qualcuno capisca chi eri.</p>
+<div class="ctas"><a class="gel" href="#couture/s-sfilata">Guarda la sfilata</a><a class="gel pearl" href="#protocollo/dossier">Crea il tuo agente</a></div>
+<div class="meta"><span>Velvet City <b id="clock">23:14</b></span><span>Allerta <b>3/5</b></span><span>Agenti attivi <b>38</b></span><span>Velvet List <b>12/47</b></span></div>
+</div>
+<div class="hp">
+<div class="gr"><img src="https://images.unsplash.com/photo-1617690032703-f991ed0e0ee6?w=900&h=1125&fit=crop&crop=faces&q=74&auto=format" alt="Un’agente con occhiali specchiati e giacca trasparente"><span class="hud"></span>
+<span class="ret l" style="left:50%;top:27%"><b>Soggetto 07<small>identità: iconica</small></b></span>
+<span class="co r" style="right:62%;top:52%"><i></i>Occhiali Mirage · scanner</span>
+</div>
+<div class="cap"><span class="lab">Look 00 · L’agente</span><span class="lab">Maison Seraph</span></div>
+
+<section class="msn cl" aria-label="ANGEL Messenger">
+<div class="msn-t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">ANGEL Messenger</span><span class="end" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<div class="cl-me"><span class="dp on"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=120&h=120&fit=crop&crop=faces&q=60&auto=format" alt=""></span><div style="min-width:0"><b>Cherry <small>(In linea)</small></b><i>Tacchi alti, profilo basso.</i><i class="np">♫ Velvet FM · notte fonda</i></div></div>
+<p class="cl-grp">▾ Squadra Belladonna (3/3)</p>
+<a class="cl-c" href="#missione"><span class="dp on"><img src="https://images.unsplash.com/photo-1572937108730-1281d9e01a5f?w=80&h=80&fit=crop&crop=faces&q=60&auto=format" alt=""></span><b>Static</b><span>loop di 90 secondi in corso</span></a>
+<a class="cl-c" href="#missione"><span class="dp aw"><img src="https://images.unsplash.com/photo-1666735547793-d12ddb9185b3?w=80&h=80&fit=crop&crop=faces&q=60&auto=format" alt=""></span><b>Speedline</b><span>Assente · secondo interrato</span></a>
+<p class="cl-grp">▾ Handler (1/1)</p>
+<a class="cl-c" href="#missione"><span class="dp bz"><img src="https://images.unsplash.com/photo-1776781205743-33b4c1106adc?w=80&h=80&fit=crop&crop=faces&q=60&auto=format" alt=""></span><b>Ambrose Vale</b><span>Occupato · briefing</span></a>
+<p class="cl-grp">▸ In linea (14) · Non in linea (24)</p>
+<a class="cl-f" href="#missione">Apri la conversazione di missione →</a>
+</section>
+</div>
+</div>
+</div>
+<div class="sensor"><button type="button" class="sw" id="lzsw" role="switch" aria-checked="true"><i aria-hidden="true"></i><span id="lzlab">Laser attivi</span></button><span class="rd" id="rd" aria-live="off">Sensore <b>—</b></span></div>
+</header>
+
+<!-- la sfilata: i quartieri -->
+<section class="run" id="s-sfilata" aria-label="La sfilata dei quartieri">
+<div class="run-pin">
+<div class="run-h"><div><p class="lab pk">Il gioco · otto quartieri</p><h2 class="h2">La <em>sfilata</em></h2></div><p style="margin:0;max-width:420px;color:var(--ink2);font-size:15.5px">Ogni quartiere di Velvet City ha il suo dress code, i suoi padroni e le sue missioni. Scorri: i look entrano in passerella uno alla volta.</p></div>
+<div class="run-track" id="track"></div>
+<div class="run-prog" aria-hidden="true"><i id="prog"></i></div>
+<div class="run-floor" aria-hidden="true"></div>
+</div>
+</section>
+
+<!-- agenda: le missioni -->
+<section class="sec" id="s-agenda"><div class="wrap">
+<div class="sec-h"><div><p class="lab pk">Le missioni · stanotte</p><h2 class="h2">L’<em>agenda</em></h2></div><p class="d">Ogni riga è una missione: ora, luogo, squadra e dress code. Passaci sopra per vedere il posto, clicca per entrare nella conversazione.</p></div>
+<div class="ag" id="ag"></div>
+</div></section>
+<div class="ag-prev gr" id="agprev" aria-hidden="true"><img alt="" id="agimg"><span class="hud"></span></div>
+
+<!-- la collezione: i gadget -->
+<section class="sec" id="s-collezione"><div class="wrap">
+<div class="sec-h"><div><p class="lab pk">Gadget · edizione agenti</p><h2 class="h2">La <em>collezione</em></h2></div><div style="max-width:420px"><p class="d" style="margin:0 0 14px">Gioielli, profumi e accessori della maison. Sembrano solo belli. Passa sopra un pezzo, o accendi i raggi X, per vedere cosa nasconde.</p><button type="button" class="sw" id="xsw" role="switch" aria-checked="false"><i aria-hidden="true"></i>Raggi X</button></div></div>
+<div class="col" id="col"></div>
+</div></section>
+
+<!-- il casting: gli archetipi -->
+<section class="sec" id="s-casting"><div class="wrap">
+<div class="sec-h"><div><p class="lab pk">Archetipi · sette ruoli</p><h2 class="h2">Il <em>casting</em></h2></div><p class="d">Ogni squadra ha bisogno di un volto, di una mente e di qualcuno che guidi. Apri un ruolo per leggere cosa sa fare.</p></div>
+<div class="cast" id="cast"></div>
+</div></section>
+
+<!-- la Velvet List -->
+<section class="sec" id="s-lista"><div class="wrap">
+<div class="sec-h"><div><p class="lab pk">Il segreto della città</p><h2 class="h2">La <em>Velvet List</em></h2></div><p class="d">Un elenco di identità segrete, debiti e ricatti. Ogni missione riuscita ne svela un nome. Gli altri restano sfocati, finché qualcuno non li trova.</p></div>
+<div class="vl glass">
+<div class="vl-h"><span class="lab">47 nomi · 12 svelati · ultimo aggiornamento: 3 giorni fa</span><span class="lab pk">Livello di accesso: 3</span></div>
+<div class="vl-g" id="vl"></div>
+</div>
+</div></section>
+
+<!-- backstage: le sezioni fuori gioco -->
+<section class="sec" id="s-backstage"><div class="wrap">
+<div class="sec-h"><div><p class="lab pk">Fuori dal gioco</p><h2 class="h2"><em>Backstage</em></h2></div><p class="d">Annunci, volti, dossier e chiacchiere: tutto quello che non è gioco. A destra, l’ultima ora di Messenger.</p></div>
+<div class="bs">
+<nav class="bk" id="bk" aria-label="Sezioni fuori gioco"></nav>
+<section class="msn" aria-label="Ultime trasmissioni" style="position:sticky;top:24px">
+<div class="msn-t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">ANGEL Messenger · ultime trasmissioni</span><span class="end" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<div class="log" id="log"></div>
+<div class="stats"><div><b>38</b><span class="lab">agenti</span></div><div><b>1.204</b><span class="lab">messaggi</span></div><div><b>Pearl</b><span class="lab">ultima arrivata</span></div></div>
+</section>
+</div>
+</div></section>
+</main>
+
+<!-- ===================== MISSIONE ===================== -->
+<main class="view" id="v-missione"><div class="inner"><div class="wrap">
+<nav class="crumb" aria-label="Percorso"><a href="#couture">Spyiconic</a><span>/</span><a href="#couture/s-agenda">Agenda</a><span>/</span><span>Velvet Heights</span></nav>
+<div class="mh">
+<div class="gr"><img src="https://images.unsplash.com/photo-1762637447266-38b3eb04f72c?w=1600&h=900&fit=crop&q=72&auto=format" alt="La piscina dell’Hotel Belladonna di notte"><span class="hud" style="inset:22px"></span>
+<span class="co" style="left:58%;top:12%"><i></i>Suite 1201 · 12° piano</span>
+<span class="co r" style="right:64%;top:36%"><i></i>Telecamera 3 · non in planimetria</span>
+<span class="co" style="left:72%;top:58%"><i></i>Ingresso di servizio</span>
+</div>
+<div class="plate glass">
+<p class="lab pk">Missione · Velvet Heights · in corso</p>
+<h1>Una notte all’<em>Hotel Belladonna</em></h1>
+<dl class="facts"><div><dt>Quando</dt><dd>Sabato, dalle 23:00</dd></div><div><dt>Dress code</dt><dd>Deadly</dd></div><div><dt>Obiettivo</dt><dd>La chiave della suite 1201</dd></div><div><dt>Squadra</dt><dd>3/3</dd></div></dl>
+</div>
+<div class="clk">
+<div class="clock glass"><p class="lab">Sicurezza hotel</p><svg viewBox="0 0 80 80" id="clk1" aria-hidden="true"></svg><b class="mono">4/6</b></div>
+<div class="clock glass"><p class="lab">Esposizione</p><svg viewBox="0 0 80 80" id="clk2" aria-hidden="true"></svg><b class="mono">2/4</b></div>
+</div>
+</div>
+
+<div class="conv">
+<section class="msn cv-win" id="convwin" aria-label="Conversazione di missione">
+<div class="msn-t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Una notte all’Hotel Belladonna · Conversazione</span><span class="end" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<div class="msn-bar" aria-hidden="true">
+<span class="tbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg>Invita</span>
+<span class="tbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Invia file</span>
+<span class="tbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 16h.01M12 12h.01"/></svg>Dadi</span>
+<span class="tbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22h6V12H9zM9 12V8l5-5v9"/></svg>Gadget</span>
+</div>
+<div class="body">
+
+<article class="post">
+<div><span class="dp on"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=240&h=240&fit=crop&crop=faces&q=66&auto=format" alt="Cherry"></span><div class="who"><b>Cherry</b><small>Face · agente scelta</small></div></div>
+<div>
+<div class="ph"><span class="says">Cherry dice: <span>23:04 · salone delle feste</span></span><span class="roll"><span class="die ok">6</span><span class="die">5</span><span class="die">2</span><b>Incantare · successo pieno</b></span></div>
+<p class="wear" style="margin:0 0 12px">indossa: abito rosso, orecchini Halo, pochette Belladonna</p>
+<div class="txt">
+<p>Il salone delle feste dell’Hotel Belladonna profuma di gigli e di soldi vecchi. Cherry prende un flûte dal vassoio senza guardare il cameriere e lascia che il vestito faccia il resto: rosso, la schiena scoperta, uno spacco che a ogni passo distrae qualcuno.</p>
+<p><span class="say">«Linea aperta»</span> sussurra al bicchiere. L’orecchino gracchia una volta, poi tace.</p>
+<p>La suite 1201 è tre piani più su. La chiave elettronica, invece, è proprio qui: appesa alla cintura di Lucien Sorel, l’erede che si è comprato mezza Velvet Heights e stanotte mette all’asta l’altra metà.</p>
+<p>Cherry gli si ferma davanti con il sorriso da copertina che ha imparato a diciassette anni. <span class="say">«Mi hanno detto che lei è l’uomo più interessante della festa. Mi dimostri che hanno ragione.»</span></p>
+<p>Sorel ride e le offre il braccio. Mentre lei lo prende, la sua mano gli sfiora la cintura, leggera come una carezza.</p>
+</div></div>
+</article>
+
+<p class="sysl" style="background:#F8FBFE;color:var(--muted);font-style:italic"><span class="st on" aria-hidden="true"></span>Static si è unito alla conversazione.</p>
+
+<article class="post">
+<div><span class="dp on"><img src="https://images.unsplash.com/photo-1572937108730-1281d9e01a5f?w=240&h=240&fit=crop&crop=faces&q=66&auto=format" alt="Static"></span><div class="who"><b>Static</b><small>Glitch · agente</small></div></div>
+<div>
+<div class="ph"><span class="says">Static dice: <span>23:09 · furgone, secondo interrato</span></span><span class="roll"><span class="die">5</span><span class="die">3</span><b>Hackerare · ce la fa, ma…</b></span></div>
+<p class="wear" style="margin:0 0 12px">indossa: felpa, cuffie, tre monitor</p>
+<div class="txt">
+<p>Nel furgone parcheggiato al secondo piano interrato, Static ha tre monitor, due lattine vuote e zero pazienza.</p>
+<p><span class="say">«Bella mossa. Davvero. Adesso però sorridi meno: sopra il bar c’è una telecamera nuova, nella planimetria non c’era.»</span></p>
+<p>Le dita corrono sulla tastiera. Sugli schermi il salone trema e si ripete: lo stesso cameriere attraversa la sala due volte, poi tre. <span class="say">«Loop di novanta secondi. Non uno di più.»</span></p>
+<p>Sul quarto monitor scorre la lista degli ospiti. A metà c’è un nome che conosce fin troppo bene. <span class="say">«Cherry. Vespera Corp ha mandato qualcuno. Tavolo sei, capelli argento. Non ti girare.»</span></p>
+<p>Lei, naturalmente, si gira.</p>
+</div></div>
+</article>
+
+<div class="sysl"><span class="warn" aria-hidden="true">!</span><span>Messaggio da <b>numero sconosciuto</b>, 23:11: <b>COVER COMPROMISED</b>. Esposizione della squadra 1 → 2, sicurezza dell’hotel 3 → 4.</span></div>
+
+<div class="compose">
+<label for="r-post" class="sr">Il tuo messaggio</label>
+<textarea id="r-post" rows="5" placeholder="Speedline accende il motore…"></textarea>
+<div class="row">
+<label for="r-wear" class="sr">Cosa indossi</label><input id="r-wear" class="field" placeholder="indossa: giacca da pilota, guanti…">
+<label for="r-act" class="sr">Azione</label><select id="r-act" class="field"><option>Guidare (3)</option><option>Acrobazie (2)</option><option>Nessun tiro</option></select>
+<button type="button" class="gel sky sm" id="nudge">Trillo</button>
+<button type="button" class="gel sm">Invia</button>
+</div>
+</div>
+</div>
+</section>
+
+<aside class="side" aria-label="Partecipanti e obiettivi">
+<section class="msn"><div class="msn-t"><span class="ttl">Partecipanti</span></div>
+<div class="pp"><span class="dp on"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=120&h=120&fit=crop&crop=faces&q=60&auto=format" alt=""></span><div><b>Cherry</b><small>Face · salone</small></div></div>
+<div class="pp"><span class="dp on"><img src="https://images.unsplash.com/photo-1572937108730-1281d9e01a5f?w=120&h=120&fit=crop&crop=faces&q=60&auto=format" alt=""></span><div><b>Static</b><small>Glitch · furgone</small></div></div>
+<div class="pp"><span class="dp aw"><img src="https://images.unsplash.com/photo-1666735547793-d12ddb9185b3?w=120&h=120&fit=crop&crop=faces&q=60&auto=format" alt=""></span><div><b>Speedline</b><small>Driver · tocca a lui</small></div></div>
+<div class="pp" style="border:0"><span class="dp bz"><img src="https://images.unsplash.com/photo-1776781205743-33b4c1106adc?w=120&h=120&fit=crop&crop=faces&q=60&auto=format" alt=""></span><div><b>Ambrose Vale</b><small>Handler · in ascolto</small></div></div>
+</section>
+<section class="msn"><div class="msn-t"><span class="ttl">Obiettivi</span></div>
+<ul><li class="done">Entrare alla festa</li><li class="done">Avvicinare Lucien Sorel</li><li>Prendere la chiave della 1201</li><li>Copiare il registro dell’asta</li><li>Uscire senza farsi vedere</li></ul>
+</section>
+</aside>
+</div>
+</div></div></main>
+
+<!-- ===================== AGENTE ===================== -->
+<main class="view" id="v-agente"><div class="inner"><div class="wrap">
+<nav class="crumb" aria-label="Percorso"><a href="#couture">Spyiconic</a><span>/</span><a href="#couture/s-casting">Casting</a><span>/</span><span>Cherry</span></nav>
+<div class="ag-top">
+<div class="ag-ph">
+<div class="gr"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=900&h=1125&fit=crop&crop=faces&q=74&auto=format" alt="Cherry"><span class="hud"></span>
+<span class="ret l" style="left:52%;top:40%"><b>Celeste Moreau<small>corrispondenza 98%</small></b></span>
+<span class="co" style="left:40%;top:72%"><i></i>Sciarpa · filtro antigas</span>
+</div>
+<div style="display:flex;justify-content:space-between;margin-top:12px"><span class="lab">Fascicolo 0193</span><span class="lab">Prestavolto: [nome]</span></div>
+</div>
+<div>
+<p class="lab pk">Fascicolo · Face · agente scelta</p>
+<h1 class="code" style="margin-top:10px">Cher<em>ry</em></h1>
+<p class="bod" style="margin:14px 0 26px;font-style:italic;font-size:22px;color:var(--ink2)">«Il trucco è farsi guardare nel posto sbagliato.»</p>
+
+<section class="msn" aria-label="Profilo Messenger">
+<div class="msn-t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Profilo di Cherry</span></div>
+<div class="cl-me" style="border:0"><span class="dp on" style="width:58px;height:58px"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=140&h=140&fit=crop&crop=faces&q=60&auto=format" alt=""></span><div><b>Cherry ♦ <small>(In missione)</small></b><i>Tacchi alti, profilo basso.</i><i class="np">♫ Velvet FM · notte fonda</i></div></div>
+<dl class="dl" style="border-top:1px solid #E2EEF8">
+<div><dt>Nome</dt><dd>Celeste Moreau</dd></div><div><dt>Età</dt><dd>23 anni</dd></div><div><dt>Copertura</dt><dd>Modella, studia moda</dd></div>
+<div><dt>Quartiere</dt><dd>Mirror District</dd></div><div><dt>Squadra</dt><dd>Belladonna</dd></div><div><dt>Handler</dt><dd>Ambrose Vale</dd></div>
+<div><dt>Missioni</dt><dd>14 · 11 riuscite</dd></div><div><dt>Grado</dt><dd>Agente scelta</dd></div><div><dt>Interpretata da</dt><dd>[nome utente]</dd></div>
+</dl>
+</section>
+
+<h2 class="bod" style="margin:40px 0 14px;font:400 40px 'Bodoni Moda'">Le <em>azioni</em></h2>
+<div class="stat3" id="stat3"></div>
+<div class="gauges">
+<div class="glass" style="--c:#FF2E88;--n:9"><p class="lab">Pressione · 3/9</p><div class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="glass" style="--c:#F5B13D;--n:4"><p class="lab">Esposizione · 1/4</p><div class="segs"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div class="glass" style="--c:#9C8CE0;--n:4"><p class="lab">Cicatrici · 0/4</p><div class="segs"><i></i><i></i><i></i><i></i></div></div>
+</div>
+
+<h2 class="bod" style="margin:40px 0 14px;font:400 40px 'Bodoni Moda'">I <em>talenti</em></h2>
+<div class="tals">
+<div class="glass"><p class="lab pk">Scena</p><b>Tutti gli occhi su di me</b><span style="font-size:14px;color:var(--ink2)">Quando prendi la scena, un alleato agisce non visto con un dado in più.</span></div>
+<div class="glass"><p class="lab pk">Missione</p><b>Il numero giusto</b><span style="font-size:14px;color:var(--ink2)">Una volta per missione conosci già qualcuno alla festa, all’evento o in ufficio.</span></div>
+</div>
+
+<h2 class="bod" style="margin:40px 0 14px;font:400 40px 'Bodoni Moda'">Dalla <em>collezione</em></h2>
+<div class="minig" id="minig"></div>
+
+<section class="msn" style="margin-top:40px" aria-label="Diario di Cherry">
+<div class="msn-t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">Diario di Cherry</span></div>
+<div class="tabs" role="tablist" aria-label="Diario">
+<button type="button" role="tab" aria-selected="true" data-tab="sto">Chi è</button>
+<button type="button" role="tab" aria-selected="false" data-tab="leg">Legami</button>
+</div>
+<div class="tabp txt" data-p="sto" role="tabpanel"><p>Un metro e settantacinque di tacchi e sicurezza. Si veste di rosso come se fosse un’armatura, e lo sa. Cresciuta tra i camerini di una madre attrice e i corridoi di un collegio svizzero, a diciassette anni era già in copertina. ANGEL l’ha chiamata a vent’anni, nel mezzo di un casting: il telefono ha squillato e l’ascensore è sceso più in basso del previsto.</p><p style="margin:0">Per i giornali ha un fidanzato misterioso che nessuno ha mai visto. Non esiste.</p></div>
+<div class="tabp" data-p="leg" role="tabpanel" hidden><div class="cards">
+<div class="glass"><h4>Static</h4><p>Partner in missione: l’unico che la fa ridere in cuffia.</p></div>
+<div class="glass"><h4>Speedline</h4><p>Autista di fiducia. Guida troppo veloce; lei non si lamenta.</p></div>
+<div class="glass"><h4>Lucien Sorel</h4><p>Bersaglio. Pericoloso, ricchissimo e, purtroppo, interessante.</p></div>
+<div class="glass"><h4>Ambrose Vale</h4><p>Handler. Le ha salvato la copertura due volte.</p></div>
+</div></div>
+</section>
+</div>
+</div>
+</div></div></main>
+
+<!-- ===================== PROTOCOLLO ===================== -->
+<main class="view" id="v-protocollo"><div class="inner"><div class="wrap">
+<nav class="crumb" aria-label="Percorso"><a href="#couture">Spyiconic</a><span>/</span><span>Protocollo</span></nav>
+<p class="lab pk">ANGEL · documento riservato</p>
+<h1 class="h2" style="font-size:clamp(56px,7.4vw,118px)">Il <em>protocollo</em></h1>
+<nav class="man-t" aria-label="Capitoli">
+<a href="#protocollo/citta" data-m="citta">01 · Velvet City</a>
+<a href="#protocollo/sistema" data-m="sistema">02 · Protocollo Angel</a>
+<a href="#protocollo/archetipi" data-m="archetipi">03 · Archetipi</a>
+<a href="#protocollo/dossier" data-m="dossier">04 · Il dossier</a>
+<a href="#protocollo/regole" data-m="regole">05 · Regolamento</a>
+</nav>
+<section class="man-p" data-m="citta">
+<p>Di giorno hai una vita normale. Poi, a metà di un casting o di una lezione, il telefono squilla. Velvet City è una metropoli sulla costa del Pacifico dove moda, potere e segreti si intrecciano: qui ANGEL recluta giovani adulti con talenti utili. Il quartier generale, The Halo, sta sotto il Seraph Mall. In cima al mall c’è Maison Seraph, la casa di moda che fa da copertura e veste gli agenti per ogni missione.</p>
+<h3>Chi comanda <em>la notte</em></h3>
+<div class="cards">
+<div class="glass"><h4>Vespera Corp</h4><p>Le torri di Vespera Plaza: ogni telecamera della città finisce lì.</p></div>
+<div class="glass"><h4>Headlock</h4><p>Il circuito clandestino di Lowline: le regole le scrive chi resta in piedi.</p></div>
+<div class="glass"><h4>Le vecchie famiglie</h4><p>Ville a Velvet Heights e feste all’Hotel Belladonna.</p></div>
+</div>
+</section>
+<section class="man-p" data-m="sistema">
+<p>Il Protocollo Angel è un regolamento casalingo basato su Blades in the Dark: si tira una manciata di dadi a sei facce e conta il più alto. Tre attributi, dodici azioni da 0 a 4.</p>
+<div class="cards" id="m-attrs"></div>
+<h3>Prova <em>un tiro</em></h3>
+<div class="glass" style="padding:22px;border-radius:18px">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="lab" style="margin-right:8px">Punti nell’azione</span><span id="nbtns" style="display:flex;gap:6px"></span></div>
+<label style="display:flex;gap:10px;align-items:center;margin:16px 0;font-size:14px"><input type="checkbox" id="push" style="width:18px;height:18px;accent-color:#FF2E88">Spingiti: un dado in più, al costo di due punti di Pressione</label>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button type="button" class="gel" id="rollbtn">Tira i dadi</button><div id="dice" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+<div id="outcome" aria-live="polite" style="min-height:56px;margin-top:14px"></div>
+</div>
+<h3>Pressione, Esposizione, <em>Cicatrici</em></h3>
+<div class="cards">
+<div class="glass"><h4>Pressione 0–9</h4><p>La spendi per spingerti o per resistere. A 9 crolli: una Cicatrice e si riparte.</p></div>
+<div class="glass"><h4>Esposizione 0–4</h4><p>Quanto è in pericolo la tua copertura. A 4 salta.</p></div>
+<div class="glass"><h4>Cicatrici fino a 4</h4><p>Segni che restano. Alla quarta l’agente si ritira.</p></div>
+</div>
+<p style="font-size:13px;color:var(--muted)">Protocollo Angel è basato su Blades in the Dark (bladesinthedark.com), un prodotto di One Seven Design, sviluppato e scritto da John Harper, usato secondo la licenza Creative Commons Attribuzione 3.0 Unported.</p>
+</section>
+<section class="man-p" data-m="archetipi">
+<p>Sette archetipi, sei talenti ciascuno. Ne scegli due alla creazione, gli altri si guadagnano missione dopo missione.</p>
+<div class="archl" id="archl"></div>
+</section>
+<section class="man-p" data-m="dossier">
+<p>Prenota un volto in Backstage, poi scrivi righe semplici: la skin costruisce da sola il fascicolo, il profilo Messenger, le azioni e i gadget.</p>
+<div class="pre">Nome: Celeste Moreau
+Nome in codice: Cherry
+Ritratto: [link al ritratto]
+Archetipo: Face · Grado: Agente scelta
+Copertura: modella, studentessa di moda
+Messaggio personale: Tacchi alti, profilo basso.
+Sto ascoltando: Velvet FM · notte fonda
+Squadra: Belladonna · Handler: Ambrose Vale
+Incantare 3 · Recitare 2 · Intuire 1 · Imporsi 0
+Hackerare 0 · Indagare 1 · Congegnare 0 · Osservare 2
+Combattere 1 · Acrobazie 1 · Guidare 0 · Infiltrarsi 2
+Pressione 3 · Esposizione 1 · Cicatrici: nessuna
+Talenti: Tutti gli occhi su di me, Il numero giusto
+Gadget: Rossetto Velvet Red, Orecchini Halo</div>
+</section>
+<section class="man-p" data-m="regole">
+<ul>
+<li><b>Agenti adulti.</b> Personaggi e prestavolti hanno almeno 18 anni.</li>
+<li><b>Fino a 6 agenti</b> per account, con volti diversi.</li>
+<li><b>Niente obbligo di ritmo.</b> Nelle missioni si risponde a turno; dopo 7 giorni il turno passa.</li>
+<li><b>Gioco libero.</b> Nei quartieri e nella vita di copertura non serve un master.</li>
+<li><b>Romance sì, scene esplicite no.</b> Si sfuma prima e ci si ritrova dopo.</li>
+<li><b>Rispetto.</b> In gioco i personaggi possono odiarsi; fuori gioco, mai.</li>
+</ul>
+</section>
+</div></div></main>
+
+<footer class="foot"><div class="wrap">
+<span>Spyiconic · Maison Seraph · Velvet City</span>
+<span>38 agenti · 1.204 messaggi · ultima arrivata: Pearl</span>
+<span>Foto Unsplash · Protocollo Angel basato su Blades in the Dark (CC BY 3.0)</span>
+</div></footer>
+
+<!-- notifica di Messenger -->
+<div class="toast msn" id="toast" role="status" aria-live="polite">
+<div class="msn-t"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ttl">ANGEL Messenger</span></div>
+<div class="bd"><span class="dp on"><img id="t-img" alt=""></span><p id="t-txt"></p><button type="button" class="x" id="t-x" aria-label="Chiudi la notifica">×</button></div>
+</div>
+
+<!-- il Razr: menu del forum -->
+<div id="phone">
+<button type="button" class="rz" id="ph-open" aria-label="Apri il telefono: menu del forum" aria-expanded="false"><span class="nt" aria-hidden="true"></span><span class="ex">ANGEL<b>3</b>msg</span><span class="cam"></span><span class="lg">ANGEL</span><span class="hg"></span></button>
+<div class="rzo" id="ph-panel" hidden>
+<div class="rzo-top"><span class="rzo-spk" aria-hidden="true"></span>
+<div class="rzo-scr">
+<div class="rz-bar"><span>ANGEL</span><span id="ph-clock">23:14</span><span aria-label="segnale pieno">▮▮▮▮</span></div>
+<div class="rz-head">
+<button type="button" class="rz-ib" id="ph-back" aria-label="Indietro" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<b id="ph-title">ANGEL OS</b>
+<button type="button" class="rz-ib" id="ph-close" aria-label="Chiudi il telefono" style="margin-left:auto"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="rz-body" id="ph-body"></div>
+<form class="rz-send" id="ph-send" hidden><label for="ph-msg" class="sr">Scrivi in Linea aperta</label><input id="ph-msg" type="text" placeholder="Scrivi in Linea aperta…" autocomplete="off"><button type="submit" aria-label="Invia" style="width:36px;height:36px;border-radius:50%;border:0;background:linear-gradient(180deg,#FF7DB6,#F2488F);cursor:pointer;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+</div>
+</div>
+<div class="rzo-hinge" aria-hidden="true"></div>
+<div class="rzo-bot" aria-hidden="true">
+<div class="nav5"><i></i><b></b><i></i></div>
+<div class="keys"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>*</span><span>0</span><span>#</span></div>
+</div>
+</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var ph = function (id, w, h, face, q) { return "https://images.unsplash.com/photo-" + id + "?w=" + w + (h ? "&h=" + h : "") + "&fit=crop" + (face ? "&crop=faces" : "") + "&q=" + (q || 66) + "&auto=format"; };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var P = { cherry: "1727341557146-4abab94d0812", static: "1572937108730-1281d9e01a5f", speed: "1666735547793-d12ddb9185b3", pearl: "1513517178-1aca306e52a9", vale: "1776781205743-33b4c1106adc", sorel: "1649314988046-c8aaf776365b" };
+
+  /* ---------- ora di Velvet City ---------- */
+  function vcTime() { try { return new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "America/Los_Angeles" }); } catch (e) { return "23:14"; } }
+  function tick() { var t = vcTime(); ["#clock", "#ph-clock"].forEach(function (s) { var el = $(s); if (el) el.textContent = t; }); }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- i laser della copertina ---------- */
+  var BEAMS = [["14%", -13, "7s"], ["33%", 8, "9s"], ["55%", -4, "8s"], ["74%", 15, "10s"], ["90%", -21, "6.5s"]];
+  $("#lz").innerHTML = BEAMS.map(function (b) { return '<span class="beam" style="--y:' + b[0] + ";--a:" + b[1] + "deg;--d:" + b[2] + '"></span>'; }).join("");
+  var hero = $("#hero"), lzOn = true, alarmT = 0;
+  $("#lzsw").addEventListener("click", function () {
+    lzOn = !lzOn; this.setAttribute("aria-checked", lzOn ? "true" : "false");
+    hero.classList.toggle("off", !lzOn);
+    $("#lzlab").textContent = lzOn ? "Laser attivi" : "Laser spenti · accesso consentito";
+    $("#rd").innerHTML = lzOn ? "Sensore <b>—</b>" : "Sensore <b>spento</b>";
+  });
+  hero.addEventListener("mousemove", function (e) {
+    if (!lzOn) return;
+    var min = 1e9;
+    $$(".beam", hero).forEach(function (b) {
+      var r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var m = getComputedStyle(b).transform, a = 0;
+      if (m && m !== "none") { var v = m.match(/matrix\(([^)]+)\)/); if (v) { var n = v[1].split(",").map(parseFloat); a = Math.atan2(n[1], n[0]); } }
+      var d = Math.abs(-(e.clientX - cx) * Math.sin(a) + (e.clientY - cy) * Math.cos(a));
+      if (d < min) min = d;
+    });
+    var cm = Math.max(0, Math.round(min / 4));
+    if (min < 7) {
+      $("#rd").innerHTML = "Sensore <b>allarme · ti hanno visto</b>";
+      var now = Date.now(); if (now - alarmT > 900) { alarmT = now; hero.classList.remove("alarm"); void hero.offsetWidth; hero.classList.add("alarm"); }
+    } else $("#rd").innerHTML = "Sensore <b>" + cm + " cm</b>";
+  });
+
+  /* ---------- la sfilata ---------- */
+  var LOOKS = [
+    { n: "Velvet Heights", e: "Gala", img: "1762637447266-38b3eb04f72c", dc: "Abito lungo o smoking, tacchi, un segreto in tasca.", r: 3, m: "2 missioni", co: "Hotel Belladonna" },
+    { n: "Mirror District", e: "Passerella", img: "1626951239445-2cac7065acda", dc: "Nero sartoriale e scarpe in cui puoi correre.", r: 2, m: "1 missione", co: "Mirror Magazine" },
+    { n: "Seraph Mall", e: "Shopping", img: "1772760224872-db7c8f49404a", dc: "Blazer chiaro, occhiali grandi, sacchetti finti.", r: 2, m: "1 missione", co: "Sotto: The Halo" },
+    { n: "Vespera Plaza", e: "Ufficio", img: "1585349781000-d086e113b2a2", dc: "Completo grigio, badge clonato, sorriso aziendale.", r: 4, m: "1 missione", co: "Torre Vespera" },
+    { n: "Lowline", e: "Ring", img: "1552072092-7f9b8d63efcb", dc: "Felpa, bende alle mani, niente gioielli.", r: 5, m: "1 missione", co: "Il ring di Headlock" },
+    { n: "Neon Harbor", e: "Yacht", img: "1759793431168-ab4f211308c7", dc: "Camicia aperta, occhiali da sole di notte.", r: 4, m: "1 missione", co: "Molo 9" },
+    { n: "Vita di copertura", e: "Casual", img: "1697899245842-b75fee1ba17c", dc: "Dolcevita, zaino, l’aria di chi non nasconde niente.", r: 1, m: "gioco libero", co: "Velvet University" },
+    { n: "Nel mondo", e: "Valigia", img: "1581553673739-c4906b5d0de8", dc: "Una sola valigia e un passaporto di riserva.", r: 3, m: "1 missione", co: "Monte Carlo · Tokyo" }
+  ];
+  function risk(r) { var s = ""; for (var i = 0; i < 5; i++) s += '<i class="' + (i < r ? "on" : "") + '"></i>'; return '<span class="risk" role="img" aria-label="Rischio ' + r + ' su 5">' + s + "</span>"; }
+  $("#track").innerHTML = '<div class="lk txt"><p class="lab pk">Stagione 2027</p><p class="bod" style="margin:14px 0 0;font:400 54px/.95 \'Bodoni Moda\';letter-spacing:-.03em">Otto look,<br><em style="font-style:italic">una città.</em></p><p style="margin:16px 0 0;color:var(--ink2)">Velvet City si veste diversa in ogni quartiere. Prima di uscire, ANGEL ti dice dove vai e cosa indossare.</p><p class="lab" style="margin-top:22px">Scorri →</p></div>' +
+    LOOKS.map(function (L, i) {
+      return '<a class="lk" href="#couture/s-agenda"><div class="no"><span class="lab">Look ' + String(i + 1).padStart(2, "0") + '</span><span class="lab">' + esc(L.e) + '</span></div><div class="gr"><img src="' + ph(L.img, 520, 693, 0, 68) + '" alt="" loading="lazy"><span class="hud"></span><span class="scan"></span><span class="co" style="left:18px;bottom:22px"><i></i>' + esc(L.co) + "</span></div><h3>" + esc(L.n) + '</h3><p class="dc">' + esc(L.dc) + '</p><div class="ft">' + risk(L.r) + '<span class="lab">' + esc(L.m) + " →</span></div></a>";
+    }).join("") +
+    '<div class="lk txt"><p class="lab pk">Fine della sfilata</p><p class="bod" style="margin:14px 0 0;font:400 54px/.95 \'Bodoni Moda\';letter-spacing:-.03em">Ora scegli<br><em style="font-style:italic">la serata.</em></p><a class="gel" href="#couture/s-agenda" style="margin-top:22px">Apri l’agenda</a></div>';
+  var runSec = $("#s-sfilata"), track = $("#track"), runDist = 0;
+  function layoutRun() {
+    var wide = window.innerWidth > 980 && !reduce && $("#v-couture").classList.contains("on");
+    root.classList.toggle("js-run", wide);
+    if (!wide) { runSec.style.height = ""; track.style.transform = ""; return; }
+    runDist = Math.max(0, track.scrollWidth - window.innerWidth);
+    runSec.style.height = (runDist + window.innerHeight) + "px";
+    onRun();
+  }
+  function onRun() {
+    if (!root.classList.contains("js-run")) return;
+    var r = runSec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (runDist || 1)));
+    track.style.transform = "translate3d(" + (-p * runDist) + "px,0,0)";
+    $("#prog").style.width = (p * 100) + "%";
+  }
+  window.addEventListener("scroll", onRun, { passive: true });
+  window.addEventListener("resize", layoutRun);
+
+  /* ---------- l'agenda ---------- */
+  var AG = [
+    ["23:00", "Sab", "Una notte all’Hotel Belladonna", "Velvet Heights", [P.cherry, P.static, P.speed], "dress code — deadly", "go", "in corso", -1060, "1762637447266-38b3eb04f72c"],
+    ["01:00", "Dom", "Tre round con Headlock", "Lowline", [P.speed, P.pearl], "niente gioielli, bende alle mani", "go", "in corso", -380, "1552072092-7f9b8d63efcb"],
+    ["03:00", "Ven", "Container 0447", "Neon Harbor", [P.static, P.vale], "nero, scarpe basse", "go", "in corso", -5400, "1759793431168-ab4f211308c7"],
+    ["00:00", "Gio", "Saldi di mezzanotte", "Seraph Mall", [P.pearl], "borsa capiente", "op", "aperta · 1/3", 6372, "1772760224872-db7c8f49404a"],
+    ["18:00", "Mer", "Copertina rubata", "Mirror District", [P.cherry, P.pearl], "total black", "op", "aperta · 2/3", 14400, "1758613655322-8dc7822353f0"],
+    ["04:00", "Dom", "Monte Carlo, ore 4", "Nel mondo", [P.vale], "una sola valigia", "bo", "imbarco · 1/3", 29100, "1602513531640-f41c6939e38b"]
+  ];
+  $("#ag").innerHTML = AG.map(function (a, i) {
+    return '<a class="ag-row" href="#missione" data-i="' + i + '"><span class="ag-t">' + a[0] + "<small>" + a[1] + '</small></span><span class="ag-n">' + esc(a[2]) + '<small class="lab">' + esc(a[3]) + '</small></span><span class="team">' + a[4].map(function (p) { return '<img src="' + ph(p, 80, 80, 1, 60) + '" alt="">'; }).join("") + '</span><span class="ag-dc">' + esc(a[5]) + '</span><span class="ag-s"><span class="pill ' + a[6] + '">' + esc(a[7]) + '</span><span class="cd" data-cd="' + a[8] + '"></span></span></a>';
+  }).join("");
+  var t0 = Date.now();
+  function fmt(s) { s = Math.abs(Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return [h, m, x].map(function (n) { return String(n).padStart(2, "0"); }).join(":"); }
+  function cdTick() { var el = (Date.now() - t0) / 1000; $$(".cd").forEach(function (c) { var v = +c.getAttribute("data-cd") - el; c.textContent = v < 0 ? "in corso da " + fmt(v) : "parte tra " + fmt(v); }); }
+  cdTick(); setInterval(cdTick, 1000);
+  var prev = $("#agprev"), fine = window.matchMedia && window.matchMedia("(pointer:fine)").matches;
+  if (fine) {
+    $$(".ag-row").forEach(function (r) {
+      r.addEventListener("mouseenter", function () { $("#agimg").src = ph(AG[+r.getAttribute("data-i")][9], 480, 600, 0, 66); prev.classList.add("on"); });
+      r.addEventListener("mouseleave", function () { prev.classList.remove("on"); });
+      r.addEventListener("mousemove", function (e) { prev.style.left = (e.clientX + 150) + "px"; prev.style.top = e.clientY + "px"; });
+    });
+  }
+
+  /* ---------- la collezione ---------- */
+  var S = 'stroke="#3B2B3A" stroke-width="1.3"';
+  var GAD = [
+    { k: "Rossetto", n: "Velvet <em>Red</em>", cv: "Rossetto a lunga tenuta, finitura satinata. Resiste a un brindisi e a una fuga.", x: "In realtà: laser a corto raggio", sp: ["Portata · 3 m", "Colpi · 4", "Ricarica · 2 h"],
+      sk: '<rect x="80" y="104" width="40" height="76" rx="5" fill="url(#gChrome)" ' + S + '/><rect x="83" y="92" width="34" height="14" rx="2" fill="url(#gIrid)" ' + S + '/><path d="M87 92V60L113 46V92Z" fill="#E4407A" ' + S + '/><path d="M92 86V64" stroke="#fff" stroke-width="2.5" opacity=".55" stroke-linecap="round"/><g transform="rotate(-14 150 150)"><rect x="132" y="112" width="36" height="66" rx="5" fill="url(#gChrome)" ' + S + '/><rect x="137" y="117" width="6" height="56" rx="3" fill="#fff" opacity=".6"/></g>',
+      xr: '<rect x="88" y="118" width="24" height="50" rx="3"/><path d="M94 118v-6h12v6M88 134h24M88 150h24M100 112V70"/><circle cx="100" cy="58" r="6"/><circle cx="100" cy="58" r="2"/><path d="M107 54L184 22" stroke-dasharray="5 5"/>' },
+    { k: "Occhiali", n: "<em>Mirage</em>", cv: "Montatura a occhio di gatto, lenti sfumate rosa e cielo.", x: "In realtà: visore termico e zoom 20×", sp: ["Zoom · 20×", "Visione · termica", "Batteria · 6 h"],
+      sk: '<path d="M28 92q0-22 32-22t34 20q-2 28-32 28t-34-26z" fill="url(#gLens)" stroke="#3B2B3A" stroke-width="2.4"/><path d="M172 92q0-22-32-22t-34 20q2 28 32 28t34-26z" fill="url(#gLens)" stroke="#3B2B3A" stroke-width="2.4"/><path d="M94 88q6-6 12 0" fill="none" stroke="#3B2B3A" stroke-width="2.4"/><path d="M29 86l-11-14M171 86l11-14" stroke="#3B2B3A" stroke-width="2.4" stroke-linecap="round"/><path d="M40 82q10-8 24-6M146 76q12 0 20 8" fill="none" stroke="#fff" stroke-width="3" opacity=".75" stroke-linecap="round"/>',
+      xr: '<path d="M36 84h52M34 94h58M38 104h50M50 74v40M62 72v44M74 74v40"/><circle cx="139" cy="93" r="12"/><path d="M139 75v8M139 103v8M121 93h8M149 93h8"/><rect x="95" y="76" width="10" height="7" rx="1.5"/><path d="M28 90q-16 24-6 56" stroke-dasharray="3 4"/>' },
+    { k: "Gemelli", n: "<em>Onyx</em>", cv: "Gemelli in onice e argento. Il dettaglio che chiude lo smoking.", x: "In realtà: microcamera e localizzatore", sp: ["Foto · 400", "Segnale · 2 km", "Durata · 72 h"],
+      sk: '<g transform="rotate(-10 70 96)"><rect x="40" y="66" width="60" height="60" rx="10" fill="url(#gChrome)" ' + S + '/><rect x="50" y="76" width="40" height="40" rx="6" fill="url(#gOnyx)"/><path d="M56 84q8-6 18-4" stroke="#fff" stroke-width="2.5" opacity=".35" fill="none" stroke-linecap="round"/></g><g transform="rotate(14 136 128)"><rect x="112" y="104" width="48" height="48" rx="8" fill="url(#gChrome)" ' + S + '/><rect x="120" y="112" width="32" height="32" rx="5" fill="url(#gOnyx)"/></g><path d="M136 152v18M124 170h24" stroke="url(#gChrome)" stroke-width="5" stroke-linecap="round"/>',
+      xr: '<circle cx="70" cy="96" r="9"/><circle cx="70" cy="96" r="3"/><rect x="126" y="118" width="20" height="20" rx="2"/><path d="M130 124h12M130 128h12M130 132h8M146 128h14l6-8M160 128l6 8"/><path d="M96 70q14 14 0 28M104 62q24 24 0 44" stroke-dasharray="3 4"/>' },
+    { k: "Profumo", n: "Sonno di <em>Seta</em>", cv: "Note di iris, muschio bianco e pioggia sul marmo.", x: "In realtà: sonnifero nebulizzato", sp: ["Effetto · 6 s", "Durata · 40 min", "Dosi · 12"],
+      sk: '<rect x="58" y="88" width="84" height="92" rx="20" fill="url(#gGlass)" ' + S + '/><path d="M62 140h76v20q0 16-16 16H78q-16 0-16-16z" fill="#F7A9C8" opacity=".55"/><rect x="88" y="72" width="24" height="18" rx="3" fill="url(#gChrome)" ' + S + '/><rect x="82" y="50" width="36" height="24" rx="6" fill="url(#gIrid)" ' + S + '/><path d="M118 60q26 0 32 26" fill="none" ' + S + '/><ellipse cx="156" cy="102" rx="13" ry="17" fill="url(#gIrid)" ' + S + '/><path d="M70 100v50" stroke="#fff" stroke-width="5" opacity=".65" stroke-linecap="round"/>',
+      xr: '<rect x="88" y="100" width="24" height="64" rx="6"/><path d="M100 100V74M94 116h12M94 130h12"/><circle cx="72" cy="58" r="2"/><circle cx="62" cy="52" r="2.5"/><circle cx="56" cy="64" r="2"/><circle cx="46" cy="55" r="3"/><circle cx="40" cy="68" r="2"/>' },
+    { k: "Specchietto", n: "<em>Compact</em>", cv: "Specchietto da borsa con cipria pressata e chiusura a scatto.", x: "In realtà: terminale portatile", sp: ["Rete · criptata", "Tastiera · 30 tasti", "Accesso · 4 s"],
+      sk: '<circle cx="100" cy="70" r="46" fill="url(#gChrome)" ' + S + '/><circle cx="100" cy="70" r="37" fill="url(#gMirror)"/><circle cx="100" cy="148" r="46" fill="url(#gIrid)" ' + S + '/><circle cx="100" cy="148" r="36" fill="#F2C3D6"/><circle cx="100" cy="148" r="22" fill="#F7D6E3" opacity=".85"/><rect x="88" y="108" width="24" height="10" rx="4" fill="url(#gChrome)" ' + S + '/><path d="M74 58q10-16 30-16" stroke="#fff" stroke-width="4" opacity=".85" fill="none" stroke-linecap="round"/>',
+      xr: '<rect x="72" y="50" width="56" height="38" rx="3"/><path d="M78 58h30M78 66h40M78 74h22M78 82h34"/><rect x="72" y="130" width="56" height="36" rx="3"/><path d="M72 142h56M72 154h56M86 130v36M100 130v36M114 130v36M146 70h22l8-10"/>' },
+    { k: "Orecchini", n: "<em>Halo</em>", cv: "Cerchi d’argento con perla di Tahiti. Leggeri, li dimentichi addosso.", x: "In realtà: ricetrasmittente criptata", sp: ["Portata · 2,4 km", "Canali · 3", "Autonomia · 9 h"],
+      sk: '<circle cx="74" cy="84" r="34" fill="none" stroke="url(#gChrome)" stroke-width="7"/><rect x="71" y="116" width="6" height="8" fill="url(#gChrome)"/><circle cx="74" cy="134" r="12" fill="url(#gPearl)" stroke="#3B2B3A" stroke-width="1"/><circle cx="134" cy="96" r="26" fill="none" stroke="url(#gChrome)" stroke-width="6"/><rect x="131" y="120" width="6" height="7" fill="url(#gChrome)"/><circle cx="134" cy="136" r="10" fill="url(#gPearl)" stroke="#3B2B3A" stroke-width="1"/>',
+      xr: '<circle cx="74" cy="134" r="7"/><circle cx="74" cy="134" r="3"/><circle cx="74" cy="84" r="34" stroke-dasharray="3 5"/><path d="M92 124q8 10 0 20M99 117q15 17 0 34"/><rect x="130" y="132" width="8" height="8" rx="1"/>' }
+  ];
+  function gsvg(g) { return '<svg viewBox="0 0 200 200" aria-hidden="true"><g class="sk">' + g.sk + '</g><g class="xr">' + g.xr + "</g></svg>"; }
+  $("#col").innerHTML = GAD.map(function (g, i) {
+    return '<article class="g glass" tabindex="0"><div class="top"><span class="lab">N° ' + String(i + 1).padStart(2, "0") + " · " + g.k + '</span><span class="lab">Agenti</span></div>' + gsvg(g) + "<h3>" + g.n + '</h3><p class="cv">' + esc(g.cv) + '</p><div class="sc"><p>' + esc(g.x) + "</p><ul>" + g.sp.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></div></article>";
+  }).join("");
+  $$(".g").forEach(function (c) {
+    c.addEventListener("mouseenter", function () { c.classList.add("x"); });
+    c.addEventListener("mouseleave", function () { c.classList.remove("x"); });
+    c.addEventListener("focus", function () { c.classList.add("x"); });
+    c.addEventListener("blur", function () { c.classList.remove("x"); });
+  });
+  $("#xsw").addEventListener("click", function () { var on = this.getAttribute("aria-checked") !== "true"; this.setAttribute("aria-checked", on ? "true" : "false"); $("#col").classList.toggle("x", on); });
+  $("#minig").innerHTML = [0, 5, 2].map(function (i) { var g = GAD[i]; return '<a class="glass" href="#couture/s-collezione">' + gsvg(g) + "<b>" + g.k + " " + g.n + '</b><span class="lab pk">' + esc(g.x.replace("In realtà: ", "")) + "</span></a>"; }).join("");
+
+  /* ---------- il casting ---------- */
+  var ARCH = [
+    ["face", "Face", "Il volto", "Fascino, copertura e infiltrazione sociale. Entri e la stanza si gira.", "#C8215A", "linear-gradient(160deg,#FFE3EE,#F7C6DA)", ["Incantare", "Recitare", "Intuire"],
+      [["Tutti gli occhi su di me", "Quando prendi la scena, un alleato agisce non visto con un dado in più."], ["Seconda pelle", "Più effetto quando reciti sotto travestimento o con una copertura costruita."], ["Il numero giusto", "Una volta per missione conosci già qualcuno alla festa, all’evento o in ufficio."], ["Sorriso disarmante", "Un dado in più per resistere alle conseguenze sociali: figuracce, sospetti, scandali."], ["Gossip", "Tra una missione e l’altra metti in giro una voce: entro sera arriva dove vuoi tu."], ["Mille facce", "Una volta per missione l’Esposizione che stavi per prendere finisce su un’identità di riserva."]]],
+    ["glitch", "Glitch", "La rete", "Hacking, segnali e sorveglianza. Il tuo telefono sa più cose di te.", "#178C86", "linear-gradient(160deg,#DDF7F4,#BDE9F2)", ["Hackerare", "Osservare", "Indagare"],
+      [["Backdoor", "Una volta per missione un sistema che hai già toccato è aperto, senza tiro."], ["Occhio nel cielo", "Puoi osservare attraverso le telecamere della città come se fossi sul posto."], ["Rumore bianco", "A fine missione togli 1 Esposizione a un agente: le sue tracce spariscono dai server."], ["Overclock", "Una volta per missione ti spingi oltre gratis quando hackeri."], ["Deepfake", "In video o al telefono puoi usare Hackerare al posto di Recitare: la faccia e la voce sono finte."], ["Ping", "Sai sempre dove si trova un telefono che hai avuto in mano, fino a fine missione."]]],
+    ["ghost", "Ghost", "L’ombra", "Furti, scassi e passi che nessuno sente. Nessuno ti ha visto arrivare.", "#5E57A0", "linear-gradient(160deg,#ECE8FB,#D6D0F3)", ["Infiltrarsi", "Acrobazie", "Osservare"],
+      [["Passo di velluto", "Più effetto quando ti muovi senza farti vedere."], ["Mani di seta", "Piccoli furti senza tiro, quando la posizione è controllata."], ["Via d’uscita", "C’è sempre una finestra, un condotto o una porta di servizio: dimmi dove."], ["Nessun volto", "Un dado in più per resistere quando qualcuno prova a riconoscerti."], ["Ombra lunga", "Quando pedini qualcuno, a fine scena sai dove va e con chi parla."], ["Già dentro", "Una volta per missione un flashback per essere già nel posto giusto non costa Pressione."]]],
+    ["striker", "Striker", "Il colpo", "Combattimento, protezione e prove di forza. Quando le parole finiscono, cominci tu.", "#C9531A", "linear-gradient(160deg,#FFE9DD,#FBD3BE)", ["Combattere", "Imporsi", "Acrobazie"],
+      [["Guardia del corpo", "Prendi tu una conseguenza al posto di un alleato vicino."], ["Tacchi da combattimento", "Qualsiasi oggetto in mano tua è un’arma, scarpe comprese."], ["Colpo di grazia", "Più effetto contro un avversario già in difficoltà."], ["Nervi d’acciaio", "Un dado in più per resistere alla paura e alle minacce."], ["Ring di Lowline", "Conosci il circuito di Headlock: un dado in più a Imporsi con chi combatte per soldi."], ["Rialzati", "Una volta per missione ignori una ferita fino alla fine della scena."]]],
+    ["driver", "Driver", "La fuga", "Guida, inseguimenti e uscite di scena. Tutto ciò che ha un motore ti obbedisce.", "#A8740C", "linear-gradient(160deg,#FFF4DA,#F6E2B8)", ["Guidare", "Acrobazie", "Congegnare"],
+      [["Motore acceso", "Si parte al volo, sempre: nessun tiro per salire e scappare."], ["Manovra impossibile", "Una volta per missione una manovra riesce come un colpo da icona."], ["Garage segreto", "Hai un mezzo nascosto in ogni quartiere di Velvet City."], ["Copilota", "Un alleato a bordo con te agisce con un dado in più."], ["Scorciatoia", "Quando fuggi, scegli tu dove finisce l’inseguimento."], ["Sotto il cofano", "Su qualsiasi veicolo puoi usare Guidare al posto di Congegnare."]]],
+    ["gadget", "Gadget", "Il congegno", "Invenzioni, laboratorio ed esplosivi. Con una forcina costruisci quello che serve.", "#4F7F1E", "linear-gradient(160deg,#EEF7DE,#D9EDBF)", ["Congegnare", "Hackerare", "Indagare"],
+      [["Prototipo", "Una volta per missione tiri fuori un gadget che non era nella borsa."], ["Ci vuole un minuto", "Ripari o saboti in metà del tempo."], ["Kaboom", "Più effetto con esplosivi, fumogeni e cortocircuiti."], ["Manuale d’uso", "Un alleato che usa un tuo gadget lo fa con un dado in più."], ["Borsa senza fondo", "Qualunque borsa tu scelga, ha un posto in più."], ["Laboratorio", "Tra una missione e l’altra costruisci un gadget personale nuovo per un alleato."]]],
+    ["mastermind", "Mastermind", "La mente", "Piani, contatti e persone da leggere. Il piano dietro al piano è tuo.", "#5D5866", "linear-gradient(160deg,#F7F5F8,#E2DEE6)", ["Intuire", "Indagare", "Recitare"],
+      [["Il piano", "I tuoi flashback costano un punto di Pressione in meno."], ["Rubrica", "Hai un contatto in ogni ambiente: dimmi chi chiami."], ["Leggere la stanza", "All’inizio di una scena fai una domanda allo staff, e la risposta è vera."], ["Scacco", "Quando un piano va storto, un alleato ritira un dado."], ["Lavagna", "Una volta per missione colleghi due indizi: lo staff ti dice se sono legati."], ["In cuffia", "Da remoto guidi un alleato: per un tiro usa il tuo Intuire al posto della sua azione."]]]
+  ];
+  $("#cast").innerHTML = ARCH.map(function (a, i) {
+    return '<div class="ar' + (i === 0 ? " on" : "") + '" style="--bg:' + a[5] + ";--ac:" + a[4] + '"><button type="button" class="ar-tog" aria-expanded="' + (i === 0) + '" aria-label="Apri l’archetipo ' + a[1] + '"></button><span class="num" aria-hidden="true">' + String(i + 1).padStart(2, "0") + '</span><span class="vn" aria-hidden="true">' + a[1] + '</span><div class="bd"><p class="lab">Archetipo ' + String(i + 1).padStart(2, "0") + " · " + a[2] + "</p><h3><em>" + a[1] + '</em></h3><p class="l">' + esc(a[3]) + '</p><p class="lab" style="margin-top:14px">Azioni chiave · ' + a[6].join(" · ") + '</p><div class="tal">' + a[7].slice(0, 3).map(function (t) { return "<div><b>" + esc(t[0]) + "</b>" + esc(t[1]) + "</div>"; }).join("") + '</div><a class="gel sm" href="#protocollo/archetipi">Tutti i talenti</a></div></div>';
+  }).join("");
+  $("#cast").addEventListener("click", function (e) {
+    var b = e.target.closest(".ar-tog"); if (!b) return;
+    $$(".ar").forEach(function (a) { var on = a.contains(b); a.classList.toggle("on", on); $(".ar-tog", a).setAttribute("aria-expanded", on ? "true" : "false"); });
+  });
+  $("#archl").innerHTML = ARCH.map(function (a) { return '<div class="glass" style="--ac:' + a[4] + ';background:' + a[5] + '"><p class="lab">' + a[2] + "</p><h4><em>" + a[1] + '</em></h4><p style="margin:8px 0 0;font-size:14px;color:var(--ink2)">' + esc(a[3]) + "</p><ul>" + a[7].map(function (t) { return "<li><b>" + esc(t[0]) + ".</b> " + esc(t[1]) + "</li>"; }).join("") + "</ul></div>"; }).join("");
+
+  /* ---------- la Velvet List ---------- */
+  var OPEN = { 1: ["Lucien Sorel", "erede · Velvet Heights"], 4: ["Margot Lys", "direttrice · Mirror Magazine"], 7: ["Ivo Castellane", "assessore all’urbanistica"], 9: ["Selene Ward", "chimica · Vespera Corp"], 12: ["Teo Marchetti", "croupier · Molo 9"], 15: ["Dalia Ruiz", "stilista · Atelier Noir"], 18: ["Bram Okafor", "allenatore · ring di Headlock"], 22: ["Coco Delacroix", "influencer · Seraph Mall"], 27: ["Ruben Hale", "avvocato delle vecchie famiglie"], 31: ["Nina Petrova", "pilota privata"], 38: ["Felix Aumont", "DJ · il club senza nome"], 44: ["Saskia Moor", "giudice"] };
+  var F = ["Adele", "Victor", "Mira", "Jonas", "Elena", "Oscar", "Lea", "Damian", "Ottavia", "Hugo", "Sienna", "Rafael", "Iris", "Nolan", "Vera", "Matteo"], L = ["Varga", "Leclair", "Marlowe", "Rossi", "Kade", "Ferrand", "Hollis", "Bianchi", "Strand", "Moreno", "Quist", "Doran"];
+  var vh = "";
+  for (var i = 1; i <= 47; i++) {
+    if (OPEN[i]) vh += '<div class="ve"><span class="n">' + String(i).padStart(2, "0") + '</span><span class="nm">' + esc(OPEN[i][0]) + "<small>" + esc(OPEN[i][1]) + "</small></span></div>";
+    else vh += '<div class="ve lk2"><span class="n">' + String(i).padStart(2, "0") + '</span><span class="nm" aria-hidden="true">' + F[(i * 7) % F.length] + " " + L[(i * 5) % L.length] + '<small>riservato</small></span><span class="sr">Nome riservato</span></div>';
+  }
+  $("#vl").innerHTML = vh;
+
+  /* ---------- backstage ---------- */
+  var BK = [["Comunicati", "Annunci dello staff, eventi e assenze.", "14 discussioni"], ["Benvenuti", "Presentati: il tuo vero nome resta tra noi.", "3 nuovi"], ["Volti", "Prenota il prestavolto per ogni identità.", "112 volti"], ["Dossier", "Le schede degli agenti, da approvare.", "38 approvati"], ["Legami", "Richieste di rapporti e trame comuni.", "9 aperte"], ["Fuori servizio", "Chiacchiere, giochi e foto del gatto.", "213 messaggi"], ["Alleanze", "Forum amici, banner e pubblicità.", "12 affiliati"], ["Archivio", "Casi chiusi e missioni concluse.", "41 casi"]];
+  $("#bk").innerHTML = BK.map(function (b, i) { return '<a href="#couture/s-backstage"><span class="n">' + String(i + 1).padStart(2, "0") + "</span><span><b>" + b[0] + '</b><span class="d">' + b[1] + '</span></span><span class="c">' + b[2] + " →</span></a>"; }).join("");
+  var LOG = [[P.cherry, "Cherry", "ha scritto in", "Una notte all’Hotel Belladonna", "23:12", "#missione"], [P.speed, "Speedline", "ha scritto in", "Tre round con Headlock", "22:47", "#missione"], [0, "Pearl si è appena collegata."], [P.pearl, "Pearl", "ha inviato il dossier", "Pearl · Ghost", "22:03", "#agente"], [P.static, "Static", "ha scritto in", "Container 0447", "21:30", "#missione"], [P.vale, "Ambrose Vale", "ha pubblicato in", "Comunicati", "20:05", "#couture/s-backstage"], [0, "Static ti ha mandato un trillo."]];
+  $("#log").innerHTML = LOG.map(function (l) {
+    if (!l[0]) return '<p class="sys" style="margin:0">' + esc(l[1]) + "</p>";
+    return '<div class="it"><span class="dp on"><img src="' + ph(l[0], 80, 80, 1, 60) + '" alt=""></span><p><b>' + esc(l[1]) + "</b> " + esc(l[2]) + ' <a href="' + l[5] + '">' + esc(l[3]) + "</a><time>" + l[4] + "</time></p></div>";
+  }).join("");
+
+  /* ---------- notifiche ---------- */
+  var TO = [[P.static, '<b>Static</b> ha appena scritto in <a href="#missione">Container 0447</a>'], [P.pearl, '<b>Pearl</b> si è appena collegata.'], [P.cherry, '<b>Cherry</b> ha cambiato il messaggio personale: «Tacchi alti, profilo basso.»']], tI = 0, tTimer = null, tClosed = false;
+  function toast() {
+    if (tClosed || !$("#v-couture").classList.contains("on")) return;
+    var t = TO[tI++ % TO.length]; $("#t-img").src = ph(t[0], 104, 104, 1, 60); $("#t-txt").innerHTML = t[1];
+    $("#toast").classList.add("on");
+    setTimeout(function () { $("#toast").classList.remove("on"); }, 6500);
+  }
+  setTimeout(function () { toast(); tTimer = setInterval(toast, 16000); }, 4500);
+  $("#t-x").addEventListener("click", function () { tClosed = true; $("#toast").classList.remove("on"); clearInterval(tTimer); });
+
+  /* ---------- missione: orologi e trillo ---------- */
+  function clockSvg(el, n, f, col) {
+    var h = "", r = 32, c = 40, gap = 6;
+    for (var i = 0; i < n; i++) {
+      var a0 = (i / n) * 360 + gap / 2 - 90, a1 = ((i + 1) / n) * 360 - gap / 2 - 90;
+      var p0 = [c + r * Math.cos(a0 * Math.PI / 180), c + r * Math.sin(a0 * Math.PI / 180)], p1 = [c + r * Math.cos(a1 * Math.PI / 180), c + r * Math.sin(a1 * Math.PI / 180)];
+      h += '<path d="M' + p0[0].toFixed(2) + " " + p0[1].toFixed(2) + "A" + r + " " + r + " 0 0 1 " + p1[0].toFixed(2) + " " + p1[1].toFixed(2) + '" fill="none" stroke="' + (i < f ? col : "rgba(29,21,32,.13)") + '" stroke-width="9"' + (i < f ? ' style="filter:drop-shadow(0 0 4px ' + col + ')"' : "") + "/>";
+    }
+    el.innerHTML = h;
+  }
+  clockSvg($("#clk1"), 6, 4, "#FF2E88"); clockSvg($("#clk2"), 4, 2, "#F5B13D");
+  $("#nudge").addEventListener("click", function () { var w = $("#convwin"); w.classList.remove("nudge"); void w.offsetWidth; if (!reduce) w.classList.add("nudge"); });
+
+  /* ---------- agente: azioni ---------- */
+  var ATTR = [
+    ["Stile", "#FF2E88", [["Incantare", 3, "sedurre, convincere, farsi amare"], ["Recitare", 2, "fingere, mentire, cambiare identità"], ["Intuire", 1, "leggere persone e situazioni"], ["Imporsi", 0, "minacciare, comandare"]]],
+    ["Ingegno", "#5FB6F2", [["Hackerare", 0, "sistemi, telefoni, telecamere"], ["Indagare", 1, "indizi, archivi, pettegolezzi"], ["Congegnare", 0, "costruire, riparare, sabotare"], ["Osservare", 2, "notare dettagli, sorvegliare"]]],
+    ["Azione", "#9C8CE0", [["Combattere", 1, "corpo a corpo e armi"], ["Acrobazie", 1, "correre, saltare, arrampicarsi"], ["Guidare", 0, "tutto ciò che ha un motore"], ["Infiltrarsi", 2, "muoversi senza farsi vedere"]]]
+  ];
+  $("#stat3").innerHTML = ATTR.map(function (a) {
+    return '<div style="--c:' + a[1] + '"><p class="lab" style="color:var(--ink)">' + a[0] + "</p>" + a[2].map(function (x) { var s = ""; for (var k = 0; k < 4; k++) s += '<i class="' + (k < x[1] ? "on" : "") + '"></i>'; return '<div class="sline"><span>' + x[0] + '</span><span class="segs" role="img" aria-label="' + x[1] + ' su 4">' + s + "</span><b>" + x[1] + "</b></div>"; }).join("") + "</div>";
+  }).join("");
+  $("#m-attrs").innerHTML = ATTR.map(function (a) { return '<div class="glass"><h4 style="color:' + (a[0] === "Stile" ? "#C8215A" : a[0] === "Ingegno" ? "#2B79B8" : "#5E57A0") + '">' + a[0] + '</h4><ul style="margin:6px 0 0;padding-left:18px;font-size:14px">' + a[2].map(function (x) { return "<li><b>" + x[0] + "</b>: " + x[2] + "</li>"; }).join("") + "</ul></div>"; }).join("");
+  $$(".tabs [data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $$(".tabs [data-tab]").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      $$(".tabp").forEach(function (p) { p.hidden = p.getAttribute("data-p") !== b.getAttribute("data-tab"); });
+    });
+  });
+
+  /* ---------- i dadi ---------- */
+  var nDice = 2;
+  $("#nbtns").innerHTML = [0, 1, 2, 3, 4].map(function (n) { return '<button type="button" class="nb" data-n="' + n + '" aria-pressed="' + (n === nDice) + '">' + n + "</button>"; }).join("");
+  $("#nbtns").addEventListener("click", function (e) { var b = e.target.closest(".nb"); if (!b) return; nDice = +b.getAttribute("data-n"); $$("#nbtns .nb").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); });
+  $("#rollbtn").addEventListener("click", function () {
+    var push = $("#push").checked, k = nDice + (push ? 1 : 0), zero = k === 0, cnt = zero ? 2 : k, r = [];
+    for (var i = 0; i < cnt; i++) r.push(1 + Math.floor(Math.random() * 6));
+    var best = zero ? Math.min.apply(null, r) : Math.max.apply(null, r), six = r.filter(function (x) { return x === 6; }).length;
+    var o = (!zero && six >= 2) ? ["Critico", "Successo pieno, e in più un vantaggio a tuo favore.", "#1D9A5E"] : best === 6 ? ["Successo pieno", "Fai quello che volevi, senza conseguenze.", "#1D9A5E"] : best >= 4 ? ["Successo con complicazione", "Ce la fai, ma arriva un problema, un costo o un sospetto.", "#D08A00"] : ["Guai", "Non ce la fai, o ce la fai a un prezzo alto.", "#FF2E88"];
+    var shown = false;
+    $("#dice").innerHTML = r.map(function (x) { var b = x === best && !shown; if (b) shown = true; return '<span class="bigdie' + (b ? " best" : "") + '" style="--dc:' + o[2] + '">' + x + "</span>"; }).join("");
+    $("#outcome").innerHTML = '<p class="lab" style="color:' + o[2] + '">' + o[0] + '</p><p style="margin:6px 0 0;font-size:15px">' + o[1] + (push ? " Ti sei spinto: +2 Pressione." : "") + (zero ? " (Zero punti: due dadi, vale il più basso.)" : "") + "</p>";
+  });
+
+  /* ---------- il Razr ---------- */
+  var phApp = "home", mine = [];
+  var CHAT = [["Static", "qualcuno ha visto il mio auricolare? quello verde", "#2B79B8"], ["Pearl", "è in Backstage, cassetto dei volti. non chiedere.", "#5E57A0"], ["Cherry", "stanotte Belladonna. chi viene?", "#C8215A", 1], ["Speedline", "io guido. come sempre", "#A8740C"], ["Ambrose Vale", "Promemoria: gli abiti della maison si restituiscono.", "#1D9A5E"]];
+  var PICO = { linea: '<path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12h5"/>', msg: '<path d="M3 6h18v12H3z M3 7l9 6 9-6"/>', prof: '<path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M4 21c1-4 4-6 8-6s7 2 8 6"/>', cerca: '<path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13z M15.5 15.5L21 21"/>', man: '<path d="M4 5h6a3 3 0 0 1 2 1a3 3 0 0 1 2-1h6v14h-6a2 2 0 0 0-2 1a2 2 0 0 0-2-1H4z M12 6v14"/>', online: '<path d="M12 12h.01 M8.5 8.5a5 5 0 0 0 0 7 M15.5 8.5a5 5 0 0 1 0 7 M5.6 5.6a9 9 0 0 0 0 12.8 M18.4 5.6a9 9 0 0 1 0 12.8"/>', home: '<path d="M3 10l9-6 9 6v10H3z M9 20v-6h6v6"/>', mis: '<path d="M7 4h10v16H7z M10 8h4 M10 12h4"/>', esci: '<path d="M12 3v8 M7 6.5a7.5 7.5 0 1 0 10 0"/>' };
+  function app(kind, label, bg, ico, extra) {
+    var inner = '<span class="ico" style="--c:' + bg + '"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1D1520" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + PICO[ico] + "</svg></span>" + label + (extra || "");
+    return kind.charAt(0) === "#" ? '<a class="app" href="' + kind + '">' + inner + "</a>" : '<button type="button" class="app" data-app="' + kind + '">' + inner + "</button>";
+  }
+  function renderPhone() {
+    var titles = { home: "ANGEL OS", linea: "Linea aperta", msg: "Messaggi", online: "In linea", cerca: "Cerca" };
+    $("#ph-title").textContent = titles[phApp]; $("#ph-back").hidden = phApp === "home"; $("#ph-send").hidden = phApp !== "linea";
+    var b = $("#ph-body"), h = "";
+    if (phApp === "home") h = '<div class="apps">' + app("linea", "Linea aperta", "#D5F3E3", "linea") + app("msg", "Messaggi", "#F7DDE8", "msg", '<span class="badge-n">3</span>') + app("#agente", "Fascicolo", "#D3E8FA", "prof") + app("cerca", "Cerca", "#F1E6D8", "cerca") + app("#protocollo", "Protocollo", "#DED8F6", "man") + app("online", "In linea", "#FCE4D6", "online") + app("#couture", "Maison", "#FBF0F5", "home") + app("#missione", "Missione", "#E3F0FB", "mis") + app("#couture", "Esci", "#EEE9EE", "esci") + "</div>";
+    else if (phApp === "linea") h = '<div style="display:flex;flex-direction:column;gap:8px;padding:12px">' + CHAT.concat(mine.map(function (t) { return ["Cherry", t, "#C8215A", 1]; })).map(function (c) { return '<div class="bub-w' + (c[3] ? " me" : "") + '"><span class="mono" style="font-size:10px;color:' + c[2] + '">' + esc(c[0]) + '</span><span class="bb">' + esc(c[1]) + "</span></div>"; }).join("") + "</div>";
+    else if (phApp === "msg") h = [["Numero sconosciuto", "COVER COMPROMISED", "adesso"], ["Ambrose Vale", "Rapporto sulla serata entro domani.", "22:40"], ["Speedline", "ho rigato la macchina. di nuovo.", "21:15"]].map(function (s) { return '<div style="padding:12px;border-bottom:1px solid var(--hair)"><b style="display:block;font-size:13px">' + esc(s[0]) + '</b><span style="display:block;font-size:13px;color:var(--muted)">' + esc(s[1]) + '</span><span class="mono" style="font-size:10px;color:var(--muted)">' + s[2] + "</span></div>"; }).join("");
+    else if (phApp === "online") h = '<div style="padding:6px 12px">' + [[P.cherry, "Cherry", "Face · Velvet Heights"], [P.static, "Static", "Glitch · furgone"], [P.speed, "Speedline", "Driver · Lowline"], [P.pearl, "Pearl", "Ghost · in revisione"]].map(function (o) { return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair)"><img src="' + ph(o[0], 80, 80, 1, 60) + '" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover"><span><b style="display:block;font-size:13px">' + o[1] + '</b><span style="display:block;font-size:11px;color:var(--muted)">' + esc(o[2]) + "</span></span></div>"; }).join("") + "</div>";
+    else if (phApp === "cerca") h = '<div style="padding:14px 12px"><label for="ph-q" class="lab" style="display:block;margin-bottom:8px">Cerca nel forum</label><input id="ph-q" type="search" placeholder="Velvet List, Headlock…" class="field" style="height:40px"></div>';
+    b.innerHTML = h; if (phApp === "linea") b.scrollTop = b.scrollHeight;
+  }
+  function setPhone(open) { $("#ph-open").hidden = open; $("#ph-panel").hidden = !open; $("#ph-open").setAttribute("aria-expanded", open ? "true" : "false"); if (open) { renderPhone(); $("#ph-close").focus(); } else { phApp = "home"; $("#ph-open").focus(); } }
+  $("#ph-open").addEventListener("click", function () { setPhone(true); });
+  $("#ph-close").addEventListener("click", function () { setPhone(false); });
+  $("#ph-back").addEventListener("click", function () { phApp = "home"; renderPhone(); });
+  $("#ph-body").addEventListener("click", function (e) { var a = e.target.closest("[data-app]"); if (a) { phApp = a.getAttribute("data-app"); renderPhone(); } });
+  $("#ph-send").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#ph-msg").value.trim(); if (!v) return; mine.push(v); $("#ph-msg").value = ""; renderPhone(); $("#ph-msg").focus(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("#ph-panel").hidden) setPhone(false); });
+
+  /* ---------- pagine ---------- */
+  var TITLES = { couture: "Spyiconic · Couture · prototipo", missione: "Una notte all’Hotel Belladonna · Spyiconic", agente: "Cherry · Fascicolo · Spyiconic", protocollo: "Il protocollo · Spyiconic" };
+  function route() {
+    var h = (location.hash || "#couture").slice(1).split("/"), v = h[0], sub = h[1];
+    if (!$("#v-" + v)) v = "couture";
+    $$(".view").forEach(function (el) { el.classList.toggle("on", el.id === "v-" + v); });
+    document.title = TITLES[v];
+    prev.classList.remove("on");
+    if (v !== "couture") $("#toast").classList.remove("on");
+    if (v === "protocollo") {
+      var m = $('.man-p[data-m="' + sub + '"]') ? sub : "citta";
+      $$(".man-p").forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-m") === m); });
+      $$(".man-t a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-m") === m); });
+    }
+    layoutRun();
+    var t = v === "couture" && sub ? $("#" + sub) : null;
+    if (t) t.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  window.addEventListener("load", layoutRun);
+  route();
+})();
+</script>
+</body>
+</html>
