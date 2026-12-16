@@ -4,7 +4,7 @@ Prototipi delle skin dei GDR su ForumFree, una cartella per progetto. Ogni proto
 
 | Progetto | Prototipo |
 | --- | --- |
-| Spyiconic | [Apri](https://htmlpreview.github.io/?https://github.com/remonplague/Prototipi/blob/main/spyiconic/index.html) · [Missione](https://htmlpreview.github.io/?https://github.com/remonplague/Prototipi/blob/main/spyiconic/index.html#missione) · [Dossier](https://htmlpreview.github.io/?https://github.com/remonplague/Prototipi/blob/main/spyiconic/index.html#dossier) · [Manuale](https://htmlpreview.github.io/?https://github.com/remonplague/Prototipi/blob/main/spyiconic/index.html#manuale/sistema) |
+| Spyiconic · ICONIC | [Copertina](https://htmlpreview.github.io/?https://github.com/remonplague/Prototipi/blob/main/spyiconic/index.html) · [Reportage (missione)](https://htmlpreview.github.io/?https://github.com/remonplague/Prototipi/blob/main/spyiconic/index.html#reportage) · [Cover story (profilo)](https://htmlpreview.github.io/?https://github.com/remonplague/Prototipi/blob/main/spyiconic/index.html#intervista) · [Inserto (manuale)](https://htmlpreview.github.io/?https://github.com/remonplague/Prototipi/blob/main/spyiconic/index.html#inserto/sistema) |
 
 Prototipi che restano nelle cartelle dei loro progetti:
 
