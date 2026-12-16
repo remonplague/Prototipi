@@ -46,7 +46,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- superficie: Seraph Mall ---------- */
 .surface{position:relative;min-height:100vh;padding:26px 0 90px;isolation:isolate;overflow:hidden}
 .surface .bg{position:absolute;inset:0;z-index:-2;background:#101218 center 40%/cover no-repeat}
-.surface::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,7,12,.66) 0%,rgba(4,7,12,.3) 38%,rgba(4,7,12,.88) 100%)}
+.surface::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,7,12,.7) 0%,rgba(4,7,12,.25) 70%),linear-gradient(180deg,rgba(4,7,12,.6) 0%,rgba(4,7,12,.3) 40%,rgba(4,7,12,.9) 100%)}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .logo{margin:0;font:900 34px/1 Unbounded,sans-serif;letter-spacing:-.04em}
 .logo small{display:block;font:400 9px Michroma;letter-spacing:.22em;color:#C8D3E0;-webkit-text-fill-color:#C8D3E0;margin-top:6px}
@@ -805,6 +805,7 @@ Valigetta: Rossetto Velvet Red = laser; Orecchini Halo = auricolari</div>
     shaft.style.setProperty("--d", Math.min(1, p * 3).toFixed(3));
     sfloor.textContent = p < .55 ? "0" : "-1";
     sdepth.textContent = "Profondità " + Math.round(p * 48) + " m";
+    if (p > 0 && p < 1) { disp.textContent = sfloor.textContent; arrow.textContent = "▼"; }
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = 1; requestAnimationFrame(onScroll); } }, { passive: true });
   $("#descend").addEventListener("click", function () { $("#l1").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
