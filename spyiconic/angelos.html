@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spyiconic · ANGEL OS 2.0 · prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Oswald:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Silkscreen&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* Missione (notte, predefinito): nero e grafite come la v5, un solo accento rosa, la pioggia.
+   Copertura (giorno): il rosa confetto e le barre azzurre della v4.4. Si cambia con gli occhiali da sole. */
+:root{
+  --bg:#08070A;--ink:#F4EEF2;--ink2:#CFC4CC;--muted:#968B95;--faint:#6B626C;
+  --panel:rgba(21,18,23,.95);--panel2:rgba(255,255,255,.045);--panel3:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.13);--line3:rgba(255,255,255,.18);
+  --pink:#FF3D8F;--pink2:#FF7AB8;--crim:#F2294E;--sky:#5CC8FF;--acc-t:#FF7AB8;
+  --bar:linear-gradient(180deg,#3D3C44 0%,#29282F 49%,#1D1C22 51%,#2C2B32 100%);--bar-ink:#C3C6CE;
+  --bar-on:linear-gradient(180deg,#FFB3D5 0%,#FF5FA6 48%,#E11E6B 52%,#FF78B5 100%);--bar-on-ink:#fff;
+  --win-sh:0 0 0 1px rgba(255,255,255,.1),0 30px 70px rgba(0,0,0,.62);
+  --task:linear-gradient(180deg,rgba(46,44,52,.94) 0%,rgba(24,23,28,.97) 50%,rgba(14,13,17,.98) 100%);
+  --field:rgba(255,255,255,.06);
+}
+html.day{
+  --bg:#FDE9F1;--ink:#2E1A24;--ink2:#5A3E4C;--muted:#8E6E7E;--faint:#B49AA8;
+  --panel:#fff;--panel2:#FFF5F9;--panel3:#FFE9F2;--line:#F9DCE8;--line2:#F2C9DA;--line3:#EBB8CD;
+  --pink:#FF4F9E;--pink2:#C1105F;--crim:#E0246E;--sky:#3AA3F0;--acc-t:#C1105F;
+  --bar:linear-gradient(180deg,#F2FAFF 0%,#CFEAFF 48%,#B2DCFF 52%,#E3F3FF 100%);--bar-ink:#2A5B82;
+  --bar-on:linear-gradient(180deg,#EEF8FF 0%,#A3D7FF 48%,#6EBEF6 52%,#C2E6FF 100%);--bar-on-ink:#0C2A48;
+  --win-sh:0 0 0 2px #fff,0 0 0 4px #F2C9DA,0 24px 50px rgba(193,16,95,.2);
+  --task:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,240,247,.97) 50%,rgba(255,228,240,.98) 100%);
+  --field:#fff;
+}
+/* il desktop occupa tutto lo schermo: non c'e' una barra di scorrimento da nascondere, le finestre scorrono dentro */
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font:14px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.px{font:400 10px/1.3 Silkscreen,monospace;letter-spacing:.06em;text-transform:uppercase}
+.mono{font-family:'Space Mono',monospace}
+.osw{font-family:Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.bod{font-family:'Bodoni Moda',Didot,serif}
+.k{margin:0;font:400 9.5px/1.3 Silkscreen,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--acc-t)}
+.k.m{color:var(--muted)}
+.chrome{background:linear-gradient(180deg,#fff 0%,#ffe3f1 24%,#ff8cc6 47%,#b3155f 51%,#ff9ccd 72%,#fff0f8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.word{position:relative;display:inline-block;margin:0;font:900 italic 1em/1 Unbounded,sans-serif;letter-spacing:-.045em;transform:skewX(-6deg)}
+.word::before{content:attr(data-t);position:absolute;left:.035em;top:.045em;z-index:-1;color:transparent;-webkit-text-stroke:2px rgba(92,200,255,.7)}
+.word b{font:inherit;background:linear-gradient(180deg,#fff 0%,#ffe3f1 24%,#ff8cc6 47%,#b3155f 51%,#ff9ccd 72%,#fff0f8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(120,10,60,.35))}
+.bw img{filter:grayscale(1) contrast(1.08);transition:filter .5s}
+.bw:hover img,.bw:focus-visible img{filter:none}
+html.day .bw img{filter:saturate(.9) brightness(1.03)}
+.gel{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(190,20,100,.45);background:linear-gradient(180deg,#FFD6EA 0%,#FF6BAD 48%,#E8327E 52%,#FF92C6 100%);color:#fff;text-shadow:0 1px 1px rgba(120,0,50,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 16px rgba(232,50,126,.3);font:700 13px Manrope;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.gel:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 3px rgba(255,107,173,.25),0 8px 20px rgba(232,50,126,.35)}
+.gel.gr{border-color:var(--line3);background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.06) 50%,rgba(255,255,255,.02) 51%,rgba(255,255,255,.1) 100%);color:var(--ink);text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+html.day .gel.gr{border-color:#F2C9DA;background:linear-gradient(180deg,#fff 0%,#FFF3F8 48%,#FFE3EF 52%,#fff 100%);color:#C1105F;box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(193,16,95,.1)}
+.gel.sm{min-height:30px;padding:0 13px;font-size:12px}
+.gel.ok{border-color:rgba(20,120,70,.45);background:linear-gradient(180deg,#E0FFEE 0%,#64DFA2 48%,#26B26F 52%,#8AEBBB 100%);text-shadow:0 1px 1px rgba(0,80,40,.35)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:var(--panel3);box-shadow:inset 0 0 0 1px var(--line2);font:400 9px/1 Silkscreen,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--pink));box-shadow:0 0 6px var(--c,var(--pink))}
+.dots{display:inline-flex;gap:4px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.12)}.dots i.on{background:var(--c,var(--pink));box-shadow:0 0 6px var(--c,var(--pink))}
+html.day .dots i{background:#F2C9DA}html.day .dots i.on{background:var(--c,var(--pink))}
+
+/* ---------- sfondo ---------- */
+#desk{position:fixed;inset:0;overflow:hidden}
+.wall{position:absolute;inset:0;overflow:hidden}
+.wall>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.45);transition:filter .8s}
+.wall::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 70% 100%,rgba(255,61,143,.28),transparent 70%),radial-gradient(60% 50% at 0% 0%,rgba(92,200,255,.1),transparent 70%),linear-gradient(180deg,rgba(8,7,10,.2),rgba(8,7,10,.55))}
+html.day .wall>img{filter:saturate(.95) brightness(1.02)}
+html.day .wall::after{background:linear-gradient(rgba(255,95,168,.12) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,95,168,.12) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(180deg,rgba(255,240,247,.55),rgba(255,226,239,.35) 60%,rgba(255,240,247,.7))}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.brand{position:absolute;left:clamp(130px,12vw,220px);bottom:84px;text-align:left;pointer-events:none;user-select:none}
+.brand .word{font-size:clamp(60px,9vw,150px)}
+.brand p:not(.word){margin:10px 0 0;font:italic 400 clamp(16px,1.6vw,24px)/1.3 'Bodoni Moda',serif;color:rgba(255,255,255,.82);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+html.day .brand p:not(.word){color:#7A2650;text-shadow:0 1px 0 #fff}
+.brand .tags{display:none;gap:6px;justify-content:flex-start;margin-bottom:14px}
+.brand .tags span{padding:4px 9px;border-radius:999px;background:rgba(10,9,12,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:400 9px/1 Silkscreen;letter-spacing:.06em;color:#fff}
+.brand .tags span:first-child{background:var(--pink);box-shadow:none}
+html.day .brand .tags span{background:#fff;color:#C1105F;box-shadow:inset 0 0 0 1px #F2C9DA}html.day .brand .tags span:first-child{background:#FF4F9E;color:#fff}
+
+/* icone */
+.icons{position:absolute;left:14px;top:10px;bottom:62px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,86px);grid-auto-columns:92px;gap:4px;align-content:start;z-index:2}
+.dico{display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;padding:6px 4px;border:1px solid transparent;border-radius:10px;background:transparent;cursor:pointer;color:#fff;text-align:center}
+.dico:hover,.dico:focus-visible{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.dico span{font:600 11.5px/1.2 Manrope;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+html.day .dico{color:#2E1A24}html.day .dico span{text-shadow:0 1px 0 #fff,0 0 6px #fff}
+html.day .dico:hover{background:rgba(255,255,255,.6);border-color:#fff}
+.ico{position:relative;width:52px;height:46px;display:grid;place-items:center}
+.ico svg{width:46px;height:46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+
+/* ---------- finestre ---------- */
+#wins{position:absolute;inset:0 0 52px 0;z-index:5;pointer-events:none}
+.win{position:absolute;display:flex;flex-direction:column;min-width:300px;min-height:200px;border-radius:12px;background:var(--panel);box-shadow:var(--win-sh);overflow:hidden;pointer-events:auto;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:wopen .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes wopen{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+.win.min{display:none}
+.win.max{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0}
+.bar{flex:none;display:flex;align-items:center;gap:9px;height:32px;padding:0 8px 0 10px;background:var(--bar);border-bottom:1px solid rgba(0,0,0,.25);color:var(--bar-ink);cursor:grab;user-select:none;touch-action:none}
+html.day .bar{border-bottom-color:#9CCDF0}
+.win.focus .bar{background:var(--bar-on);color:var(--bar-on-ink)}
+.bar .ti{width:16px;height:16px;flex:none}
+.bar .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 10px/1 Silkscreen,monospace;letter-spacing:.07em;text-transform:uppercase}
+.ctl{display:flex;gap:6px;flex:none}
+.ctl button{width:14px;height:14px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:inset 0 -2px 2px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.8),0 0 0 1px rgba(0,0,0,.15)}
+.ctl [data-act=max]{background:#8BE3C3}.ctl [data-act=min]{background:#FFE07A}.ctl [data-act=close]{background:#FF6FA7}
+.ctl button:hover{filter:brightness(1.1);transform:scale(1.12)}
+.wbody{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line3) transparent}
+.wpad{padding:18px 20px}
+.wfoot{flex:none;display:flex;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted)}
+.tool{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.tool .path{flex:1;min-width:180px;padding:6px 10px;border-radius:6px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line2);font:400 12px 'Space Mono';color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid transparent;border-radius:6px;background:transparent;cursor:pointer;font:600 12px Manrope;color:var(--ink2)}
+.tbtn:hover,.tbtn[aria-pressed=true]{border-color:var(--line2);background:var(--panel3);color:var(--ink)}
+
+/* ---------- barra delle applicazioni ---------- */
+.task{position:absolute;left:0;right:0;bottom:0;height:52px;z-index:50;display:flex;align-items:center;gap:6px;padding:0 8px;background:var(--task);box-shadow:0 -1px 0 rgba(255,255,255,.12),0 -10px 30px rgba(0,0,0,.35)}
+html.day .task{box-shadow:0 -1px 0 #F2C9DA,0 -8px 24px rgba(193,16,95,.12)}
+.start{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 6px;border:0;border-radius:999px;cursor:pointer;background:linear-gradient(180deg,#FFD0E6 0%,#FF63A9 46%,#D91C68 52%,#FF86BE 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 14px rgba(217,28,104,.45);color:#fff;font:900 italic 14px Unbounded;letter-spacing:-.02em;text-shadow:0 1px 1px rgba(100,0,40,.5)}
+.start .orb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#FFE3F0 45%,#FF9CCB 80%);box-shadow:inset 0 -2px 4px rgba(150,20,80,.3)}
+.start[aria-expanded=true]{filter:brightness(1.1)}
+.tsep{width:1px;height:28px;background:var(--line2);margin:0 4px}
+.tapps{flex:1;min-width:0;display:flex;gap:4px;overflow:hidden}
+.tapp{display:flex;align-items:center;gap:7px;min-width:0;max-width:190px;height:38px;padding:0 12px;border:0;border-radius:8px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;color:var(--ink2);font:600 12px Manrope}
+.tapp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tapp svg{flex:none;width:16px;height:16px}
+.tapp.on{background:rgba(255,61,143,.16);box-shadow:inset 0 0 0 1px rgba(255,61,143,.45),inset 0 -2px 0 var(--pink);color:var(--ink)}
+html.day .tapp{background:#fff}html.day .tapp.on{background:#FFE3EF}
+.tray{display:flex;align-items:center;gap:4px;height:40px;padding:0 6px 0 10px;border-radius:10px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px var(--line)}
+html.day .tray{background:rgba(255,255,255,.8)}
+.tri{display:flex;align-items:center;gap:6px;height:32px;padding:0 8px;border:0;border-radius:7px;background:transparent;color:var(--ink2);cursor:pointer;font:400 9.5px Silkscreen;letter-spacing:.04em}
+.tri:hover{background:var(--panel3);color:var(--ink)}
+.alv{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.alv i{width:4px;background:var(--line3);border-radius:1px}.alv i.on{background:var(--pink);box-shadow:0 0 5px var(--pink)}
+.clk{display:flex;flex-direction:column;align-items:flex-end;padding:0 8px;line-height:1.1}
+.clk b{font:700 13px 'Space Mono';color:var(--ink)}.clk small{font:400 8px Silkscreen;color:var(--muted);letter-spacing:.05em}
+
+/* menu start */
+#sm{position:absolute;left:8px;bottom:60px;z-index:60;width:min(600px,calc(100vw - 16px));max-height:calc(100% - 76px);display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:var(--win-sh);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:wopen .18s ease}
+.sm-h{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bar-on);color:var(--bar-on-ink)}
+.sm-h .av{width:52px;height:52px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px #fff;background:#2a1520}
+.sm-h .av img{width:100%;height:100%;object-fit:cover}
+.sm-h b{display:block;font:700 22px/1 Oswald;text-transform:uppercase;letter-spacing:.02em}
+.sm-h small{display:block;margin-top:4px;font:400 9px Silkscreen;letter-spacing:.05em;opacity:.9}
+.sm-b{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);overflow:hidden}
+.sm-l{overflow:auto;padding:8px;border-right:1px solid var(--line)}
+.sm-r{overflow:auto;padding:8px;background:var(--panel2)}
+.sm-g>button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;text-align:left;font:700 13px Manrope;color:var(--ink)}
+.sm-g>button:hover{background:var(--panel3)}
+.sm-g>button em{margin-left:auto;font:400 9px Silkscreen;font-style:normal;color:var(--muted)}
+.sm-g>button .n{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:linear-gradient(180deg,#FF9CCB,#E11E6B);font:700 10px 'Space Mono';color:#fff}
+.sm-g ul{margin:0 0 6px 32px;padding:0;list-style:none;display:none}
+.sm-g.open ul{display:block}
+.sm-g li button{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;border:0;border-radius:7px;background:transparent;cursor:pointer;text-align:left;font:500 13px Manrope;color:var(--ink2)}
+.sm-g li button:hover{background:var(--panel3);color:var(--ink)}
+.sm-g li button i{width:7px;height:7px;border-radius:50%;background:var(--c,var(--pink));box-shadow:0 0 5px var(--c,var(--pink))}
+.sm-r button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;text-align:left;font:600 13px Manrope;color:var(--ink)}
+.sm-r button:hover{background:var(--panel3)}
+.sm-r button svg{width:22px;height:22px;flex:none}
+.sm-r hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.sm-f{display:flex;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel2)}
+.sm-f input{flex:1;height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--field);box-shadow:inset 0 0 0 1px var(--line2)}
+
+/* notifiche */
+.toasts{position:absolute;right:12px;bottom:62px;z-index:70;display:flex;flex-direction:column;gap:8px;width:290px;pointer-events:none}
+.toast{display:flex;gap:10px;padding:0;border-radius:10px;overflow:hidden;background:var(--panel);box-shadow:var(--win-sh);pointer-events:auto;animation:tin .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes tin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.toast-h svg{width:12px;height:12px;flex:none}
+.toast-in{flex:1;min-width:0}
+.toast-h{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px;background:var(--bar-on);color:var(--bar-on-ink);font:400 9px Silkscreen;letter-spacing:.05em}
+.toast-b{display:flex;gap:10px;padding:10px}
+.toast-b .av{width:42px;height:42px;flex:none;border-radius:8px;overflow:hidden;background:#2a1520}
+.toast-b .av img{width:100%;height:100%;object-fit:cover}
+.toast-b p{margin:0;font-size:12.5px;line-height:1.4}
+.toast-b button{border:0;background:none;padding:0;color:var(--sky);font-weight:700;cursor:pointer;text-align:left}
+
+/* il telefono a conchiglia sulla scrivania */
+.fp{position:absolute;right:42px;bottom:170px;z-index:3;width:118px;height:236px;padding:0;border:0;border-radius:30px 30px 34px 34px;cursor:pointer;background:linear-gradient(100deg,#2D2A31 0%,#5A5660 22%,#1C1A1F 46%,#45414A 70%,#141216 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 30px 50px rgba(0,0,0,.6),0 0 0 1px #000;transform:rotate(-7deg);transition:transform .3s}
+html.day .fp{background:linear-gradient(100deg,#F7B9D2 0%,#FFE8F2 20%,#F08AB8 45%,#FCD3E4 68%,#E07AA8 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 26px 40px rgba(193,16,95,.3),0 0 0 1px #D9709F}
+.fp:hover{transform:rotate(-3deg) translateY(-4px)}
+.fp .ant{position:absolute;right:16px;top:-24px;width:10px;height:30px;border-radius:5px;background:inherit;box-shadow:inherit}
+.fp .ex{position:absolute;left:14px;right:14px;top:22px;height:94px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#3A0A20,#0B0609 70%);box-shadow:inset 0 0 0 2px rgba(255,61,143,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font:400 7.5px Silkscreen;letter-spacing:.06em;color:#FF9CCB}
+.fp .ex b{font:900 italic 14px Unbounded;color:#fff;text-shadow:0 0 10px #FF3D8F}
+.fp .ex em{font-style:normal;color:#9ED3F8}
+.fp .cam{position:absolute;left:50%;top:132px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7FA8D8,#0B0609 60%);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.fp .lg{position:absolute;left:0;right:0;top:162px;text-align:center;font:900 italic 9px Unbounded;letter-spacing:.06em;color:rgba(255,255,255,.35)}
+html.day .fp .lg{color:rgba(120,30,70,.45)}
+.fp .hg{position:absolute;left:10px;right:10px;bottom:14px;height:14px;border-radius:7px;background:linear-gradient(180deg,#9E94A2,#F1ECF2 50%,#7E7480)}
+.fp.ring{animation:ring 1.3s infinite}
+@keyframes ring{0%,45%,100%{transform:rotate(-7deg)}5%{transform:rotate(-13deg) translateX(-2px)}10%{transform:rotate(-1deg) translateX(2px)}15%{transform:rotate(-13deg)}20%{transform:rotate(-1deg)}25%{transform:rotate(-11deg)}30%{transform:rotate(-4deg)}}
+.fp.ring::before,.fp.ring::after{content:"";position:absolute;inset:-14px;border-radius:44px;border:2px solid rgba(255,61,143,.6);animation:wave 1.3s ease-out infinite;pointer-events:none}
+.fp.ring::after{animation-delay:.35s}
+@keyframes wave{from{transform:scale(1);opacity:.9}to{transform:scale(1.45);opacity:0}}
+.note{position:absolute;right:168px;bottom:178px;z-index:2;width:190px;padding:14px 16px 16px;background:#EDE6D6;color:#2A2225;transform:rotate(4deg);box-shadow:0 14px 26px rgba(0,0,0,.45);font:400 14px/1.35 'Special Elite',monospace;pointer-events:none}
+.note::before{content:"";position:absolute;left:50%;top:-10px;width:70px;height:20px;margin-left:-35px;background:rgba(255,255,255,.35);transform:rotate(-3deg)}
+.note s{color:#C1105F;text-decoration-thickness:2px}
+html.day .note{background:#FFD6E8;color:#5A1638;font:italic 400 17px/1.3 'Bodoni Moda',serif;box-shadow:0 12px 24px rgba(193,16,95,.25)}
+
+/* ---------- avvio e accesso ---------- */
+#boot,#login{position:fixed;inset:0;z-index:200;display:grid;place-items:center}
+#boot{background:#060507;color:#fff;cursor:pointer}
+.boot-in{text-align:center}
+.boot-in .word{font-size:clamp(54px,9vw,120px)}
+.boot-in p{margin:14px 0 0;font:400 11px Silkscreen;letter-spacing:.2em;color:#FF9CCB}
+.bprog{display:flex;gap:4px;justify-content:center;margin:34px auto 0;width:260px}
+.bprog i{flex:1;height:10px;border-radius:2px;background:rgba(255,255,255,.08)}
+.bprog i.on{background:linear-gradient(180deg,#FF9CCB,#E11E6B);box-shadow:0 0 10px rgba(255,61,143,.7)}
+.blog{margin:22px auto 0;width:min(420px,90vw);min-height:72px;text-align:left;font:400 12px/1.6 'Space Mono';color:#9A8F99}
+.blog b{color:#6EE7B7;font-weight:400}
+.bskip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:400 9px Silkscreen;letter-spacing:.1em;color:#5A515A}
+#login{background:#08070A;overflow:auto}
+#login>img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.3) blur(6px);transform:scale(1.05)}
+html.day #login{background:#FDE9F1}html.day #login>img{filter:saturate(.9) brightness(1.05) blur(8px);opacity:.6}
+.lg-in{position:relative;width:min(980px,94vw);padding:30px 0;text-align:center}
+.lg-in h1{margin:10px 0 6px;font:700 clamp(34px,5vw,58px)/1 Oswald;text-transform:uppercase;letter-spacing:.01em;color:#fff}
+html.day .lg-in h1{color:#2E1A24}
+.lg-in>p:not(.k){margin:0 0 28px;font:italic 400 18px 'Bodoni Moda';color:rgba(255,255,255,.75)}
+html.day .lg-in>p:not(.k){color:#7A2650}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:8px 8px 12px;border:0;border-radius:14px;background:rgba(20,18,22,.82);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 16px 30px rgba(0,0,0,.4);cursor:pointer;color:#fff;text-align:left;transition:transform .2s,box-shadow .2s}
+html.day .tile{background:#fff;color:#2E1A24;box-shadow:0 0 0 2px #fff,0 0 0 4px #F2C9DA,0 14px 26px rgba(193,16,95,.15)}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 2px var(--c),0 18px 34px rgba(0,0,0,.5)}
+.tile .ph{aspect-ratio:1;border-radius:9px;overflow:hidden;background:#2a1520}
+.tile .ph img{width:100%;height:100%;object-fit:cover}
+.tile b{display:block;margin-top:10px;font:700 19px/1 Oswald;text-transform:uppercase;letter-spacing:.02em}
+.tile small{display:flex;align-items:center;gap:6px;margin-top:5px;font:400 8.5px Silkscreen;letter-spacing:.04em;color:var(--c)}
+html.day .tile small{color:#8E6E7E}
+.tile small i{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
+.tile em{display:block;margin-top:4px;font:400 11.5px/1.3 Manrope;font-style:normal;color:rgba(255,255,255,.6)}
+html.day .tile em{color:#8E6E7E}
+.tile.new .ph{display:grid;place-items:center;background:repeating-linear-gradient(45deg,rgba(255,61,143,.12) 0 10px,transparent 10px 20px)}
+.lg-go{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(6,5,7,.85);font:700 28px Oswald;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+html.day .lg-go{background:rgba(253,233,241,.92);color:#2E1A24}
+
+/* ---------- contenuti delle finestre ---------- */
+.lead .word{font-size:64px}
+.lead .sub{margin:10px 0 0;font:italic 400 20px/1.3 'Bodoni Moda';color:var(--acc-t)}
+.lead .txt{margin:14px 0 0;font-size:14.5px;line-height:1.65;color:var(--ink2)}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.state{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.state>div{padding:12px;border-radius:12px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2)}
+.state b.big{display:block;margin-top:6px;font:700 28px/1 Oswald}
+.state p:not(.k){margin:4px 0 0;font:italic 400 13px 'Bodoni Moda';color:var(--muted)}
+.seg{display:flex;gap:3px;margin-top:8px}.seg i{flex:1;height:10px;border-radius:3px;background:var(--line2)}.seg i.on{background:linear-gradient(90deg,#5C9BFF,#B06BFF,#FF3D8F);background-size:500% 100%;background-position:calc(var(--n) * 25%) 0;box-shadow:0 0 6px rgba(255,61,143,.4)}
+.vbar{height:6px;margin-top:8px;border-radius:3px;background:var(--line2);overflow:hidden}.vbar i{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#5CC8FF,#FF3D8F)}
+.ticker{flex:none;display:flex;align-items:stretch;border-top:1px solid var(--line);background:rgba(0,0,0,.35);overflow:hidden}
+html.day .ticker{background:#fff}
+.ticker>b{flex:none;display:flex;align-items:center;padding:0 14px;background:var(--crim);font:400 9px Silkscreen;letter-spacing:.1em;color:#fff}
+.tk{flex:1;overflow:hidden;white-space:nowrap}
+.tk p{display:inline-block;margin:0;padding:9px 0;animation:tk 50s linear infinite;font:400 12px 'Space Mono';color:var(--ink2)}
+.tk p span{margin:0 26px}.tk p span::before{content:"✦";margin-right:26px;color:var(--pink)}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* esplora */
+.ex-h{position:relative;height:150px;overflow:hidden;flex:none}
+.ex-h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ex-h::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(8,6,9,.88)),linear-gradient(90deg,color-mix(in srgb,var(--c,#FF3D8F) 40%,transparent),transparent 65%)}
+.ex-h div{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;color:#fff}
+.ex-h h2{margin:4px 0 0;font:700 34px/1 Oswald;text-transform:uppercase;letter-spacing:.01em}
+.ex-h p{margin:6px 0 0;font:italic 400 15px 'Bodoni Moda';opacity:.88}
+.ex-l{margin:0;padding:6px 8px;list-style:none}
+.ex-r{display:grid;grid-template-columns:34px minmax(0,1fr) 100px 120px;gap:12px;align-items:center;width:100%;padding:10px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;text-align:left;color:var(--ink)}
+.ex-r:hover,.ex-r:focus-visible{background:var(--panel3)}
+.ex-r b{display:block;font:700 14px Manrope}
+.ex-r small{display:block;font:italic 400 13px 'Bodoni Moda';color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-r .st{font:400 8.5px Silkscreen;letter-spacing:.04em;color:var(--muted);text-align:right}
+.ex-r .st b{font:400 9px Silkscreen;color:var(--acc-t)}
+.avs{display:flex}.avs img{width:26px;height:26px;border-radius:50%;object-fit:cover;margin-left:-8px;box-shadow:0 0 0 2px var(--panel);filter:grayscale(1)}.avs img:first-child{margin-left:0}
+html.day .avs img{filter:none}
+.fold{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px}
+.fold button{display:flex;flex-direction:column;gap:8px;padding:8px;border:0;border-radius:12px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer;text-align:left;color:var(--ink)}
+.fold button:hover{box-shadow:inset 0 0 0 2px var(--c,var(--pink))}
+.fold .ph{aspect-ratio:16/10;border-radius:8px;overflow:hidden}
+.fold .ph img{width:100%;height:100%;object-fit:cover}
+.fold b{font:700 16px/1 Oswald;text-transform:uppercase}
+.fold small{font:italic 400 12.5px/1.3 'Bodoni Moda';color:var(--muted)}
+
+/* la missione: conversazione */
+.mis{display:grid;grid-template-columns:minmax(0,1fr) 250px;min-height:100%}
+.mis-main{min-width:0;border-right:1px solid var(--line)}
+.mis-hd{padding:18px 22px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(255,61,143,.08),transparent)}
+.mis-hd h2{margin:6px 0 0;font:700 40px/1 Oswald;text-transform:uppercase;letter-spacing:.01em}
+.mis-hd .sub{margin:6px 0 0;font:italic 400 16px 'Bodoni Moda';color:var(--acc-t)}
+.mood{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:14px}
+.mood div{aspect-ratio:4/3;overflow:hidden;border-radius:4px}
+.mood img{width:100%;height:100%;object-fit:cover}
+.msg{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dp{display:block;width:92px;height:92px;padding:3px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04));box-shadow:0 0 0 2px var(--c,#46C978)}
+html.day .dp{background:linear-gradient(180deg,#fff,#E3F0FB)}
+.dp img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.msg .who{margin-top:8px;text-align:center}
+.msg .who b{display:block;font:700 15px/1 Oswald;text-transform:uppercase;letter-spacing:.03em}
+.msg .who small{display:block;margin-top:4px;font:400 8px Silkscreen;letter-spacing:.04em;color:var(--c)}
+html.day .msg .who small{color:#8E6E7E}
+.msg .hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.says{font:700 13px Manrope;color:var(--sky)}.says span{font-weight:500;color:var(--muted)}
+.wear{margin:0 0 10px;font:400 11.5px 'Space Mono';color:var(--muted)}
+.roll{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 5px;border-radius:999px;background:rgba(255,61,143,.12);box-shadow:inset 0 0 0 1px rgba(255,61,143,.35);font-size:12px}
+html.day .roll{background:linear-gradient(100deg,#FFE3EF,#EAE3FF 50%,#DDF0FF);box-shadow:none}
+.die{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:#fff;color:#2E1A24;font:700 12.5px 'Space Mono';box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.die.ok{background:var(--pink);color:#fff;box-shadow:0 0 10px rgba(255,61,143,.55)}
+.ptxt{font:400 16.5px/1.75 'Bodoni Moda',serif;color:var(--ink)}
+.ptxt p{margin:0 0 12px}.ptxt .say{font-weight:700;color:var(--acc-t)}
+.sys{display:flex;gap:12px;align-items:center;margin:0;padding:12px 22px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px;color:var(--ink2)}
+.sys .si{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--pink);color:#fff;font:700 15px 'Space Mono';box-shadow:0 0 14px rgba(255,61,143,.5)}
+.sys .si.sky{background:var(--sky);box-shadow:0 0 14px rgba(92,200,255,.5)}
+.sys b{color:var(--acc-t)}
+.compose{padding:14px 16px;background:var(--panel2)}
+.field{width:100%;border-radius:8px;border:0;background:var(--field);box-shadow:inset 0 0 0 1px var(--line2);padding:10px 12px;color:var(--ink)}
+.compose textarea{resize:vertical;font:400 15px/1.6 'Bodoni Moda',serif}
+.compose .rw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.compose .rw .field{width:auto;flex:1 1 160px;height:34px;padding:0 10px;font-size:12.5px}
+.mis-side{padding:14px;background:var(--panel2)}
+.mis-side h3{margin:16px 0 8px;font:400 9px Silkscreen;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-t)}
+.mis-side h3:first-child{margin-top:0}
+.pp{display:flex;gap:10px;align-items:center;padding:6px 0}
+.pp .av{width:40px;height:40px;flex:none;border-radius:9px;overflow:hidden;box-shadow:0 0 0 2px var(--c)}
+.pp .av img{width:100%;height:100%;object-fit:cover}
+.pp b{display:block;font:700 14px/1 Oswald;text-transform:uppercase;letter-spacing:.03em}
+.pp small{display:block;font-size:11.5px;color:var(--muted)}
+.ring2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ring2>div{padding:10px 6px;border-radius:10px;background:var(--panel3);text-align:center}
+.ring2 svg{width:60px;height:60px;display:block;margin:4px auto}
+.ring2 b{font:700 12px 'Space Mono'}
+.cdn{margin-top:8px;padding:10px;border-radius:10px;background:rgba(242,41,78,.12);box-shadow:inset 0 0 0 1px rgba(242,41,78,.35);text-align:center}
+.cdn b{display:block;font:700 24px 'Space Mono';color:var(--ink)}
+.obj{margin:0;padding:0 0 0 18px;font-size:13px}.obj li{margin:4px 0}.obj li.done{color:var(--muted);text-decoration:line-through}
+@keyframes nudge{0%,100%{transform:translate(0,0)}10%{transform:translate(-8px,2px)}20%{transform:translate(7px,-3px)}30%{transform:translate(-6px,3px)}40%{transform:translate(6px,1px)}50%{transform:translate(-4px,-2px)}60%{transform:translate(4px,2px)}70%{transform:translate(-2px,0)}}
+.nudge{animation:nudge .6s ease-in-out}
+
+/* schedario e dossier */
+.cen{display:flex;flex-wrap:wrap;gap:6px}
+.cen button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0;border-radius:999px;background:var(--panel3);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer;font:400 9px Silkscreen;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.cen button i{width:8px;height:8px;border-radius:50%;background:var(--c,#999);box-shadow:0 0 6px var(--c,#999)}
+.cen button b{font:700 11px 'Space Mono';color:var(--ink)}
+.cen button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--c,var(--pink));color:var(--ink)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:16px}
+.bdg{position:relative;display:flex;flex-direction:column;padding:10px 10px 12px;border:0;border-radius:14px;cursor:pointer;text-align:left;color:#fff;background:linear-gradient(160deg,#2A2530,#151217);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 10px 20px rgba(0,0,0,.35);transition:transform .2s}
+html.day .bdg{background:linear-gradient(160deg,#fff,#FFF0F6);color:#2E1A24;box-shadow:0 0 0 2px #fff,0 0 0 3px #F2C9DA,0 10px 20px rgba(193,16,95,.12)}
+.bdg:hover,.bdg:focus-visible{transform:translateY(-3px) rotate(-1deg)}
+.bdg::before{content:"";position:absolute;left:50%;top:-10px;width:26px;height:14px;margin-left:-13px;border-radius:4px;background:linear-gradient(180deg,#E9E3EA,#8F8794);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.bdg .bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font:400 7.5px Silkscreen;letter-spacing:.05em;opacity:.8}
+.bdg .bh b{font:900 italic 10px Unbounded;color:var(--c)}
+.bdg .ph{position:relative;aspect-ratio:4/5;border-radius:9px;overflow:hidden}
+.bdg .ph img{width:100%;height:100%;object-fit:cover}
+.bdg .ph i{position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#16101a}
+.bdg .ph i svg{width:16px;height:16px}
+.bdg>b{margin-top:10px;font:700 20px/1 Oswald;text-transform:uppercase;letter-spacing:.02em}
+.bdg>small{margin-top:3px;font:400 8px Silkscreen;letter-spacing:.04em;color:var(--c)}
+html.day .bdg>small{color:#8E6E7E}
+.bdg>em{margin-top:3px;font:italic 400 12.5px 'Bodoni Moda';color:rgba(255,255,255,.65);font-style:italic}
+html.day .bdg>em{color:#8E6E7E}
+.bar-code{height:16px;margin-top:8px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 8px,currentColor 8px 11px,transparent 11px 12px);opacity:.55}
+.dos{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;padding:28px 26px 20px}
+.dos .lan{position:relative;padding-top:26px}
+.dos .lan::before{content:"";position:absolute;left:50%;top:-40px;width:14px;height:70px;margin-left:-7px;background:repeating-linear-gradient(180deg,var(--pink) 0 6px,#C1105F 6px 8px);border-radius:3px}
+.dos .bdg{cursor:default;transform:rotate(-2deg)}
+.dos .bdg:hover{transform:rotate(-2deg)}
+.stamp{position:absolute;left:150px;top:320px;z-index:2;padding:6px 14px;border:3px solid rgba(242,41,78,.55);border-radius:8px;transform:rotate(9deg);font:700 26px/1 Oswald;letter-spacing:.12em;color:rgba(242,41,78,.55);pointer-events:none}
+.dos h2{margin:10px 0 0;font:700 clamp(36px,4vw,56px)/.95 Oswald;text-transform:uppercase;letter-spacing:.005em}
+.dos .cl{margin:8px 0 0;font:400 9px Silkscreen;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-t)}
+.dos .q{margin:14px 0 0;padding-left:14px;border-left:2px solid var(--pink);font:italic 400 19px/1.35 'Bodoni Moda';color:var(--ink2)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin:16px 0 0}
+.kv div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kv dt{font:400 8px/1.6 Silkscreen;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.kv dd{margin:0;font-weight:700;font-size:13.5px}
+.dsec{padding:6px 26px 24px}
+.dsec h3{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font:700 22px/1 Oswald;text-transform:uppercase;letter-spacing:.02em}
+.dsec h3 small{font:400 9px Silkscreen;color:var(--acc-t);letter-spacing:.05em}
+.attrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.attr{padding:12px 14px;border-radius:12px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2)}
+.attr header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.attr header b{font:700 16px Oswald;text-transform:uppercase}
+.attr header span{font:700 18px 'Space Mono';color:var(--c)}
+.act{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:8px;align-items:center;padding:4px 0;font-size:13px}
+.act.z{color:var(--muted)}
+.act strong{font:700 12px 'Space Mono';text-align:right}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.meters>div{padding:10px 14px;border-radius:12px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2)}
+.tals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tal{padding:14px;border-radius:12px;background:var(--panel2);box-shadow:inset 3px 0 0 var(--c),inset 0 0 0 1px var(--line2)}
+.tal b{display:block;font:700 17px Oswald;text-transform:uppercase}
+.tal p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+
+/* mappa (dalla v4.4) */
+.atlas{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,1fr);height:100%}
+.sp-map{position:relative;min-height:300px;overflow:hidden;background:#0f1822;cursor:grab;touch-action:none;user-select:none}
+.sp-map.is-drag{cursor:grabbing}
+.sp-map-world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.sp-map-world.is-anim{transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.sp-map-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sp-map-art *{vector-effect:non-scaling-stroke}
+.sp-map-art .m-sea{fill:#0f1822}.sp-map-art .m-wave{fill:none;stroke:rgba(94,233,245,.2);stroke-width:1}.sp-map-art .m-land{fill:#1c1519}
+.sp-map-art .m-d{fill:var(--dc);fill-opacity:.07;stroke:var(--dc);stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:5 4;cursor:pointer;transition:fill-opacity .25s,stroke-opacity .25s}
+.sp-map-art .m-d.is-hover{fill-opacity:.2;stroke-opacity:.95;stroke-dasharray:none}
+.sp-map-art .m-d.is-on{fill-opacity:.28;stroke-opacity:1;stroke-width:2.4;stroke-dasharray:none;filter:drop-shadow(0 0 8px var(--dc))}
+.sp-map.has-sel .m-d:not(.is-on):not(.is-hover){fill-opacity:.02;stroke-opacity:.25}
+.sp-map-art .m-d.is-hq{fill-opacity:.16;stroke-dasharray:2 4;stroke-width:1.6}
+.sp-map-art .m-hill{fill:none;stroke:rgba(196,139,255,.3);stroke-width:1.1;stroke-dasharray:2 4}
+.sp-map-art .m-grid{fill:none;stroke:rgba(255,79,163,.13);stroke-width:1}
+.sp-map-art .m-ave{fill:none;stroke:rgba(255,134,194,.32);stroke-width:2}
+.sp-map-art .m-tower{fill:rgba(143,155,255,.14);stroke:rgba(143,155,255,.65);stroke-width:1}
+.sp-map-art .m-house{fill:rgba(142,227,168,.1);stroke:rgba(142,227,168,.5);stroke-width:1}
+.sp-map-art .m-park{fill:rgba(110,231,183,.12);stroke:rgba(110,231,183,.35);stroke-width:1}
+.sp-map-art .m-run{fill:none;stroke:rgba(255,181,71,.55);stroke-width:3;stroke-dasharray:1 6;stroke-linecap:round}
+.sp-map-art .m-track{fill:none;stroke:rgba(255,107,107,.6);stroke-width:2;stroke-dasharray:8 5}
+.sp-map-art .m-box{fill:rgba(70,221,235,.14);stroke:rgba(70,221,235,.55);stroke-width:1}
+.sp-map-art .m-mall{fill:rgba(255,79,163,.2);stroke:#ff86c2;stroke-width:1.5}
+.sp-map-art .m-halo{fill:none;stroke:rgba(255,214,236,.6);stroke-width:1;stroke-dasharray:3 5;transform-origin:505px 307.5px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sp-map-art .m-coast{fill:none;stroke:#5ee9f5;stroke-width:2;filter:drop-shadow(0 0 4px rgba(94,233,245,.7));pointer-events:none}
+.sp-map-art .m-pier{fill:none;stroke:rgba(255,214,236,.55);stroke-width:2;pointer-events:none}
+.sp-map-art .m-lbl{font:400 11px Silkscreen;letter-spacing:.14em;fill:rgba(94,233,245,.45);pointer-events:none}
+html.day .sp-map,html.day .sp-map-art .m-sea{background:#dff3fb;fill:#dff3fb}
+html.day .sp-map-art .m-land{fill:#fffafc}
+html.day .sp-map-art .m-d{fill-opacity:.1;stroke-opacity:.7}html.day .sp-map-art .m-d.is-hover{fill-opacity:.26}html.day .sp-map-art .m-d.is-on{fill-opacity:.2;filter:drop-shadow(0 0 6px var(--dc))}
+html.day .sp-map-art .m-wave{stroke:rgba(15,159,176,.3)}html.day .sp-map-art .m-grid{stroke:rgba(224,35,127,.12)}html.day .sp-map-art .m-ave{stroke:rgba(224,35,127,.25)}html.day .sp-map-art .m-hill{stroke:rgba(140,80,210,.35)}html.day .sp-map-art .m-coast{stroke:#2fb7cf;filter:none}html.day .sp-map-art .m-pier{stroke:rgba(43,106,163,.45)}html.day .sp-map-art .m-lbl{fill:rgba(43,106,163,.55)}html.day .sp-map-art .m-halo{stroke:rgba(224,35,127,.5)}
+.sp-pin{position:absolute;z-index:2;display:flex;align-items:center;gap:7px;margin:0;padding:0;border:0;background:none;transform:translate(-9px,-9px) scale(calc(1 / var(--z,1)));transform-origin:9px 9px;cursor:pointer;font:inherit}
+.sp-pin i{position:relative;flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,var(--dc) 30% 60%,color-mix(in srgb,var(--dc) 25%,transparent) 64%);box-shadow:0 0 12px var(--dc)}
+.sp-pin i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--dc);opacity:.7;animation:pw 2.4s ease-out infinite}
+@keyframes pw{from{transform:scale(.6);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.sp-pin span{padding:5px 9px 4px;border-radius:999px;background:rgba(20,16,18,.85);box-shadow:0 0 0 1px color-mix(in srgb,var(--dc) 55%,transparent);font:700 9.5px/1 'Space Mono';letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#fff2f8}
+.sp-pin-n{position:absolute;left:9px;top:-14px;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#ff2f6d;box-shadow:0 0 0 2px #fff;font:700 9.5px/1 'Space Mono';font-style:normal;color:#fff}
+.sp-pin.is-hover span,.sp-pin.is-on span{background:var(--dc);color:#1a0a12}
+.sp-map.has-sel .sp-pin:not(.is-on):not(.is-hover){opacity:.5}
+html.day .sp-pin span{background:rgba(255,255,255,.95);color:#0c2a48;box-shadow:0 0 0 1px color-mix(in srgb,var(--dc) 70%,#c1105f),0 4px 10px rgba(200,90,140,.15)}
+html.day .sp-pin.is-hover span,html.day .sp-pin.is-on span{background:color-mix(in srgb,var(--dc) 70%,#fff);color:#1a0a12}
+.sp-map-tools{position:absolute;right:12px;bottom:40px;z-index:4;display:flex;flex-direction:column;gap:6px}
+.sp-map-tools button{width:32px;height:32px;border:0;border-radius:10px;background:rgba(20,16,18,.82);box-shadow:inset 0 0 0 1px rgba(255,184,222,.35);font:700 16px/1 'Space Mono';color:#ffd6ec;cursor:pointer}
+html.day .sp-map-tools button{background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 1px #f2c9da;color:#C1105F}
+.sp-map-k{position:absolute;left:12px;bottom:10px;z-index:4;margin:0;padding:5px 9px 4px;border-radius:999px;background:rgba(20,16,18,.7);font:400 9.5px/1 'Space Mono';color:rgba(255,214,236,.75);pointer-events:none}
+html.day .sp-map-k{background:rgba(255,255,255,.85);color:#5a2a40}
+.sp-dist{position:relative;min-width:0;border-left:1px solid var(--line2);background:var(--panel)}
+.sp-dist-in{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin}
+.sp-dchips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;border-bottom:1px dashed var(--line3)}
+.sp-dchips button{display:inline-flex;align-items:center;gap:6px;height:26px;margin:0;padding:0 10px;border:0;border-radius:999px;background:var(--panel3);box-shadow:inset 0 0 0 1px var(--line2);font:700 9px/1 'Space Mono';letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.sp-dchips button i{width:8px;height:8px;border-radius:50%;background:var(--dc);box-shadow:0 0 6px var(--dc)}
+.sp-dchips button:hover,.sp-dchips button.is-on{box-shadow:inset 0 0 0 1.5px var(--dc);background:color-mix(in srgb,var(--dc) 18%,var(--panel3))}
+.sp-dcard{position:relative;flex:1;display:flex;flex-direction:column;animation:wopen .35s ease both}
+.sp-dc-img{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:140px;padding:14px 18px;background:#222 center/cover no-repeat}
+.sp-dc-img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(12,6,10,.85)),linear-gradient(90deg,color-mix(in srgb,var(--dc) 35%,transparent),transparent 60%)}
+.sp-dc-img>*{position:relative}
+.sp-dc-k{margin:0;font:400 8px/1.3 Silkscreen;letter-spacing:.08em;text-transform:uppercase;color:var(--dc,var(--acc-t))}
+.sp-dc-img .sp-dc-k{color:color-mix(in srgb,var(--dc) 70%,#fff)}
+.sp-dcard h3{margin:6px 0 0;font:700 28px/1 Oswald;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.sp-dcard.is-intro h3{color:var(--ink);text-shadow:none}
+.sp-dc-x{position:absolute!important;right:10px;top:10px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(20,16,18,.6);font:400 18px/1 Manrope;color:#fff;cursor:pointer}
+.sp-dc-in{padding:14px 18px 18px}
+.sp-dc-q{margin:0 0 8px;font:italic 400 16px/1.35 'Bodoni Moda';color:var(--acc-t)}
+.sp-dc-d{margin:0;font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.sp-dc-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.sp-dc-meta>div{margin:0;padding:8px 10px;border-radius:12px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2)}
+.sp-dc-meta dt{margin:0;font:400 7.5px/1.2 Silkscreen;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sp-dc-meta dd{margin:5px 0 0;font:700 12.5px/1.25 Manrope;color:var(--ink)}
+.sp-risk{display:inline-flex;gap:3px;vertical-align:middle}.sp-risk i{width:12px;height:7px;border-radius:2px;background:var(--line3)}.sp-risk i.on{background:linear-gradient(90deg,#ffb547,#ff4f9e)}
+.sp-dc-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+.sp-dc-l span{margin-right:4px;font:400 8px/1 Silkscreen;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sp-dc-l i{padding:5px 9px 4px;border-radius:999px;background:color-mix(in srgb,var(--dc) 14%,var(--panel2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dc) 40%,var(--line2));font:600 11.5px/1 Manrope;font-style:normal;color:var(--ink)}
+.sp-dc-acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+
+/* velvet list */
+.vl-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.vl-h b{font:700 52px/.9 Oswald}
+.vl-h p{margin:0;font:italic 400 15px 'Bodoni Moda';color:var(--muted)}
+.vrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:9px 18px;border:0;border-bottom:1px dashed var(--line);background:transparent;cursor:pointer;text-align:left;color:var(--ink);font:400 13px 'Space Mono'}
+.vrow:hover{background:var(--panel3)}
+.vrow .n{color:var(--muted);font-size:11px}
+.vrow .nm{letter-spacing:.04em}
+.vrow em{font:400 8.5px Silkscreen;font-style:normal;letter-spacing:.04em;color:var(--muted)}
+.vrow.ok .nm{font:700 15px 'Bodoni Moda';letter-spacing:0}
+.vrow.ok em{color:#6EE7B7}
+.vrow.no em{color:var(--crim)}
+.vrow.work .nm{color:var(--pink)}
+
+/* telecamere */
+.cams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:#000}
+.cams.one{grid-template-columns:1fr}
+.feed{position:relative;aspect-ratio:16/10;overflow:hidden;border:0;padding:0;background:#111;cursor:pointer}
+.feed img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.8);transition:filter .4s}
+.feed:hover img{filter:grayscale(.2) contrast(1.05) brightness(.9)}
+.feed::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);pointer-events:none}
+.feed .o{position:absolute;inset:8px;z-index:2;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;font:700 11px 'Space Mono';color:#fff;text-shadow:0 1px 2px #000;text-align:left}
+.feed .o div{display:flex;justify-content:space-between}
+.feed .rec{color:#FF3D5A}.feed .rec::before{content:"● ";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.feed .loop{display:none;padding:2px 6px;background:var(--pink);color:#fff;text-shadow:none}
+.cams.looped .feed .loop{display:inline-block}
+.cams.looped .feed .rec{display:none}
+
+/* manuale */
+.man{display:grid;grid-template-columns:200px minmax(0,1fr);height:100%}
+.man-toc{padding:12px 8px;border-right:1px solid var(--line);background:var(--panel2)}
+.man-toc button{display:flex;gap:8px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;cursor:pointer;text-align:left;font:600 13px Manrope;color:var(--ink2)}
+.man-toc button b{font:700 12px 'Space Mono';color:var(--muted)}
+.man-toc button[aria-current=true]{background:var(--panel3);color:var(--ink);box-shadow:inset 3px 0 0 var(--pink)}
+.man-c{overflow:auto;padding:22px 26px}
+.man-c h2{margin:0;font:700 38px/1 Oswald;text-transform:uppercase}
+.man-c h3{margin:24px 0 10px;font:700 20px Oswald;text-transform:uppercase}
+.man-c p,.man-c li{font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cards>div{padding:12px 14px;border-radius:12px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2)}
+.cards b{display:block;font:700 16px Oswald;text-transform:uppercase;color:var(--c,var(--ink))}
+.cards p,.cards li{margin:4px 0 0;font-size:13px!important;line-height:1.5!important}
+.cards ul{margin:4px 0 0;padding-left:16px}
+.nb{width:40px;height:40px;border-radius:10px;border:0;background:var(--panel3);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer;font:700 15px 'Space Mono'}
+.nb[aria-pressed=true]{background:var(--pink);color:#fff}
+.bigdie{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--panel3);box-shadow:inset 0 0 0 1px var(--line2);font:700 22px 'Space Mono'}
+.bigdie.best{background:var(--dc);color:#fff;box-shadow:0 0 16px var(--dc)}
+.pre{border-radius:10px;background:var(--field);padding:14px 16px;font:12.5px/1.7 'Space Mono';white-space:pre-wrap;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink2)}
+
+/* messenger */
+.cl-me{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.cl-me .av{width:50px;height:50px;flex:none;border-radius:9px;overflow:hidden;box-shadow:0 0 0 2px #46C978}
+.cl-me .av img{width:100%;height:100%;object-fit:cover}
+.cl-me b{display:block;font:700 15px Oswald;text-transform:uppercase;letter-spacing:.03em}
+.cl-me b small{font:600 11px Manrope;text-transform:none;letter-spacing:0;color:#46C978}
+.cl-me i{display:block;font-size:12px;color:var(--muted)}
+.cl-me .np{font-style:normal;color:var(--sky)}
+.cl-g{margin:0;padding:8px 12px 2px;font:400 9px Silkscreen;letter-spacing:.05em;color:var(--acc-t)}
+.cl-c{display:flex;align-items:center;gap:10px;width:100%;padding:6px 12px;border:0;background:transparent;cursor:pointer;text-align:left;color:var(--ink)}
+.cl-c:hover{background:var(--panel3)}
+.cl-c .av{position:relative;width:32px;height:32px;flex:none;border-radius:7px;overflow:hidden}
+.cl-c .av img{width:100%;height:100%;object-fit:cover}
+.cl-c b{font:700 13px Manrope}
+.cl-c span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted)}
+.st{display:inline-block;width:9px;height:9px;flex:none;border-radius:50%;box-shadow:0 0 0 1.5px var(--panel)}
+.st.on{background:#46C978}.st.aw{background:#F5B13D}.st.bz{background:#FF4F93}.st.off{background:#6B626C}
+.chat{display:flex;flex-direction:column;gap:8px;padding:12px}
+.bw2{display:flex;flex-direction:column;gap:2px;max-width:84%}.bw2.me{align-self:flex-end;align-items:flex-end}
+.bw2 span.n{font:400 8.5px Silkscreen;letter-spacing:.04em;color:var(--c,var(--muted))}
+html.day .bw2 span.n{color:#8E6E7E}
+.bb{padding:8px 11px;border-radius:14px;border-bottom-left-radius:4px;background:var(--panel3);font-size:13px;line-height:1.4}
+.me .bb{background:linear-gradient(180deg,#FF7DB6,#E8327E);color:#fff;border-radius:14px;border-bottom-right-radius:4px}
+.send{flex:none;display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);background:var(--panel2)}
+.send input{flex:1;min-width:0;height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--field);box-shadow:inset 0 0 0 1px var(--line2)}
+
+/* chiamata */
+.call{display:flex;flex-direction:column;align-items:center;padding:22px 22px 18px;text-align:center}
+.call .av{width:96px;height:96px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--pink),0 0 40px rgba(255,61,143,.45)}
+.call .av img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.call.ringing .av{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 3px var(--pink),0 0 0 14px rgba(255,61,143,0),0 0 40px rgba(255,61,143,.45)}}
+.call h3{margin:14px 0 0;font:700 30px/1 Oswald;text-transform:uppercase}
+.wave{display:flex;gap:3px;align-items:center;justify-content:center;height:40px;margin:12px 0 0}
+.wave i{width:4px;height:4px;border-radius:2px;background:var(--sky);box-shadow:0 0 6px var(--sky)}
+.wave.talk i{animation:wv .45s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.07s)}
+@keyframes wv{from{height:4px}to{height:var(--h)}}
+.trs{width:100%;min-height:150px;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2);text-align:left;font:400 13.5px/1.7 'Space Mono';color:var(--ink2)}
+.trs p{margin:0 0 6px}.trs .w{color:var(--sky)}
+.car{display:inline-block;width:8px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--pink);animation:blink 1s steps(2) infinite}
+
+@media (max-width:900px){
+  .icons{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,88px);grid-template-rows:none;grid-auto-rows:96px;right:14px}
+  .brand{display:none}.note{display:none}.fp{right:14px;bottom:66px;width:70px;height:140px;border-radius:18px}.fp .ex{left:8px;right:8px;top:12px;height:54px}.fp .ex b{font-size:10px}.fp .ex span,.fp .ex em,.fp .lg,.fp .cam{display:none}.fp .ant{display:none}
+  .win{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0}
+  .bar{cursor:default}
+  .ctl [data-act=max]{display:none}
+  .tapp{max-width:120px}.tray .tri.hm{display:none}
+  .mis,.atlas,.man,.dos{grid-template-columns:minmax(0,1fr)}
+  .mis-main{border-right:0}.sp-dist-in{position:static}.sp-map{height:340px}.atlas{height:auto;grid-template-rows:auto auto}
+  .lead .word{font-size:42px}
+  .attrs,.meters,.tals,.state,.kv{grid-template-columns:minmax(0,1fr)}
+  .man-toc{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.man-toc button{flex:none;width:auto}
+  .sm-b{grid-template-columns:minmax(0,1fr)}.sm-r{display:none}
+  .dos .lan{max-width:220px}
+  .stamp{left:110px;top:300px}
+  .msg{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px}.dp{width:52px;height:52px;padding:2px;border-radius:9px}.dp img{border-radius:7px}.msg .who small{display:none}.msg .who b{font-size:11px}
+  .ptxt{font-size:15.5px}.mis-hd h2{font-size:32px}.mood{grid-template-columns:repeat(3,minmax(0,1fr))}.mood div:nth-child(n+4){display:none}
+  .ex-r{grid-template-columns:30px minmax(0,1fr)}.ex-r .avs,.ex-r .st{display:none}
+}
+@media (prefers-reduced-motion: reduce){.fp.ring,.fp.ring::before,.fp.ring::after,.tk p,.sp-pin i::after,.m-halo,.wave.talk i,.win,.toast{animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- avvio -->
+<div id="boot" role="status" aria-live="polite">
+<div class="boot-in">
+<h1 class="word" data-t="SPYICONIC"><b>SPYICONIC</b></h1>
+<p>ANGEL OS 2.0 · Velvet City</p>
+<div class="bprog" id="bprog" aria-hidden="true"></div>
+<div class="blog" id="blog"></div>
+</div>
+<p class="bskip">Clicca per saltare</p>
+</div>
+
+<!-- accesso -->
+<div id="login" hidden>
+<img src="https://images.unsplash.com/photo-1602513531640-f41c6939e38b?w=1600&q=60&auto=format" alt="">
+<div class="lg-in">
+<p class="k" style="color:#FF9CCB">ANGEL OS 2.0 · accesso agenti</p>
+<h1>Chi sei stanotte?</h1>
+<p>Scegli un agente della squadra, o entra come nuova recluta.</p>
+<div class="tiles" id="tiles"></div>
+</div>
+</div>
+
+<!-- il desktop -->
+<div id="desk" hidden>
+<div class="wall" aria-hidden="true"><img src="https://images.unsplash.com/photo-1602513531640-f41c6939e38b?w=1800&q=66&auto=format" alt=""><canvas id="fx"></canvas></div>
+<div class="brand" aria-hidden="true">
+<div class="tags"><span>ANGEL OS 2.0</span><span>Velvet City</span><span>GDR play by forum</span></div>
+<p class="word" data-t="SPYICONIC" style="margin:0"><b>SPYICONIC</b></p>
+<p>Missioni segrete, lusso, rivalità e identità sotto copertura.</p>
+</div>
+<nav class="icons" id="icons" aria-label="Icone del desktop"></nav>
+<p class="note" aria-hidden="true">Stanotte, Hotel Belladonna. Dress code: deadly. Entro <s>l’una</s> mezzanotte.</p>
+<button type="button" class="fp" id="fp" aria-label="Il telefono di ANGEL"><span class="ant"></span><span class="ex"><span id="fpl1">Velvet City</span><b>ANGEL</b><em id="fpl2">nessuna chiamata</em></span><span class="cam"></span><span class="lg">ANGEL</span><span class="hg"></span></button>
+<div id="wins"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="sm" id="sm" hidden></div>
+<footer class="task" aria-label="Barra delle applicazioni">
+<button type="button" class="start" id="start" aria-expanded="false" aria-controls="sm"><span class="orb" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C1105F" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="2.6"/><path d="M8 13.5c0-2.2 1.8-3.8 4-3.8s4 1.6 4 3.8V21H8z"/></svg></span>ANGEL</button>
+<span class="tsep" aria-hidden="true"></span>
+<div class="tapps" id="tapps"></div>
+<div class="tray">
+<button type="button" class="tri hm" data-open="lista" title="Velvet List: nomi decriptati"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span id="vlc">12/47</span></button>
+<button type="button" class="tri hm" data-open="leggimi" title="Livello di allerta: 3 su 5"><span class="alv" aria-hidden="true"><i class="on" style="height:5px"></i><i class="on" style="height:8px"></i><i class="on" style="height:11px"></i><i style="height:13px"></i><i style="height:14px"></i></span>3/5</button>
+<button type="button" class="tri" id="theme" title="Occhiali da sole: Copertura o Missione" aria-pressed="false"><svg width="20" height="14" viewBox="0 0 30 16" fill="currentColor" aria-hidden="true"><path d="M1 3h28v2l-2 1c-.5 5-3 8-7 8-3.6 0-5.4-2.6-6-6h-1c-.6 3.4-2.4 6-6 6-4 0-6.5-3-7-8L1 5z"/></svg><span id="themel">Missione</span></button>
+<span class="clk"><b id="clock">23:14</b><small>Velvet City</small></span>
+</div>
+</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var ph = function (id, w, h, face) { return "https://images.unsplash.com/photo-" + id + "?w=" + w + (h ? "&h=" + h : "") + "&fit=crop" + (face ? "&crop=faces" : "") + "&q=66&auto=format"; };
+  var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var mobile = function () { return window.innerWidth <= 900; };
+
+  /* ---------- icone ---------- */
+  var I = {
+    halo: '<ellipse cx="12" cy="6" rx="8" ry="2.6"/><path d="M8 13.5c0-2.2 1.8-3.8 4-3.8s4 1.6 4 3.8V21H8z"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12h5"/>', map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/>', list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    cam: '<path d="M3 7h11v10H3z M14 10l7-3v10l-7-3"/>', book: '<path d="M4 5h6a3 3 0 0 1 2 1a3 3 0 0 1 2-1h6v14h-6a2 2 0 0 0-2 1a2 2 0 0 0-2-1H4z M12 6v14"/>', file: '<path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6"/>',
+    user: '<path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M4 21c1-4 4-6 8-6s7 2 8 6"/>', folder: '<path d="M3 6h7l2 2h9v11H3z"/>', phone: '<path d="M7 2h10v20H7z M10 18h4"/>', lock: '<path d="M6 11h12v10H6z M8 11V8a4 4 0 0 1 8 0v3"/>',
+    trash: '<path d="M4 7h16 M9 7V4h6v3 M6 7l1 14h10l1-14"/>', power: '<path d="M12 3v8 M7 6.5a7.5 7.5 0 1 0 10 0"/>', glasses: '<path d="M2 8h20 M4 8c0 4 2 6 4.5 6S12 12 12 9c0 3 1 5 3.5 5S20 12 20 8"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"/>'
+  };
+  function ico(k, c) { return '<svg viewBox="0 0 24 24" fill="none" stroke="' + (c || "currentColor") + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + "</svg>"; }
+  function bigIco(kind, c1, c2) {
+    var body = kind === "folder"
+      ? '<path d="M4 12h15l3 4h22v26H4z" fill="url(#gf' + c1.slice(1) + ')" stroke="rgba(0,0,0,.25)"/><path d="M4 18h40v24H4z" fill="url(#gfb' + c1.slice(1) + ')"/><path d="M6 20h36" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>'
+      : '<rect x="6" y="4" width="36" height="40" rx="9" fill="url(#gf' + c1.slice(1) + ')" stroke="rgba(0,0,0,.25)"/><path d="M10 8h28" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/><g transform="translate(12 10) scale(1)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + I[kind] + "</g>";
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="gf' + c1.slice(1) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c2 + '"/><stop offset=".55" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c1 + '"/></linearGradient><linearGradient id="gfb' + c1.slice(1) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c2 + '"/><stop offset="1" stop-color="' + c1 + '"/></linearGradient></defs>' + body + "</svg>";
+  }
+
+  /* ---------- dati: archetipi, agenti, sezioni ---------- */
+  var VILL = {
+    face: ["Face", "Il volto", "#FF4FA3", '<path d="M3 12c2-3 4.5-4 6-4 1 0 2 .6 3 1.4C13 8.6 14 8 15 8c1.5 0 4 1 6 4-2 3-4.5 4-6 4-1 0-2-.6-3-1.4-1 .8-2 1.4-3 1.4-1.5 0-4-1-6-4z"/>'],
+    glitch: ["Glitch", "La rete", "#46DDEB", '<path d="M8 6 3 12l5 6M16 6l5 6-5 6"/><path d="M13.5 4.5 10.5 19.5"/>'],
+    ghost: ["Ghost", "L’ombra", "#A98BFF", '<path d="M5 20V10a7 7 0 0 1 14 0v10l-3-2-2 2-2-2-2 2-2-2z"/>'],
+    striker: ["Striker", "Il colpo", "#FF6B6B", '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'],
+    driver: ["Driver", "La fuga", "#FFB547", '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6M4.5 16.5l5.4-3.2M19.5 16.5l-5.4-3.2"/>'],
+    gadget: ["Gadget", "Il congegno", "#9BE564", '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'],
+    mastermind: ["Mastermind", "La mente", "#D7CCFF", '<path d="M3.5 18 2.5 7.5l5 4 4.5-7 4.5 7 5-4-1 10.5z"/>']
+  };
+  var TAL = {
+    face: [["Tutti gli occhi su di me", "Quando prendi la scena, un alleato agisce non visto con un dado in più."], ["Seconda pelle", "Più effetto quando reciti sotto travestimento o con una copertura costruita."], ["Il numero giusto", "Una volta per missione conosci già qualcuno alla festa, all’evento o in ufficio."], ["Sorriso disarmante", "Un dado in più per resistere alle conseguenze sociali: figuracce, sospetti, scandali."], ["Gossip", "Tra una missione e l’altra metti in giro una voce: entro sera arriva dove vuoi tu."], ["Mille facce", "Una volta per missione l’Esposizione che stavi per prendere finisce su un’identità di riserva."]],
+    glitch: [["Backdoor", "Una volta per missione un sistema che hai già toccato è aperto, senza tiro."], ["Occhio nel cielo", "Puoi osservare attraverso le telecamere della città come se fossi sul posto."], ["Rumore bianco", "A fine missione togli 1 Esposizione a un agente: le sue tracce spariscono dai server."], ["Overclock", "Una volta per missione ti spingi oltre gratis quando hackeri."], ["Deepfake", "In video o al telefono puoi usare Hackerare al posto di Recitare."], ["Ping", "Sai sempre dove si trova un telefono che hai avuto in mano, fino a fine missione."]],
+    ghost: [["Passo di velluto", "Più effetto quando ti muovi senza farti vedere."], ["Mani di seta", "Piccoli furti senza tiro, quando la posizione è controllata."], ["Via d’uscita", "C’è sempre una finestra, un condotto o una porta di servizio: dimmi dove."], ["Nessun volto", "Un dado in più per resistere quando qualcuno prova a riconoscerti."], ["Ombra lunga", "Quando pedini qualcuno, a fine scena sai dove va e con chi parla."], ["Già dentro", "Una volta per missione un flashback per essere già nel posto giusto non costa Pressione."]],
+    striker: [["Guardia del corpo", "Prendi tu una conseguenza al posto di un alleato vicino."], ["Tacchi da combattimento", "Qualsiasi oggetto in mano tua è un’arma, scarpe comprese."], ["Colpo di grazia", "Più effetto contro un avversario già in difficoltà."], ["Nervi d’acciaio", "Un dado in più per resistere alla paura e alle minacce."], ["Ring di Lowline", "Un dado in più a Imporsi con chi combatte per soldi."], ["Rialzati", "Una volta per missione ignori una ferita fino alla fine della scena."]],
+    driver: [["Motore acceso", "Si parte al volo, sempre: nessun tiro per salire e scappare."], ["Manovra impossibile", "Una volta per missione una manovra riesce come un colpo da icona."], ["Garage segreto", "Hai un mezzo nascosto in ogni quartiere di Velvet City."], ["Copilota", "Un alleato a bordo con te agisce con un dado in più."], ["Scorciatoia", "Quando fuggi, scegli tu dove finisce l’inseguimento."], ["Sotto il cofano", "Su qualsiasi veicolo puoi usare Guidare al posto di Congegnare."]],
+    gadget: [["Prototipo", "Una volta per missione tiri fuori un gadget che non era nella borsa."], ["Ci vuole un minuto", "Ripari o saboti in metà del tempo."], ["Kaboom", "Più effetto con esplosivi, fumogeni e cortocircuiti."], ["Manuale d’uso", "Un alleato che usa un tuo gadget lo fa con un dado in più."], ["Borsa senza fondo", "Qualunque borsa tu scelga, ha un posto in più."], ["Laboratorio", "Tra una missione e l’altra costruisci un gadget personale per un alleato."]],
+    mastermind: [["Il piano", "I tuoi flashback costano un punto di Pressione in meno."], ["Rubrica", "Hai un contatto in ogni ambiente: dimmi chi chiami."], ["Leggere la stanza", "All’inizio di una scena fai una domanda allo staff, e la risposta è vera."], ["Scacco", "Quando un piano va storto, un alleato ritira un dado."], ["Lavagna", "Una volta per missione colleghi due indizi: lo staff ti dice se sono legati."], ["In cuffia", "Da remoto guidi un alleato: per un tiro usa il tuo Intuire al posto della sua azione."]]
+  };
+  var ACTS = [["Stile", ["Incantare", "Recitare", "Intuire", "Imporsi"]], ["Ingegno", ["Hackerare", "Indagare", "Congegnare", "Osservare"]], ["Azione", ["Combattere", "Acrobazie", "Guidare", "Infiltrarsi"]]];
+  var AG = [
+    { id: "cherry", cn: "Cherry", n: "Delphine Marchetti", a: "face", g: "Agente scelto", r: "Agente sul campo", age: "24 anni", cov: "Modella e content creator per Mirror Magazine", res: "Mirror District", sq: "Lipgloss", hd: "Pearl", q: "Se mi stai guardando, non stai guardando le mie mani.", sf: "Shopping dopo mezzanotte e karaoke con le amiche", img: "1727341557146-4abab94d0812", st: "on", pm: "in missione · Hotel Belladonna", no: "0136",
+      s: [3, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], p: 2, e: 1, t: [0, 2], story: "A diciannove anni era su un cartellone del Seraph Mall. A ventidue ANGEL le ha fatto vedere chi c’era dietro i flash. Si veste di rosso perché la gente guarda il vestito, non le mani." },
+    { id: "static", cn: "Static", n: "Noor Haddad", a: "glitch", g: "Agente", r: "Agente sul campo", age: "22 anni", cov: "Studentessa di ingegneria e barista al food court del Seraph Mall", res: "Vita di copertura", sq: "Lipgloss", hd: "Pearl", q: "Ogni sistema ha una porta sul retro. Anche le persone.", sf: "Maratone di videogiochi e ramen alle tre di notte", img: "1617690032703-f991ed0e0ee6", st: "on", pm: "loop delle telecamere", no: "0137",
+      s: [0, 0, 1, 0, 3, 1, 1, 2, 0, 0, 0, 1], p: 1, e: 0, t: [0, 1], story: "Di giorno serve frappè al food court. Di notte entra nei sistemi che il food court non sa di avere. Ha trovato The Halo prima che The Halo trovasse lei." },
+    { id: "speedline", cn: "Speedline", n: "Kai Moreno", a: "driver", g: "Agente", r: "Autista e recupero", age: "25 anni", cov: "Stuntman per spot pubblicitari e meccanico a Neon Harbor", res: "Neon Harbor", sq: "Lipgloss", hd: "Pearl", q: "Allacciate le cinture. No, sul serio.", sf: "Giri in moto sulla costa all’alba", img: "1666735547793-d12ddb9185b3", st: "aw", pm: "garage, secondo interrato", no: "0138",
+      s: [0, 0, 0, 1, 0, 0, 1, 0, 1, 2, 3, 0], p: 3, e: 1, t: [0, 1], story: "Si butta giù dalle scale per lavoro, per uno spot di energy drink. Per ANGEL fa la stessa cosa, solo più in fretta e senza la seconda presa." },
+    { id: "pearl", cn: "Pearl", n: "Margot Ashby", a: "mastermind", g: "Élite", r: "Handler della squadra Lipgloss", age: "34 anni", cov: "Direttrice di una boutique di lusso al Seraph Mall", res: "Velvet Heights", sq: "Lipgloss", hd: "—", q: "Non vi ho chiamati perché siete bravi. Vi ho chiamati perché siete i soli a cui crederebbero.", sf: "La sua collezione di vinili, e il silenzio", img: "1513517178-1aca306e52a9", st: "bz", pm: "in ascolto", no: "0139",
+      s: [0, 2, 3, 1, 0, 2, 0, 1, 0, 0, 0, 0], p: 0, e: 0, t: [0, 2], story: "Vende borse da quattromila crediti a gente che non le guarda nemmeno. Nel retro della boutique c’è un ascensore, e in fondo all’ascensore c’è la squadra che ha scelto lei." },
+    { id: "rook", cn: "Rook", n: "Theo Kessler", a: "striker", g: "Agente", r: "Protezione", age: "27 anni", cov: "Buttafuori al club senza nome di Lowline", res: "Lowline", sq: "In attesa di squadra", hd: "Pearl", q: "Prima colpisco. Poi faccio le domande. Di solito le stesse.", sf: "Il sacco della palestra di Garage 13", img: "1649314988046-c8aaf776365b", st: "on", pm: "Lowline · di guardia", no: "0141",
+      s: [0, 0, 1, 2, 0, 0, 0, 1, 3, 1, 0, 0], p: 4, e: 2, t: [0, 3], story: "Headlock gli ha offerto un posto nel suo circuito. Lui ha detto di no, e l’ha detto con le mani. ANGEL ha visto il video prima della polizia." },
+    { id: "patch", cn: "Patch", n: "Leo Brandt", a: "gadget", g: "Recluta", r: "Laboratorio", age: "21 anni", cov: "Ripara telefoni in un chiosco del Seraph Mall", res: "Seraph Mall", sq: "Laboratorio di The Halo", hd: "Pearl", q: "Se si rompe, lo sistemo. Se non si rompe, lo miglioro.", sf: "Smontare cose che funzionano benissimo", img: "1572937108730-1281d9e01a5f", st: "on", pm: "laboratorio gadget", no: "0142",
+      s: [0, 0, 0, 0, 1, 1, 3, 0, 0, 0, 0, 1], p: 1, e: 0, t: [0, 1], story: "Il suo chiosco sta di fronte all’ascensore di servizio del Seraph Mall. Un giorno ha riparato il telefono sbagliato, e il telefono gli ha risposto." }
+  ];
+  var A = {}; AG.forEach(function (a) { A[a.id] = a; });
+  var SECT = {
+    bacheca: { n: "Bacheca", img: "1563912966-72b4b2bb0e4a", q: "Annunci dello staff, eventi, novità e assenze.", g: "ben" },
+    presentazioni: { n: "Presentazioni", img: "1543332164-6e82f355badc", q: "Nuova recluta? Presentati alla community, prima che lo faccia il tuo dossier.", g: "ben" },
+    alleanze: { n: "Alleanze", img: "1580657274234-7339717f4541", q: "Affiliazioni, partner e scambi di banner.", g: "ben" },
+    manuale: { n: "Il Manuale", img: "1583521214690-73421a1829a9", q: "Regole, città e protocollo: il briefing che nessuno può saltare.", g: "ben", open: "manuale" },
+    schedario: { n: "Schedario", img: "1526656001029-20a71b17f7ba", q: "Ogni agente ha un fascicolo. Alcuni ne hanno due.", g: "arc", open: "schedario" },
+    approvati: { n: "Dossier approvati", img: "1581553673739-c4906b5d0de8", q: "Nulla osta concesso: benvenuti in servizio.", g: "arc", open: "schedario" },
+    revisione: { n: "Dossier in revisione", img: "1581553672347-95d9444c0d2c", q: "Timbri in arrivo. Nel frattempo, nessuna missione.", g: "arc" },
+    prestavolti: { n: "Prestavolti", img: "1626951239445-2cac7065acda", q: "Un volto per ogni identità, e uno per ogni copertura.", g: "arc" },
+    legami: { n: "Richieste e legami", img: "1731909008517-e8ece183974d", q: "Squilla il telefono: qualcuno cerca proprio te.", g: "arc" },
+    heights: { n: "Velvet Heights", img: "1762637447266-38b3eb04f72c", q: "Ville sulle colline e feste che finiscono all’alba, o in cronaca.", g: "city", c: "#c48bff" },
+    vespera: { n: "Vespera Plaza", img: "1585349781000-d086e113b2a2", q: "La Vespera Corp ti vede. Sorridi: sei in camera.", g: "city", c: "#8f9bff" },
+    vita: { n: "Vita di copertura", img: "1697899245842-b75fee1ba17c", q: "Il lavoro, la famiglia, gli amici: la vita che devi proteggere.", g: "city", c: "#8ee3a8" },
+    seraph: { n: "Seraph Mall", img: "1772760224872-db7c8f49404a", q: "Shopping, fontane e un ascensore che scende più in basso del previsto.", g: "city", c: "#ff4fa3" },
+    halo: { n: "The Halo", img: "1791782060424-ec94ef00ce2a", q: "Sotto il Seraph Mall la luce non si spegne mai.", g: "city", c: "#f59bd0" },
+    mirror: { n: "Mirror District", img: "1758613655322-8dc7822353f0", q: "Flash, passerelle e pettegolezzi: ogni foto è un indizio.", g: "city", c: "#ffb547" },
+    lowline: { n: "Lowline", img: "1552072092-7f9b8d63efcb", q: "Headlock non ha regole scritte. Le scrive chi resta in piedi.", g: "city", c: "#ff6b6b" },
+    harbor: { n: "Neon Harbor", img: "1759793431168-ab4f211308c7", q: "Yacht, container e scambi che non finiscono sul giornale.", g: "city", c: "#46ddeb" },
+    europa: { n: "Europa", img: "1499856871958-5b9627545d1a", q: "Settimane della moda e treni notturni: il passaporto è già pronto.", g: "out" },
+    asia: { n: "Asia e Oceania", img: "1617870435601-4a5d43be4bd7", q: "Neon, grattacieli e isole che non esistono sulle mappe.", g: "out" },
+    americhe: { n: "Americhe", img: "1781041004619-66bb30a23859", q: "Ovunque ANGEL decida di mandarti, con il volo prenotato ieri sera.", g: "out" },
+    flashback: { n: "Flashback", img: "1569100922300-119f061159ea", q: "Polaroid, ricordi e missioni che forse non sono mai successe.", g: "out" },
+    offduty: { n: "Fuori servizio", img: "1562541996-dc329febcdbc", q: "Serie, musica, teorie e il gossip vero.", g: "off" },
+    giochi: { n: "Giochi e contest", img: "1700085663927-d223c604fb57", q: "Sondaggi, giochi e contest. Si vince anche fuori missione.", g: "off" },
+    archivio: { n: "Archivio", img: "1462045504115-6c1d931f07d1", q: "Casi chiusi, sigillati nel caveau di The Halo.", g: "off" }
+  };
+  var GROUPS = [["ben", "01", "Benvenuto", "Al piano terra del Seraph Mall"], ["arc", "02", "Archivio agenti", "Dossier, volti e legami"], ["city", "03", "Velvet City", "Otto distretti e un quartier generale"], ["out", "04", "Fuori città", "Missioni nel mondo e flashback"], ["off", "05", "Fuori servizio", "Chiacchiere, giochi e casi chiusi"]];
+  var TOPICS = {
+    heights: [["missione", "Dress code: deadly", "Hotel Belladonna, festa di Victoria Sinclair · entro mezzanotte", ["cherry", "static", "speedline"], "in corso", "22:58"], [0, "Il gioiello di famiglia", "Villa Sinclair · una cassaforte che non risponde al nome della padrona", [], "aperta · 0/3", "ieri"], [0, "Il belvedere di mezzanotte", "Gioco libero · chi sale quassù a quest’ora?", ["rook"], "gioco libero", "3 giorni"]],
+    lowline: [[0, "Tre round con Headlock", "Il ring sotto Garage 13 · si entra solo con un nome falso", ["rook", "speedline"], "in corso", "01:12"], [0, "Il club senza nome", "Gioco libero · la musica è troppo alta per sentire le domande", ["rook"], "gioco libero", "ieri"]],
+    harbor: [[0, "Container 0447", "Molo 9 · cosa arriva di notte senza bolla di carico", ["static", "patch"], "in corso", "03:00"]],
+    seraph: [[0, "Saldi di mezzanotte", "Boutique Seraphine · il pacco consegnato nel negozio sbagliato", ["patch"], "aperta · 1/3", "oggi"], [0, "Frappè e alibi", "Gioco libero · food court, turno della sera", ["static"], "gioco libero", "2 ore"]],
+    mirror: [[0, "Copertina rubata", "Mirror Magazine · il fotografo ha scattato la foto sbagliata", ["cherry"], "aperta · 2/3", "oggi"]],
+    vespera: [[0, "Punto cieco", "Torre Vespera · sessantesimo piano, l’unica stanza senza telecamere", [], "aperta · 0/2", "2 giorni"]],
+    vita: [[0, "Lunedì c’è l’esame", "Gioco libero · biblioteca della Velvet University", ["static"], "gioco libero", "ieri"]],
+    halo: [[0, "Briefing delle 21", "Sala briefing · Pearl ha una cartella nuova", ["pearl"], "gioco libero", "oggi"]],
+    bacheca: [[0, "The Halo apre le porte", "Spyiconic è online: le prime chiamate partono adesso.", ["pearl"], "annuncio", "7 dic"], [0, "Lo Schedario è aperto", "Prenota il volto, poi scrivi il dossier: fino a sei agenti per account.", ["pearl"], "annuncio", "7 dic"]],
+    legami: [[0, "Cercasi partner di missione", "Squadre, ex, rivali e informatori", ["rook", "patch"], "aperta", "7 dic"]]
+  };
+
+  /* ---------- ora di Velvet City ---------- */
+  function vcNow() { try { var s = new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }); return new Date(s); } catch (e) { return new Date(); } }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function hm(d) { return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function tick() { var d = vcNow(); $("#clock").textContent = hm(d); $$("[data-ts]").forEach(function (el) { if (!el.closest(".looped")) el.textContent = hm(d) + ":" + pad(d.getSeconds()); }); $$("[data-midnight]").forEach(function (el) { var m = new Date(d); m.setHours(24, 0, 0, 0); var s = Math.max(0, Math.round((m - d) / 1000)); el.textContent = pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); }); }
+  setInterval(tick, 1000);
+
+  /* ---------- pioggia di notte, brillantini di giorno ---------- */
+  (function () {
+    var cv = $("#fx"), ctx = cv.getContext("2d"), W = 0, H = 0, drops = [], st = [], dpr = Math.min(2, window.devicePixelRatio || 1);
+    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drops = []; st = []; var n = Math.round(W * H / 5200); for (var i = 0; i < n; i++) drops.push({ x: Math.random() * (W + 200) - 100, y: Math.random() * H, l: Math.random() * 18 + 8, v: Math.random() * 7 + 9, a: Math.random() * .2 + .05, p: Math.random() < .12 }); var m = Math.round(W * H / 26000); for (var j = 0; j < m; j++) st.push({ x: Math.random() * W, y: Math.random() * H * .85, r: Math.random() * 3 + 1.2, s: Math.random() * .0016 + .0006, o: Math.random() * 6.28 }); }
+    function spark(x, y, r, a) { ctx.globalAlpha = a; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(x, y - r * 2); ctx.quadraticCurveTo(x, y, x + r * 2, y); ctx.quadraticCurveTo(x, y, x, y + r * 2); ctx.quadraticCurveTo(x, y, x - r * 2, y); ctx.quadraticCurveTo(x, y, x, y - r * 2); ctx.fill(); }
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H); ctx.globalAlpha = 1;
+      if (root.classList.contains("day")) { st.forEach(function (s) { var k = RM ? .6 : Math.max(0, Math.sin(t * s.s + s.o)); if (k > .02) spark(s.x, s.y, s.r * (.5 + k * .6), k * .9); }); }
+      else { ctx.lineWidth = 1; drops.forEach(function (d) { ctx.strokeStyle = d.p ? "rgba(255,61,143," + (d.a * 2).toFixed(3) + ")" : "rgba(220,226,232," + d.a.toFixed(3) + ")"; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.l * .22, d.y + d.l); ctx.stroke(); if (!RM) { d.y += d.v; d.x -= d.v * .22; if (d.y > H) { d.y = -d.l; d.x = Math.random() * (W + 200) - 100; } } }); }
+      ctx.globalAlpha = 1;
+      if (!RM) requestAnimationFrame(draw);
+    }
+    window.addEventListener("resize", size);
+    window.__fx = function () { size(); requestAnimationFrame(draw); };
+  })();
+
+  /* ---------- tema: Copertura o Missione ---------- */
+  function setTheme(day) {
+    root.classList.toggle("day", day);
+    $("#theme").setAttribute("aria-pressed", day ? "true" : "false");
+    $("#themel").textContent = day ? "Copertura" : "Missione";
+    try { localStorage.setItem("angelos-theme", day ? "day" : "night"); } catch (e) {}
+  }
+  try { if (localStorage.getItem("angelos-theme") === "day") setTheme(true); } catch (e) {}
+  $("#theme").addEventListener("click", function () { setTheme(!root.classList.contains("day")); toast(ME, root.classList.contains("day") ? "Copertura: occhiali da sole in borsa, sorriso da copertina." : "Missione: occhiali da sole su. Velvet City è tua."); });
+
+  /* ---------- gestione delle finestre ---------- */
+  var Z = 10, OPEN = {}, cascade = 0, ME = A.cherry;
+  var DEF = {
+    leggimi: { t: "LEGGIMI.txt · Benvenuto", i: "file", w: 640, h: 610 },
+    messenger: { t: "Messenger", i: "chat", w: 300, h: 560 },
+    linea: { t: "Linea aperta", i: "chat", w: 380, h: 500 },
+    chat: { t: "Conversazione", i: "chat", w: 360, h: 440 },
+    missione: { t: "Dress code: deadly · Velvet Heights", i: "chat", w: 980, h: 680 },
+    esplora: { t: "Esplora", i: "folder", w: 780, h: 560 },
+    schedario: { t: "Schedario · Archivio agenti", i: "user", w: 860, h: 600 },
+    dossier: { t: "Dossier", i: "file", w: 900, h: 660 },
+    mappa: { t: "Velvet City · mappa operativa", i: "map", w: 1060, h: 640 },
+    lista: { t: "Caso aperto · La Velvet List", i: "list", w: 560, h: 600 },
+    cam: { t: "Telecamere · Hotel Belladonna", i: "cam", w: 820, h: 590 },
+    manuale: { t: "Il Manuale · Protocollo Angel", i: "book", w: 900, h: 620 },
+    call: { t: "Chiamata in arrivo", i: "phone", w: 460, h: 680 }
+  };
+  function openWin(key, focusOnly) {
+    var base = key.split(":")[0], arg = key.split(":")[1], d = DEF[base];
+    if (!d) return;
+    var w = OPEN[key];
+    if (w) { w.classList.remove("min"); focus(key); return w; }
+    var area = $("#wins").getBoundingClientRect();
+    var ww = Math.min(d.w, area.width - 40), hh = Math.min(d.h, area.height - 30);
+    var left0 = mobile() ? 0 : Math.min(area.width * .3, $("#icons").getBoundingClientRect().right + 10);
+    var x = Math.max(left0, Math.min(area.width - ww - 20, (area.width - ww) / 2 + (cascade % 6) * 26 - 60)), y = Math.max(14, Math.min(area.height - hh - 10, 20 + (cascade % 6) * 22));
+    if (base === "messenger") { x = area.width - ww - 24; y = 16; }
+    if (base === "leggimi") { x = left0 + 6; y = 18; }
+    cascade++;
+    w = document.createElement("section");
+    w.className = "win"; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", d.t); w.dataset.key = key;
+    w.style.cssText = "left:" + x + "px;top:" + y + "px;width:" + ww + "px;height:" + hh + "px";
+    var title = d.t;
+    if (base === "esplora") title = "Esplora · " + (SECT[arg] ? SECT[arg].n : arg === "city" ? "Velvet City" : "Missioni");
+    if (base === "dossier") title = "Dossier · " + A[arg].n;
+    if (base === "chat") title = "Conversazione · " + A[arg].cn;
+    w.innerHTML = '<header class="bar"><span class="ti">' + ico(d.i) + '</span><span class="ttl">' + esc(title) + '</span><span class="ctl"><button type="button" data-act="max" aria-label="Ingrandisci"></button><button type="button" data-act="min" aria-label="Riduci"></button><button type="button" data-act="close" aria-label="Chiudi"></button></span></header>' + RENDER[base](arg);
+    $("#wins").appendChild(w);
+    OPEN[key] = w;
+    var tb = document.createElement("button"); tb.type = "button"; tb.className = "tapp"; tb.dataset.key = key; tb.innerHTML = ico(d.i) + "<span>" + esc(title) + "</span>"; $("#tapps").appendChild(tb);
+    w.addEventListener("pointerdown", function () { focus(key); });
+    dragify(w);
+    if (INIT[base]) INIT[base](w, arg);
+    focus(key);
+    try { history.replaceState(null, "", "#" + key); } catch (e) {}
+    return w;
+  }
+  function focus(key) {
+    var w = OPEN[key]; if (!w) return;
+    $$(".win").forEach(function (x) { x.classList.toggle("focus", x === w); });
+    w.style.zIndex = ++Z;
+    $$(".tapp").forEach(function (b) { b.classList.toggle("on", b.dataset.key === key && !w.classList.contains("min")); });
+  }
+  function closeWin(key) { var w = OPEN[key]; if (!w) return; if (w._stop) w._stop(); w.remove(); delete OPEN[key]; var b = $('.tapp[data-key="' + key + '"]'); if (b) b.remove(); }
+  function minWin(key) { var w = OPEN[key]; if (!w) return; w.classList.add("min"); var b = $('.tapp[data-key="' + key + '"]'); if (b) b.classList.remove("on"); }
+  $("#wins").addEventListener("click", function (e) {
+    var b = e.target.closest(".ctl button"); if (!b) return;
+    var key = b.closest(".win").dataset.key, act = b.dataset.act;
+    if (act === "close") closeWin(key); else if (act === "min") minWin(key); else OPEN[key].classList.toggle("max");
+  });
+  $("#wins").addEventListener("dblclick", function (e) { var bar = e.target.closest(".bar"); if (bar && !e.target.closest(".ctl") && !mobile()) bar.parentNode.classList.toggle("max"); });
+  $("#tapps").addEventListener("click", function (e) { var b = e.target.closest(".tapp"); if (!b) return; var w = OPEN[b.dataset.key]; if (!w) return; if (w.classList.contains("min")) { w.classList.remove("min"); focus(b.dataset.key); } else if (w.classList.contains("focus")) minWin(b.dataset.key); else focus(b.dataset.key); });
+  function dragify(w) {
+    var bar = $(".bar", w), d = null;
+    bar.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".ctl") || mobile() || w.classList.contains("max")) return;
+      d = { x: e.clientX, y: e.clientY, l: w.offsetLeft, t: w.offsetTop }; bar.setPointerCapture(e.pointerId); bar.style.cursor = "grabbing";
+    });
+    bar.addEventListener("pointermove", function (e) {
+      if (!d) return; var area = $("#wins");
+      var l = Math.max(-w.offsetWidth + 120, Math.min(area.clientWidth - 120, d.l + e.clientX - d.x)), t = Math.max(0, Math.min(area.clientHeight - 32, d.t + e.clientY - d.y));
+      w.style.left = l + "px"; w.style.top = t + "px";
+    });
+    bar.addEventListener("pointerup", function () { d = null; bar.style.cursor = ""; });
+  }
+  document.addEventListener("click", function (e) {
+    var o = e.target.closest("[data-open]"); if (o) { e.preventDefault(); closeStart(); openWin(o.dataset.open); }
+  });
+
+  /* ---------- notifiche ---------- */
+  function toast(a, html, act) {
+    var t = document.createElement("div"); t.className = "toast";
+    t.innerHTML = '<div class="toast-in"><div class="toast-h">' + ico("halo") + ' ANGEL Messenger</div><div class="toast-b"><span class="av">' + (a && a.img ? '<img src="' + ph(a.img, 100, 100, 1) + '" alt="">' : "") + '</span><p>' + html + "</p></div></div>";
+    if (act) t.addEventListener("click", function () { openWin(act); t.remove(); });
+    $("#toasts").appendChild(t);
+    setTimeout(function () { t.style.transition = "opacity .4s"; t.style.opacity = "0"; setTimeout(function () { t.remove(); }, 450); }, 6500);
+  }
+
+  /* ---------- contenuti ---------- */
+  function av(a, w) { return a && a.img ? '<img src="' + ph(a.img, w || 120, w || 120, 1) + '" alt="">' : '<span style="display:grid;place-items:center;width:100%;height:100%;background:#2a1520">' + ico("halo", "#FF7AB8") + "</span>"; }
+  function dotsN(n, max, c) { var s = ""; for (var i = 0; i < max; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return '<span class="dots" style="--c:' + (c || "var(--pink)") + '" role="img" aria-label="' + n + " su " + max + '">' + s + "</span>"; }
+  function badge(a, big) {
+    var v = VILL[a.a];
+    return '<span class="bh"><b>ANGEL</b><span>Velvet City · accesso agenti</span></span><span class="ph bw"><img src="' + ph(a.img, big ? 480 : 320, big ? 600 : 400, 1) + '" alt="' + esc(a.n) + '"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + v[3] + '</svg></i></span><b>' + esc(a.cn) + "</b><small>" + v[0] + " · " + esc(a.g) + "</small>" + (big ? "" : "<em>" + esc(a.n) + "</em>") + '<span class="bar-code" aria-hidden="true"></span>';
+  }
+  function clockSvg(n, f, col) {
+    var h = "", r = 30, c = 40, gap = 7;
+    for (var i = 0; i < n; i++) { var a0 = (i / n) * 360 + gap / 2 - 90, a1 = ((i + 1) / n) * 360 - gap / 2 - 90, p0 = [c + r * Math.cos(a0 * Math.PI / 180), c + r * Math.sin(a0 * Math.PI / 180)], p1 = [c + r * Math.cos(a1 * Math.PI / 180), c + r * Math.sin(a1 * Math.PI / 180)]; h += '<path d="M' + p0[0].toFixed(1) + " " + p0[1].toFixed(1) + "A" + r + " " + r + " 0 0 1 " + p1[0].toFixed(1) + " " + p1[1].toFixed(1) + '" fill="none" stroke="' + (i < f ? col : "rgba(128,110,125,.25)") + '" stroke-width="9"' + (i < f ? ' style="filter:drop-shadow(0 0 4px ' + col + ')"' : "") + "/>"; }
+    return '<svg viewBox="0 0 80 80" aria-hidden="true">' + h + "</svg>";
+  }
+  var HEADLINES = ["COVER COMPROMISED all’Hotel Belladonna: qualcuno vende nomi veri", "La Velvet List cambia mano due volte in una notte", "Vespera Corp presenta il nuovo occhio che non dorme mai", "Headlock torna a Lowline: le scommesse sono già aperte", "Mirror District: un casting finisce con un furto di diamanti", "Neon Harbor: uno yacht senza nome attracca al molo 9"];
+
+  var RENDER = {
+    leggimi: function () {
+      var tk = HEADLINES.map(function (h) { return "<span>" + esc(h) + "</span>"; }).join("");
+      return '<div class="wbody"><div class="wpad lead">' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip"><i></i>ANGEL OS 2.0</span><span class="chip" style="--c:var(--sky)"><i></i>Velvet City</span><span class="chip" style="--c:#9BE564"><i></i>GDR play by forum</span></div>' +
+        '<p class="word" data-t="SPYICONIC" style="margin:18px 0 0"><b>SPYICONIC</b></p>' +
+        '<p class="sub">Missioni segrete, lusso, rivalità e identità sotto copertura.</p>' +
+        '<p class="txt">In una metropoli dove moda, potere e segreti si intrecciano, una rete clandestina recluta giovani adulti destinati a diventare le nuove icone dello spionaggio. Sotto le gallerie del Seraph Mall c’è The Halo, il quartier generale di ANGEL. Il telefono può squillare in qualsiasi momento: durante un casting, a lezione, a cena con chi non deve sapere niente.</p>' +
+        '<div class="cta"><button type="button" class="gel" data-open="manuale">Crea il tuo agente</button><button type="button" class="gel gr" data-open="esplora:city">Esplora Velvet City</button><button type="button" class="gel gr" data-open="esplora:prestavolti">Prenota un volto</button></div>' +
+        '<div class="state"><div><p class="k">Livello di allerta</p><div class="seg"><i class="on" style="--n:0"></i><i class="on" style="--n:1"></i><i class="on" style="--n:2"></i><i></i><i></i></div><b class="big">3/5</b><p>Qualcosa si muove sotto la superficie.</p></div>' +
+        '<div><p class="k">Caso aperto</p><b class="big" id="lg-vl">47</b><p>nomi sulla Velvet List</p><div class="vbar" style="--p:26%"><i></i></div></div>' +
+        '<div><p class="k">Agenti in linea</p><b class="big">5</b><p>e uno, al telefono, ti sta cercando.</p></div></div>' +
+        "</div></div>" +
+        '<div class="ticker"><b>Breaking</b><div class="tk"><p>' + tk + tk + "</p></div></div>";
+    },
+    messenger: function () {
+      var me = '<div class="cl-me"><span class="av">' + av(ME, 100) + '</span><div style="min-width:0"><b>' + esc(ME.cn) + " <small>(in linea)</small></b><i>" + esc(ME.q) + '</i><i class="np">♫ Velvet FM · notte fonda</i></div></div>';
+      function c(a) { return '<button type="button" class="cl-c" data-open="chat:' + a.id + '"><span class="av">' + av(a, 64) + '</span><span class="st ' + a.st + '"></span><b>' + esc(a.cn) + "</b><span>" + esc(a.pm) + "</span></button>"; }
+      return '<div class="wbody">' + me + '<p class="cl-g">▾ Canali</p><button type="button" class="cl-c" data-open="linea"><span class="av" style="display:grid;place-items:center;background:var(--bar-on)">' + ico("halo", "#fff") + '</span><b>Linea aperta</b><span>la chat di tutta l’agenzia</span></button><button type="button" class="cl-c" data-open="missione"><span class="av" style="display:grid;place-items:center;background:#2a1520">' + ico("chat", "#FF7AB8") + '</span><b>Dress code: deadly</b><span>squadra Lipgloss · 4 messaggi</span></button>' +
+        '<p class="cl-g">▾ Squadra Lipgloss (4/4)</p>' + ["cherry", "static", "speedline", "pearl"].filter(function (k) { return k !== ME.id; }).map(function (k) { return c(A[k]); }).join("") +
+        '<p class="cl-g">▾ Altri agenti in linea</p>' + ["rook", "patch", "cherry"].filter(function (k) { return k !== ME.id && !(["cherry", "static", "speedline", "pearl"].indexOf(k) > -1); }).map(function (k) { return c(A[k]); }).join("") +
+        '<p class="cl-g" style="padding-bottom:12px">▸ Non in linea (31)</p></div>';
+    },
+    linea: function () {
+      return '<div class="wbody"><div class="chat" id="linea-log"></div></div><form class="send" data-chat="linea"><label class="sr" for="li-in">Scrivi in Linea aperta</label><input id="li-in" placeholder="Scrivi in Linea aperta…" autocomplete="off"><button type="submit" class="gel sm">Invia</button></form>';
+    },
+    chat: function (id) {
+      return '<div class="wbody"><div class="chat" data-log="' + id + '"></div></div><form class="send" data-chat="' + id + '"><label class="sr" for="ch-' + id + '">Scrivi a ' + esc(A[id].cn) + '</label><input id="ch-' + id + '" placeholder="Scrivi a ' + esc(A[id].cn) + '…" autocomplete="off"><button type="submit" class="gel sm">Invia</button></form>';
+    },
+    esplora: function (k) {
+      if (k === "city" || k === "missioni") {
+        var keys = ["heights", "vespera", "vita", "seraph", "halo", "mirror", "lowline", "harbor"];
+        return '<div class="tool"><span class="path">C:\\ANGEL\\Velvet City\\</span><button type="button" class="tbtn" data-open="mappa">' + ico("map") + ' Mappa operativa</button></div><div class="wbody"><div class="fold">' + keys.map(function (x) { var S = SECT[x], n = (TOPICS[x] || []).length; return '<button type="button" data-open="esplora:' + x + '" style="--c:' + S.c + '"><span class="ph bw"><img src="' + ph(S.img, 400, 250) + '" alt=""></span><b>' + esc(S.n) + "</b><small>" + n + (n === 1 ? " discussione" : " discussioni") + " · " + esc(S.q) + "</small></button>"; }).join("") + "</div></div>";
+      }
+      var S = SECT[k], G = GROUPS.filter(function (g) { return g[0] === S.g; })[0], list = TOPICS[k] || [];
+      return '<div class="tool"><span class="path">C:\\ANGEL\\' + esc(G[2]) + "\\" + esc(S.n) + '\\</span><button type="button" class="tbtn">＋ Apri una missione</button></div>' +
+        '<div class="wbody"><div class="ex-h bw" style="--c:' + (S.c || "#FF3D8F") + '"><img src="' + ph(S.img, 900, 300) + '" alt=""><div><p class="k" style="color:#FF9CCB">' + esc(G[1]) + " · " + esc(G[2]) + "</p><h2>" + esc(S.n) + "</h2><p>" + esc(S.q) + "</p></div></div>" +
+        '<ul class="ex-l">' + (list.length ? list.map(function (t) { return '<li><button type="button" class="ex-r"' + (t[0] ? ' data-open="' + t[0] + '"' : ' data-nope="1"') + "><span>" + ico("file") + "</span><span style=\"min-width:0\"><b>" + esc(t[1]) + "</b><small>" + esc(t[2]) + '</small></span><span class="avs">' + t[3].map(function (x) { return av(A[x], 60); }).join("") + '</span><span class="st"><b>' + esc(t[4]) + "</b><br>" + esc(t[5]) + "</span></button></li>"; }).join("") : '<li style="padding:24px;text-align:center;font:italic 400 16px \'Bodoni Moda\';color:var(--muted)">Silenzio radio: nessuna discussione aperta qui. Apri tu la prima.</li>') + "</ul></div>" +
+        '<div class="wfoot">' + list.length + " elementi · " + esc(S.n) + "</div>";
+    },
+    missione: function () {
+      var mood = ["1762637447266-38b3eb04f72c", "1580657274234-7339717f4541", "1744838017539-0d56ecc14916", "1791810760136-a86d24648bf8", "1602513531640-f41c6939e38b"];
+      function msg(a, time, where, roll, wear, html) {
+        var v = VILL[a.a];
+        return '<article class="msg" style="--c:' + v[2] + '"><div><span class="dp">' + av(a, 200) + '</span><div class="who"><b>' + esc(a.cn) + "</b><small>" + v[0] + " · " + esc(a.g) + '</small></div></div><div style="min-width:0"><div class="hd"><span class="says">' + esc(a.cn) + " dice: <span>" + time + " · " + esc(where) + "</span></span>" + (roll || "") + "</div>" + (wear ? '<p class="wear">indossa: ' + esc(wear) + "</p>" : "") + '<div class="ptxt">' + html + "</div></div></article>";
+      }
+      function roll(d, act, res) { return '<span class="roll">' + d.map(function (x, i) { return '<span class="die' + (i === 0 && x >= 4 ? " ok" : "") + '">' + x + "</span>"; }).join("") + "<b>" + act + " · " + res + "</b></span>"; }
+      return '<div class="wbody"><div class="mis"><div class="mis-main" id="conv">' +
+        '<div class="mis-hd"><p class="k">Velvet Heights · missione in corso · squadra Lipgloss</p><h2>Dress code: deadly</h2><p class="sub">Hotel Belladonna, festa di Victoria Sinclair · entro mezzanotte</p><div class="mood">' + mood.map(function (m) { return '<div class="bw"><img src="' + ph(m, 300, 225) + '" alt=""></div>'; }).join("") + "</div></div>" +
+        '<p class="sys"><span class="si sky">◉</span><span><b>Pearl (vivavoce), 21:58:</b> «Buonasera, Lipgloss. Victoria Sinclair stanotte festeggia all’Hotel Belladonna. Nella cassaforte della suite 1201 c’è una pagina della Velvet List, e sopra c’è il suo nome. Voglio quella pagina prima di mezzanotte. E vi voglio tutti a casa per colazione.»</span></p>' +
+        msg(A.cherry, "22:47", "salone delle feste", roll([6, 5, 2], "Incantare", "successo pieno"), "vestito rosso ciliegia, orecchini a cerchio, rossetto Velvet Red",
+          "<p>Il salone delle feste dell’Hotel Belladonna sembrava costruito apposta per essere fotografato: lampadari a goccia, una fontana di champagne alta come un uomo, e duecento invitati che si muovevano come se qualcuno li stesse filmando. Qualcuno li stava filmando davvero. Delphine contò tre telecamere sul soffitto e una quarta, nascosta dentro un vaso di peonie bianche.</p><p>Sorrise a un fotografo, si lasciò baciare la guancia da un’ereditiera che non aveva mai visto e raggiunse il bancone senza fretta. Il vestito rosso ciliegia faceva il suo lavoro: tutti lo guardavano, e nessuno guardava le sue mani.</p><p><span class=\"say\">«Victoria Sinclair è vicina alla scalinata»</span> mormorò al rossetto, fingendo di ritoccarsi nello specchietto. <span class=\"say\">«Bracciale di diamanti, sorriso da squalo. La chiave della suite ce l’ha nella pochette.»</span></p>") +
+        '<p class="sys" style="font-style:italic"><span class="st on"></span>Static si è unita alla conversazione.</p>' +
+        msg(A.static, "22:52", "furgone delle consegne, garage dell’hotel", roll([5, 3], "Hackerare", "ce la fa, ma…"), "felpa della Velvet University, cuffie, tre schermi",
+          "<p>Nel furgone parcheggiato al secondo interrato, Noor aveva tre schermi accesi, un frappè della food court ormai caldo e zero pazienza.</p><p><span class=\"say\">«Le tre sul soffitto sono mie. Loop di novanta secondi, non uno di più.»</span> Sugli schermi il salone tremò e si ripeté: lo stesso cameriere attraversò la sala due volte, poi tre.</p><p><span class=\"say\">«Quella nelle peonie no. Non è dell’hotel: trasmette su un canale della Vespera Corp.»</span> Si morse il labbro. <span class=\"say\">«Cherry, qualcun altro ti sta guardando le mani.»</span></p>") +
+        '<div class="sys"><span class="si">!</span><span>SMS da <b>numero sconosciuto</b>, 22:55: <b>COVER COMPROMISED</b>. Esposizione della squadra 1 → 2.</span></div>' +
+        msg(A.speedline, "22:58", "garage, secondo interrato", "", "giacca da pilota, guanti senza dita",
+          "<p>Kai aveva il motore acceso da dieci minuti e la radio spenta da undici. Dal parabrezza vedeva la rampa, il furgone di Noor e una berlina nera che non c’era quando era arrivato.</p><p><span class=\"say\">«Vespera è qui sotto con noi»</span> disse, e girò la chiave fino in fondo. <span class=\"say\">«Quando uscite, uscite correndo. Allacciate le cinture. No, sul serio.»</span></p>") +
+        '<div class="compose"><label class="sr" for="m-post">Il tuo messaggio</label><textarea id="m-post" class="field" rows="4" placeholder="Scrivi come ' + esc(ME.cn) + '…"></textarea><div class="rw"><input class="field" id="m-wear" placeholder="indossa: …"><select class="field" id="m-act"><option>Nessun tiro</option><option>Incantare</option><option>Hackerare</option><option>Guidare</option><option>Infiltrarsi</option><option>Combattere</option></select><button type="button" class="gel gr sm" id="m-nudge">Trillo</button><button type="button" class="gel sm" id="m-send">Invia</button></div></div>' +
+        '</div><aside class="mis-side"><h3>Squadra Lipgloss</h3>' + ["cherry", "static", "speedline", "pearl"].map(function (k) { var a = A[k]; return '<div class="pp" style="--c:' + VILL[a.a][2] + '"><span class="av">' + av(a, 80) + "</span><div><b>" + esc(a.cn) + "</b><small>" + esc(a.pm) + "</small></div></div>"; }).join("") +
+        '<h3>Orologi</h3><div class="ring2"><div>' + clockSvg(6, 4, "#FF3D8F") + '<p class="k m">Sicurezza hotel</p><b>4/6</b></div><div>' + clockSvg(4, 2, "#FFB547") + '<p class="k m">Esposizione</p><b>2/4</b></div></div>' +
+        '<div class="cdn"><p class="k">Mancano a mezzanotte</p><b data-midnight>00:00:00</b></div>' +
+        '<h3>Obiettivi</h3><ul class="obj"><li class="done">Entrare alla festa</li><li class="done">Trovare Victoria Sinclair</li><li>Prendere la chiave della 1201</li><li>Aprire la cassaforte</li><li>Uscire prima di mezzanotte</li></ul>' +
+        '<h3>Turno</h3><p style="margin:0;font-size:13px">Tocca a <b>' + esc(ME.id === "speedline" ? "Cherry" : "Speedline") + "</b>. Dopo 7 giorni il turno passa.</p></aside></div></div>";
+    },
+    schedario: function () {
+      var counts = {}; AG.forEach(function (a) { counts[a.a] = (counts[a.a] || 0) + 1; });
+      return '<div class="tool"><span class="path">C:\\ANGEL\\Archivio agenti\\Schedario\\</span></div><div class="tool"><div class="cen" id="cen"><button type="button" aria-pressed="true" data-f="all" style="--c:var(--pink)"><i></i>Tutti <b>' + AG.length + "</b></button>" + Object.keys(VILL).map(function (k) { return '<button type="button" aria-pressed="false" data-f="' + k + '" style="--c:' + VILL[k][2] + '"><i></i>' + VILL[k][0] + " <b>" + (counts[k] || 0) + "</b></button>"; }).join("") + '</div></div><div class="wbody"><div class="badges" id="badges">' + AG.map(function (a) { return '<button type="button" class="bdg" data-a="' + a.a + '" data-open="dossier:' + a.id + '" style="--c:' + VILL[a.a][2] + '">' + badge(a) + "</button>"; }).join("") + '</div></div><div class="wfoot">' + AG.length + " fascicoli · trentotto agenti in servizio, sei in questo prototipo</div>";
+    },
+    dossier: function (id) {
+      var a = A[id], v = VILL[a.a], k = 0;
+      var attrs = ACTS.map(function (g) { var vals = a.s.slice(k, k + 4), sum = vals.filter(function (x) { return x > 0; }).length; var html = '<section class="attr" style="--c:' + v[2] + '"><header><b>' + g[0] + "</b><span>" + sum + "</span></header>" + g[1].map(function (n, i) { var x = vals[i]; return '<div class="act' + (x ? "" : " z") + '"><span>' + n + "</span>" + dotsN(x, 4, v[2]) + "<strong>" + x + "</strong></div>"; }).join("") + "</section>"; k += 4; return html; }).join("");
+      return '<div class="wbody"><div class="dos"><span class="stamp" aria-hidden="true">RISERVATO</span><div class="lan"><div class="bdg" style="--c:' + v[2] + '">' + badge(a, 1) + '</div></div><div style="min-width:0"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip"><i></i>Dossier riservato</span><span class="k m">N° ' + a.no + ' · Velvet City</span><span class="chip" style="--c:#46C978"><i></i>' + esc(a.r) + "</span></div>" +
+        "<h2>" + esc(a.n) + '</h2><p class="cl">“' + esc(a.cn) + "” · " + v[0] + " · " + esc(a.cov) + '</p><p class="q">' + esc(a.q) + "</p>" +
+        '<dl class="kv"><div><dt>Archetipo</dt><dd>' + v[0] + " · " + v[1] + "</dd></div><div><dt>Grado</dt><dd>" + esc(a.g) + "</dd></div><div><dt>Età</dt><dd>" + esc(a.age) + "</dd></div><div><dt>Residenza</dt><dd>" + esc(a.res) + "</dd></div><div><dt>Squadra</dt><dd>" + esc(a.sq) + "</dd></div><div><dt>Handler</dt><dd>" + esc(a.hd) + "</dd></div><div><dt>Sfogo</dt><dd>" + esc(a.sf) + "</dd></div><div><dt>Interpretato da</dt><dd>[nome utente]</dd></div></dl></div></div>" +
+        '<div class="dsec"><h3>Azioni e stato <small>Protocollo Angel</small></h3><div class="attrs">' + attrs + '</div><div class="meters"><div><p class="k m">Pressione · ' + a.p + "/9</p>" + dotsN(a.p, 9, "#FF3D8F") + '</div><div><p class="k m">Esposizione · ' + a.e + "/4</p>" + dotsN(a.e, 4, "#FFB547") + '</div><div><p class="k m">Cicatrici · 0/4</p>' + dotsN(0, 4, "#A98BFF") + "</div></div>" +
+        '<h3>Talenti <small>' + v[0] + '</small></h3><div class="tals">' + a.t.map(function (i) { var t = TAL[a.a][i]; return '<div class="tal" style="--c:' + v[2] + '"><b>' + esc(t[0]) + "</b><p>" + esc(t[1]) + "</p></div>"; }).join("") + "</div>" +
+        '<h3>Storia</h3><p class="bod" style="margin:0;font-size:17px;line-height:1.7;color:var(--ink2)">' + esc(a.story) + "</p></div></div>";
+    },
+    mappa: function () { return '<div class="wbody" style="overflow:hidden"><div class="atlas" id="atlas"></div></div>'; },
+    lista: function () { return '<div class="vl-h"><div><p class="k">La Velvet List</p><b id="vl-n">12</b><span class="k m"> / 47 decriptati</span></div><p>Identità segrete, debiti e ricatti.<br>Clicca un nome cifrato per provarci.</p></div><div class="wbody" id="vl"></div><div class="wfoot" id="vl-f">Static ti ha prestato una backdoor: hai un tentativo che funziona.</div>'; },
+    cam: function () {
+      var F = [["CAM 01", "Salone delle feste", "1744838017539-0d56ecc14916"], ["CAM 02", "Fontana di champagne", "1580657274234-7339717f4541"], ["CAM 03", "Piscina sul tetto", "1762637447266-38b3eb04f72c"], ["CAM 04", "Vaso di peonie · Vespera", "1791810760136-a86d24648bf8"]];
+      return '<div class="tool"><button type="button" class="tbtn" id="cam-all">◫ Tutte</button><button type="button" class="tbtn" id="cam-loop" aria-pressed="false">↻ Loop di 90 secondi</button><span style="flex:1"></span><span class="k m">Hotel Belladonna · Velvet Heights</span></div><div class="wbody" style="background:#000"><div class="cams" id="cams">' + F.map(function (f, i) { return '<button type="button" class="feed" data-i="' + i + '"><img src="' + ph(f[2], 800, 500) + '" alt="' + esc(f[1]) + '"><span class="o"><div><span>' + f[0] + " · " + esc(f[1]) + '</span><span class="rec">REC</span><span class="loop">LOOP</span></div><div><span data-ts>00:00:00</span><span>' + (i === 3 ? "canale esterno" : "rete hotel") + "</span></div></span></button>"; }).join("") + '</div></div><div class="wfoot">Il loop dura novanta secondi. Nella CAM 04 qualcuno guarda già.</div>';
+    },
+    manuale: function () {
+      var ch = [["citta", "Velvet City"], ["sistema", "Protocollo Angel"], ["archetipi", "Archetipi"], ["dossier", "Il dossier"], ["regole", "Regolamento"]];
+      return '<div class="wbody" style="overflow:hidden"><div class="man"><nav class="man-toc" aria-label="Capitoli">' + ch.map(function (c, i) { return '<button type="button" data-ch="' + c[0] + '" aria-current="' + (i === 0) + '"><b>0' + (i + 1) + "</b>" + c[1] + "</button>"; }).join("") + '</nav><div class="man-c" id="man-c"></div></div></div>';
+    },
+    call: function () {
+      return '<div class="wbody"><div class="call ringing" id="callbox"><span class="av"><img src="' + ph(A.pearl.img, 300, 300, 1) + '" alt="Pearl"></span><p class="k" style="margin-top:14px">ANGEL · linea criptata</p><h3>Pearl</h3><p class="bod" style="margin:6px 0 0;font-style:italic;color:var(--muted)">Margot Ashby · handler della squadra Lipgloss</p><div class="wave" id="cwave" aria-hidden="true">' + [10, 22, 30, 18, 34, 26, 14, 30, 22, 36, 16, 28, 20, 12, 26, 32].map(function (h, i) { return '<i style="--i:' + i + ";--h:" + h + 'px"></i>'; }).join("") + '</div><div id="cbtn" style="display:flex;gap:10px;margin-top:10px"><button type="button" class="gel ok" id="c-yes">Rispondi</button><button type="button" class="gel gr" id="c-no">Più tardi</button></div><div class="trs" id="trs" hidden></div><div id="cend" hidden style="display:flex;gap:10px;margin-top:12px"><button type="button" class="gel" data-open="missione">Apri la missione</button><button type="button" class="gel gr" data-open="cam">Guarda le telecamere</button></div></div></div>';
+    }
+  };
+
+  var INIT = {
+    linea: function (w) {
+      var L = [["static", "qualcuno ha visto il mio auricolare? quello verde"], ["patch", "è in laboratorio. l’ho migliorato. ora fa anche da torcia"], ["cherry", "stanotte Belladonna. chi viene?"], ["speedline", "io guido. come sempre"], ["rook", "se serve qualcuno alla porta, io ci sono"], ["pearl", "Promemoria: il vivavoce non è una radio."]];
+      var log = $("#linea-log", w); log.innerHTML = L.map(function (l) { return bub(A[l[0]], l[1]); }).join("");
+    },
+    chat: function (w, id) {
+      var greet = { cherry: "sono alla festa. se mi scrivi, scrivi corto", static: "sto loopando le telecamere. 90 secondi. scrivi dopo", speedline: "motore acceso. dove ti porto?", pearl: "Parla. Ho tre minuti.", rook: "dimmi chi devo tenere fuori", patch: "se è rotto portamelo. se non è rotto, portamelo lo stesso" };
+      $("[data-log]", w).innerHTML = bub(A[id], greet[id]);
+    },
+    missione: function (w) {
+      $("#m-nudge", w).addEventListener("click", function () { w.classList.remove("nudge"); void w.offsetWidth; if (!RM) w.classList.add("nudge"); });
+      $("#m-send", w).addEventListener("click", function () {
+        var t = $("#m-post", w).value.trim(); if (!t) { $("#m-post", w).focus(); return; }
+        var act = $("#m-act", w).value, r = act === "Nessun tiro" ? "" : (function () { var d = [1 + (Math.random() * 6 | 0), 1 + (Math.random() * 6 | 0)].sort(function (a, b) { return b - a; }); return '<span class="roll">' + d.map(function (x, i) { return '<span class="die' + (i === 0 && x >= 4 ? " ok" : "") + '">' + x + "</span>"; }).join("") + "<b>" + act + " · " + (d[0] === 6 ? "successo pieno" : d[0] >= 4 ? "ce la fa, ma…" : "guai") + "</b></span>"; })();
+        var v = VILL[ME.a], wear = $("#m-wear", w).value.trim();
+        var html = '<article class="msg" style="--c:' + v[2] + '"><div><span class="dp">' + av(ME, 200) + '</span><div class="who"><b>' + esc(ME.cn) + "</b><small>" + v[0] + '</small></div></div><div style="min-width:0"><div class="hd"><span class="says">' + esc(ME.cn) + " dice: <span>" + hm(vcNow()) + " · adesso</span></span>" + r + "</div>" + (wear ? '<p class="wear">indossa: ' + esc(wear.replace(/^indossa:\s*/i, "")) + "</p>" : "") + '<div class="ptxt"><p>' + esc(t).replace(/\n+/g, "</p><p>") + "</p></div></div></article>";
+        $(".compose", w).insertAdjacentHTML("beforebegin", html);
+        $("#m-post", w).value = ""; $("#m-wear", w).value = "";
+        $(".compose", w).scrollIntoView({ block: "end", behavior: RM ? "auto" : "smooth" });
+        setTimeout(function () { toast(A.pearl, "<b>Pearl</b> ha letto il tuo messaggio in <b>Dress code: deadly</b>."); }, 1800);
+      });
+    },
+    schedario: function (w) {
+      $("#cen", w).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; $$("#cen button", w).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); $$(".bdg", w).forEach(function (c) { c.hidden = b.dataset.f !== "all" && c.dataset.a !== b.dataset.f; }); });
+    },
+    mappa: function (w) { initMap($("#atlas", w)); },
+    lista: function (w) {
+      var OK = { 1: "Victoria Sinclair", 4: "Rex Valentine", 7: "Ivo Castellane", 9: "Selene Ward", 12: "Teo Marchetti", 15: "Dalia Ruiz", 18: "Bram Okafor", 22: "Coco Delacroix", 27: "Ruben Hale", 31: "Nina Petrova", 38: "Felix Aumont", 44: "Saskia Moor" };
+      var G = "█▓▒░ABCDEFGHIJKLMNOPQRSTUVWXYZ", FUT = ["Margot K.", "Jonah Vire", "Ilse Marchand", "Dorian Faye", "Lena Okoro"], h = "", n = 12, tries = 1;
+      function cipher(i) { var s = ""; var len = 8 + (i * 7) % 7; for (var j = 0; j < len; j++) s += j === 1 && i % 3 === 0 ? ". " : (i * 13 + j * 7) % 5 === 0 ? String.fromCharCode(65 + (i * 3 + j) % 26) : "█"; return s; }
+      for (var i = 1; i <= 47; i++) h += '<button type="button" class="vrow' + (OK[i] ? " ok" : "") + '" data-i="' + i + '"><span class="n">' + pad(i) + '</span><span class="nm">' + (OK[i] ? esc(OK[i]) : cipher(i)) + "</span><em>" + (OK[i] ? "decriptato" : "cifrato") + "</em></button>";
+      $("#vl", w).innerHTML = h;
+      $("#vl", w).addEventListener("click", function (e) {
+        var r = e.target.closest(".vrow"); if (!r || r.classList.contains("ok") || r.classList.contains("work")) return;
+        var nm = $(".nm", r), em = $("em", r), orig = nm.textContent, k = 0; r.classList.add("work"); r.classList.remove("no"); em.textContent = "decrittazione…";
+        var it = setInterval(function () { var s = ""; for (var j = 0; j < orig.length; j++) s += G[(Math.random() * G.length) | 0]; nm.textContent = s; if (++k > 16) { clearInterval(it); r.classList.remove("work");
+          if (tries > 0) { tries--; n++; r.classList.add("ok"); nm.textContent = FUT[r.dataset.i % FUT.length]; em.textContent = "decriptato"; $("#vl-n", w).textContent = n; $("#vlc").textContent = n + "/47"; $("#vl-f", w).textContent = "Backdoor usata. Il prossimo nome si sblocca con una missione riuscita."; toast(A.static, "<b>Static</b>: «Fatto. Non chiedermi di rifarlo stanotte.»"); }
+          else { r.classList.add("no"); nm.textContent = orig; em.textContent = "accesso negato"; } } }, 55);
+      });
+    },
+    cam: function (w) {
+      var cams = $("#cams", w);
+      cams.addEventListener("click", function (e) { var f = e.target.closest(".feed"); if (!f) return; if (cams.classList.contains("one")) { cams.classList.remove("one"); $$(".feed", cams).forEach(function (x) { x.hidden = false; }); } else { cams.classList.add("one"); $$(".feed", cams).forEach(function (x) { x.hidden = x !== f; }); } });
+      $("#cam-all", w).addEventListener("click", function () { cams.classList.remove("one"); $$(".feed", cams).forEach(function (x) { x.hidden = false; }); });
+      $("#cam-loop", w).addEventListener("click", function () { var on = !cams.classList.contains("looped"); cams.classList.toggle("looped", on); this.setAttribute("aria-pressed", on); if (on) { var b = this; toast(A.static, "<b>Static</b>: «Loop attivo. Novanta secondi, poi ci vedono.»"); clearTimeout(w._lt); w._lt = setTimeout(function () { cams.classList.remove("looped"); b.setAttribute("aria-pressed", "false"); }, 90000); } });
+      tick();
+    },
+    manuale: function (w) {
+      var C = $("#man-c", w);
+      function show(k) {
+        $$(".man-toc button", w).forEach(function (b) { b.setAttribute("aria-current", b.dataset.ch === k ? "true" : "false"); });
+        if (k === "citta") C.innerHTML = '<p class="k">Capitolo 01</p><h2>Velvet City</h2><p>Di giorno hai una vita normale. Poi, a metà di un casting o di una lezione, il telefono squilla. Velvet City è una metropoli sulla costa del Pacifico dove moda, potere e segreti si intrecciano: qui ANGEL recluta giovani adulti con talenti utili. Il quartier generale, The Halo, sta sotto il Seraph Mall.</p><h3>Chi comanda la notte</h3><div class="cards"><div><b>Vespera Corp</b><p>Le torri di Vespera Plaza: ogni telecamera della città finisce lì.</p></div><div><b>Headlock</b><p>Il circuito clandestino di Lowline: le regole le scrive chi resta in piedi.</p></div><div><b>Le vecchie famiglie</b><p>Ville a Velvet Heights e feste all’Hotel Belladonna.</p></div></div><h3>Le squadre</h3><p>Gli agenti lavorano in squadre di tre o quattro, con un handler. La squadra Lipgloss risponde a Pearl.</p>';
+        else if (k === "sistema") { C.innerHTML = '<p class="k">Capitolo 02</p><h2>Protocollo Angel</h2><p>Un regolamento casalingo basato su Blades in the Dark: si tira una manciata di dadi a sei facce e conta il più alto. Tre attributi, dodici azioni da 0 a 4. Pressione da 0 a 9, Esposizione della copertura da 0 a 4, fino a quattro Cicatrici.</p><div class="cards">' + ACTS.map(function (g) { return "<div><b>" + g[0] + "</b><ul>" + g[1].map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>"; }).join("") + '</div><h3>Prova un tiro</h3><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="k m" style="margin-right:6px">Punti nell’azione</span>' + [0, 1, 2, 3, 4].map(function (n) { return '<button type="button" class="nb" data-n="' + n + '" aria-pressed="' + (n === 2) + '">' + n + "</button>"; }).join("") + '</div><label style="display:flex;gap:8px;align-items:center;margin:12px 0;font-size:13.5px;color:var(--ink2)"><input type="checkbox" id="push" style="accent-color:#FF3D8F">Spingiti: un dado in più, al costo di due punti di Pressione</label><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button type="button" class="gel" id="roll">Tira i dadi</button><div id="dice" style="display:flex;gap:8px"></div></div><div id="out" aria-live="polite" style="min-height:50px;margin-top:10px"></div><p style="font-size:12.5px;color:var(--muted)">Protocollo Angel è basato su Blades in the Dark (bladesinthedark.com), un prodotto di One Seven Design, sviluppato e scritto da John Harper, usato secondo la licenza Creative Commons Attribuzione 3.0 Unported.</p>'; dice(C); }
+        else if (k === "archetipi") C.innerHTML = '<p class="k">Capitolo 03</p><h2>Archetipi</h2><p>Sette archetipi, sei talenti ciascuno: ne scegli due alla creazione.</p><div class="cards">' + Object.keys(VILL).map(function (x) { return '<div style="--c:' + VILL[x][2] + '"><b>' + VILL[x][0] + '</b><p style="font-style:italic">' + VILL[x][1] + "</p><ul>" + TAL[x].map(function (t) { return "<li><strong>" + esc(t[0]) + ".</strong> " + esc(t[1]) + "</li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
+        else if (k === "dossier") C.innerHTML = '<p class="k">Capitolo 04</p><h2>Il dossier</h2><p>Prenota un volto, poi scrivi righe semplici <b>Campo: valore</b>. La skin costruisce da sola il tesserino, le azioni e i talenti. Fino a sei agenti per account.</p><div class="pre" id="tpl">Nome: Delphine Marchetti\nNome in codice: Cherry\nRitratto: [link al ritratto]\nArchetipo: Face\nRuolo: Agente sul campo · Grado: Agente scelto\nCopertura: modella e content creator per Mirror Magazine\nEtà: 24 · Residenza: Mirror District\nSquadra: Lipgloss · Handler: Pearl\nSfogo: shopping dopo mezzanotte e karaoke con le amiche\nIncantare 3 · Recitare 2 · Intuire 1 · Imporsi 0\nHackerare 0 · Indagare 0 · Congegnare 0 · Osservare 0\nCombattere 0 · Acrobazie 0 · Guidare 0 · Infiltrarsi 1\nPressione 2 · Esposizione 1\nTalenti: Tutti gli occhi su di me, Il numero giusto\nCitazione: Se mi stai guardando, non stai guardando le mie mani.</div><div class="cta"><button type="button" class="gel sm" id="copy">Copia il modello</button><button type="button" class="gel gr sm" data-open="schedario">Apri lo Schedario</button></div>';
+        else C.innerHTML = '<p class="k">Capitolo 05</p><h2>Regolamento</h2><ul><li><b>Agenti adulti.</b> Personaggi e prestavolti hanno almeno 18 anni.</li><li><b>Fino a 6 agenti</b> per account, con volti diversi.</li><li><b>Niente obbligo di ritmo.</b> Nelle missioni si risponde a turno; dopo 7 giorni il turno passa.</li><li><b>Gioco libero.</b> Nei distretti e nella vita di copertura non serve un master.</li><li><b>Romance sì, scene esplicite no.</b> Si sfuma prima e ci si ritrova dopo.</li><li><b>Rispetto.</b> In gioco i personaggi possono odiarsi; fuori gioco, mai.</li></ul>';
+        var cp = $("#copy", C); if (cp) cp.addEventListener("click", function () { var t = $("#tpl", C).textContent; try { navigator.clipboard.writeText(t).then(function () { cp.textContent = "Copiato ✓"; }); } catch (e) { cp.textContent = "Selezionalo e copialo"; } });
+      }
+      $(".man-toc", w).addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) show(b.dataset.ch); });
+      show("citta");
+    },
+    call: function (w) {
+      stopRing();
+      var box = $("#callbox", w);
+      $("#c-no", w).addEventListener("click", function () { closeWin("call"); setTimeout(ring, 12000); });
+      $("#c-yes", w).addEventListener("click", function () {
+        box.classList.remove("ringing"); $("#cbtn", w).hidden = true; var trs = $("#trs", w); trs.hidden = false; $(".bar .ttl", w).textContent = "Vivavoce · Pearl"; var tb = $('.tapp[data-key="call"] span'); if (tb) tb.textContent = "Vivavoce · Pearl";
+        var L = ["Buonasera, Lipgloss.", "Victoria Sinclair stanotte festeggia all’Hotel Belladonna.", "Nella cassaforte della suite 1201 c’è una pagina della Velvet List. Sopra c’è il suo nome.", "La voglio prima di mezzanotte.", "E vi voglio tutti a casa per colazione."], li = 0, ci = 0, p;
+        if (RM) { trs.innerHTML = L.map(function (l, i) { return "<p>" + (i ? "" : '<span class="w">Pearl:</span> ') + esc(l) + "</p>"; }).join(""); $("#cend", w).hidden = false; return; }
+        $("#cwave", w).classList.add("talk");
+        (function step() {
+          if (!OPEN.call) return;
+          if (li >= L.length) { $("#cwave", w).classList.remove("talk"); trs.insertAdjacentHTML("beforeend", '<span class="car"></span>'); $("#cend", w).hidden = false; $("#cend", w).scrollIntoView({ block: "nearest" }); return; }
+          if (ci === 0) { p = document.createElement("p"); p.innerHTML = (li ? "" : '<span class="w">Pearl:</span> ') + "<span></span>"; trs.appendChild(p); }
+          var s = L[li]; p.lastChild.textContent = s.slice(0, ++ci);
+          if (ci >= s.length) { li++; ci = 0; p.scrollIntoView({ block: "nearest" }); setTimeout(step, 480); } else setTimeout(step, 24);
+        })();
+      });
+    }
+  };
+  function bub(a, t, me) { return '<div class="bw2' + (me ? " me" : "") + '" style="--c:' + VILL[a.a][2] + '"><span class="n">' + esc(a.cn) + '</span><span class="bb">' + esc(t) + "</span></div>"; }
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest("[data-chat]"); if (!f) return; e.preventDefault();
+    var inp = $("input", f), t = inp.value.trim(); if (!t) return;
+    var id = f.dataset.chat, log = id === "linea" ? $("#linea-log") : $('[data-log="' + id + '"]');
+    log.insertAdjacentHTML("beforeend", bub(ME, t, 1)); inp.value = "";
+    log.parentNode.scrollTop = log.parentNode.scrollHeight;
+    var R = { cherry: "ricevuto 💋 ora sparisco", static: "ok. ma non toccare niente di blu", speedline: "arrivo. tieniti forte", pearl: "Bene. Continua.", rook: "fatto", patch: "aspetta, lo miglioro" };
+    if (id !== "linea") setTimeout(function () { log.insertAdjacentHTML("beforeend", bub(A[id], R[id])); log.parentNode.scrollTop = log.parentNode.scrollHeight; }, 1400);
+  });
+  function dice(C) {
+    var n = 2;
+    C.addEventListener("click", function (e) {
+      var b = e.target.closest(".nb"); if (b) { n = +b.dataset.n; $$(".nb", C).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); return; }
+      if (!e.target.closest("#roll")) return;
+      var push = $("#push", C).checked, k = n + (push ? 1 : 0), zero = k === 0, cnt = zero ? 2 : k, r = [];
+      for (var i = 0; i < cnt; i++) r.push(1 + Math.floor(Math.random() * 6));
+      var best = zero ? Math.min.apply(null, r) : Math.max.apply(null, r), six = r.filter(function (x) { return x === 6; }).length;
+      var o = (!zero && six >= 2) ? ["Critico", "Successo pieno, e in più un vantaggio a tuo favore.", "#1D9A5E"] : best === 6 ? ["Successo pieno", "Fai quello che volevi, senza conseguenze.", "#1D9A5E"] : best >= 4 ? ["Successo con complicazione", "Ce la fai, ma arriva un problema, un costo o un sospetto.", "#D08A00"] : ["Guai", "Non ce la fai, o ce la fai a un prezzo alto.", "#F2294E"];
+      var shown = false;
+      $("#dice", C).innerHTML = r.map(function (x) { var bb = x === best && !shown; if (bb) shown = true; return '<span class="bigdie' + (bb ? " best" : "") + '" style="--dc:' + o[2] + '">' + x + "</span>"; }).join("");
+      $("#out", C).innerHTML = '<p class="k" style="color:' + o[2] + '">' + o[0] + '</p><p style="margin:4px 0 0">' + o[1] + (push ? " Ti sei spinto: +2 Pressione." : "") + (zero ? " (Zero punti: due dadi, vale il più basso.)" : "") + "</p>";
+    });
+  }
+
+  /* ---------- la mappa operativa (dalla v4.4) ---------- */
+  var DIST = [
+    { s: "heights", n: "Velvet Heights", k: "Le colline · nord-ovest", c: "#c48bff", x: 16.5, y: 18.5, z: 1.9, d: "Ville con piscina a sfioro, cancelli che si aprono solo su invito e feste che finiscono all’alba, o in cronaca. Qui i segreti costano più delle case.", p: ["Hotel Belladonna", "Villa Sinclair", "Il belvedere di mezzanotte"], ctl: "Le vecchie famiglie", r: 3, path: "M0 0H330L360 120L300 210L160 225L0 240Z" },
+    { s: "vespera", n: "Vespera Plaza", k: "Centro direzionale · nord", c: "#8f9bff", x: 53, y: 9, z: 2, d: "Torri di vetro, maxischermi e la sede della Vespera Corp. Ogni lampione ha una telecamera, ogni telecamera ha un archivio, e qualcuno lo sta leggendo.", p: ["Torre Vespera", "La piazza degli schermi", "Sky lounge al sessantesimo piano"], ctl: "Vespera Corp", r: 4, path: "M330 0H700L720 150L560 95L360 120Z" },
+    { s: "vita", n: "Vita di copertura", k: "Campus e quartieri · est", c: "#8ee3a8", x: 79, y: 30, z: 1.8, d: "Lezioni, turni al bar, coinquilini e cene di famiglia: la vita che gli agenti devono proteggere. È il distretto più tranquillo, finché qualcuno non suona al citofono.", p: ["Velvet University", "Il caffè sotto casa", "Appartamenti condivisi"], ctl: "Nessuno, per ora", r: 1, path: "M700 0H1000V330C960 348 910 380 860 410L740 330L640 220L720 150Z" },
+    { s: "seraph", n: "Seraph Mall", k: "Il cuore della città", c: "#ff4fa3", x: 62, y: 31, z: 2, d: "Boutique, fontane e maxischermi: migliaia di persone ogni giorno, e nessuna sa cosa c’è sotto i loro piedi. Il posto perfetto per un incontro che deve sembrare casuale.", p: ["Fontana degli Angeli", "Food court", "Boutique Seraphine"], ctl: "ANGEL, in incognito", r: 2, path: "M360 120L560 95L720 150L640 220L580 300L430 310L350 300L300 210Z" },
+    { s: "halo", n: "The Halo", k: "Sotto il Seraph Mall", c: "#f59bd0", x: 50.5, y: 34.2, z: 2.6, hq: 1, d: "Il quartier generale di ANGEL, sotto le gallerie commerciali. Si entra da un ascensore che scende più in basso del previsto. Qui aspettano l’handler, i gadget e l’incarico.", p: ["Sala briefing", "Laboratorio gadget", "Armadio delle coperture"], ctl: "ANGEL", r: 1, path: "M455 307.5a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z" },
+    { s: "mirror", n: "Mirror District", k: "Moda e redazioni · ovest", c: "#ffb547", x: 17, y: 65, z: 1.8, d: "Passerelle, atelier e redazioni: tra un casting e un servizio fotografico una voce fa il giro della città in poche ore. Ogni foto è un indizio, ogni flash un rischio.", p: ["La passerella del Mirror", "Redazione di Mirror Magazine", "Atelier e showroom"], ctl: "Le riviste", r: 2, path: "M0 240L160 225L300 210L350 300L430 310L330 410L360 600H0Z" },
+    { s: "lowline", n: "Lowline", k: "Il circuito · sud-est", c: "#ff6b6b", x: 71.5, y: 63, z: 2, d: "Parcheggi sotterranei, garage senza insegna e il circuito clandestino di Headlock. Le regole non sono scritte: le scrive chi resta in piedi.", p: ["Il ring di Headlock", "Garage 13", "Il club senza nome"], ctl: "Headlock", r: 5, path: "M640 220L740 330L860 410C800 445 720 462 650 476L560 420L580 300Z" },
+    { s: "harbor", n: "Neon Harbor", k: "Il porto · sud", c: "#46ddeb", x: 48, y: 78, z: 1.9, d: "Gli yacht attraccano accanto ai magazzini del porto. Container, scambi notturni e feste in barca che non finiscono mai sul giornale.", p: ["Molo 9", "Yacht club", "Magazzini doganali"], ctl: "Contrabbandieri e armatori", r: 4, path: "M430 310L580 300L560 420L650 476C590 500 520 545 470 600H360L330 410Z" }
+  ];
+  var COAST = "M1000 330C960 348 910 380 860 410C800 445 720 462 650 476C590 500 520 545 470 600";
+  function mapArt() {
+    var land = "M0 0H1000V330C960 348 910 380 860 410C800 445 720 462 650 476C590 500 520 545 470 600H0Z";
+    return '<svg class="sp-map-art" viewBox="0 0 1000 900" role="group" aria-label="Distretti di Velvet City"><defs><pattern id="sp-wv" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M0 5c3-3 8-3 11 0s8 3 11 0" class="m-wave"/></pattern><clipPath id="sp-land"><path d="' + land + '"/></clipPath></defs>' +
+      '<rect class="m-sea" width="1000" height="900" data-sea="1"/><rect width="1000" height="900" fill="url(#sp-wv)" opacity=".6" pointer-events="none"/>' +
+      '<g transform="scale(1 1.5)"><path class="m-land" d="' + land + '"/>' +
+      DIST.filter(function (D) { return !D.hq; }).map(function (D) { return '<path class="m-d" data-f="' + D.s + '" d="' + D.path + '" style="--dc:' + D.c + '"><title>' + esc(D.n) + "</title></path>"; }).join("") +
+      '<g class="m-deco" clip-path="url(#sp-land)" pointer-events="none"><path class="m-hill" d="M30 60c50-25 120-25 170 5s100 30 140 0M20 120c70-25 140-15 200 15s110 30 150 0M10 180c80-18 160-5 220 25M60 30c40-15 90-12 130 8"/><path class="m-grid" d="M380 140H700M370 170H690M360 260H600M380 330H560M720 200H1000M760 260H980M400 140V300M460 130V300M620 120V220M820 0V300M900 0V320M180 260V600M260 250V600M60 300H320M40 380H330M30 460H350M30 540H360"/><path class="m-ave" d="M120 470 760 120M40 300C200 280 320 230 520 250S860 300 1000 260M330 0C340 120 320 220 350 300M700 0C700 120 680 180 640 220"/><path class="m-tower" d="M430 40h16v52h-16zM455 22h12v70h-12zM476 46h18v46h-18zM600 30h14v62h-14zM620 50h12v42h-12zM640 38h10v54h-10z"/><path class="m-house" d="M770 60h40v28h-40zM825 60h40v28h-40zM880 60h40v28h-40zM790 110h70v42h-70zM880 120h44v30h-44zM760 200h36v24h-36zM810 210h36v24h-36z"/><path class="m-park" d="M80 300h70v50h-70zM860 170h70v40h-70z"/><path class="m-run" d="M60 540 300 300"/><path class="m-track" d="M650 300c40-22 95-2 115 30s-8 62-60 72-95-20-84-52 8-38 29-50z"/><path class="m-box" d="M470 420h22v12h-22zM496 420h22v12h-22zM470 436h22v12h-22zM522 436h22v12h-22zM600 440h20v12h-20zM600 456h20v12h-20z"/></g>' +
+      '<path class="m-coast" d="' + COAST + '"/><path class="m-pier" d="M612 491l16 28M565 518l14 28M700 466l12 26M780 440l12 24"/></g>' +
+      '<g pointer-events="none"><circle class="m-mall" cx="505" cy="307.5" r="26"/><circle class="m-halo" cx="505" cy="307.5" r="44"/></g>' +
+      DIST.filter(function (D) { return D.hq; }).map(function (D) { return '<path class="m-d is-hq" data-f="' + D.s + '" d="' + D.path + '" style="--dc:' + D.c + '"><title>' + esc(D.n) + "</title></path>"; }).join("") +
+      '<text class="m-lbl" x="800" y="850">OCEANO PACIFICO</text></svg>';
+  }
+  function risk(n) { var s = ""; for (var i = 1; i <= 5; i++) s += "<i" + (i <= n ? ' class="on"' : "") + "></i>"; return '<span class="sp-risk">' + s + "</span>"; }
+  function initMap(box) {
+    box.innerHTML = '<div class="sp-map"><div class="sp-map-world">' + mapArt() + DIST.map(function (D) { var n = (TOPICS[D.s] || []).filter(function (t) { return /in corso|aperta/.test(t[4]); }).length; return '<button type="button" class="sp-pin' + (D.hq ? " is-halo" : "") + '" data-f="' + D.s + '" style="left:' + D.x + "%;top:" + D.y + "%;--dc:" + D.c + '"><i></i><span>' + esc(D.n) + "</span>" + (n ? '<em class="sp-pin-n">' + n + "</em>" : "") + "</button>"; }).join("") + '</div><div class="sp-map-tools"><button type="button" data-z="in" aria-label="Avvicina">+</button><button type="button" data-z="out" aria-label="Allontana">&minus;</button><button type="button" data-z="home" aria-label="Tutta la città">&#8962;</button></div><p class="sp-map-k">trascina per spostarti · doppio clic o + per avvicinarti</p></div>' +
+      '<aside class="sp-dist" aria-live="polite"><div class="sp-dist-in"><div class="sp-dchips">' + DIST.map(function (D) { return '<button type="button" data-f="' + D.s + '" style="--dc:' + D.c + '"><i></i>' + esc(D.n) + "</button>"; }).join("") + '</div><div class="sp-dcard"></div></div></aside>';
+    var stage = $(".sp-map", box), world = $(".sp-map-world", box), card = $(".sp-dcard", box), sc = 1, tx = 0, ty = 0, cur = "";
+    function Wd() { return stage.clientWidth; } function Ht() { return stage.clientHeight; }
+    function apply(anim) { var w = Wd(), h = Ht(); sc = Math.max(1, Math.min(3.2, sc)); tx = Math.min(0, Math.max(w - w * sc, tx)); ty = Math.min(0, Math.max(h - h * sc, ty)); world.classList.toggle("is-anim", !!anim && !RM); world.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + sc + ")"; world.style.setProperty("--z", sc); }
+    function zoomAt(ns, px, py, anim) { ns = Math.max(1, Math.min(3.2, ns)); var wx = (px - tx) / sc, wy = (py - ty) / sc; sc = ns; tx = px - wx * sc; ty = py - wy * sc; apply(anim); }
+    function focusOn(D) { sc = D.z || 1.9; tx = Wd() / 2 - (D.x / 100) * Wd() * sc; ty = Ht() / 2 - (D.y / 100) * Ht() * sc; apply(true); }
+    function intro() { var tot = 0; DIST.forEach(function (D) { tot += (TOPICS[D.s] || []).filter(function (t) { return /in corso|aperta/.test(t[4]); }).length; }); card.style.removeProperty("--dc"); card.className = "sp-dcard is-intro"; card.innerHTML = '<div class="sp-dc-in"><p class="sp-dc-k">ANGEL · mappa operativa</p><h3>Velvet City</h3><p class="sp-dc-q">Una metropoli dove moda, potere e segreti si intrecciano.</p><p class="sp-dc-d">Otto distretti, un quartier generale sotto i piedi di tutti. Trascina la mappa per spostarti, avvicinati con il doppio clic o con il +, e scegli un distretto per aprirne il fascicolo.</p><dl class="sp-dc-meta"><div><dt>Distretti</dt><dd>8</dd></div><div><dt>Missioni aperte</dt><dd>' + tot + '</dd></div><div><dt>Zona calda</dt><dd>Velvet Heights</dd></div></dl></div>'; }
+    function show(D) {
+      var S = SECT[D.s], list = TOPICS[D.s] || [], n = list.filter(function (t) { return /in corso|aperta/.test(t[4]); }).length;
+      card.className = "sp-dcard"; card.style.setProperty("--dc", D.c);
+      card.innerHTML = '<div class="sp-dc-img" style="background-image:url(' + ph(S.img, 700, 300) + ')"><span class="sp-dc-k">' + esc(D.k) + "</span><h3>" + esc(D.n) + '</h3><button type="button" class="sp-dc-x" data-x="1" aria-label="Torna a tutta la città">&times;</button></div><div class="sp-dc-in"><p class="sp-dc-q">' + esc(S.q) + '</p><p class="sp-dc-d">' + esc(D.d) + '</p><dl class="sp-dc-meta"><div><dt>Controllo</dt><dd>' + esc(D.ctl) + "</dd></div><div><dt>Rischio</dt><dd>" + risk(D.r) + "</dd></div><div><dt>Missioni</dt><dd>" + (n ? n + (n === 1 ? " aperta" : " aperte") : "nessuna") + '</dd></div></dl><p class="sp-dc-l"><span>Luoghi</span>' + D.p.map(function (x) { return "<i>" + esc(x) + "</i>"; }).join("") + '</p><p class="sp-dc-acts"><button type="button" class="gel sm" data-open="esplora:' + D.s + '">Entra nel distretto →</button>' + (D.s === "heights" ? '<button type="button" class="gel gr sm" data-open="missione">Dress code: deadly</button>' : "") + "</p></div>";
+    }
+    function select(f) { var D = DIST.filter(function (x) { return x.s === f; })[0]; cur = D ? D.s : ""; $$(".m-d, .sp-pin, .sp-dchips button", box).forEach(function (el) { el.classList.toggle("is-on", el.getAttribute("data-f") === cur); }); stage.classList.toggle("has-sel", !!D); if (D) { show(D); focusOn(D); } else { intro(); sc = 1; tx = ty = 0; apply(true); } }
+    var drag = null, moved = false;
+    stage.addEventListener("pointerdown", function (e) { if (e.button !== 0 || e.target.closest(".sp-map-tools")) return; drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty }; moved = false; });
+    window.addEventListener("pointermove", function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!moved && Math.abs(dx) + Math.abs(dy) > 5) { moved = true; stage.classList.add("is-drag"); } if (moved) { tx = drag.tx + dx; ty = drag.ty + dy; apply(false); } });
+    window.addEventListener("pointerup", function () { if (!drag) return; drag = null; stage.classList.remove("is-drag"); setTimeout(function () { moved = false; }, 0); });
+    stage.addEventListener("wheel", function (e) { if (!e.ctrlKey) return; e.preventDefault(); var r = stage.getBoundingClientRect(); zoomAt(sc * (e.deltaY < 0 ? 1.18 : 1 / 1.18), e.clientX - r.left, e.clientY - r.top, false); }, { passive: false });
+    stage.addEventListener("dblclick", function (e) { if (e.target.closest(".sp-map-tools")) return; var r = stage.getBoundingClientRect(); zoomAt(sc * 1.6, e.clientX - r.left, e.clientY - r.top, true); });
+    box.addEventListener("click", function (e) {
+      var t = e.target, z = t.closest("[data-z]");
+      if (z) { var k = z.getAttribute("data-z"); if (k === "home") return select(""); return zoomAt(sc * (k === "in" ? 1.4 : 1 / 1.4), Wd() / 2, Ht() / 2, true); }
+      if (t.closest("[data-x]")) return select("");
+      if (moved) return;
+      var hit = t.closest(".sp-pin, .sp-dchips button") || t.closest(".m-d");
+      if (hit) return select(hit.getAttribute("data-f"));
+      if (t.closest("[data-sea]")) select("");
+    });
+    $$(".m-d, .sp-pin", box).forEach(function (el) { el.addEventListener("mouseenter", function () { $$('[data-f="' + el.getAttribute("data-f") + '"]', box).forEach(function (x) { x.classList.add("is-hover"); }); }); el.addEventListener("mouseleave", function () { $$('[data-f="' + el.getAttribute("data-f") + '"]', box).forEach(function (x) { x.classList.remove("is-hover"); }); }); });
+    var ro = window.ResizeObserver ? new ResizeObserver(function () { apply(false); }) : null; if (ro) ro.observe(stage);
+    intro(); apply(false);
+  }
+
+  /* ---------- menu Start ---------- */
+  function renderStart() {
+    var grp = GROUPS.map(function (g, i) { var items = Object.keys(SECT).filter(function (k) { return SECT[k].g === g[0]; }); return '<div class="sm-g' + (g[0] === "city" ? " open" : "") + '"><button type="button" data-g="' + g[0] + '"><span class="n">' + g[1] + "</span>" + g[2] + "<em>" + items.length + "</em></button><ul>" + items.map(function (k) { var S = SECT[k]; return '<li><button type="button" data-open="' + (S.open || "esplora:" + k) + '" style="--c:' + (S.c || "var(--pink)") + '"><i></i>' + esc(S.n) + "</button></li>"; }).join("") + "</ul></div>"; }).join("");
+    $("#sm").innerHTML = '<div class="sm-h"><span class="av">' + (ME.img ? av(ME, 120) : '<span style="display:grid;place-items:center;height:100%">' + ico("halo", "#fff") + "</span>") + '</span><div><b>' + esc(ME.cn) + "</b><small>" + (VILL[ME.a] ? VILL[ME.a][0] + " · " + esc(ME.g) : "Nuova recluta") + ' · squadra ' + esc(ME.sq || "—") + '</small></div></div>' +
+      '<div class="sm-b"><div class="sm-l"><p class="k m" style="padding:6px 10px 4px">Il forum</p>' + grp + '</div><div class="sm-r"><p class="k m" style="padding:6px 10px 4px">Strumenti</p>' +
+      '<button type="button" data-open="messenger">' + ico("chat") + 'Messenger</button><button type="button" data-open="mappa">' + ico("map") + 'Mappa operativa</button><button type="button" data-open="lista">' + ico("list") + 'Velvet List</button><button type="button" data-open="cam">' + ico("cam") + 'Telecamere</button><button type="button" data-open="manuale">' + ico("book") + 'Il Manuale</button><hr><p class="k m" style="padding:6px 10px 4px">Recenti</p><button type="button" data-open="missione">' + ico("file") + 'Dress code: deadly</button>' + (ME.img ? '<button type="button" data-open="dossier:' + ME.id + '">' + ico("user") + "Il mio dossier</button>" : "") + '<hr><button type="button" id="logout">' + ico("power") + "Disconnetti</button></div></div>" +
+      '<form class="sm-f" id="smf"><label class="sr" for="smq">Cerca nel forum</label><input id="smq" placeholder="Cerca nel forum: Velvet List, Headlock…"><button type="submit" class="gel sm">Cerca</button></form>';
+  }
+  function closeStart() { $("#sm").hidden = true; $("#start").setAttribute("aria-expanded", "false"); }
+  $("#start").addEventListener("click", function () { var open = $("#sm").hidden; if (open) renderStart(); $("#sm").hidden = !open; this.setAttribute("aria-expanded", open ? "true" : "false"); });
+  $("#sm").addEventListener("click", function (e) { var g = e.target.closest("[data-g]"); if (g) { g.parentNode.classList.toggle("open"); return; } if (e.target.closest("#logout")) { closeStart(); logout(); } });
+  $("#sm").addEventListener("submit", function (e) { e.preventDefault(); closeStart(); openWin("esplora:archivio"); });
+  document.addEventListener("pointerdown", function (e) { if (!$("#sm").hidden && !e.target.closest("#sm") && !e.target.closest("#start")) closeStart(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeStart(); });
+
+  /* ---------- icone del desktop ---------- */
+  var DI = [["leggimi", "LEGGIMI", "file", "#5A5660", "#C7C2CC"], ["messenger", "Messenger", "chat", "#2F8FD8", "#A6DBFF"], ["esplora:city", "Velvet City", "folder", "#E0246E", "#FF9CCB"], ["schedario", "Schedario", "user", "#7A5BD6", "#D7CCFF"], ["mappa", "Mappa operativa", "map", "#1C9AA8", "#9FF0F7"], ["lista", "Velvet List", "list", "#B0123F", "#FF7A9C"], ["cam", "Telecamere", "cam", "#30333A", "#9AA0AA"], ["manuale", "Il Manuale", "book", "#C77A14", "#FFD27A"], ["esplora:archivio", "Casi chiusi", "trash", "#4A4550", "#B8B1BE"]];
+  $("#icons").innerHTML = DI.map(function (d) { return '<button type="button" class="dico" data-open="' + d[0] + '"><span class="ico">' + bigIco(d[2] === "folder" ? "folder" : d[2], d[3], d[4]) + "</span><span>" + d[1] + "</span></button>"; }).join("");
+
+  /* ---------- il telefono che squilla ---------- */
+  var ringT = null;
+  function ring() { if ($("#desk").hidden || OPEN.call) return; $("#fp").classList.add("ring"); $("#fpl1").textContent = "Pearl · criptata"; $("#fpl2").textContent = "chiamata in arrivo"; toast(A.pearl, "<b>Chiamata in arrivo</b> da Pearl, linea criptata.<br><button type=\"button\">Rispondi →</button>", "call"); }
+  function stopRing() { $("#fp").classList.remove("ring"); $("#fpl1").textContent = "Velvet City"; $("#fpl2").textContent = "nessuna chiamata"; }
+  $("#fp").addEventListener("click", function () { if ($("#fp").classList.contains("ring")) openWin("call"); else openWin("linea"); });
+
+  /* ---------- avvio e accesso ---------- */
+  function boot(done) {
+    var b = $("#boot"), pr = $("#bprog"), log = $("#blog"), L = ["connessione a The Halo… <b>ok</b>", "decrittazione Velvet List… <b>12/47</b>", "canale criptato con Pearl… <b>ok</b>", "occhiali da sole… <b>indossati</b>"], i = 0, fin = false;
+    pr.innerHTML = new Array(11).join("<i></i>");
+    function end() { if (fin) return; fin = true; b.hidden = true; done(); }
+    b.addEventListener("click", end);
+    if (RM) { setTimeout(end, 400); return; }
+    var it = setInterval(function () { var seg = $$("#bprog i"); if (seg[i]) seg[i].classList.add("on"); if (i % 3 === 1 && L[(i / 3) | 0]) log.insertAdjacentHTML("beforeend", "<div>› " + L[(i / 3) | 0] + "</div>"); i++; if (i > 11) { clearInterval(it); setTimeout(end, 350); } }, 150);
+  }
+  function showLogin() {
+    $("#login").hidden = false;
+    $("#tiles").innerHTML = AG.map(function (a) { var v = VILL[a.a]; return '<button type="button" class="tile" data-id="' + a.id + '" style="--c:' + v[2] + '"><span class="ph bw"><img src="' + ph(a.img, 300, 300, 1) + '" alt=""></span><b>' + esc(a.cn) + "</b><small><i></i>" + v[0] + " · " + esc(a.g) + "</small><em>" + esc(a.n) + "</em></button>"; }).join("") + '<button type="button" class="tile new" data-id="new" style="--c:#FF3D8F"><span class="ph">' + '<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FF7AB8" stroke-width="1.4">' + I.halo + '</svg></span><b>Nuova recluta</b><small><i></i>Il telefono ha squillato</small><em>Crea il tuo agente</em></button>';
+  }
+  $("#tiles").addEventListener("click", function (e) {
+    var t = e.target.closest(".tile"); if (!t) return;
+    var id = t.dataset.id;
+    ME = id === "new" ? { id: "new", cn: "Recluta", n: "Nuova recluta", a: "face", g: "Recluta", q: "Il telefono ha squillato. Ho risposto.", sq: "—", pm: "appena arrivata" } : A[id];
+    var go = document.createElement("div"); go.className = "lg-go"; go.textContent = id === "new" ? "Benvenuta, recluta" : "Bentornato in servizio, " + ME.cn; $("#login").appendChild(go);
+    setTimeout(function () { $("#login").hidden = true; go.remove(); enter(id === "new"); }, RM ? 100 : 900);
+  });
+  function enter(isNew) {
+    $("#desk").hidden = false; window.__fx(); tick();
+    var deep = (location.hash || "").slice(1);
+    if (deep && DEF[deep.split(":")[0]] && (deep.indexOf(":") < 0 || deep.split(":")[0] !== "dossier" || A[deep.split(":")[1]])) { openWin(deep); }
+    else { openWin("leggimi"); if (!mobile()) openWin("messenger"); if (isNew) openWin("manuale"); }
+    clearTimeout(ringT); ringT = setTimeout(ring, 4200);
+    setTimeout(function () { toast(A.static, "<b>Static</b> ha appena scritto in <b>Dress code: deadly</b>.", "missione"); }, 11000);
+  }
+  function logout() { Object.keys(OPEN).forEach(closeWin); stopRing(); clearTimeout(ringT); $("#desk").hidden = true; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} showLogin(); }
+
+  var hash = (location.hash || "").slice(1);
+  if (hash && DEF[hash.split(":")[0]]) { $("#boot").hidden = true; ME = A.cherry; enter(false); }
+  else boot(showLogin);
+})();
+</script>
+</body>
+</html>
