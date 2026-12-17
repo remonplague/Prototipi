@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grishaverse GDR · La Faglia · prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Cutive+Mono&display=swap" rel="stylesheet">
+<style>
+/* Ombra (predefinita): nero e incisioni. Sole: carta, oro e inchiostro. Si passa dall'una all'altro tenendo premuto. */
+:root{
+  --bg:#0B0B0D;--bg2:#111114;--panel:#141417;--panel2:#1B1B1F;--ink:#ECE6DA;--ink2:#C7BFB1;--mut:#8B847A;
+  --line:rgba(236,230,218,.12);--line2:rgba(236,230,218,.22);
+  --gold:#C9A45C;--gold2:#E7C886;--corp:#A3322B;--eth:#3D6E9E;--mat:#7A5BA0;--sun:#F2C766;
+  --hatch:rgba(255,255,255,.035);
+}
+html.sun{
+  --bg:#F1E9DA;--bg2:#E8DECB;--panel:#FAF5EB;--panel2:#F1E8D6;--ink:#1C1A17;--ink2:#3F3A33;--mut:#7B7264;
+  --line:rgba(28,26,23,.14);--line2:rgba(28,26,23,.26);
+  --gold:#9C7428;--gold2:#B8892F;--hatch:rgba(0,0,0,.04);
+}
+/* la barra di scorrimento resta sempre: i pop-up non cambiano la larghezza del sito */
+html{overflow-y:scroll;scrollbar-gutter:stable;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Crimson Pro',Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cm{font-family:'Cutive Mono',monospace}
+.lbl{margin:0;font:13px/1.3 'Cutive Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.ost{font-family:'Old Standard TT',serif}
+.rus{font-family:'Ruslan Display','Old Standard TT',serif;font-weight:400}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+/* incisione: le foto diventano tratteggi in bianco e nero */
+.eng{position:relative;overflow:hidden;background:#222}
+.eng img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.82);transition:filter .8s,transform 6s ease}
+.eng::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;pointer-events:none}
+html.sun .eng img{filter:grayscale(1) sepia(.35) contrast(1.15) brightness(1.02)}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:0 auto}
+.orn::before,.orn::after{content:"";flex:1;max-width:200px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.orn svg{width:26px;height:26px}
+
+/* pulsanti */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 24px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:13px 'Cutive Mono';letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
+.btn:hover{background:var(--gold);color:var(--bg)}
+.btn.f{background:var(--gold);color:var(--bg)}
+.btn.f:hover{background:var(--gold2)}
+.btn.sm{min-height:36px;padding:0 16px;font-size:12px}
+
+/* ---------- la barra: la Faglia ---------- */
+.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line2)}
+.top-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:70px;gap:18px}
+.top nav{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden}
+.top nav.r{justify-content:flex-end}
+.top nav a{padding:8px 10px;font:12.5px 'Cutive Mono';letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink2);white-space:nowrap}
+.top nav a:hover,.top nav a[aria-current=page]{color:var(--gold)}
+.brand{text-align:center;text-decoration:none}
+.brand b{display:block;font:400 26px/1 'Ruslan Display';letter-spacing:.06em}
+.brand small{display:block;margin-top:2px;font:11px 'Cutive Mono';letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.fold-bar{position:relative;height:16px;background:#000;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M0 6 C20 2 30 10 50 6 S80 1 100 6 130 12 150 6 180 2 200 6 V12 C180 16 160 9 140 13 S110 16 90 12 60 8 40 13 10 16 0 12Z'/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M0 6 C20 2 30 10 50 6 S80 1 100 6 130 12 150 6 180 2 200 6 V12 C180 16 160 9 140 13 S110 16 90 12 60 8 40 13 10 16 0 12Z'/%3E%3C/svg%3E") center/100% 100%}
+html:not(.sun) .fold-bar{background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.ecl{position:fixed;right:22px;bottom:22px;z-index:60;width:64px;height:64px;border:0;border-radius:50%;background:transparent;padding:0}
+.ecl svg{width:64px;height:64px}
+.ecl .ring{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:189;stroke-dashoffset:189;transform:rotate(-90deg);transform-origin:32px 32px}
+.ecl span{position:absolute;right:72px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:6px 10px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line2);font:11px 'Cutive Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);opacity:0;transition:opacity .2s;pointer-events:none}
+.ecl:hover span{opacity:1}
+/* il passaggio: un cerchio di luce che si allarga dal punto premuto */
+.burst{position:fixed;z-index:300;left:0;top:0;width:10px;height:10px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,#fff 0,#FFF2C8 30%,rgba(242,199,102,.6) 55%,transparent 70%);animation:burst .9s cubic-bezier(.5,0,.3,1) forwards}
+.burst.dark{background:radial-gradient(circle,#000 0,#000 45%,rgba(0,0,0,.7) 60%,transparent 70%)}
+@keyframes burst{to{transform:translate(-50%,-50%) scale(420)}}
+
+/* ---------- eroe: l'arco ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:50px;align-items:center;padding:52px 0 40px}
+.arch{position:relative;aspect-ratio:.78;border-radius:999px 999px 0 0;padding:12px;border:1px solid var(--gold)}
+.arch::before{content:"";position:absolute;inset:-9px;border-radius:999px 999px 0 0;border:1px solid var(--line2)}
+.arch .eng{height:100%;border-radius:999px 999px 0 0}
+.arch .cap{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);padding:6px 16px;background:var(--bg);border:1px solid var(--gold);font:12px 'Cutive Mono';letter-spacing:.18em;white-space:nowrap;text-transform:uppercase;color:var(--gold)}
+.sunglow{position:absolute;inset:12px;border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 30%,rgba(242,199,102,.55),transparent 60%);opacity:0;transition:opacity .8s;pointer-events:none;mix-blend-mode:screen}
+html.sun .sunglow{opacity:1}
+.hero h1{margin:14px 0 0;font:400 clamp(46px,6.4vw,88px)/.95 'Ruslan Display';letter-spacing:.02em}
+.hero .sub{margin:14px 0 0;font:italic 400 26px/1.3 'Old Standard TT';color:var(--gold)}
+.hero p.l{margin:18px 0 0;max-width:520px;font-size:19px;color:var(--ink2)}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hold{display:flex;align-items:center;gap:14px;margin-top:30px;padding:14px 18px;border:1px dashed var(--line2);user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+.hold svg{width:46px;height:46px;flex:none}
+.hold .ring{fill:none;stroke:var(--sun);stroke-width:3;stroke-dasharray:132;stroke-dashoffset:132;transform:rotate(-90deg);transform-origin:23px 23px}
+.hold b{display:block;font:13px 'Cutive Mono';letter-spacing:.16em;text-transform:uppercase}
+.hold small{color:var(--mut);font-size:15px}
+
+/* almanacco */
+.alm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.alm>div{padding:16px 18px;border-right:1px solid var(--line)}
+.alm>div:last-child{border:0}
+.alm b{display:block;margin-top:4px;font:400 22px/1.2 'Old Standard TT'}
+.alm small{color:var(--mut);font-size:15px}
+
+/* titoli di capitolo */
+.ch{margin:80px 0 26px;text-align:center}
+.ch h2{margin:10px 0 0;font:400 clamp(34px,4.4vw,56px)/1 'Ruslan Display';letter-spacing:.02em}
+.ch p.s{max-width:640px;margin:12px auto 0;color:var(--ink2);font-size:19px}
+
+/* ---------- la Faglia ---------- */
+.fold{position:relative;height:620px;margin:0 calc(50% - 50vw);background:#020203;overflow:hidden;cursor:none;touch-action:pan-y}
+.fold .lit{position:absolute;inset:0;-webkit-mask:radial-gradient(circle var(--r,130px) at var(--x,50%) var(--y,50%),#000 30%,rgba(0,0,0,.5) 55%,transparent 100%);mask:radial-gradient(circle var(--r,130px) at var(--x,50%) var(--y,50%),#000 30%,rgba(0,0,0,.5) 55%,transparent 100%);transition:--r .3s}
+.fold.flash .lit{-webkit-mask:none;mask:none}
+.fold .scene{position:absolute;inset:0;width:100%;height:100%}
+.fold .dark-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;text-align:center;color:#55504a}
+.fold .dark-t b{font:400 clamp(28px,4vw,48px)/1 'Ruslan Display';letter-spacing:.06em;color:#2b2825}
+.fold .dark-t small{font:13px 'Cutive Mono';letter-spacing:.24em;text-transform:uppercase}
+.fold .cursor{position:absolute;z-index:3;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FFF4D2;box-shadow:0 0 18px 6px rgba(242,199,102,.6);pointer-events:none;left:var(--x,50%);top:var(--y,50%)}
+.fold .stop{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;transform:translate(-50%,-50%);border:0;background:none;padding:0;color:#F4E6C4}
+.fold .stop i{width:14px;height:14px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.fold .stop b{font:400 20px 'Old Standard TT'}
+.fold .stop small{font:11px 'Cutive Mono';letter-spacing:.14em;text-transform:uppercase;color:#bba98a}
+.fold .hud{position:absolute;left:24px;right:24px;bottom:20px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#bba98a;font:12px 'Cutive Mono';letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.fold .hud .btn{pointer-events:auto;color:#F4E6C4}
+.volcra{transition:transform 1.2s cubic-bezier(.3,0,.2,1),opacity 1.2s}
+.fold.flash .volcra{transform:translate(var(--fx),var(--fy)) scale(.4);opacity:0}
+.fold .bigflash{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at var(--x) var(--y),#fff 0,#FFF2C8 20%,rgba(242,199,102,.5) 45%,transparent 75%);opacity:0;pointer-events:none}
+.fold.flash .bigflash{animation:bf 1.6s ease-out forwards}
+@keyframes bf{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+@keyframes wing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.7)}}
+
+/* ---------- la Piccola Scienza ---------- */
+.orders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.ord{position:relative;padding:0;border:0;background:none;text-align:center;color:var(--ink)}
+.ord .a{position:relative;display:block;aspect-ratio:.7;border-radius:999px 999px 0 0;border:1px solid var(--c);padding:8px;transition:transform .35s}
+.ord .a::before{content:"";position:absolute;inset:8px;border-radius:999px 999px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#000),#08080a 85%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent)}
+html.sun .ord .a::before{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 75%,#fff),var(--panel) 85%)}
+.ord .a svg{position:absolute;left:50%;top:26%;width:58%;transform:translateX(-50%);color:#F4E6C4;opacity:.92}
+html.sun .ord .a svg{color:#1C1A17}
+.ord .a em{position:absolute;left:0;right:0;bottom:18px;font:12px 'Cutive Mono';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#d8ccb4}
+html.sun .ord .a em{color:var(--ink2)}
+.ord:hover .a,.ord[aria-expanded=true] .a{transform:translateY(-8px)}
+.ord[aria-expanded=true] .a{box-shadow:0 0 0 1px var(--c),0 20px 50px color-mix(in srgb,var(--c) 40%,transparent)}
+.ord h3{margin:14px 0 0;font:400 23px 'Old Standard TT'}
+.ord p{margin:2px 0 0;font-size:15.5px;color:var(--mut);font-style:italic}
+.classes{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cls{padding:20px 20px 16px;background:var(--panel);border-top:3px solid var(--c);box-shadow:inset 0 0 0 1px var(--line)}
+.cls h4{margin:0;font:400 24px 'Old Standard TT'}
+.cls .m{margin:4px 0 10px;font-style:italic;color:var(--ink2)}
+.cls .st{font:12px 'Cutive Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.cls ul{margin:10px 0 0;padding:0;list-style:none;font-size:16.5px}
+.cls li{padding:5px 0;border-top:1px dotted var(--line2)}
+
+/* ---------- il mondo ---------- */
+.world{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);border:1px solid var(--line2)}
+.wmap{position:relative;aspect-ratio:1.45;background:#E9E0CC;overflow:hidden}
+html:not(.sun) .wmap{background:#16161a}
+.wmap svg{position:absolute;inset:0;width:100%;height:100%}
+.wmap .land{fill:#EFE6D2;stroke:#2a251d;stroke-width:1.2}
+html:not(.sun) .wmap .land{fill:#1f1f24;stroke:#8f8573}
+.wmap .reg{cursor:pointer;transition:fill .3s}
+.wmap .reg:hover,.wmap .reg.on{fill:color-mix(in srgb,var(--c) 35%,#EFE6D2)}
+html:not(.sun) .wmap .reg:hover,html:not(.sun) .wmap .reg.on{fill:color-mix(in srgb,var(--c) 45%,#1f1f24)}
+.wmap .lab{font:15px 'Old Standard TT';fill:#2a251d;pointer-events:none;letter-spacing:.08em}
+html:not(.sun) .wmap .lab{fill:#d8ccb4}
+.wmap .sea{font:italic 13px 'Old Standard TT';fill:#6b7a86;pointer-events:none;letter-spacing:.2em}
+.wcard{padding:24px;border-left:1px solid var(--line2);display:flex;flex-direction:column}
+.wcard .eng{height:180px;margin:-24px -24px 20px}
+.wcard h3{margin:6px 0 0;font:400 34px/1 'Ruslan Display'}
+.wcard .q{margin:10px 0 0;font:italic 20px/1.35 'Old Standard TT';color:var(--gold)}
+.wcard ul{margin:16px 0 0;padding:0;list-style:none}
+.wcard li button{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:10px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.wcard li button:hover b{color:var(--gold)}
+.wcard li b{font:400 19px 'Old Standard TT'}
+.wcard li small{font:11px 'Cutive Mono';letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+
+/* tre colonne */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.col{padding:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.col h3{margin:0 0 4px;font:400 24px 'Old Standard TT'}
+.col .k{margin:0 0 12px;font:12px 'Cutive Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.acts{margin:0;padding:0;list-style:none}
+.acts li{padding:9px 0;border-top:1px dotted var(--line2)}
+.acts b{display:block;font-weight:600}
+.acts small{font-size:15px;color:var(--mut)}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.faces figure{margin:0;text-align:center}
+.faces .eng{aspect-ratio:.8;border-radius:999px 999px 0 0}
+.faces figcaption{margin-top:6px;font-size:15px}
+.faces figcaption small{display:block;font:10.5px 'Cutive Mono';letter-spacing:.1em;color:var(--c);text-transform:uppercase}
+.samo{display:flex;flex-direction:column;gap:10px;max-height:260px;overflow:auto}
+.samo p{margin:0;font-size:16.5px}
+.samo b{color:var(--gold);font-weight:600}
+.samof{display:flex;gap:8px;margin-top:12px}
+.samof input{flex:1;min-width:0;height:40px;padding:0 12px;border:1px solid var(--line2);background:var(--bg)}
+.offg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.offc{border:0;padding:0;background:none;text-align:center;color:var(--ink)}
+.offc .eng{aspect-ratio:1.1;border-radius:999px 999px 0 0;border:1px solid var(--line2)}
+.offc:hover .eng img{filter:grayscale(0) contrast(1.05);transform:scale(1.05)}
+.offc b{display:block;margin-top:10px;font:400 20px 'Old Standard TT'}
+.offc small{display:block;color:var(--mut);font-size:15px;font-style:italic}
+
+/* ---------- il colpo (discussione) ---------- */
+.job{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:30px}
+.jhead{position:relative;height:300px;margin-bottom:24px}
+.jhead .eng{position:absolute;inset:0}
+.jhead .t{position:absolute;left:0;right:0;bottom:0;padding:30px;background:linear-gradient(180deg,transparent,rgba(5,5,6,.92));color:#F1E9DA}
+.jhead h2{margin:6px 0 0;font:400 clamp(32px,4vw,52px)/1 'Ruslan Display'}
+.jhead p{margin:8px 0 0;font:italic 20px 'Old Standard TT';color:#E7C886}
+.post{display:grid;grid-template-columns:170px minmax(0,1fr);gap:26px;padding:28px 0;border-top:1px solid var(--line2)}
+.pf{text-align:center}
+.pf .eng{aspect-ratio:.75;border-radius:999px 999px 0 0;border:1px solid var(--c);padding:0}
+.pf b{display:block;margin-top:10px;font:400 21px 'Old Standard TT'}
+.pf small{display:block;font:11px 'Cutive Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.pf .kef{display:block;width:40px;height:4px;margin:8px auto 0;background:var(--c)}
+.pt .meta{margin:0 0 12px;font:12px 'Cutive Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pt p{margin:0 0 14px;font-size:19.5px;line-height:1.7;color:var(--ink2)}
+.pt p:first-of-type::first-letter{float:left;margin:8px 10px 0 0;font:400 62px/.8 'Ruslan Display';color:var(--gold)}
+.pt .say{color:var(--ink);font-style:italic}
+.notch{display:flex;align-items:center;gap:16px;margin:16px 0;padding:14px 18px;border:1px solid var(--line2);background:var(--panel)}
+.notch .dice{display:flex;gap:6px}
+.notch .d{position:relative;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line2);font:400 18px 'Old Standard TT'}
+.notch .d.top{border-color:var(--gold);color:var(--gold)}
+.notch .d.top::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:1px;background:var(--gold);transform:rotate(-24deg)}
+.notch b{display:block;font:400 19px 'Old Standard TT'}
+.notch small{font:11px 'Cutive Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.side{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:16px}
+.box{padding:20px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.box h4{margin:0 0 10px;font:400 21px 'Old Standard TT'}
+.clock{display:flex;align-items:center;gap:14px}
+.clock svg{width:84px;height:84px;flex:none}
+.clock b{display:block;font:400 24px 'Old Standard TT'}
+.clock small{color:var(--mut);font-size:15px}
+.reply{padding:24px 0;border-top:1px solid var(--line2)}
+.reply textarea{width:100%;min-height:130px;padding:14px;border:1px solid var(--line2);background:var(--panel);font:19px/1.6 'Crimson Pro';resize:vertical}
+.reply .rw{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.reply select{height:46px;padding:0 12px;border:1px solid var(--line2);background:var(--panel)}
+
+/* ---------- la scheda ---------- */
+.sheet{display:grid;grid-template-columns:360px minmax(0,1fr);gap:46px;align-items:start}
+.sheet .arch{aspect-ratio:.74}
+.sheet .arch .eng img{filter:grayscale(1) contrast(1.2) brightness(.9)}
+.sheet .arch::after{content:"";position:absolute;inset:12px;border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 18%,rgba(242,199,102,.55),transparent 45%);mix-blend-mode:screen;pointer-events:none}
+.sheet h2{margin:10px 0 0;font:400 clamp(40px,5vw,66px)/1 'Ruslan Display'}
+.sheet .q{margin:14px 0 0;font:italic 23px/1.35 'Old Standard TT';color:var(--gold)}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin:24px 0 0}
+.dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dotted var(--line2)}
+.dl dt{font:12px/2 'Cutive Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.dl dd{margin:0;text-align:right;font-weight:600}
+.attrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.attr{padding:18px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.attr h5{display:flex;justify-content:space-between;margin:0 0 10px;font:400 20px 'Old Standard TT'}
+.attr h5 span{color:var(--gold)}
+.ac{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:17px}
+.ac.z{color:var(--mut)}
+.pips{display:inline-flex;gap:4px}.pips i{width:12px;height:12px;border:1px solid var(--gold);border-radius:50%}.pips i.on{background:var(--gold)}
+.track{display:flex;gap:4px;margin-top:8px}.track i{flex:1;height:14px;border:1px solid var(--line2)}.track i.on{background:var(--corp);border-color:var(--corp)}
+.abil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.ab{padding:18px;border:1px solid var(--line2);background:var(--panel)}
+.ab b{font:400 21px 'Old Standard TT'}
+.ab p{margin:6px 0 0;font-size:16.5px;color:var(--ink2)}
+
+/* ---------- la compagnia ---------- */
+.crew{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:34px;align-items:start}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ty{padding:16px;border:1px solid var(--line2);background:var(--panel);text-align:left;transition:border-color .2s,transform .2s}
+.ty:hover{transform:translateY(-3px)}
+.ty[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.ty b{display:block;font:400 21px 'Old Standard TT'}
+.ty small{display:block;margin-top:4px;color:var(--ink2);font-size:15.5px;font-style:italic}
+.fld{display:block;margin-top:20px}
+.fld span{display:block;margin-bottom:6px;font:12px 'Cutive Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.fld input,.fld select{width:100%;height:48px;padding:0 14px;border:1px solid var(--line2);background:var(--panel)}
+.sigils{display:flex;flex-wrap:wrap;gap:8px}
+.sg{width:54px;height:54px;border:1px solid var(--line2);background:var(--panel);display:grid;place-items:center}
+.sg svg{width:30px;height:30px}
+.sg[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.contract{position:sticky;top:96px;padding:34px 30px;background:#EDE3CC;color:#221d16;box-shadow:0 30px 60px rgba(0,0,0,.4);font-size:17px}
+.contract::before{content:"";position:absolute;inset:10px;border:1px solid rgba(34,29,22,.4);pointer-events:none}
+.contract .em{width:92px;height:92px;margin:0 auto;display:grid;place-items:center;border:2px solid #221d16;border-radius:50%}
+.contract .em svg{width:54px;height:54px}
+.contract h3{margin:14px 0 0;text-align:center;font:400 30px/1.05 'Ruslan Display'}
+.contract .ty2{margin:4px 0 0;text-align:center;font:12px 'Cutive Mono';letter-spacing:.18em;text-transform:uppercase}
+.contract dl{margin:20px 0 0}
+.contract dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted rgba(34,29,22,.4)}
+.contract dt{font:11.5px/2 'Cutive Mono';letter-spacing:.1em;text-transform:uppercase}
+.contract dd{margin:0;text-align:right}
+.contract .seal{position:absolute;right:26px;bottom:22px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4453a,#7d1a14);color:#f6d7c2;display:grid;place-items:center;font:400 24px 'Ruslan Display';box-shadow:0 4px 8px rgba(0,0,0,.35);transform:rotate(-12deg) scale(0);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+.contract.signed .seal{transform:rotate(-12deg) scale(1)}
+
+/* ---------- il libro ---------- */
+.book{display:grid;grid-template-columns:240px minmax(0,1fr);gap:0;border:1px solid var(--line2);min-height:520px}
+.toc{padding:20px 0;border-right:1px solid var(--line2);background:var(--panel)}
+.toc button{display:flex;gap:12px;width:100%;padding:12px 22px;border:0;background:none;text-align:left;font:400 18px 'Old Standard TT'}
+.toc button i{font:12px/2 'Cutive Mono';font-style:normal;color:var(--gold);width:22px}
+.toc button[aria-current=true]{background:var(--bg);box-shadow:inset 3px 0 0 var(--gold)}
+.pages{position:relative;overflow:hidden}
+.pg2{padding:34px 40px;animation:fadein .5s ease}
+.pg2 h3{margin:0;font:400 38px/1 'Ruslan Display'}
+.pg2 h4{margin:26px 0 8px;font:400 23px 'Old Standard TT';color:var(--gold)}
+.pg2 p,.pg2 li{color:var(--ink2);font-size:18.5px}
+.pg2 ul{padding-left:20px}
+.three-a{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.three-a div{padding:14px;border:1px solid var(--line2)}
+.three-a b{display:block;font:400 20px 'Old Standard TT';color:var(--gold)}
+.three-a span{display:block;font-size:16px;color:var(--ink2)}
+.nb{width:46px;height:46px;border:1px solid var(--line2);background:var(--panel);font:400 20px 'Old Standard TT'}
+.nb[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:var(--bg)}
+
+.toast{position:fixed;left:50%;bottom:26px;z-index:200;transform:translateX(-50%);padding:14px 22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--gold),0 20px 40px rgba(0,0,0,.4);font-size:17px;animation:fadein .3s ease;max-width:calc(100vw - 40px)}
+footer.site{margin-top:80px;padding:34px 0 50px;border-top:1px solid var(--line2);color:var(--mut);font-size:15px;text-align:center}
+footer.site b{color:var(--ink);font-weight:600}
+
+@media (max-width:980px){
+  .top-in{grid-template-columns:auto 1fr;height:auto;padding:10px 0}.top nav.l{display:none}.top nav.r{overflow-x:auto}
+  .hero,.world,.job,.sheet,.crew,.book{grid-template-columns:1fr}
+  .hero .arch{max-width:420px;margin:0 auto}
+  .alm{grid-template-columns:repeat(2,1fr)}
+  .orders{grid-template-columns:repeat(3,1fr)}
+  .three,.attrs,.abil,.three-a,.dl{grid-template-columns:1fr}
+  .wcard{border-left:0;border-top:1px solid var(--line2)}
+  .side,.contract{position:static}
+  .toc{display:flex;overflow-x:auto;padding:0;border-right:0;border-bottom:1px solid var(--line2)}.toc button{flex:none;width:auto}
+  .fold{height:520px}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 26px)}
+  .orders{grid-template-columns:repeat(2,1fr)}
+  .post{grid-template-columns:90px minmax(0,1fr);gap:16px}
+  .pg2{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <nav class="l" aria-label="Ravka"><a href="#faglia">La Faglia</a><a href="#colpo">Il colpo</a><a href="#scheda">La scheda</a></nav>
+    <a class="brand" href="#faglia"><b>Grishaverse</b><small>gioco di ruolo</small></a>
+    <nav class="r" aria-label="Ketterdam"><a href="#compagnia">La compagnia</a><a href="#libro">Il libro</a></nav>
+  </div>
+  <div class="fold-bar" aria-hidden="true"></div>
+</header>
+
+<button type="button" class="ecl" id="ecl" aria-label="Tieni premuto per cambiare tra Ombra e Sole"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="var(--line2)"/><circle class="ring" cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="14" fill="var(--sun)"/><circle id="ecl-moon" cx="38" cy="28" r="13" fill="var(--bg)"/></svg><span>Tieni premuto: <em id="ecl-l">evoca il Sole</em></span></button>
+
+<main>
+<!-- =================== LA FAGLIA (home) =================== -->
+<section class="pg" id="p-faglia" data-t="La Faglia">
+  <div class="wrap">
+    <div class="hero">
+      <div class="arch"><div class="eng"><img src="https://images.unsplash.com/photo-1705352335150-86059343dca1?w=900&h=1150&fit=crop&q=70&auto=format" alt="Os Alta"></div><div class="sunglow"></div><span class="cap">Os Alta · il Gran Palazzo</span></div>
+      <div>
+        <p class="lbl">Un regno spezzato in due dall’ombra</p>
+        <h1>Grishaverse</h1>
+        <p class="sub">Prima di attraversare la Faglia, decidi chi sei.</p>
+        <p class="l">Ravka è in guerra su due fronti e tagliata in due da un mare di buio dove volano i volcra. I Grisha servono la Seconda Armata, Ketterdam vende tutto a chi paga, la Fjerda brucia le streghe. La storia comincia con la trilogia; i personaggi sono tutti vostri.</p>
+        <div class="row"><a class="btn f" href="#libro">Leggi il libro</a><a class="btn" href="#compagnia">Fonda una compagnia</a></div>
+        <div class="hold" id="hold" role="button" tabindex="0" aria-label="Tieni premuto per evocare la luce"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="var(--line2)"/><circle class="ring" cx="23" cy="23" r="21"/><path d="M23 13v-4 M23 37v-4 M13 23H9 M37 23h-4 M16 16l-3-3 M33 33l-3-3 M16 30l-3 3 M33 13l-3 3" stroke="var(--sun)" stroke-width="1.6"/><circle cx="23" cy="23" r="6" fill="var(--sun)"/></svg><div><b id="hold-t">Tieni premuto qui</b><small id="hold-s">Come un Evocatore del Sole: la luce arriva se la chiami abbastanza a lungo.</small></div></div>
+      </div>
+    </div>
+    <div class="alm" id="alm"></div>
+  </div>
+
+  <div class="wrap ch"><p class="lbl">Capitolo I · Kribirsk</p><h2>Attraversa la Faglia</h2><p class="s">Qui dentro non c’è luce. Muovi il cursore come una lanterna che nessuno dovrebbe accendere, trova le fermate del viaggio, e quando le ali si avvicinano usa il Taglio.</p></div>
+  <div class="fold" id="fold">
+    <div class="dark-t"><b>La Faglia d’Ombra</b><small>non accendete lanterne · non parlate · ascoltate le ali</small></div>
+    <div class="lit"><svg class="scene" id="foldsvg" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+    <button type="button" class="stop" style="left:12%;top:58%" data-st="kribirsk"><i></i><b>Kribirsk</b><small>l’ultima città prima del buio</small></button>
+    <button type="button" class="stop" style="left:50%;top:70%" data-st="faglia"><i></i><b>Lo skiff di sabbia</b><small>la traversata</small></button>
+    <button type="button" class="stop" style="left:88%;top:52%" data-st="novo"><i></i><b>Novokribirsk</b><small>Ravka Ovest, Os Kervo</small></button>
+    <div class="bigflash"></div>
+    <span class="cursor" id="fcur"></span>
+    <div class="hud"><span id="vcount">volcra respinti: 0</span><button type="button" class="btn sm" id="cut">Il Taglio</button><span>clicca dentro la Faglia per bruciare il buio</span></div>
+  </div>
+
+  <div class="wrap">
+    <div class="ch"><p class="lbl">Capitolo II · la Piccola Scienza</p><h2>Gli ordini</h2><p class="s">Tre kefta, due evocatori unici e chi non ha il dono. Apri un arco per vedere le classi.</p></div>
+    <div class="orders" id="orders"></div>
+    <div id="classes"></div>
+
+    <div class="ch"><p class="lbl">Capitolo III · il mondo</p><h2>Le terre e il mare</h2><p class="s">Clicca una terra. Ogni luogo è una sezione di gioco.</p></div>
+    <div class="world"><div class="wmap" id="wmap"></div><div class="wcard" id="wcard"></div></div>
+
+    <div class="ch"><p class="lbl">Capitolo IV · a corte e nel Barile</p><h2>Notizie, volti e tè</h2></div>
+    <div class="three">
+      <section class="col"><h3>Ultimi messaggi</h3><p class="k">dalle sezioni</p><ul class="acts" id="acts"></ul></section>
+      <section class="col"><h3>Nuovi volti</h3><p class="k">schede approvate</p><div class="faces" id="faces"></div></section>
+      <section class="col"><h3>Il samovar</h3><p class="k">chiacchiere fuori dal gioco</p><div class="samo" id="samo"></div><form class="samof" id="samof"><label class="sr" for="si">Scrivi</label><input id="si" placeholder="Scrivi una riga…" autocomplete="off"><button class="btn sm" type="submit">Invia</button></form></section>
+    </div>
+
+    <div class="ch"><p class="lbl">Fuori dal gioco</p><h2>Le stanze di servizio</h2></div>
+    <div class="offg" id="offg"></div>
+  </div>
+</section>
+
+<!-- =================== IL COLPO =================== -->
+<section class="pg wrap" id="p-colpo" data-t="Il colpo" hidden>
+  <div class="ch" style="margin-top:50px"><p class="lbl">Kerch · Ketterdam · il Barile</p><h2>Un colpo nel Barile</h2></div>
+  <div class="job">
+    <div>
+      <div class="jhead"><div class="eng"><img src="https://images.unsplash.com/photo-1627831389670-d20f5a01c536?w=1400&h=600&fit=crop&q=70&auto=format" alt="Il Barile"></div><div class="t"><p class="lbl" style="color:#E7C886">Compagnia: i Corvi di Vetro · colpo d’inganno</p><h2>La casa vince sempre</h2><p>A meno che non sia tu la casa.</p></div></div>
+      <div id="posts"></div>
+      <form class="reply" id="reply"><p class="lbl" style="margin-bottom:10px">Il tuo turno · scrivi come Lukian Starkov</p><label class="sr" for="rp">Il tuo post</label><textarea id="rp" placeholder="Racconta che cosa fa il tuo personaggio, poi scegli l’azione: il tiro intaglia le sue tacche."></textarea><div class="rw"><label class="sr" for="ra">Azione</label><select id="ra"><option value="">Nessun tiro</option><option>Sintonizzarsi</option><option>Persuadere</option><option>Osservare</option><option>Sgattaiolare</option><option>Combattere</option></select><button type="submit" class="btn f">Invia il post</button></div></form>
+    </div>
+    <aside class="side">
+      <div class="box"><h4>Il piano</h4><p style="margin:0;font-size:16.5px;color:var(--ink2)">Inganno. Punto d’ingresso: il tavolo del faro all’Emerald Palace. Obiettivo: il registro dei debiti di un mercante del Geldstraat.</p></div>
+      <div class="box"><h4>Gli orologi</h4><div class="clock"><svg viewBox="0 0 100 100" id="c1"></svg><div><b id="c1n">2/6</b><small>la Stadwatch fa domande</small></div></div><div class="clock" style="margin-top:12px"><svg viewBox="0 0 100 100" id="c2"></svg><div><b id="c2n">1/4</b><small>il calore della compagnia</small></div></div></div>
+      <div class="box"><h4>La squadra</h4><p style="margin:0;font-size:16.5px;color:var(--ink2)">Lukian Starkov, Evocatore del Sole, in incognito.<br>Vesna Orlova, Sarto.<br>Kees de Wit, Ragno.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- =================== LA SCHEDA =================== -->
+<section class="pg wrap" id="p-scheda" data-t="La scheda" hidden>
+  <div class="ch" style="margin-top:50px"><p class="lbl">Schedario · registri approvati</p><h2>Il fascicolo</h2></div>
+  <div class="sheet">
+    <div class="arch"><div class="eng"><img src="https://images.unsplash.com/photo-1776781205743-33b4c1106adc?w=800&h=1100&fit=crop&crop=faces&q=70&auto=format" alt="Lukian Starkov"></div><span class="cap">Etherealki · kefta blu e oro</span></div>
+    <div>
+      <p class="lbl">Evocatore del Sole · personaggio di prova</p>
+      <h2>Lukian Starkov</h2>
+      <p class="q">«La luce non chiede il permesso. Ma io sì, una volta. Per gentilezza.»</p>
+      <dl class="dl"><div><dt>Ordine</dt><dd>Evocatori</dd></div><div><dt>Classe</dt><dd>Evocatore del Sole</dd></div><div><dt>Età</dt><dd>22 anni</dd></div><div><dt>Nato a</dt><dd>Keramzin</dd></div><div><dt>Fedeltà</dt><dd>la Seconda Armata, per ora</dd></div><div><dt>Vizio</dt><dd>la solitudine del lago</dd></div><div><dt>Amplificatore</dt><dd>nessuno</dd></div><div><dt>Giocatore</dt><dd>Skylark</dd></div></dl>
+      <div class="attrs" id="attrs"></div>
+      <p class="lbl" style="margin-top:22px">Stress 3/9 · traumi: ossessionato</p><div class="track" id="trk"></div>
+      <div class="ch" style="margin:40px 0 0;text-align:left"><p class="lbl">abilità speciali</p></div>
+      <div class="abil"><div class="ab"><b>Il Taglio</b><p>La luce diventa una lama: taglia pietra, legno e chi sta dall’altra parte. Costa 2 stress.</p></div><div class="ab"><b>Velo di luce</b><p>Piega la luce attorno a sé e ai compagni: per una scena sono invisibili agli occhi.</p></div><div class="ab"><b>Alba</b><p>In un luogo buio richiama la luce del sole: posizione migliore per tutta la squadra.</p></div><div class="ab"><b>Santo vivente</b><p>Chi lo vede usare il dono lo crede un Santo. Un dado in più quando lo usa per ispirare. E tutti lo vorranno possedere.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== LA COMPAGNIA =================== -->
+<section class="pg wrap" id="p-compagnia" data-t="La compagnia" hidden>
+  <div class="ch" style="margin-top:50px"><p class="lbl">Blades in the Dark, riscritto per il Grishaverse</p><h2>Fonda una compagnia</h2><p class="s">Nessuno attraversa la Faglia da solo. Scegli che cosa fate, dove, e con che segno firmate i vostri colpi. Poi sigilla il contratto.</p></div>
+  <div class="crew">
+    <div>
+      <div class="types" id="types"></div>
+      <label class="fld"><span>Il nome della compagnia</span><input id="cname" value="I Corvi di Vetro" autocomplete="off"></label>
+      <label class="fld"><span>Il territorio</span><select id="cterr"><option>il Barile, Ketterdam</option><option>l’East Stave, Ketterdam</option><option>il Geldstraat, Ketterdam</option><option>il Quinto Porto, Ketterdam</option><option>i moli di Os Kervo</option><option>la corte di Os Alta</option><option>i confini della Fjerda</option></select></label>
+      <div class="fld"><span>Il segno</span><div class="sigils" id="sigils"></div></div>
+      <div style="margin-top:22px"><button type="button" class="btn f" id="sign">Sigilla il contratto</button></div>
+    </div>
+    <article class="contract" id="contract"></article>
+  </div>
+</section>
+
+<!-- =================== IL LIBRO =================== -->
+<section class="pg wrap" id="p-libro" data-t="Il libro" hidden>
+  <div class="ch" style="margin-top:50px"><p class="lbl">Il manuale, a capitoli</p><h2>Il libro dei Santi e delle regole</h2></div>
+  <div class="book"><nav class="toc" id="toc" aria-label="Capitoli"></nav><div class="pages" id="bpages"></div></div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap"><b>Grishaverse GDR</b> · prototipo da cliccare · grishaverseprove.forumfree.it · codice e testi di Skylark<br>Grishaverse © Leigh Bardugo: gioco amatoriale non ufficiale con personaggi originali. Sistema da One More Notch e Blades in the Dark (One Seven Design, CC BY 3.0). Fotografie Unsplash.</div></footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var U = function (id, w, h, face) { return "https://images.unsplash.com/photo-" + id + "?w=" + w + (h ? "&h=" + h : "") + "&fit=crop" + (face ? "&crop=faces" : "") + "&q=68&auto=format"; };
+  function toast(t) { var x = document.createElement("div"); x.className = "toast"; x.innerHTML = t; document.body.appendChild(x); setTimeout(function () { x.style.transition = "opacity .4s"; x.style.opacity = "0"; setTimeout(function () { x.remove(); }, 400); }, 3800); }
+
+  /* ---------- Ombra e Sole: tenere premuto ---------- */
+  try { if (localStorage.getItem("gv-proto-sun") === "1") root.classList.add("sun"); } catch (e) {}
+  function labels() { var s = root.classList.contains("sun"); $("#ecl-l").textContent = s ? "richiama l’Ombra" : "evoca il Sole"; $("#hold-t").textContent = s ? "Tieni premuto per l’Ombra" : "Tieni premuto qui"; $("#ecl-moon").setAttribute("cx", s ? "60" : "38"); }
+  labels();
+  function flip(x, y) {
+    var toSun = !root.classList.contains("sun");
+    if (!RM) { var b = document.createElement("div"); b.className = "burst" + (toSun ? "" : " dark"); b.style.left = x + "px"; b.style.top = y + "px"; document.body.appendChild(b); setTimeout(function () { root.classList.toggle("sun", toSun); labels(); }, 380); setTimeout(function () { b.style.transition = "opacity .5s"; b.style.opacity = "0"; setTimeout(function () { b.remove(); }, 500); }, 820); }
+    else { root.classList.toggle("sun", toSun); labels(); }
+    try { localStorage.setItem("gv-proto-sun", toSun ? "1" : "0"); } catch (e) {}
+  }
+  function holdable(el, ring, len, ms) {
+    var t0 = 0, raf = 0, pt = null;
+    function step() { var p = Math.min(1, (performance.now() - t0) / ms); ring.style.strokeDashoffset = (len * (1 - p)).toFixed(1); if (p >= 1) { end(true); return; } raf = requestAnimationFrame(step); }
+    function start(e) { if (e.button && e.button !== 0) return; e.preventDefault(); var r = el.getBoundingClientRect(); pt = e.clientX != null ? [e.clientX, e.clientY] : [r.left + r.width / 2, r.top + r.height / 2]; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(step); }
+    function end(done) { cancelAnimationFrame(raf); if (done === true) { flip(pt[0], pt[1]); } ring.style.transition = "stroke-dashoffset .3s"; ring.style.strokeDashoffset = len; setTimeout(function () { ring.style.transition = ""; }, 320); t0 = 0; }
+    el.addEventListener("pointerdown", start);
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { el.addEventListener(ev, function () { if (t0) end(false); }); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); var r = el.getBoundingClientRect(); flip(r.left + r.width / 2, r.top + r.height / 2); } });
+  }
+  holdable($("#ecl"), $("#ecl .ring"), 189, 900);
+  holdable($("#hold"), $("#hold .ring"), 132, 1100);
+
+  /* ---------- almanacco ---------- */
+  var SANTI = ["Sankt Ilya in catene", "Sankta Lizabeta delle Rose", "Sankt Feliks tra i rami", "Sankta Margaretha", "Sankt Petyr di Brevno", "Sankta Vasilka", "Sankt Grigori", "Sankta Anastasia", "Sankt Vladimir il Grande", "Sankt Juris", "Sankta Ninya"];
+  var now = new Date(), doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+  var SKY = [["neve leggera sul lago", "nebbia sui canali"], ["cielo di ferro, -9°", "pioggia sottile, 4°"], ["sole basso e gelo", "vento dal Mare Vero"], ["tormenta a nord", "nebbia fino al Barile"]];
+  var sk = SKY[doy % SKY.length];
+  var moon = (function () { var len = 29.53, age = ((now - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 % len + len) % len, n = ["luna nuova", "luna crescente", "primo quarto", "gibbosa crescente", "luna piena", "gibbosa calante", "ultimo quarto", "luna calante"]; return n[Math.floor(age / len * 8 + .5) % 8]; })();
+  $("#alm").innerHTML = '<div><p class="lbl">Il santo del giorno</p><b>' + SANTI[doy % SANTI.length] + '</b><small>si accende una candela a mezzogiorno</small></div><div><p class="lbl">Il cielo su Os Alta</p><b>' + sk[0] + '</b><small>a corte si balla lo stesso</small></div><div><p class="lbl">Il cielo su Ketterdam</p><b>' + sk[1] + '</b><small>la casa vince sempre</small></div><div><p class="lbl">La luna</p><b>' + moon + '</b><small>i volcra non la amano</small></div>';
+
+  /* ---------- la Faglia ---------- */
+  var fold = $("#fold"), fs = $("#foldsvg");
+  function volcra(x, y, s, fx, fy) { return '<g class="volcra" style="--fx:' + fx + "px;--fy:" + fy + 'px;transform-box:fill-box;transform-origin:center"><g transform="translate(' + x + " " + y + ") scale(" + s + ')"><path d="M0 0c-20-30-60-40-110-30 30 6 40 16 44 30-20-6-44-4-60 8 34 0 52 8 62 22 14-20 40-30 64-30z" fill="#1d1917" stroke="#8d7a5d" stroke-width="1.2"/><path d="M0 0c20-30 60-40 110-30-30 6-40 16-44 30 20-6 44-4 60 8-34 0-52 8-62 22-14-20-40-30-64-30z" fill="#1d1917" stroke="#8d7a5d" stroke-width="1.2"/><path d="M-8 -6c0-14 16-14 16 0l-2 30c-4 6-8 6-12 0z" fill="#26201c" stroke="#8d7a5d"/><path d="M-6 22l-3 10 M0 24v11 M6 22l3 10" stroke="#c9b48c" stroke-width="1.4"/><circle cx="-3" cy="2" r="1.4" fill="#e8d6a8"/><circle cx="3" cy="2" r="1.4" fill="#e8d6a8"/></g></g>'; }
+  var VOL = [[420, 180, 1.1, -300, -260], [760, 120, .8, 0, -320], [1080, 210, 1, 260, -280], [560, 330, .7, -340, 0], [1280, 340, .9, 320, -40], [980, 420, .65, 120, 300], [260, 300, .6, -320, -60]];
+  fs.innerHTML = '<defs><pattern id="hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="5" stroke="#3a332c" stroke-width="1"/></pattern><radialGradient id="sand" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#5a4d3e"/><stop offset="1" stop-color="#151210"/></radialGradient></defs>' +
+    '<rect width="1600" height="620" fill="#0f0d0c"/><rect width="1600" height="620" fill="url(#hat)" opacity=".6"/>' +
+    '<path d="M0 470c160-24 300-30 480-14s320 34 500 20 340-40 620-20v164H0z" fill="url(#sand)"/>' +
+    '<path d="M0 520c200-20 420-10 640 6s460 16 960-10" fill="none" stroke="#6f5f4b" stroke-width="1.2" stroke-dasharray="4 6"/>' +
+    /* Kribirsk: tende e moli */
+    '<g transform="translate(110 380)" stroke="#a8946f" stroke-width="1.4" fill="#1d1917"><path d="M0 100l40-60 40 60z M60 100l50-74 50 74z M150 100l36-50 36 50z"/><path d="M-20 100h260" /><path d="M100 26v-30 M100-4l16 6-16 6" /></g>' +
+    /* lo skiff */
+    '<g transform="translate(720 440)" stroke="#c9b48c" stroke-width="1.6" fill="#241e1a"><path d="M0 40h180l-20 24H24z"/><path d="M90 40V-70 M90-70l60 100H90" fill="#3a3129"/><path d="M40 40v-24h22v24 M120 40v-20h18v20" /></g>' +
+    /* ossa e relitti */
+    '<g stroke="#8d7a5d" stroke-width="1.4" fill="none"><path d="M330 540c20-10 40-10 60 0 M350 532v18 M370 532v18"/><path d="M1180 520l40-30 20 8-30 34z M1250 540c10-14 30-16 44-2"/><path d="M590 560l30-6 6 14-30 6z"/></g>' +
+    /* Novokribirsk */
+    '<g transform="translate(1340 360)" stroke="#a8946f" stroke-width="1.4" fill="#1d1917"><path d="M0 120V40h40v80 M50 120V10l30-24 30 24v110 M120 120V60h50v60"/><path d="M-20 120h220"/><circle cx="80" cy="30" r="8" fill="#d8b766" stroke="none"/></g>' +
+    VOL.map(function (v) { return volcra(v[0], v[1], v[2], v[3], v[4]); }).join("");
+  var repelled = 0;
+  function setLight(e) { var r = fold.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; fold.style.setProperty("--x", x + "px"); fold.style.setProperty("--y", y + "px"); }
+  fold.addEventListener("pointermove", setLight);
+  fold.addEventListener("pointerdown", function (e) { if (e.target.closest(".stop") || e.target.closest(".btn")) return; setLight(e); cut(); });
+  fold.style.setProperty("--x", "50%"); fold.style.setProperty("--y", "55%");
+  function cut() {
+    if (fold.classList.contains("flash")) return;
+    fold.classList.add("flash"); repelled += VOL.length; $("#vcount").textContent = "volcra respinti: " + repelled;
+    setTimeout(function () { fold.classList.remove("flash"); }, RM ? 400 : 2600);
+  }
+  $("#cut").addEventListener("click", function (e) { e.stopPropagation(); var r = fold.getBoundingClientRect(); fold.style.setProperty("--x", r.width / 2 + "px"); fold.style.setProperty("--y", r.height * .55 + "px"); cut(); });
+  var STOPS = { kribirsk: "Kribirsk · tende, fango e moli di sabbia. Sezione di gioco: «l’ultima città prima del buio».", faglia: "La traversata · lo skiff scricchiola, gli Squaller gonfiano le vele, gli Inferni aspettano l’ordine. Sezione di gioco: «La Faglia».", novo: "Novokribirsk e Os Kervo · il porto che guarda il mare e volta le spalle alla corona." };
+  $$(".stop", fold).forEach(function (s) { s.addEventListener("click", function (e) { e.stopPropagation(); toast(STOPS[s.dataset.st]); }); });
+
+  /* ---------- gli ordini ---------- */
+  var IC = {
+    heart: '<path d="M50 84S16 62 16 38a17 17 0 0 1 34-6 17 17 0 0 1 34 6c0 24-34 46-34 46z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M50 30v40 M36 50h28" stroke="currentColor" stroke-width="2"/>',
+    flame: '<path d="M50 10c6 18 26 26 26 50a26 26 0 0 1-52 0c0-14 10-22 14-28 0 10 6 14 10 14 0-14-4-24 2-36z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 60h12 M74 60h12 M50 92v-8" stroke="currentColor" stroke-width="2"/>',
+    gear: '<circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M50 12v14 M50 74v14 M12 50h14 M74 50h14 M23 23l10 10 M67 67l10 10 M23 77l10-10 M67 33l10-10" stroke="currentColor" stroke-width="2.4"/><path d="M38 50l8-10h8l8 10-8 10h-8z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+    sun: '<circle cx="50" cy="50" r="16" fill="currentColor" opacity=".9"/><path d="M50 10v14 M50 76v14 M10 50h14 M76 50h14 M22 22l10 10 M68 68l10 10 M22 78l10-10 M68 32l10-10" stroke="currentColor" stroke-width="2.4"/><circle cx="72" cy="40" r="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/>',
+    hand: '<path d="M34 86V44c0-6 8-6 8 0v18V26c0-6 8-6 8 0v34V22c0-6 8-6 8 0v38V30c0-6 8-6 8 0v34c0 14-8 22-22 22z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>'
+  };
+  var ORD = [
+    ["corporalki", "Corporalki", "l’Ordine dei Vivi e dei Morti", "kefta rosso", "var(--corp)", "heart", ["guaritore", "spaccacuori", "cantaossa", "sarto"]],
+    ["etherealki", "Etherealki", "l’Ordine degli Evocatori", "kefta blu", "var(--eth)", "flame", ["squaller", "inferni", "tidemaker"]],
+    ["materialki", "Materialki", "l’Ordine dei Fabrikator", "kefta viola", "var(--mat)", "gear", ["fabrikator"]],
+    ["evocatori", "Evocatori", "il Sole e l’Ombra · unici", "blu, oro, nero", "#C9A45C", "sun", ["sole", "ombra"]],
+    ["otkazatsya", "Otkazat’sya", "senza Piccola Scienza", "niente kefta", "#8B847A", "hand", ["lama", "segugio", "sanguisuga", "furtivo", "imbonitore", "ragno", "sussurro"]]
+  ];
+  var CL = {
+    guaritore: ["Guaritore", "Rimette insieme carne, ossa e, fino a un certo punto, emozioni.", "Armeggiare ●●, Persuadere ●", ["Non sotto i miei occhi", "Bezoar", "Medico instancabile"]],
+    spaccacuori: ["Spaccacuori", "Rallenta il cuore, spezza il respiro, a vista.", "Cacciare ●●, Osservare ●", ["Recidere", "Fiuto di sangue", "Soffio vitale"]],
+    cantaossa: ["Cantaossa", "Corporalki rari e temuti, che muovono ossa, malattia e materia morta.", "Sintonizzarsi ●●, Studiare ●", ["Marzanna", "Musica della notte", "Il buio, un vecchio amico"]],
+    sarto: ["Sarto", "Cambia volti, capelli, cicatrici, età. La bellezza è solo pelle.", "Sintonizzarsi ●, Armeggiare ●, Persuadere ●", ["La luce rivela", "Amplificare", "Basilisco"]],
+    squaller: ["Squaller", "Aria e tempesta: spostano il mondo con il vento.", "Sintonizzarsi ●●, Destreggiarsi ●", ["Tempesta", "Quattro venti", "Tutto ciò che sta sotto il cielo"]],
+    inferni: ["Inferni", "Fuoco: lo nutrono e lo muovono, ma serve una scintilla.", "Sintonizzarsi ●●, Distruggere ●", ["Fuoco dell’inferno", "Colpo di fuoco", "Dal fuoco tutto rinasce"]],
+    tidemaker: ["Tidemaker", "Acqua e marea: onde, getti, nebbia, e l’acqua che c’è nel sangue.", "Sintonizzarsi ●●, Osservare ●", ["Il richiamo della luna", "Signore delle onde", "Nell’acqua tutto rinasce"]],
+    fabrikator: ["Fabrikator", "Vetro, metallo, tessuti, polveri e veleni: nessuno costruisce come loro.", "Armeggiare ●, Sintonizzarsi ●, Distruggere ●", ["Alchimia divina", "Una piccola spinta", "Figlio della forgia"]],
+    sole: ["Evocatore del Sole", "La luce che Ravka aspetta da secoli, e che tutti vorranno possedere. Assegnato dallo staff.", "Sintonizzarsi ●●, Persuadere ●", ["Il Taglio", "Velo di luce", "Alba", "Santo vivente"]],
+    ombra: ["Evocatore d’Ombra", "Il buio ha un nome, e il nome ha secoli. Assegnato dallo staff.", "Sintonizzarsi ●●, Comandare ●", ["Il Taglio", "Mantello di tenebra", "Il generale nero"]],
+    lama: ["Lama", "Il combattente: pericoloso, minaccioso, difficile da fermare.", "Combattere ●●, Comandare ●", ["Nato in battaglia", "Guardia del corpo", "Ammazzamostri"]],
+    segugio: ["Segugio", "Il tiratore e il tracciatore, con il suo animale.", "Cacciare ●●, Osservare ●", ["Cecchino", "Concentrato", "Compagno di caccia"]],
+    sanguisuga: ["Sanguisuga", "Alchimista da vicolo, medico senza licenza, sabotatore.", "Armeggiare ●●, Distruggere ●", ["Alchimista", "Analista", "Tempra"]],
+    furtivo: ["Furtivo", "Il ladro, l’infiltrato, l’ombra sui tetti.", "Sgattaiolare ●●, Destreggiarsi ●", ["Infiltratore", "Agguato", "I passi del diavolo"]],
+    imbonitore: ["Imbonitore", "Il bugiardo, la spia, il seduttore.", "Persuadere ●●, Frequentare ●", ["Mossa del corvo", "Mantello e pugnale", "La voce del predicatore"]],
+    ragno: ["Ragno", "La mente, il mediatore, chi tira i fili.", "Frequentare ●●, Studiare ●", ["Previdenza", "Calcolatore", "Vizio controllato"]],
+    sussurro: ["Sussurro", "Chi sente i Santi e i morti senza essere Grisha (o senza saperlo).", "Sintonizzarsi ●●, Studiare ●", ["Richiamo", "Mente aperta", "Occultista"]]
+  };
+  $("#orders").innerHTML = ORD.map(function (o) { return '<button type="button" class="ord" data-o="' + o[0] + '" aria-expanded="false" style="--c:' + o[4] + '"><span class="a"><svg viewBox="0 0 100 100">' + IC[o[5]] + "</svg><em>" + o[3] + "</em></span><h3>" + o[1] + "</h3><p>" + o[2] + "</p></button>"; }).join("");
+  $("#orders").addEventListener("click", function (e) {
+    var b = e.target.closest(".ord"); if (!b) return;
+    var open = b.getAttribute("aria-expanded") === "true";
+    $$(".ord").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+    if (open) { $("#classes").innerHTML = ""; return; }
+    b.setAttribute("aria-expanded", "true");
+    var o = ORD.filter(function (x) { return x[0] === b.dataset.o; })[0];
+    $("#classes").innerHTML = '<div class="classes">' + o[6].map(function (k) { var c = CL[k]; return '<article class="cls" style="--c:' + o[4] + '"><h4>' + c[0] + '</h4><p class="m">' + esc(c[1]) + '</p><span class="st">Azioni iniziali · ' + c[2] + "</span><ul>" + c[3].map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ul></article>"; }).join("") + "</div>";
+  });
+
+  /* ---------- il mondo (mappa incisa in codice) ---------- */
+  var REG = [
+    ["ravka", "Ravka", "#C9A45C", "1705352335150-86059343dca1", "Un regno spezzato in due dall’ombra", [["Os Alta", "Il Gran Palazzo brilla tutta la notte. Fuori dal fossato, la città ha freddo."], ["Il Piccolo Palazzo", "Cupole d’oro, legno scolpito e un generale che non dorme mai."], ["Kribirsk", "Tende, fango e moli di sabbia: l’ultima città prima del buio."], ["La Faglia", "Non accendete lanterne. Non parlate. Ascoltate le ali."], ["Os Kervo", "Il porto che guarda il mare e volta le spalle alla corona."], ["Le province", "Villaggi, orfanotrofi, monti e pianure: la Ravka che nessuno dipinge."]]],
+    ["kerch", "Kerch", "#A3322B", "1583295125721-766a0088cd3f", "A Ketterdam tutto ha un prezzo", [["Il Barile", "La casa vince sempre. A meno che non sia tu la casa."], ["Il Geldstraat", "Facciate strette, conti larghi, e un prezzo per ogni cosa."], ["I porti", "Tutto arriva via mare. Anche quello che non dovrebbe arrivare."], ["Il Velo Nero e le isole", "Dove Ketterdam nasconde le cose."]]],
+    ["fjerda", "Fjerda", "#8FB3CC", "1766297230651-052dbe267b26", "Ghiaccio, fede e cacciatori di streghe", [["Djerholm e la Corte di Ghiaccio", "Tre anelli di mura bianche e un albero sacro nel cuore."], ["Le terre del nord", "Il ghiaccio non perdona e Djel non dimentica."]]],
+    ["shu", "Shu Han", "#7A9A6A", "1773318960462-7db320855064", "Montagne nella nebbia", [["Shu Han", "Montagne nella nebbia, e laboratori dove i Grisha non hanno nome."]]],
+    ["zem", "Novyi Zem", "#B07A3A", "1765052293637-1dced17e0095", "Una repubblica giovane e affamata", [["Novyi Zem", "Jurda, polvere da sparo e una repubblica giovane e affamata."]]],
+    ["isola", "L’Isola Errante", "#7A5BA0", "1566123561340-af250b1ec246", "Un’isola che le carte non tengono ferma", [["L’Isola Errante", "Un’isola che le carte non riescono a tenere ferma."], ["Il mare", "Bandiere vere, bandiere false e nessuna legge oltre l’orizzonte."]]]
+  ];
+  var PATHS = {
+    ravka: "M420 170c40-30 120-40 200-30s130 30 150 70 0 90-30 130-100 60-190 50-150-40-170-90 0-100 40-130z",
+    fjerda: "M400 150c20-60 100-110 220-120s200 30 210 80-60 80-120 80-110-20-190-10-140 30-120-30z",
+    kerch: "M200 230c20-20 60-24 80-4s10 60-20 70-70-10-70-30 0-26 10-36z",
+    shu: "M470 420c50-10 140-10 210 10s90 70 60 100-140 40-220 20-110-50-90-90 10-34 40-40z",
+    zem: "M50 380c30-30 90-30 110 0s0 80-40 90-80-20-80-50 0-30 10-40z",
+    isola: "M150 90c20-14 50-10 56 10s-10 36-34 36-40-30-22-46z"
+  };
+  var LAB = { ravka: [600, 290], fjerda: [610, 105], kerch: [235, 268], shu: [580, 505], zem: [105, 425], isola: [180, 122] };
+  $("#wmap").innerHTML = '<svg viewBox="0 0 900 620" aria-label="La mappa del mondo"><defs><pattern id="wv" width="24" height="10" patternUnits="userSpaceOnUse"><path d="M0 5c6-5 12-5 18 0" fill="none" stroke="#9aa6ad" stroke-width=".8" opacity=".5"/></pattern></defs><rect width="900" height="620" fill="url(#wv)"/>' +
+    REG.slice().sort(function (a, b) { return (a[0] === "fjerda" ? -1 : 0) - (b[0] === "fjerda" ? -1 : 0); }).map(function (r) { return '<path class="land reg" data-r="' + r[0] + '" d="' + PATHS[r[0]] + '" style="--c:' + r[2] + '"><title>' + r[1] + "</title></path>"; }).join("") +
+    '<path d="M560 160c-6 40 10 90-8 150 20 20 10 60 30 90" fill="none" stroke="#000" stroke-width="34" stroke-linecap="round" opacity=".85" pointer-events="none"/><path d="M560 160c-6 40 10 90-8 150 20 20 10 60 30 90" fill="none" stroke="#5a4d3e" stroke-width="1" stroke-dasharray="3 5" pointer-events="none"/>' +
+    REG.map(function (r) { return '<text class="lab" x="' + LAB[r[0]][0] + '" y="' + LAB[r[0]][1] + '" text-anchor="middle">' + r[1].toUpperCase() + "</text>"; }).join("") +
+    '<text class="sea" x="300" y="400" text-anchor="middle">IL MARE VERO</text><text class="sea" x="520" y="22" text-anchor="middle">IL MARE DELLE OSSA</text><text x="604" y="236" font-family="Cutive Mono" font-size="11" fill="#bba98a" text-anchor="middle" pointer-events="none" transform="rotate(-80 604 236)">LA FAGLIA</text></svg>';
+  function region(k) {
+    var r = REG.filter(function (x) { return x[0] === k; })[0];
+    $$("#wmap .reg").forEach(function (p) { p.classList.toggle("on", p.dataset.r === k); });
+    $("#wcard").innerHTML = '<div class="eng"><img src="' + U(r[3], 800, 380) + '" alt=""></div><p class="lbl">Una terra del Grishaverse</p><h3>' + r[1] + '</h3><p class="q">' + esc(r[4]) + "</p><ul>" + r[5].map(function (s) { return '<li><button type="button"><b>' + esc(s[0]) + "</b><small>sezione</small></button><div style=\"font-size:15.5px;color:var(--mut);font-style:italic;margin:-4px 0 6px\">" + esc(s[1]) + "</div></li>"; }).join("") + "</ul>" + (k === "kerch" ? '<a class="btn f" style="margin-top:16px;align-self:flex-start" href="#colpo">Un colpo nel Barile</a>' : "");
+  }
+  $("#wmap").addEventListener("click", function (e) { var p = e.target.closest(".reg"); if (p) region(p.dataset.r); });
+  $("#wcard").addEventListener("click", function (e) { if (e.target.closest("li button")) toast("Nel forum questo luogo apre la sua sezione di gioco."); });
+  region("ravka");
+
+  /* ---------- notizie, volti, samovar ---------- */
+  var ACTS = [["La casa vince sempre", "Kerch · il Barile · Lukian Starkov", "3 min"], ["La festa d’inverno si avvicina", "Ravka · il Piccolo Palazzo · Vesna Orlova", "1 h"], ["Il fuoco di Kribirsk", "Ravka · Kribirsk · Ilya Varenko", "4 h"], ["Un drüskelle sul molo", "Kerch · i porti · Freya Halvorsen", "ieri"], ["Registro: Kees de Wit", "Schedario · in revisione", "ieri"]];
+  $("#acts").innerHTML = ACTS.map(function (a) { return "<li><b>" + esc(a[0]) + "</b><small>" + esc(a[1]) + " · " + a[2] + "</small></li>"; }).join("");
+  var FACES = [["Vesna Orlova", "Sarto", "var(--corp)", "1513517178-1aca306e52a9"], ["Ilya Varenko", "Inferni", "var(--eth)", "1649314988046-c8aaf776365b"], ["Kees de Wit", "Ragno", "#8B847A", "1572937108730-1281d9e01a5f"]];
+  $("#faces").innerHTML = FACES.map(function (f) { return '<figure style="--c:' + f[2] + '"><div class="eng"><img src="' + U(f[3], 300, 380, 1) + '" alt=""></div><figcaption>' + f[0] + "<small>" + f[1] + "</small></figcaption></figure>"; }).join("");
+  var SAM = [["Vesna", "Chi ha preso l’ultimo pirozhki? Lo saprò. Sono un Sarto."], ["Kees", "Ho scommesso sulla luna piena. Non chiedete su cosa."], ["Skylark", "Stasera apriamo le iscrizioni alla festa d’inverno."]];
+  function sam(w, t) { return "<p><b>" + esc(w) + ":</b> " + esc(t) + "</p>"; }
+  $("#samo").innerHTML = SAM.map(function (s) { return sam(s[0], s[1]); }).join("");
+  $("#samof").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#si").value.trim(); if (!v) return; $("#samo").insertAdjacentHTML("beforeend", sam("Tu", v)); $("#si").value = ""; $("#samo").scrollTop = 9e9; });
+  var OFF = [["Bacheca", "Lo staff accende una candela per ogni notizia.", "1633368516160-feaa83f981dd"], ["Presentazioni", "Una lettera sigillata, un nome nuovo.", "1608085021901-62ec9e8f2c03", "libro"], ["Il libro", "La Piccola Scienza, le regole e il mondo.", "1481627834876-b7833e8f5570", "libro"], ["Schedario", "Ogni nome ha un fascicolo.", "1600181982553-ce7d36051c01", "scheda"], ["Prestavolti", "Un volto per ogni nome.", "1785665358955-14b475b2750a"], ["Legami", "Debiti, fratelli d’orfanotrofio, vecchi amori.", "1576017529234-75b412410b4c"], ["Compagnie", "Nessuno attraversa la Faglia da solo.", "1508107536691-b1449928187d", "compagnia"], ["Fuori gioco", "Libri, serie, teorie e un samovar acceso.", "1689244167087-5cb568b3071c"]];
+  $("#offg").innerHTML = OFF.map(function (o) { return '<button type="button" class="offc"' + (o[3] ? ' data-go="' + o[3] + '"' : "") + '><div class="eng"><img src="' + U(o[2], 400, 360) + '" alt="" loading="lazy"></div><b>' + o[0] + "</b><small>" + esc(o[1]) + "</small></button>"; }).join("");
+  $("#offg").addEventListener("click", function (e) { var b = e.target.closest(".offc"); if (!b) return; if (b.dataset.go) location.hash = b.dataset.go; else toast("Nel forum questa sezione apre le sue discussioni."); });
+
+  /* ---------- il colpo ---------- */
+  function clock(n, f, col) { var h = "", r = 40, c = 50; for (var i = 0; i < n; i++) { var a0 = i / n * 6.283 - 1.571 + .05, a1 = (i + 1) / n * 6.283 - 1.571 - .05; h += '<path d="M50 50L' + (c + r * Math.cos(a0)).toFixed(1) + " " + (c + r * Math.sin(a0)).toFixed(1) + "A40 40 0 0 1 " + (c + r * Math.cos(a1)).toFixed(1) + " " + (c + r * Math.sin(a1)).toFixed(1) + 'Z" fill="' + (i < f ? col : "transparent") + '" stroke="var(--gold)" stroke-width="1.4"/>'; } return h; }
+  var C1 = 2, C2 = 1;
+  function clocks() { $("#c1").innerHTML = clock(6, C1, "var(--corp)"); $("#c1n").textContent = C1 + "/6"; $("#c2").innerHTML = clock(4, C2, "var(--gold)"); $("#c2n").textContent = C2 + "/4"; }
+  clocks();
+  function notch(act, d) { var best = Math.max.apply(null, d), six = d.filter(function (x) { return x === 6; }).length, res = six > 1 ? "Critico" : best === 6 ? "Successo pieno" : best >= 4 ? "Successo con un costo" : "Va male"; var shown = 0; return '<div class="notch"><div class="dice">' + d.map(function (x) { var t = x === best && !shown; if (t) shown = 1; return '<span class="d' + (t ? " top" : "") + '">' + x + "</span>"; }).join("") + "</div><div><small>" + esc(act) + " · " + d.length + " dadi</small><b>" + res + "</b></div></div>"; }
+  var P = [
+    ["Kees de Wit", "Ragno · Otkazat’sya", "#8B847A", "1572937108730-1281d9e01a5f", "Emerald Palace, sala del faro · 23:10", ["Kees aveva scelto il tavolo con la lampada verde perché da lì si vedevano tutte e tre le porte, e perché il croupier gli doveva dodici kruge e un favore. Mescolava le carte senza guardarle.", "<span class=\"say\">«Il mercante è quello con il cappotto di visone e la moglie che non è sua moglie. Il registro lo tiene nella fodera. Sinistra.»</span>"], notch("Studiare", [5, 3])],
+    ["Vesna Orlova", "Sarto · Corporalki", "var(--corp)", "1513517178-1aca306e52a9", "Emerald Palace, i bagni delle signore · 23:18", ["Davanti allo specchio Vesna si toccò gli zigomi con due dita, come chi si sistema il trucco, e li spostò di mezzo pollice. Il naso un po’ più dritto, le labbra più sottili. La donna che uscì dai bagni era la cugina di Kerch del mercante, che nessuno ricordava di aver mai visto, ma che tutti avrebbero giurato di conoscere."], notch("Sintonizzarsi", [6, 4])]
+  ];
+  function post(p) { return '<article class="post"><div class="pf" style="--c:' + p[2] + '"><div class="eng"><img src="' + U(p[3], 340, 450, 1) + '" alt=""></div><b>' + p[0] + "</b><small>" + p[1] + '</small><span class="kef"></span></div><div class="pt"><p class="meta">' + p[4] + "</p>" + p[5].map(function (x) { return "<p>" + x + "</p>"; }).join("") + (p[6] || "") + "</div></article>"; }
+  $("#posts").innerHTML = P.map(post).join("");
+  $("#reply").addEventListener("submit", function (e) {
+    e.preventDefault(); var t = $("#rp").value.trim(); if (!t) { $("#rp").focus(); return; }
+    var a = $("#ra").value, d = null;
+    if (a) { d = []; var n = { Sintonizzarsi: 2, Persuadere: 1, Osservare: 1, Sgattaiolare: 0, Combattere: 1 }[a]; for (var i = 0; i < Math.max(1, n); i++) d.push(1 + (Math.random() * 6 | 0)); if (Math.max.apply(null, d) < 6) { C1 = Math.min(6, C1 + 1); C2 = Math.min(4, C2 + (Math.max.apply(null, d) < 4 ? 1 : 0)); clocks(); } }
+    var paras = esc(t).split(/\n+/).map(function (x) { return x.replace(/«([^»]+)»/g, '<span class="say">«$1»</span>'); });
+    $("#posts").insertAdjacentHTML("beforeend", post(["Lukian Starkov", "Evocatore del Sole · in incognito", "#C9A45C", "1776781205743-33b4c1106adc", "Emerald Palace · adesso", paras, d ? notch(a, d) : ""]));
+    $("#rp").value = ""; $("#ra").value = "";
+  });
+
+  /* ---------- la scheda ---------- */
+  var AT = [["Intuito", [["Cacciare", 0], ["Studiare", 1], ["Osservare", 1], ["Armeggiare", 0]]], ["Prestanza", [["Destreggiarsi", 1], ["Sgattaiolare", 0], ["Combattere", 1], ["Distruggere", 0]]], ["Risolutezza", [["Sintonizzarsi", 3], ["Comandare", 1], ["Frequentare", 0], ["Persuadere", 2]]]];
+  function pips(n) { var s = ""; for (var i = 0; i < 4; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return '<span class="pips">' + s + "</span>"; }
+  $("#attrs").innerHTML = AT.map(function (g) { return '<div class="attr"><h5>' + g[0] + "<span>" + g[1].filter(function (a) { return a[1]; }).length + "</span></h5>" + g[1].map(function (a) { return '<div class="ac' + (a[1] ? "" : " z") + '"><span>' + a[0] + "</span>" + pips(a[1]) + "</div>"; }).join("") + "</div>"; }).join("");
+  var tr = ""; for (var i = 0; i < 9; i++) tr += '<i class="' + (i < 3 ? "on" : "") + '"></i>'; $("#trk").innerHTML = tr;
+
+  /* ---------- la compagnia ---------- */
+  var TY = [["sicari", "Sicari", "Uccidono su commissione, e fanno sparire i conti.", "Incidente · Sparizione · Omicidio · Riscatto"], ["bravi", "Bravi", "Mercenari, picchiatori, gente dura.", "Battaglia · Estorsione · Sabotaggio · Arraffa e scappa"], ["confraternita", "Confraternita", "Fedeli di un Santo, di un profeta, di un dio che non perdona.", "Acquisizione · Presagio · Consacrazione · Sacrificio"], ["mercanti", "Mercanti di vizi", "Jurda, liquore, gioco, piacere: tutto quello che fa dimenticare.", "Vendita · Fornitura · Spettacolo · Società"], ["ombre", "Ombre", "Ladri, spie, sabotatori.", "Scasso · Spionaggio · Rapina · Sabotaggio"], ["contrabbandieri", "Contrabbandieri", "Portano di là quello che di qua non si può.", "Armi · Merce proibita · Passeggeri · Carichi strani"], ["squadra", "Squadra della Seconda Armata", "Grisha in missione per il generale: o in fuga da lui.", "Scorta · Ricognizione · Recupero · Incursione"]];
+  var SG = { corvo: '<path d="M4 14c4-1 6-4 8-8 1 3 4 4 8 3-2 2-3 3-3 5 2 1 3 3 3 5-3-1-6-1-8 1-1-3-4-5-8-6z" fill="currentColor"/>', coltello: '<path d="M4 20l9-9 M13 11l7-7c1 3 0 6-3 9z M6 14l4 4" stroke="currentColor" stroke-width="1.8" fill="none"/>', moneta: '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10 M9 9.5h5a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h5" fill="none" stroke="currentColor" stroke-width="1.5"/>', sole: '<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4 M12 18v4 M2 12h4 M18 12h4 M5 5l3 3 M16 16l3 3 M5 19l3-3 M16 8l3-3" stroke="currentColor" stroke-width="1.6"/>', rosa: '<path d="M12 20v-6 M12 14c-4 0-6-3-6-6 3 0 6 2 6 6 0-4 3-6 6-6 0 3-2 6-6 6z M9 18c-2 0-3-1-4-2 2-1 4 0 4 2" fill="none" stroke="currentColor" stroke-width="1.6"/>', lupo: '<path d="M4 20l2-9 4-5 2 4 2-4 4 5 2 9-8-3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 12h.01 M15 12h.01" stroke="currentColor" stroke-width="2"/>' };
+  var ctype = "ombre", csig = "corvo";
+  $("#types").innerHTML = TY.map(function (t) { return '<button type="button" class="ty" data-t="' + t[0] + '" aria-pressed="' + (t[0] === ctype) + '"><b>' + t[1] + "</b><small>" + esc(t[2]) + "</small></button>"; }).join("");
+  $("#sigils").innerHTML = Object.keys(SG).map(function (k) { return '<button type="button" class="sg" data-s="' + k + '" aria-pressed="' + (k === csig) + '" aria-label="' + k + '"><svg viewBox="0 0 24 24">' + SG[k] + "</svg></button>"; }).join("");
+  function contract() {
+    var t = TY.filter(function (x) { return x[0] === ctype; })[0];
+    $("#contract").classList.remove("signed");
+    $("#contract").innerHTML = '<div class="em"><svg viewBox="0 0 24 24">' + SG[csig] + "</svg></div><h3>" + esc($("#cname").value || "Senza nome") + '</h3><p class="ty2">' + t[1] + "</p><dl><div><dt>Territorio</dt><dd>" + esc($("#cterr").value) + "</dd></div><div><dt>Colpi</dt><dd>" + t[3] + "</dd></div><div><dt>Reputazione</dt><dd>0 · sconosciuti</dd></div><div><dt>Calore</dt><dd>0</dd></div><div><dt>Monete</dt><dd>2</dd></div></dl><p style=\"margin:18px 0 0;font-style:italic\">«" + esc(t[2]) + "»</p><span class=\"seal\">✦</span>";
+  }
+  contract();
+  $("#types").addEventListener("click", function (e) { var b = e.target.closest(".ty"); if (!b) return; ctype = b.dataset.t; $$(".ty").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); contract(); });
+  $("#sigils").addEventListener("click", function (e) { var b = e.target.closest(".sg"); if (!b) return; csig = b.dataset.s; $$(".sg").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); contract(); });
+  $("#cname").addEventListener("input", contract); $("#cterr").addEventListener("change", contract);
+  $("#sign").addEventListener("click", function () { $("#contract").classList.add("signed"); toast("Contratto sigillato. <b>" + esc($("#cname").value) + "</b> esiste: adesso deve sopravvivere a Ketterdam."); });
+
+  /* ---------- il libro ---------- */
+  var CH = [
+    ["Benvenuti", '<p class="lbl">Capitolo I</p><h3>Prima di attraversare la Faglia</h3><p>Il Grishaverse GDR comincia con la trilogia: Ravka è in guerra, la Faglia la taglia in due e la storia ufficiale va avanti sullo sfondo. I personaggi sono tutti originali, e possono stare ovunque nel mondo: a corte, nel Barile, sul ghiaccio della Fjerda o sul mare.</p><h4>Che cosa si fa nel gioco</h4><ul><li>Si scrive a turno, nelle sezioni dei luoghi.</li><li>Si formano compagnie e si tentano colpi, alla Blades in the Dark.</li><li>Si cresce: tacca dopo tacca, il dono diventa leggenda.</li></ul>'],
+    ["La Piccola Scienza", '<p class="lbl">Capitolo III</p><h3>Fare il mondo con le mani</h3><p>La Piccola Scienza è la capacità di manipolare la materia al livello più profondo. Non è magia: è sapere che ogni cosa è fatta della stessa sostanza, e che alcuni possono toccarla.</p><div class="three-a"><div><b>Corporalki</b><span>i corpi: cuori, sangue, ossa, volti</span></div><div><b>Etherealki</b><span>gli elementi: aria, fuoco, acqua</span></div><div><b>Materialki</b><span>la materia: vetro, metallo, veleni</span></div></div><h4>Il merzost</h4><p>La creazione nel cuore del mondo: ciò che la Piccola Scienza non osa. Chi lo pratica paga un prezzo, sempre.</p>'],
+    ["Le regole", '<p class="lbl">Capitolo V</p><h3>Dadi, rischi, conseguenze</h3><ul><li><b>Si tira solo quando conta.</b> Se il fallimento non cambia niente, ci si riesce e basta.</li><li><b>La storia viene prima dei numeri.</b> Prima si racconta, poi si sceglie l’azione.</li><li><b>Le conseguenze sono la parte bella.</b> Un 4 o un 5 non è un fallimento a metà: è una storia che si complica.</li></ul><h4>Prova un tiro</h4><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lbl" style="margin-right:6px">Punti</span><button class="nb" data-n="0" aria-pressed="false">0</button><button class="nb" data-n="1" aria-pressed="false">1</button><button class="nb" data-n="2" aria-pressed="true">2</button><button class="nb" data-n="3" aria-pressed="false">3</button><button class="nb" data-n="4" aria-pressed="false">4</button><button class="btn f" id="roll" style="margin-left:10px">Tira</button></div><div id="rollo"></div><p style="font-size:15px;color:var(--mut)">Con zero punti si tirano due dadi e vale il più basso. Due 6 sono un critico.</p>'],
+    ["Le compagnie", '<p class="lbl">Capitolo VII</p><h3>Nessuno attraversa la Faglia da solo</h3><p>Ogni compagnia ha un tipo, un territorio, una reputazione e un calore che sale a ogni colpo. Le compagnie si fondano in gioco, si sciolgono in gioco, e qualche volta si tradiscono.</p><a class="btn" href="#compagnia">Fonda una compagnia</a>'],
+    ["Le fazioni", '<p class="lbl">Capitolo IX</p><h3>Chi tira i fili</h3><ul><li><b>La Seconda Armata</b>: i Grisha di Ravka, sotto il loro generale.</li><li><b>La Prima Armata</b>: soldati, cartografi, e tanto fango.</li><li><b>La Chiesa e gli Apparat</b>: preghiere, santi e politica.</li><li><b>Le bande del Barile</b>: Dregs, Dime Lions, Black Tips e altre.</li><li><b>I drüskelle</b>: i cacciatori di streghe della Fjerda.</li><li><b>I Merchant Council</b>: Ketterdam, dove tutto si compra.</li></ul>']
+  ];
+  $("#toc").innerHTML = CH.map(function (c, i) { return '<button type="button" data-c="' + i + '" aria-current="' + (i === 0) + '"><i>' + ["I", "III", "V", "VII", "IX"][i] + "</i>" + c[0] + "</button>"; }).join("");
+  function page(i) { $$("#toc button").forEach(function (b) { b.setAttribute("aria-current", +b.dataset.c === i ? "true" : "false"); }); $("#bpages").innerHTML = '<div class="pg2">' + CH[i][1] + "</div>"; }
+  $("#toc").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) page(+b.dataset.c); });
+  $("#bpages").addEventListener("click", function (e) {
+    var nb = e.target.closest(".nb"); if (nb) { $$(".nb").forEach(function (x) { x.setAttribute("aria-pressed", x === nb ? "true" : "false"); }); return; }
+    if (!e.target.closest("#roll")) return;
+    var n = +($(".nb[aria-pressed=true]") || { dataset: { n: 2 } }).dataset.n, z = n === 0, d = [];
+    for (var i = 0; i < (z ? 2 : n); i++) d.push(1 + (Math.random() * 6 | 0));
+    var v = z ? Math.min.apply(null, d) : Math.max.apply(null, d);
+    $("#rollo").innerHTML = notch(z ? "Zero punti, vale il più basso" : n + " punti", z ? [v].concat(d.filter(function (x, i) { return i !== d.indexOf(v); })) : d);
+  });
+  page(0);
+
+  /* ---------- pagine ---------- */
+  var K = ["faglia", "colpo", "scheda", "compagnia", "libro"];
+  function route() {
+    var k = (location.hash || "#faglia").slice(1); if (K.indexOf(k) < 0) k = "faglia";
+    K.forEach(function (p) { $("#p-" + p).hidden = p !== k; });
+    $$(".top nav a").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + k ? "page" : "false"); });
+    document.title = "Grishaverse GDR · " + $("#p-" + k).dataset.t + " · prototipo";
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
