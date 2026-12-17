@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lilac &amp; Gooseberries · prototipo «Il Sentiero»</title>
+<title>Lilac &amp; Gooseberries · prototipo «Il Medaglione»</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700;900&family=Grenze:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 /* =====================================================================
-   LILAC & GOOSEBERRIES · prototipo «Il Sentiero»
+   LILAC & GOOSEBERRIES · prototipo «Il Medaglione»
    Il sito visto con i sensi di un witcher: tracce, contratti, il medaglione che trema.
    Nero, avorio e rosso sangue; il lillà solo per la magia, l'uva spina per le erbe.
    ===================================================================== */
@@ -726,10 +726,151 @@ html.sensi .indizio{color:#ff7d82;border-color:#ff7d82;text-shadow:0 0 10px rgba
  .reg,.sc,.tav,.rg,.tomo,.pag,.mappa,.cro-in,.sc-top,.bis-b{grid-template-columns:minmax(0,1fr)} .reg-lnk{grid-template-columns:1fr} .patrie{grid-template-columns:repeat(4,minmax(0,1fr))}
  .band-in{padding:90px 16px 28px} .post-b{padding:22px 18px} .ing-hud{left:16px;right:16px;bottom:20px} .ing-log{max-width:62%}
 }
+/* ---------- I Regni Settentrionali: la via del medaglione ---------- */
+.road{display:grid;grid-template-columns:176px minmax(0,1fr);gap:34px}
+.trk{position:sticky;top:calc(var(--bar) + 22px);align-self:start;height:calc(100vh - var(--bar) - 44px);max-height:780px;display:flex;flex-direction:column}
+.trk-med{--c:var(--or);display:flex;align-items:center;gap:12px;padding:2px 0 16px;margin-bottom:14px;border-bottom:1px solid var(--ln2)}
+.trk-med .emb{width:46px;height:46px;flex:none;color:var(--c);transform-origin:50% 12%;transition:color .5s;filter:drop-shadow(0 0 0 transparent)}
+.trk-med[data-t="1"] .emb{animation:trema 3s infinite}
+.trk-med[data-t="2"] .emb{animation:trema 1.3s infinite;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 60%,transparent))}
+.trk-med[data-t="3"] .emb{animation:trema .5s infinite;filter:drop-shadow(0 0 10px var(--c))}
+.trk-med b{display:block;font:700 8.5px/1.2 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+.trk-med strong{display:block;margin-top:3px;font:900 21px/1 var(--f-ti);color:var(--hd)}
+.trk-med small{display:block;margin-top:4px;font:italic 400 12.5px/1.25 var(--f-tx);color:var(--tx2)}
+.trk-l{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:2px 0}
+.trk-l::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(180deg,var(--ln3) 0 6px,transparent 6px 12px)}
+.trk-l .prog{position:absolute;left:15px;top:14px;width:2px;height:0;background:var(--or);box-shadow:0 0 10px var(--or);transition:height .4s var(--ease)}
+.trk-l a{position:relative;z-index:1;display:flex;align-items:center;gap:12px;font:700 9.5px/1.15 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);transition:color .25s}
+.trk-l a i{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid var(--ln3);border-radius:50%;background:var(--bg);font:900 15px/1 var(--f-ti);font-style:normal;color:var(--tx2);transition:.3s var(--ease)}
+.trk-l a:hover{color:var(--hd)}
+.trk-l a.past i{border-color:var(--c);color:var(--c)}
+.trk-l a.on{color:var(--hd)}
+.trk-l a.on i{border-color:var(--c);background:var(--c);color:#0b0b0b;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent),0 0 18px color-mix(in srgb,var(--c) 55%,transparent);transform:scale(1.08)}
+.trk-f{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:12px 0 0;border-top:1px solid var(--ln2);font:italic 400 14px var(--f-tx);color:var(--tx2)}
+.trk-f .i{width:15px;height:15px}
+.trk-f:hover{color:var(--hd)}
+
+.stops{display:flex;flex-direction:column;gap:22px}
+.stop{--c:var(--or);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:420px;border:1px solid var(--ln2);background:var(--pan);overflow:hidden;transition:border-color .4s,box-shadow .4s}
+.stop:nth-child(odd):not(.big){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.stop:nth-child(odd):not(.big) .stop-ph{order:2}
+.stop.on{border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent),0 30px 60px rgba(0,0,0,.35)}
+.stop-ph{position:relative;min-height:260px;overflow:hidden}
+.stop-ph .ph{position:absolute;inset:0;background:var(--img) center/cover;filter:var(--img-f);transition:transform 1.4s var(--ease),filter .6s}
+.stop:hover .stop-ph .ph{transform:scale(1.05)}
+.stop.on .stop-ph .ph{filter:grayscale(1) contrast(1.15) brightness(.9)}
+.stop-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,9,9,.7),transparent 45%),linear-gradient(0deg,color-mix(in srgb,var(--c) 18%,transparent),transparent)}
+.stop-n{position:absolute;left:16px;top:16px;z-index:2;padding:6px 8px;background:var(--c);font:700 10px/1 var(--f-ui);letter-spacing:.1em;color:#0b0b0b}
+.stop-w{position:absolute;right:16px;top:16px;z-index:2;display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.55);font:700 9px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#f2eee6}
+.stop-w .i{width:13px;height:13px}
+.stop-pe{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:9px;font:700 9px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:#f2eee6}
+.stop-pe .per{color:var(--c)}
+.stop-b{position:relative;display:flex;flex-direction:column;padding:28px 30px 22px}
+.stop-b .k,.acc-in .k{color:var(--c)} .stop-b .k b,.acc-in .k b{color:var(--c)}
+.stop-b h3,.acc-in h3{margin:10px 0 0;font:900 clamp(40px,3.8vw,58px)/.88 var(--f-ti);color:var(--hd);text-shadow:3px 3px 0 color-mix(in srgb,var(--c) 50%,#000)}
+.stop-d{margin:12px 0 0;font:400 15.5px/1.55 var(--f-tx);color:var(--tx)}
+.stop-bando{position:relative;margin:16px 0 0;padding:12px 16px 13px;background:var(--paper);color:var(--ink);transform:rotate(-.5deg);box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.stop-bando::before{content:"";position:absolute;left:50%;top:-6px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e06a6f,#7a1d21);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.stop-bando small{display:flex;justify-content:space-between;gap:10px;font:700 8.5px/1.2 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#7a1d21}
+.stop-bando p{margin:5px 0 0;font:italic 400 15px/1.4 var(--f-tx);color:var(--ink2)}
+.stop-sub{display:flex;gap:8px;margin-top:14px}
+.stop-sub a{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:86px;padding:10px 12px;border:1px solid var(--ln3);overflow:hidden;isolation:isolate;transition:border-color .25s}
+.stop-sub a::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover;filter:var(--img-f);transition:transform 1s var(--ease)}
+.stop-sub a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,9,9,.92),rgba(9,9,9,.35))}
+.stop-sub a:hover{border-color:var(--c)} .stop-sub a:hover::before{transform:scale(1.06)}
+.stop-sub small{font:700 8.5px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.stop-sub b{margin-top:4px;font:900 22px/1 var(--f-ti);color:#f6f2ea}
+.stop-m{margin-top:16px}
+.stop-l{display:block;margin-bottom:8px;font:700 8.5px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+.mons{display:flex;flex-wrap:wrap;gap:6px}
+.mon{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px;border:1px solid var(--ln3);background:transparent;font:600 13.5px/1 var(--f-tx);color:var(--tx2);transition:border-color .2s,color .2s}
+.mon .i{width:15px;height:15px}
+.mon:hover{border-color:var(--hd);color:var(--hd)}
+.mon.on{color:var(--hd);border-color:color-mix(in srgb,var(--or) 55%,transparent);background:rgba(212,85,90,.07)}
+.mon.on::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--or);box-shadow:0 0 8px var(--or);animation:pulsa 1.4s infinite}
+.stop-f{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:16px;border-top:1px solid var(--ln2);font:600 9px/1.4 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.stop-b > .stop-f,.acc-in > .stop-f{margin-top:auto}
+.stop-b > :nth-last-child(2){margin-bottom:20px}
+.stop-f b{color:var(--hd)}
+.stop-f a{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:700 10px/1 var(--f-ui);letter-spacing:.12em;color:var(--hd)}
+.stop-f a .i{width:14px;height:14px;transition:transform .25s}
+.stop-f a:hover{color:var(--c)} .stop-f a:hover .i{transform:translateX(4px)}
+/* il regno grande */
+.stop.big{grid-template-columns:1fr;min-height:620px}
+.stop.big .stop-ph{position:absolute;inset:0}
+.stop.big .stop-ph::after{background:linear-gradient(90deg,rgba(9,9,9,.96) 28%,rgba(9,9,9,.55) 62%,rgba(9,9,9,.12)),linear-gradient(0deg,rgba(9,9,9,.9),transparent 45%)}
+.stop.big .stop-pe{left:auto;right:16px;bottom:16px}
+.stop.big .stop-b{max-width:680px;padding:68px 46px 26px;color:#e3dfd8}
+.stop.big .stop-b h3{font-size:clamp(60px,6.4vw,100px);color:#f6f2ea}
+.stop.big .stop-d{font-size:17px;color:#ddd7cd}
+.stop.big .stop-f{border-color:rgba(255,255,255,.14);color:#b6afa4}
+.stop.big .stop-f b,.stop.big .stop-f a{color:#f6f2ea}
+.stop.big .mon{border-color:rgba(255,255,255,.22);color:#cfc9bf}
+.stop.big .mon.on{color:#f6f2ea}
+.stop.big .stop-l{color:#a39e96}
+.inc{display:grid;gap:8px;margin-top:18px}
+.inc a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:11px 13px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.5);transition:border-color .25s}
+.inc a:hover{border-color:var(--c)}
+.inc .pp{display:flex;padding-left:10px}
+.inc .pp span{width:36px;height:36px;margin-left:-10px;border-radius:50%;background:var(--img) center 20%/cover #222;box-shadow:0 0 0 2px #0b0b0b,0 0 0 3px rgba(255,255,255,.2)}
+.inc b{display:block;font:900 20px/1.05 var(--f-ti);color:#f6f2ea}
+.inc small{display:block;margin-top:3px;font:italic 400 13px/1.3 var(--f-tx);color:#b6afa4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inc em{padding:5px 7px;border:1px solid var(--or);font:700 8.5px/1 var(--f-ui);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#ff8a8e}
+html[data-tema="pergamena"] .stop.big .stop-b{color:#e3dfd8}
+
+/* ---------- Oltre i Regni: la fisarmonica ---------- */
+.acc{display:flex;gap:8px;height:clamp(460px,calc(100vh - 190px),600px)}
+.acc-p{--c:var(--or);position:relative;flex:1 1 0;min-width:0;overflow:hidden;border:1px solid var(--ln2);background:var(--pan);cursor:pointer;isolation:isolate;transition:flex-grow .7s var(--ease),border-color .3s}
+.acc-p.on{flex-grow:5.2;border-color:color-mix(in srgb,var(--c) 70%,transparent);cursor:default}
+.acc-p:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.acc-p .ph{position:absolute;inset:0;z-index:-2;background:var(--img) center/cover;filter:var(--img-f);transition:transform 1.4s var(--ease),filter .6s}
+.acc-p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(9,9,9,.96) 10%,rgba(9,9,9,.45) 55%,rgba(9,9,9,.6)),linear-gradient(0deg,color-mix(in srgb,var(--c) 16%,transparent),transparent)}
+.acc-p:not(.on):hover .ph{transform:scale(1.06);filter:grayscale(1) contrast(1.15) brightness(.9)}
+.acc-v{position:absolute;left:0;right:0;top:22px;bottom:24px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:opacity .3s}
+.acc-v .rune{height:40px;--rb:#111}
+.acc-v span{writing-mode:vertical-rl;transform:rotate(180deg);font:900 28px/1 var(--f-ti);color:#f6f2ea;white-space:nowrap;text-shadow:2px 2px 0 color-mix(in srgb,var(--c) 50%,#000)}
+.acc-p.on .acc-v{opacity:0;pointer-events:none}
+.acc-in{position:absolute;left:0;bottom:0;width:min(640px,100%);display:flex;flex-direction:column;max-height:100%;padding:30px 34px 22px;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
+.acc-p.on .acc-in{opacity:1;transform:none;pointer-events:auto;transition-delay:.25s}
+.acc-in h3{font-size:clamp(46px,4.6vw,72px);color:#f6f2ea}
+.acc-in .stop-d{color:#ddd7cd}
+.acc-in .stop-f{margin-top:18px;border-color:rgba(255,255,255,.14);color:#b6afa4}
+.acc-in .stop-f b,.acc-in .stop-f a{color:#f6f2ea}
+.acc-in .mon{border-color:rgba(255,255,255,.22);color:#cfc9bf}
+.acc-in .stop-l{color:#a39e96}
+
+/* ---------- il cielo che segue i regni ---------- */
+#meteo{position:fixed;inset:0;width:100%;height:100%;z-index:34;pointer-events:none;opacity:0;transition:opacity .9s}
+#meteo.on{opacity:.8}
+
+/* ---------- i puntini a destra ---------- */
+.dots{position:fixed;right:16px;top:50%;z-index:45;display:flex;flex-direction:column;gap:6px;transform:translateY(-50%)}
+.dots button{position:relative;display:block;width:24px;height:24px}
+.dots button::before{content:"";position:absolute;inset:7px;border:1px solid var(--tx2);transform:rotate(45deg);transition:.25s var(--ease)}
+.dots button:hover::before{border-color:var(--hd)}
+.dots button.on::before{inset:5px;background:var(--or);border-color:var(--or);box-shadow:0 0 10px var(--or)}
+.dots span{position:absolute;right:32px;top:50%;padding:5px 8px;border:1px solid var(--ln3);background:var(--pan2);font:700 9px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;color:var(--hd);opacity:0;transform:translate(6px,-50%);pointer-events:none;transition:.2s}
+.dots button:hover span{opacity:1;transform:translate(0,-50%)}
+
+/* ---------- la mappa in un pannello ---------- */
+.pop-c.wide{width:min(1200px,100%)}
+.pop-c.wide .mappa{border:0;margin:0}
+.pop .mp-b h3{margin:0;font:900 38px/.95 var(--f-ti);letter-spacing:0;text-transform:none;color:var(--hd);text-shadow:var(--sh)}
+
+@media (max-width:1100px){ .road{grid-template-columns:1fr} .trk{display:none} }
+@media (max-width:820px){
+ .stop,.stop:nth-child(odd):not(.big){grid-template-columns:1fr} .stop:nth-child(odd):not(.big) .stop-ph{order:0} .stop-ph{min-height:200px}
+ .stop.big .stop-b{padding:70px 22px 22px} .stop-b{padding:22px 20px 20px}
+ .acc{flex-direction:column;height:auto} .acc-p{flex:none;height:78px;transition:height .6s var(--ease)} .acc-p.on{height:520px}
+ .acc-v{top:0;bottom:0;left:20px;right:auto;flex-direction:row;justify-content:flex-start;gap:14px} .acc-v .rune{height:30px} .acc-v span{writing-mode:horizontal-tb;transform:none;font-size:24px}
+ .acc-in{padding:22px 20px 18px}
+ .dots{display:none}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<canvas id="meteo" aria-hidden="true"></canvas>
 <div class="pop" id="pop" role="dialog" aria-modal="true"><div class="pop-bg"></div><div class="pop-c" id="popC"></div></div>
 <aside class="biv" id="biv" aria-label="Il Bivacco"><div class="biv-h"><canvas id="bivFire"></canvas><button class="biv-x" aria-label="Chiudi il Bivacco"></button><div><h3>Il Bivacco</h3><p>Le chiacchiere attorno al fuoco, fuori dal gioco.</p></div></div><div class="biv-l" id="bivL"></div><form class="biv-f" id="bivF"><input id="bivI" autocomplete="off" placeholder="Siediti al fuoco e scrivi…"><button class="btn red" type="submit">Invia</button></form></aside>
 <div class="toast" id="toast" role="status"></div>
@@ -919,8 +1060,8 @@ function liveRegni(ora) { return NORD.concat(OLTRE).filter(function (k) { return
 /* ======================= GLI EFFETTI (nebbia, neve, pioggia, braci, cenere, scintille, lucciole) ======================= */
 var SCENES = [];
 function stopScenes() { SCENES.forEach(function (f) { f(); }); SCENES = []; }
-function fx(cv, kind, dens) {
-  if (!cv || !kind) return;
+function fx(cv, kind, dens, keep) {
+  if (!cv || !kind) return function () {};
   var ctx = cv.getContext("2d"), W, H, P = [], run = true, dpr = Math.min(2, window.devicePixelRatio || 1);
   function size() { var r = cv.getBoundingClientRect(); W = cv.width = Math.max(1, r.width * dpr); H = cv.height = Math.max(1, r.height * dpr); }
   size();
@@ -954,7 +1095,9 @@ function fx(cv, kind, dens) {
   }
   requestAnimationFrame(step);
   addEventListener("resize", size);
-  SCENES.push(function () { run = false; removeEventListener("resize", size); });
+  var stop = function () { run = false; removeEventListener("resize", size); };
+  if (!keep) SCENES.push(stop);
+  return stop;
 }
 var FXN = { mist: "nebbia", snow: "neve", rain: "pioggia", dust: "polvere e vento", ash: "cenere dei roghi", embers: "braci nel vento", sparks: "scintille di magia", lights: "lucciole" };
 function fxOra(ora) { return ora === "notte" ? "mist" : ora === "giorno" ? "dust" : ora === "vespro" ? "embers" : "mist"; }
@@ -965,7 +1108,7 @@ function bar() {
   b.innerHTML = '<a class="bar-logo" href="#">' + emb() + "<span>Lilac &amp; Gooseberries</span></a>" +
     '<nav class="bar-nav"><a href="#" data-n="home">Il Crocevia</a><a href="#tomo/invito" data-n="tomo">Il Tomo</a><a href="#bestiario" data-n="bestiario">Il Bestiario</a><a href="#giocata" data-n="giocata">Una giocata</a><a href="#scheda/geralt" data-n="scheda">Una scheda</a></nav>' +
     '<div class="bar-r"><button class="bar-med" id="med" data-t="Sensi da witcher (S)">' + emb("tr") + "<span>Sensi</span></button><span class=\"bar-sep\"></span>" +
-    '<button data-pop="mappa" data-t="La Mappa">' + ic("map") + '</button><button data-biv data-t="Il Bivacco">' + ic("fire") + '<i class="dot"></i></button>' +
+    '<button data-pop="carta" data-t="La mappa del Continente">' + ic("map") + '</button><button data-pop="carnet" data-t="Il carnet: tutte le pagine">' + ic("compass") + '</button><button data-biv data-t="Il Bivacco">' + ic("fire") + '<i class="dot"></i></button>' +
     '<button data-pop="lettere" data-t="La corrispondenza">' + ic("mail") + '<i class="dot"></i></button><button data-pop="notifiche" data-t="Le notifiche">' + ic("bell") + "</button>" +
     '<button data-pop="account" data-t="Il mio account">' + ic("user") + '</button><span class="bar-sep"></span><button id="tema" data-t="Acciaio o pergamena">' + ic("sun") + "</button></div>";
   d.body.insertBefore(b, d.body.firstChild);
@@ -1044,7 +1187,7 @@ function pHome() {
     '<a class="orma" data-orma="crocevia" style="left:57%;top:80%" title="Un\'orma">' + ic("tracks") + "</a>" +
     '<div class="cro-in"><div class="cro-t"><p class="k"><b>■</b> Il Continente · gioco di ruolo · play by forum</p><h1><small>Lilac &amp;</small>Gooseberries</h1>' +
     "<p><b>Anno 1262.</b> Un anno prima di Cintra. I re del Nord litigano, l'Impero guarda a nord, i witcher sono sempre meno. I mostri no. Le storie, qui, le scrivete voi.</p>" +
-    '<div class="cro-act"><a class="btn red" href="#sentiero">' + ic("board") + 'Leggi la bacheca</a><a class="btn" href="#tomo/invito">' + ic("book") + 'Il Tomo</a><a class="btn" href="#scheda/geralt">' + ic("quill") + "Scrivi la scheda</a></div></div>" +
+    '<div class="cro-act"><a class="btn red" href="#regni">' + ic("road") + 'Percorri i Regni</a><a class="btn" href="#tomo/invito">' + ic("book") + 'Il Tomo</a><a class="btn" href="#scheda/geralt">' + ic("quill") + "Scrivi la scheda</a></div></div>" +
     '<div class="dial"><p class="k"><b>■</b> La clessidra · che ora è sul Sentiero</p><div class="dial-arc" id="dialArc">' + dial(S.ora) + '</div><div class="dial-btns">' +
     ORE.map(function (x) { return '<button data-ora="' + x.k + '" class="' + (x.k === S.ora ? "on" : "") + '">' + esc(x.k) + "</button>"; }).join("") + '</div><p class="dial-out" id="dialOut">' + oraTesto(S.ora) + "</p></div></div>" +
     '<span class="cro-scorri">Scorri</span></section>';
@@ -1057,13 +1200,10 @@ function pHome() {
     '<div><p class="k"><b>■</b> Nel Continente adesso</p><p class="d-cnt"><b>2</b><span>personaggi<br>in cammino</span></p><p class="d-cnt"><b>1</b><span>terra abitata<br>su 13</span></p><p class="d-on"><span>Online</span><a href="#scheda/geralt">Skylark</a></p></div>' +
     '<div><p class="k"><b>■</b> Si dice in locanda</p><blockquote class="d-q" style="margin:0"><p>' + esc(VOCI[0][0]) + "</p><cite>" + esc(VOCI[0][1]) + "</cite></blockquote></div>" +
     "</div></section>";
-  /* capitolo I: il Sentiero (bacheca o mappa) */
-  h += '<div class="col"><section class="cap rv" id="sentiero"><header class="cap-h">' + rune(0) + '<div><h2>Il Sentiero</h2><small>i luoghi di gioco · i contratti del crocevia</small></div>' +
-    '<div class="cap-r"><span class="cap-stat"><b>15</b> luoghi · <b>' + GIOC.length + "</b> giocate</span>" +
-    '<div class="seg" id="vista"><button data-v="bacheca" class="on">' + ic("board") + 'Bacheca</button><button data-v="mappa">' + ic("map") + "Mappa</button></div></div></header>" +
-    '<div id="sentieroV"></div></section>';
+  /* capitolo I e II: i regni */
+  h += '<div class="col">' + roadHtml() + oltreHtml();
   /* capitolo II: la locanda */
-  h += '<section class="cap rv" id="locanda"><header class="cap-h">' + rune(1) + '<div><h2>La Locanda del Crocevia</h2><small>per chi arriva · fuori dal gioco</small></div><div class="cap-r"><span class="cap-stat"><b>6</b> sezioni</span></div></header>' +
+  h += '<section class="cap rv" id="locanda"><header class="cap-h">' + rune(2) + '<div><h2>La Locanda del Crocevia</h2><small>per chi arriva · fuori dal gioco</small></div><div class="cap-r"><span class="cap-stat"><b>6</b> sezioni</span></div></header>' +
     '<div class="loc">' +
     ins("bacheca", "board", "Bacheca", "Bandi dello staff, eventi, assenze. Chi arriva si presenta qui, davanti al fuoco.", "3 bandi", "#tomo/invito") +
     ins("tomo", "book", "Il Tomo", "Il manuale: il Continente nel 1262, le regole, il d10 e il bestiario.", "14 capitoli", "#tomo/invito") +
@@ -1073,9 +1213,9 @@ function pHome() {
     fuori("giochi", "Giochi e contest", "Sfide tra una giocata e l'altra. Gwent e poker coi dadi compresi.", "3 sfide") +
     fuori("concluse", "Giocate concluse", "Storie finite, rilegate e conservate.", "1 storia") + "</div></div></section>";
   /* capitolo III: il registro */
-  h += '<section class="cap rv" id="registro"><header class="cap-h">' + rune(2) + '<div><h2>Il Registro di Oxenfurt</h2><small>schede, volti e legami</small></div><div class="cap-r"><span class="cap-stat"><b>2</b> schede · <b>0</b> in revisione</span></div></header>' +
+  h += '<section class="cap rv" id="registro"><header class="cap-h">' + rune(3) + '<div><h2>Il Registro di Oxenfurt</h2><small>schede, volti e legami</small></div><div class="cap-r"><span class="cap-stat"><b>2</b> schede · <b>0</b> in revisione</span></div></header>' +
     '<div class="reg"><div class="reg-l"><p class="k"><b>■</b> Lo Schedario</p><h3>Chi cammina nel Continente</h3><p>Ogni nome che entra nel Continente passa da qui: lo staff lo legge, lo approva e lo mette in archivio, tra un trattato di alchimia e una ballata di Dandelion.</p>' +
-    '<ol class="reg-st"><li>' + rune(3) + "<span><b>Leggi il Tomo</b><small>il mondo nel 1262</small></span></li><li>" + rune(4) + "<span><b>Prenota un volto</b><small>nei Prestavolti</small></span></li><li>" + rune(5) + "<span><b>Scrivi la scheda</b><small>lo staff la approva</small></span></li></ol>" +
+    '<ol class="reg-st"><li>' + rune(4) + "<span><b>Leggi il Tomo</b><small>il mondo nel 1262</small></span></li><li>" + rune(5) + "<span><b>Prenota un volto</b><small>nei Prestavolti</small></span></li><li>" + rune(6) + "<span><b>Scrivi la scheda</b><small>lo staff la approva</small></span></li></ol>" +
     '<div class="reg-lnk"><a href="#scheda/geralt">Schede approvate <em>2</em></a><a href="#registro">In revisione <em>0</em></a><a href="#registro">Prestavolti <em>2</em></a><a href="#registro">Legami <em>4</em></a></div></div>' +
     '<div class="reg-r"><p class="k"><b>■</b> I volti</p><div class="reg-faces">' + face("geralt") + face("yennefer") + vuota() + vuota() + vuota() + "</div>" +
     '<p class="k"><b>■</b> Le terre d\'origine</p><div class="patrie" style="margin-top:12px">' + PATRIE.map(function (p) { return '<span class="patria" style="--c:' + p[2] + '"><b>' + esc(p[1].charAt(0)) + "</b><span>" + esc(p[1]) + "</span>" + (p[0] === "aedirn" ? "<em>2</em>" : "") + "</span>"; }).join("") + "</div>" +
@@ -1086,20 +1226,6 @@ function ins(k, i, n, t, c, href) { return '<a class="ins" href="' + href + '"><
 function fuori(k, n, t, c) { return '<a href="#perso"><span class="ph" style="' + bg(IMG[k], 300) + '"></span><span><b>' + n + "</b><small>" + t + "</small></span><em>" + c + "</em></a>"; }
 function face(k) { var p = PG[k]; return '<a class="face" href="#scheda/' + k + '"><i><span style="' + bg(p.img) + '"></span></i><b>' + esc(p.n) + "</b><small>" + esc(p.prof) + "</small></a>"; }
 function vuota() { return '<span class="face vuota"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }
-function avviso(k, i) {
-  var r = RK[k], b = BANDI[k] || ["Avviso", "", 0], subs = (SUBS[k] || []), gs = GIOC.filter(function (g) { return g.r === k; }), rot = [-2.2, 1.6, -1, 2.4, -1.8, 1.1, -2.6, 1.9, -.8][i % 9];
-  var tabs = subs.map(function (s) { return '<span data-go="#regno/' + s + '">' + esc(RK[s].n) + "</span>"; }).concat(gs.slice(0, 2 - Math.min(1, subs.length)).map(function (g) { return '<span data-go="#giocata/' + g.id + '">' + esc(g.t.length > 22 ? g.t.slice(0, 20) + "…" : g.t) + "</span>"; }));
-  return '<a class="av" href="#regno/' + k + '" style="--r:' + rot + "deg;" + bg(r.img, 500) + '"><i class="av-pin"></i>' + (gs.some(function (g) { return /ora|stanotte/.test(g.ult); }) ? '<span class="av-nuovo">Nuovo</span>' : "") +
-    '<span class="av-h">' + esc(b[0]) + "<small>" + esc(r.n) + "</small></span>" + (b[2] ? '<span class="av-seal">' + esc(r.n.charAt(0)) + "</span>" : "") + '<span class="av-img"></span><span class="av-t">' + esc(b[1]) + "</span>" +
-    '<span class="av-m"><span>' + (b[2] ? "<b>" + b[2] + "</b> corone" : "senza paga") + "</span>" + per(r.lv) + "</span>" + (tabs.length ? '<span class="av-tabs">' + tabs.join("") + "</span>" : '<span class="av-tabs"><span data-go="#regno/' + k + '">Leggi il bando</span></span>') + "</a>";
-}
-function bacheca(set) {
-  var ks = set === "oltre" ? OLTRE : NORD;
-  return '<div class="board"><div style="display:flex;justify-content:space-between;align-items:center;margin:-6px 0 22px"><div class="seg" id="setB"><button data-s="nord" class="' + (set !== "oltre" ? "on" : "") + '">I Regni Settentrionali</button><button data-s="oltre" class="' + (set === "oltre" ? "on" : "") + '">Oltre i Regni</button></div>' +
-    '<span class="mono" style="font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#8d877f">Clicca un bando · strappa un foglietto</span></div>' +
-    '<div class="board-g" style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px 22px">' + ks.map(function (k, i) { var r = RK[k], vivo = (S.ora === "notte" || S.ora === "vespro") && r.lv >= 2 && (r.mo || []).some(function (m) { return attivo(m, S.ora); }); return '<div class="avw' + (vivo ? " vivo" : "") + '">' + (vivo ? '<span class="avw-m">' + ic("claws") + "il medaglione vibra</span>" : "") + avviso(k, i) + "</div>"; }).join("") + "</div>" +
-    '<div class="board-f"><span>Bacheca del crocevia · ' + (set === "oltre" ? "6" : "9") + " bandi</span><span>Il medaglione segna <b>" + liveRegni(S.ora) + "</b> regni con mostri in giro, " + esc(oraOf(S.ora).n.toLowerCase()) + "</span></div></div>";
-}
 /* la mappa del Continente, disegnata a mano */
 function mappa() {
   var pins = Object.keys(POS).filter(function (k) { return k !== "tempi" && RK[k]; }).map(function (k) {
@@ -1123,15 +1249,10 @@ function mapPanel(k) {
   var r = RK[k], b = BANDI[k] || ["", ""], att = (r.mo || []).filter(function (m) { return attivo(m, S.ora); });
   return '<div class="mp-img" style="' + bg(r.img, 700) + '"></div><div class="mp-b" style="--c:' + r.col + '"><h3>' + esc(r.n) + '</h3><p class="k">' + esc(FXN[r.fx] || "") + " · pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + "</p><p>" + esc(r.terra) + '</p><dl class="mp-dl"><dt>Comanda</dt><dd>' + esc(r.chi) + "</dd><dt>Adesso</dt><dd>" + (att.length ? esc(att.join(", ")) : "i mostri dormono") + "</dd><dt>Il bando</dt><dd>" + esc(b[1]) + '</dd></dl><a class="btn red" href="#regno/' + k + '">' + ic("right") + "Vai in " + esc(r.b) + "</a></div>";
 }
-function sentiero(v, set) {
-  var box = $("#sentieroV"); if (!box) return;
-  box.innerHTML = v === "mappa" ? mappa() : bacheca(set);
-  if (v === "mappa") mapPanelOpen("temeria");
-}
 function mapPanelOpen(k) { var p = $("#mapP"); if (!p || !RK[k]) return; p.innerHTML = mapPanel(k); $$(".m-pin").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-k") === k); }); }
 function afterHome() {
   fx($("#croFx"), fxOra(S.ora), S.ora === "notte" ? 1 : .7);
-  sentiero("bacheca", "nord");
+  roadAfter();
   poker();
 }
 function setOra(o) {
@@ -1142,8 +1263,8 @@ function setOra(o) {
   $$(".dial-btns button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-ora") === o); });
   stopScenes(); fx($("#croFx"), fxOra(o), o === "notte" ? 1 : .7);
   var vv = $("#dVivi"); if (vv) vv.textContent = liveRegni(o);
-  var v = $("#vista .on"); sentiero(v ? v.getAttribute("data-v") : "bacheca", ($("#setB .on") || { getAttribute: function () { return "nord"; } }).getAttribute("data-s"));
-  if (o === "notte") toast("La notte", "Il medaglione trema più forte. Sulla bacheca e sulla mappa, i regni con i mostri in giro si accendono.");
+  oraAggiorna();
+  if (o === "notte") toast("La notte", "Il medaglione trema più forte: scorri i regni e guardalo impazzire dove i mostri sono in giro.");
 }
 
 /* ======================= IL POKER COI DADI ======================= */
@@ -1182,6 +1303,126 @@ function pkAct(a) {
     store("pk-v", PK.v); store("pk-p", PK.p); PK.fase = 2; PK.sel = []; poker(); pkGira(); void keep;
   }
 }
+/* ======================= I REGNI: LA VIA DEL MEDAGLIONE ======================= */
+var BIG = "redania";
+var MEDS = [["Fermo", "qui, per ora, il Continente dorme"], ["Un fremito", "qualcosa si muove, lontano"], ["Vibra", "c'è magia nell'aria, e non è buona"], ["Impazzito", "il medaglione non si ferma più"]];
+function livello(k, ora) {
+  var r = RK[k], act = (r.mo || []).filter(function (m) { return attivo(m, ora); }).length;
+  if (!act) return 0;
+  return Math.max(1, Math.min(3, r.lv - 1 + (ora === "notte" ? 1 : 0)));
+}
+function famIc(nome) { var m = MK[nome.toLowerCase()] || XMO[nome.toLowerCase()]; var f = m ? (FAM[m[1]] || ["Bestie", "wolf"]) : ["Bestie", "wolf"]; return f[1]; }
+function monChips(k) {
+  return (RK[k].mo || []).map(function (m) { return '<button type="button" class="mon' + (attivo(m, S.ora) ? " on" : "") + '" data-m="' + esc(m) + '">' + ic(famIc(m)) + esc(m) + "</button>"; }).join("");
+}
+function giocDi(k) { return GIOC.filter(function (g) { return g.r === k; }); }
+function stopFoot(k) {
+  var r = RK[k], gs = giocDi(k), aperte = gs.filter(function (g) { return g.st === "aperta"; });
+  return '<div class="stop-f"><span>Comanda <b>' + esc(r.chi.split(",")[0]) + "</b></span><span><b>" + aperte.length + "</b> " + (aperte.length === 1 ? "giocata aperta" : "giocate aperte") + (gs.length ? " · <b>" + gs.reduce(function (a, g) { return a + g.n; }, 0) + "</b> messaggi" : "") + '</span><a href="#regno/' + k + '">Entra ' + ic("right") + "</a></div>";
+}
+function stopHtml(k, i) {
+  var r = RK[k], b = BANDI[k] || ["", "", 0], big = k === BIG, gs = giocDi(k).filter(function (g) { return g.st === "aperta"; });
+  var h = '<article class="stop' + (big ? " big" : "") + '" id="st-' + k + '" data-k="' + k + '" style="--c:' + r.col + '">' +
+    '<div class="stop-ph"><div class="ph" style="' + bg(r.img, 1400) + '"></div><span class="stop-n">' + ("0" + (i + 1)).slice(-2) + "</span>" +
+    '<span class="stop-w">' + ic(r.fx === "snow" ? "snow" : r.fx === "rain" ? "rain" : r.fx === "mist" ? "fog" : r.fx === "lights" ? "star" : "wind") + esc(FXN[r.fx] || "") + "</span>" +
+    '<span class="stop-pe">' + per(r.lv) + "pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + "</span></div>" +
+    '<div class="stop-b"><p class="k"><b>■</b> ' + (big ? "Il regno più vivo, adesso" : "Tappa " + (i + 1) + " · I Regni Settentrionali") + "</p><h3>" + esc(r.n) + "</h3>" +
+    '<p class="stop-d">' + esc(r.terra) + "</p>";
+  if (big) {
+    h += '<div class="inc">' + gs.map(function (g) { return '<a href="#giocata/' + g.id + '"><span class="pp">' + g.chi.map(function (c) { return '<span style="' + bg(PG[c].img) + '"></span>'; }).join("") + "</span><span><b>" + esc(g.t) + "</b><small>" + esc(g.d.split(".")[0]) + "</small></span><em>" + esc(g.ult) + "</em></a>"; }).join("") + "</div>";
+  } else if (b[1]) {
+    h += '<div class="stop-bando"><small><span>Il bando del crocevia · ' + esc(b[0]) + "</span><span>" + (b[2] ? b[2] + " corone" : "senza paga") + "</span></small><p>" + esc(b[1]) + "</p></div>";
+  }
+  if (SUBS[k]) h += '<div class="stop-sub">' + SUBS[k].map(function (s) { var x = RK[s]; return '<a href="#regno/' + s + '" style="--c:' + x.col + ";" + bg(x.img, 600) + '"><small>Qui dentro</small><b>' + esc(x.n) + "</b></a>"; }).join("") + "</div>";
+  h += '<div class="stop-m"><span class="stop-l">Si aggirano · ' + esc(oraOf(S.ora).n.toLowerCase()) + '</span><div class="mons">' + monChips(k) + "</div></div>" + stopFoot(k) + "</div></article>";
+  return h;
+}
+function roadHtml() {
+  var aperte = GIOC.filter(function (g) { return g.st === "aperta" && NORD.indexOf(g.r) >= 0; }).length;
+  return '<section class="cap rv" id="regni"><header class="cap-h">' + rune(0) + '<div><h2>I Regni Settentrionali</h2><small>nove regni, da Novigrad a Cintra · il cielo cambia con le terre</small></div>' +
+    '<div class="cap-r"><span class="cap-stat"><b>9</b> regni · <b>' + aperte + '</b> giocate aperte</span><button class="btn" type="button" data-pop="carta">' + ic("map") + "La mappa</button></div></header>" +
+    '<div class="road"><nav class="trk" id="trk"><div class="trk-med" id="trkMed" data-t="0">' + emb() + '<div><b>Il medaglione</b><strong id="trkS">—</strong><small id="trkN">scorri tra i regni</small></div></div>' +
+    '<div class="trk-l"><span class="prog" id="prog"></span>' + NORD.map(function (k) { var r = RK[k]; return '<a href="#st-' + k + '" data-k="' + k + '" style="--c:' + r.col + '"><i>' + esc(r.b.charAt(0)) + "</i>" + esc(r.b) + "</a>"; }).join("") + "</div>" +
+    '<a class="trk-f" href="#oltre">Oltre i Regni ' + ic("down") + "</a></nav>" +
+    '<div class="stops">' + NORD.map(stopHtml).join("") + "</div></div></section>";
+}
+function accHtml(k, i) {
+  var r = RK[k], gs = giocDi(k);
+  return '<article class="acc-p' + (i === 0 ? " on" : "") + '" data-k="' + k + '" tabindex="0" style="--c:' + r.col + '"><div class="ph" style="' + bg(r.img, 1200) + '"></div>' +
+    '<div class="acc-v">' + rune(i + 1) + "<span>" + esc(r.n) + "</span></div>" +
+    '<div class="acc-in"><p class="k"><b>■</b> ' + esc(FXN[r.fx] || "") + " · pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + "</p><h3>" + esc(r.n) + '</h3><p class="stop-d">' + esc(r.terra) + "</p>" +
+    '<div class="stop-m"><span class="stop-l">Si aggirano</span><div class="mons">' + monChips(k) + "</div></div>" +
+    '<div class="stop-f"><span>' + esc(r.cap) + "</span><span><b>" + gs.length + "</b> " + (gs.length === 1 ? "giocata" : "giocate") + '</span><a href="#regno/' + k + '">Entra ' + ic("right") + "</a></div></div></article>";
+}
+function oltreHtml() {
+  return '<section class="cap rv" id="oltre"><header class="cap-h">' + rune(1) + '<div><h2>Oltre i Regni</h2><small>l\'Impero, le Marche, le foreste e i luoghi senza re</small></div><div class="cap-r"><span class="cap-stat"><b>6</b> luoghi · aprili uno a uno</span></div></header>' +
+    '<div class="acc" id="acc">' + OLTRE.map(accHtml).join("") + "</div></section>";
+}
+function accOpen(p) { if (!p || p.classList.contains("on")) return; $$("#acc .acc-p").forEach(function (x) { x.classList.toggle("on", x === p); }); roadScroll(); }
+
+/* il cielo del sito segue il regno che stai guardando */
+var METEO = { kind: "", stop: null };
+function setMeteo(kind) {
+  var cv = $("#meteo");
+  if (!kind) { cv.classList.remove("on"); return; }
+  cv.classList.add("on");
+  if (METEO.kind === kind) return;
+  if (METEO.stop) METEO.stop();
+  METEO.kind = kind; METEO.stop = fx(cv, kind, kind === "mist" ? .6 : .8, true);
+}
+function meteoOff() { if (METEO.stop) METEO.stop(); METEO.stop = null; METEO.kind = ""; var cv = $("#meteo"); cv.classList.remove("on"); var c = cv.getContext("2d"); c.clearRect(0, 0, cv.width, cv.height); }
+var CUR = "";
+function setStop(k, force) {
+  if (k === CUR && !force) return; CUR = k;
+  var links = $$("#trk .trk-l a"), idx = NORD.indexOf(k);
+  links.forEach(function (a, i) { a.classList.toggle("on", i === idx); a.classList.toggle("past", i < idx); });
+  $$(".stop").forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-k") === k); });
+  var on = links[idx], pr = $("#prog"); if (on && pr) pr.style.height = on.offsetTop + 16 + "px";
+  var lv = livello(k, S.ora), med = $("#trkMed");
+  if (med) { med.setAttribute("data-t", lv); med.style.setProperty("--c", RK[k].col); $("#trkS").textContent = MEDS[lv][0]; $("#trkN").textContent = RK[k].b + ": " + MEDS[lv][1]; }
+}
+function roadScroll() {
+  var road = $(".road"); if (!road) return;
+  var mid = innerHeight * .5, found = "";
+  $$(".stop").forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) found = s.getAttribute("data-k"); });
+  var rr = road.getBoundingClientRect(), acc = $("#acc"), ar = acc && acc.getBoundingClientRect();
+  if (found) { setStop(found); setMeteo(RK[found].fx); }
+  else if (ar && ar.top < mid && ar.bottom > mid - 120) { var on = $("#acc .acc-p.on"); setMeteo(on ? RK[on.getAttribute("data-k")].fx : ""); }
+  else if (rr.top > mid || rr.bottom < mid) setMeteo("");
+}
+var rafR = 0;
+function onScrollRoad() { if (rafR) return; rafR = requestAnimationFrame(function () { rafR = 0; roadScroll(); dotsScroll(); }); }
+
+/* i puntini a destra */
+var DOTS = [["crocevia", "Il Crocevia"], ["regni", "I Regni Settentrionali"], ["oltre", "Oltre i Regni"], ["locanda", "La Locanda"], ["registro", "Il Registro"]];
+function dotsMake() {
+  var n = d.createElement("nav"); n.className = "dots"; n.id = "dots"; n.setAttribute("aria-label", "Le sezioni della pagina");
+  n.innerHTML = DOTS.map(function (x) { return '<button type="button" data-dot="' + x[0] + '"><span>' + x[1] + "</span></button>"; }).join("");
+  d.body.appendChild(n);
+}
+function dotsScroll() {
+  var n = $("#dots"); if (!n) return;
+  var cur = DOTS[0][0];
+  DOTS.forEach(function (x) { var el = d.getElementById(x[0]); if (el && el.getBoundingClientRect().top < innerHeight * .45) cur = x[0]; });
+  $$("button", n).forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-dot") === cur); });
+}
+function roadAfter() {
+  CUR = ""; setStop(NORD[0], true);
+  dotsMake(); dotsScroll();
+  addEventListener("scroll", onScrollRoad, { passive: true });
+  SCENES.push(function () { removeEventListener("scroll", onScrollRoad); var n = $("#dots"); if (n) n.remove(); meteoOff(); });
+}
+function oraAggiorna() {
+  $$(".mon[data-m]").forEach(function (b) { b.classList.toggle("on", attivo(b.getAttribute("data-m"), S.ora)); });
+  $$(".stop-l").forEach(function (l) { if (/^Si aggirano ·/.test(l.textContent)) l.textContent = "Si aggirano · " + oraOf(S.ora).n.toLowerCase(); });
+  if (CUR) setStop(CUR, true);
+}
+function monToast(nome) {
+  var m = MK[nome.toLowerCase()] || XMO[nome.toLowerCase()];
+  if (!m) return;
+  var f = FAM[m[1]] || ["Bestie"];
+  toast(m[0] + " · " + f[0], (attivo(nome, S.ora) ? "<b style=\"display:inline;color:var(--or)\">In giro adesso.</b> " : "Per ora dorme. ") + esc(m[4]) + "<br><i>Punto debole: " + esc(m[3].join(", ")) + ".</i>");
+}
 /* ======================= LA PAGINA DI UN REGNO ======================= */
 var XMO = {
   "lupo": ["Lupo", "bestie", "Boschi e passi di montagna; d'inverno, alle porte dei villaggi", ["Fuoco", "Spada d'acciaio"], "Un lupo da solo è un cane affamato. Un branco, d'inverno, è un esercito che non si stanca.", 1, "sempre"],
@@ -1205,7 +1446,7 @@ function pRegno(k) {
   var r = RK[k]; if (!r) return pPerso();
   var par = PARENT[k] ? RK[PARENT[k]] : null, grp = OLTRE.indexOf(k) >= 0 ? "Oltre i Regni" : "I Regni Settentrionali";
   var att = (r.mo || []).filter(function (m) { return attivo(m, S.ora); });
-  var cr = [[grp, "#sentiero"]].concat(par ? [[par.n, "#regno/" + par.k]] : []).concat([[r.n]]);
+  var cr = [[grp, OLTRE.indexOf(k) >= 0 || OLTRE.indexOf(PARENT[k]) >= 0 ? "#oltre" : "#regni"]].concat(par ? [[par.n, "#regno/" + par.k]] : []).concat([[r.n]]);
   var meta = '<span class="chip">' + per(r.lv) + " pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + '</span><span class="chip">' + ic(r.fx === "snow" ? "snow" : r.fx === "rain" ? "rain" : r.fx === "mist" ? "fog" : "wind") + esc(FXN[r.fx] || "") + '</span><span class="chip">' + ic("claws") + (att.length ? "in giro: " + esc(att.join(", ")) : "i mostri dormono") + "</span>";
   var b = BANDI[k] || ["", ""];
   var h = band(r.img, cr, esc(r.n), "«" + esc(b[1]) + "»", meta, r.col, r.fx);
@@ -1379,13 +1620,16 @@ var POPS = {
     var n = [[PG.yennefer.img, "Yennefer ha risposto a «Una lanterna sul guado»", "stanotte", "#giocata"], ["", "La tua scheda di Geralt è stata approvata", "11 dicembre", "#scheda/geralt"], [RK.cintra.img, "Nuovo bando a Cintra: la Leonessa cerca un witcher", "ieri", "#regno/cintra"], [PG.geralt.img, "Dandelion ti ha citato al Bivacco", "un'ora fa", "#"]];
     return '<header class="pop-h"><span class="seal">' + ic("bell") + '</span><div><small>Il Continente · le notifiche</small><h2>Mentre eri via</h2></div><button class="pop-x" data-x>' + ic("x") + '</button></header><div class="pop-b"><div class="notif">' + n.map(function (x) { return '<a href="' + x[3] + '"><span class="ph" style="' + (x[0] ? bg(x[0], 200) : "background:var(--pan3)") + '"></span><span><b>' + esc(x[1]) + "</b><small>" + esc(x[2]) + "</small></span><em>apri</em></a>"; }).join("") + "</div></div>";
   },
-  mappa: function () {
-    var g = [["Il Crocevia", [["#", "home", "La prima pagina"], ["#sentiero", "board", "La bacheca dei contratti"], ["#locanda", "chat", "La Locanda"], ["#registro", "scroll", "Il Registro"]]], ["I Regni Settentrionali", NORD.map(function (k) { return ["#regno/" + k, "pin", RK[k].n]; })], ["Oltre i Regni", OLTRE.map(function (k) { return ["#regno/" + k, "compass", RK[k].n]; })], ["I libri", [["#tomo/invito", "book", "Il Tomo"], ["#bestiario", "claws", "Il Bestiario"], ["#giocata", "quill", "Una giocata"], ["#scheda/geralt", "seal", "Una scheda"], ["#perso", "fog", "Perdersi nella nebbia"]]]];
-    return '<header class="pop-h"><span class="seal">' + ic("map") + '</span><div><small>ogni strada porta da qualche parte</small><h2>La Mappa</h2></div><button class="pop-x" data-x>' + ic("x") + '</button></header><div class="pop-b">' + g.map(function (x, i) { return "<h3>" + rune(i, "") .replace('class="rune"', 'class="rune" style="height:14px;vertical-align:-2px;margin-right:6px"') + esc(x[0]) + '</h3><div class="pop-g">' + x[1].map(function (l) { return '<a class="pop-i" href="' + l[0] + '"><i>' + ic(l[1]) + "</i>" + esc(l[2]) + "</a>"; }).join("") + "</div>"; }).join("") + "</div>";
+  carta: function () {
+    return '<header class="pop-h"><span class="seal">' + ic("map") + '</span><div><small>clicca un luogo · i cerchi che pulsano hanno mostri in giro, ' + esc(oraOf(S.ora).n.toLowerCase()) + '</small><h2>La mappa del Continente</h2></div><button class="pop-x" data-x>' + ic("x") + '</button></header><div class="pop-b" style="padding:0">' + mappa() + "</div>";
+  },
+  carnet: function () {
+    var g = [["Il Crocevia", [["#", "home", "La prima pagina"], ["#regni", "road", "I Regni Settentrionali"], ["#oltre", "compass", "Oltre i Regni"], ["#locanda", "chat", "La Locanda"], ["#registro", "scroll", "Il Registro"]]], ["I Regni Settentrionali", NORD.map(function (k) { return ["#regno/" + k, "pin", RK[k].n]; })], ["Oltre i Regni", OLTRE.map(function (k) { return ["#regno/" + k, "compass", RK[k].n]; })], ["I libri", [["#tomo/invito", "book", "Il Tomo"], ["#bestiario", "claws", "Il Bestiario"], ["#giocata", "quill", "Una giocata"], ["#scheda/geralt", "seal", "Una scheda"], ["#perso", "fog", "Perdersi nella nebbia"]]]];
+    return '<header class="pop-h"><span class="seal">' + ic("map") + '</span><div><small>ogni strada porta da qualche parte</small><h2>Il carnet</h2></div><button class="pop-x" data-x>' + ic("x") + '</button></header><div class="pop-b">' + g.map(function (x, i) { return "<h3>" + rune(i, "") .replace('class="rune"', 'class="rune" style="height:14px;vertical-align:-2px;margin-right:6px"') + esc(x[0]) + '</h3><div class="pop-g">' + x[1].map(function (l) { return '<a class="pop-i" href="' + l[0] + '"><i>' + ic(l[1]) + "</i>" + esc(l[2]) + "</a>"; }).join("") + "</div>"; }).join("") + "</div>";
   }
 };
 var popOpen = "";
-function openPop(k) { var p = $("#pop"); $("#popC").innerHTML = POPS[k](); p.classList.add("on"); popOpen = k; }
+function openPop(k) { var p = $("#pop"), c = $("#popC"); c.className = "pop-c" + (k === "carta" ? " wide" : ""); c.innerHTML = POPS[k](); p.classList.add("on"); popOpen = k; c.scrollTop = 0; if (k === "carta") mapPanelOpen(route.p === "regno" && RK[route.a] ? (PARENT[route.a] && !POS[route.a] ? PARENT[route.a] : route.a) : (CUR || "redania")); }
 function closePop() { $("#pop").classList.remove("on"); popOpen = ""; }
 
 /* ======================= IL BIVACCO ======================= */
@@ -1426,27 +1670,32 @@ function fuoco(cv) {
 /* ======================= IN FONDO ======================= */
 function foot() {
   return '<section class="ally" id="alleati"><div class="ally-h"><p class="k"><b>■</b> Alleanze</p><h3>Forum alleati</h3><a href="#locanda">Chiedi l\'alleanza →</a></div><div class="ally-g">' + [1, 2, 3, 4, 5, 6].map(function () { return "<span>Il tuo banner qui</span>"; }).join("") + "</div></section>" +
-    '<footer class="coda"><p class="coda-n" aria-hidden="true">Lilac &amp; Gooseberries</p><div class="coda-r"><p>Skin e codice di <b>Skylark</b> per <span>Lilac &amp; Gooseberries</span></p><p>Il Continente · 1262 · gdr play by forum<br>Sistema da <i>The Witcher - Gioco di Ruolo</i> (R. Talsorian Games), con parole nostre</p><p>Prototipo «Il Sentiero» · foto Unsplash<br>ispirato alla saga di <i>The Witcher</i> di Andrzej Sapkowski</p></div></footer>';
+    '<footer class="coda"><p class="coda-n" aria-hidden="true">Lilac &amp; Gooseberries</p><div class="coda-r"><p>Skin e codice di <b>Skylark</b> per <span>Lilac &amp; Gooseberries</span></p><p>Il Continente · 1262 · gdr play by forum<br>Sistema da <i>The Witcher - Gioco di Ruolo</i> (R. Talsorian Games), con parole nostre</p><p>Prototipo «Il Medaglione» · foto Unsplash<br>ispirato alla saga di <i>The Witcher</i> di Andrzej Sapkowski</p></div></footer>';
 }
 
 /* ======================= IL ROUTER ======================= */
 var FORCE = null, route = { p: "home" };
-var ROUTES = { home: pHome, sentiero: pHome, locanda: pHome, registro: pHome, alleati: pHome, regno: pRegno, giocata: pGiocata, scheda: pScheda, bestiario: pBest, tomo: pTomo, perso: pPerso, ingresso: pHome };
-var ANCHOR = { sentiero: 1, locanda: 1, registro: 1, alleati: 1 };
+var ROUTES = { home: pHome, regni: pHome, oltre: pHome, mappa: pMappa, locanda: pHome, registro: pHome, alleati: pHome, regno: pRegno, giocata: pGiocata, scheda: pScheda, bestiario: pBest, tomo: pTomo, perso: pPerso, ingresso: pHome };
+var ANCHOR = { regni: 1, oltre: 1, locanda: 1, registro: 1, alleati: 1 };
+var ALIAS = { sentiero: "regni" };
+function pMappa() { var o = pHome(), af = o.after; o.after = function () { af(); setTimeout(function () { openPop("carta"); }, 50); }; return o; }
 function render() {
-  stopScenes(); closePop();
+  closePop();
   var h = FORCE !== null ? FORCE : location.hash.replace(/^#/, ""); FORCE = null;
   var parts = h.split("/"), p = parts[0] || "home", a = parts.slice(1).join("/");
-  var fn = ROUTES[p] || pPerso, out = fn(a), app = $("#app");
+  if (ALIAS[p]) p = ALIAS[p];
   var same = route.p === "home" && ANCHOR[p] && $("#crocevia");
   if (!same) {
+    stopScenes();
+    var fn = ROUTES[p] || pPerso, out = fn(a), app = $("#app");
     app.innerHTML = out.html + (out.nofoot ? "" : foot());
-    d.title = (out.t ? out.t + " · " : "") + "Lilac & Gooseberries · prototipo «Il Sentiero»";
+    d.title = (out.t ? out.t + " · " : "") + "Lilac & Gooseberries · prototipo «Il Medaglione»";
+    route = { p: ANCHOR[p] ? "home" : p, a: a };
     if (out.after) out.after();
     reveal(); orme();
-  } else if (out.after) { /* resta sulla prima pagina: niente da ridisegnare */ }
+  }
   route = { p: ANCHOR[p] ? "home" : p, a: a };
-  $$(".bar-nav a").forEach(function (x) { var n = x.getAttribute("data-n"); x.classList.toggle("on", n === (ANCHOR[p] || p === "ingresso" ? "home" : p)); });
+  $$(".bar-nav a").forEach(function (x) { var n = x.getAttribute("data-n"); x.classList.toggle("on", n === (ANCHOR[p] || p === "ingresso" || p === "mappa" ? "home" : p)); });
   if (ANCHOR[p]) { var t = d.getElementById(p); if (t) setTimeout(function () { scrollTo({ top: t.getBoundingClientRect().top + pageYOffset - 70, behavior: same ? "smooth" : "auto" }); }, same ? 0 : 60); }
   else scrollTo(0, 0);
   if (p === "ingresso") ingresso();
@@ -1467,10 +1716,11 @@ d.addEventListener("click", function (e) {
   if ((t = e.target.closest(".orma"))) { e.preventDefault(); if (!html.classList.contains("sensi")) return; var k = t.getAttribute("data-orma"); if (S.tracce.indexOf(k) < 0) S.tracce.push(k); store("tracce", S.tracce.join(",")); t.classList.add("fatta"); toast("Traccia trovata · " + S.tracce.length + " / 6", esc(ORME[k] || "Un'orma, e poi più niente.")); return; }
   if ((t = e.target.closest(".indizio"))) { if (html.classList.contains("sensi")) toast("Un indizio", esc(t.getAttribute("data-nota"))); else toast("", "Qui c'è qualcosa. Accendi i <b>sensi da witcher</b> (il medaglione in alto, o il tasto S) per vederlo."); return; }
   if ((t = e.target.closest("[data-go]"))) { e.preventDefault(); e.stopPropagation(); t.classList.add("via"); var h = t.getAttribute("data-go"); setTimeout(function () { go(h); }, 320); return; }
-  if ((t = e.target.closest(".av"))) { e.preventDefault(); t.classList.add("strappa"); var hh = t.getAttribute("href"); setTimeout(function () { go(hh); }, 420); return; }
+  if ((t = e.target.closest('a[href^="#st-"]'))) { e.preventDefault(); var st = d.getElementById(t.getAttribute("href").slice(1)); if (st) scrollTo({ top: st.getBoundingClientRect().top + pageYOffset - 80, behavior: "smooth" }); return; }
+  if ((t = e.target.closest("[data-dot]"))) { var dt = d.getElementById(t.getAttribute("data-dot")); if (dt) scrollTo({ top: Math.max(0, dt.getBoundingClientRect().top + pageYOffset - (t.getAttribute("data-dot") === "crocevia" ? 999 : 70)), behavior: "smooth" }); return; }
+  if ((t = e.target.closest(".mon[data-m]"))) { monToast(t.getAttribute("data-m")); return; }
+  if ((t = e.target.closest(".acc-p")) && !t.classList.contains("on")) { e.preventDefault(); accOpen(t); return; }
   if ((t = e.target.closest("[data-ora]")) && t.tagName === "BUTTON") { setOra(t.getAttribute("data-ora")); return; }
-  if ((t = e.target.closest("#vista button"))) { $$("#vista button").forEach(function (b) { b.classList.toggle("on", b === t); }); sentiero(t.getAttribute("data-v"), "nord"); return; }
-  if ((t = e.target.closest("#setB button"))) { sentiero("bacheca", t.getAttribute("data-s")); return; }
   if ((t = e.target.closest(".m-pin"))) { mapPanelOpen(t.getAttribute("data-k")); return; }
   if ((t = e.target.closest("[data-pk]"))) { pkAct(t.getAttribute("data-pk")); return; }
   if ((t = e.target.closest("#poker .die[data-d]"))) { if (PK.fase !== 1) return; var i = +t.getAttribute("data-d"), j = PK.sel.indexOf(i); if (j >= 0) PK.sel.splice(j, 1); else PK.sel.push(i); t.classList.toggle("sel"); return; }
@@ -1512,6 +1762,8 @@ d.addEventListener("mouseover", function (e) {
   var r = a.getBoundingClientRect(); tip.textContent = a.getAttribute("data-t"); tip.hidden = false;
   tip.style.left = Math.min(innerWidth - tip.offsetWidth - 10, r.left + r.width / 2 - tip.offsetWidth / 2) + "px"; tip.style.top = r.bottom + 8 + "px";
 });
+d.addEventListener("mouseover", function (e) { var p = e.target.closest && e.target.closest(".acc-p"); if (p && matchMedia("(hover:hover)").matches) accOpen(p); });
+d.addEventListener("focusin", function (e) { var p = e.target.closest && e.target.closest(".acc-p"); if (p) accOpen(p); });
 addEventListener("hashchange", render);
 
 /* ======================= AVVIO ======================= */

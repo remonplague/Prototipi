@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="it" data-t="notte">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lilac &amp; Gooseberries · prototipo «Il Sentiero»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700;900&family=Grenze:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* =====================================================================
+   LILAC & GOOSEBERRIES · prototipo «Il Sentiero»
+   Il sito visto con i sensi di un witcher: tracce, contratti, il medaglione che trema.
+   Nero, avorio e rosso sangue; il lillà solo per la magia, l'uva spina per le erbe.
+   ===================================================================== */
+:root{
+  --bg:#0a0a0a; --bg2:#0d0d0d; --pan:#111111; --pan2:#161616; --pan3:#1c1c1c;
+  --ln:#1e1e1e; --ln2:#292929; --ln3:#3c3c3c;
+  --tx:#e3dfd8; --tx2:#a39e96; --mu:#6b665e; --hd:#f6f2ea;
+  --or:#d4555a; --or2:#e98184; --or3:#7a2328; --lil:#b9a2dc; --uva:#a9c46a;
+  --paper:#dcd8d0; --paper2:#cfcac1; --ink:#1b1917; --ink2:#4a4540;
+  --wood:#151412; --wood2:#1d1b18;
+  --img-f:grayscale(1) contrast(1.08) brightness(.8);
+  --f-ti:"Grenze Gotisch",Georgia,serif; --f-sb:"Grenze",Georgia,serif; --f-tx:"Source Serif 4",Georgia,serif; --f-ui:"IBM Plex Mono",ui-monospace,monospace;
+  --col:1200px; --bar:58px; --ease:cubic-bezier(.2,.7,.2,1);
+  --sh:3px 3px 0 var(--or3);
+}
+html[data-tema="pergamena"]{
+  --bg:#ebe7e1; --bg2:#e4dfd8; --pan:#f4f1ec; --pan2:#ece8e1; --pan3:#e2ddd5;
+  --ln:#d8d2c9; --ln2:#cbc4ba; --ln3:#aaa298;
+  --tx:#2b2723; --tx2:#5d5750; --mu:#8a837a; --hd:#151311;
+  --or:#a8343a; --or2:#c2484e; --or3:#e8b9bb; --wood:#2a2723; --wood2:#34302b;
+  --img-f:grayscale(1) contrast(1.02) brightness(.98);
+  --sh:3px 3px 0 #e2c3c4;
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 var(--f-tx);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.k.k{display:flex;align-items:center;gap:8px;margin:0;font:700 10px/1.4 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--hd)}
+.k.k b{color:var(--or);font-size:9px}
+.mono{font-family:var(--f-ui)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#app{position:relative;z-index:1;min-height:100vh;padding-top:var(--bar)}
+.col{max-width:calc(var(--col) + 64px);margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 20px;border:1px solid var(--ln3);background:rgba(10,10,10,.55);font:700 11px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--hd);transition:border-color .2s,background .2s,transform .2s}
+.btn:hover{border-color:var(--or);transform:translateY(-1px)}
+.btn.red{background:var(--or);border-color:var(--or);color:#120707}
+.btn.red:hover{background:var(--or2)}
+.btn .i{width:15px;height:15px}
+html[data-tema="pergamena"] .btn{background:rgba(255,255,255,.5)}
+
+/* ---------- la barra in alto ---------- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--bar);display:flex;align-items:center;gap:18px;padding:0 22px;background:rgba(10,10,10,.86);border-bottom:1px solid var(--ln2);backdrop-filter:blur(10px)}
+html[data-tema="pergamena"] .bar{background:rgba(235,231,225,.9)}
+.bar-logo{display:flex;align-items:center;gap:11px;font:900 23px/1 var(--f-ti);letter-spacing:.01em;color:var(--hd)}
+.bar-logo .emb{width:30px;height:30px;color:var(--or)}
+.bar-logo span{text-shadow:2px 2px 0 var(--or3)}
+.bar-nav{display:flex;align-items:center;gap:2px;margin-left:14px}
+.bar-nav a{position:relative;padding:8px 12px;font:700 10px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+.bar-nav a:hover,.bar-nav a.on{color:var(--hd)}
+.bar-nav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-11px;height:2px;background:var(--or)}
+.bar-r{display:flex;align-items:center;gap:4px;margin-left:auto}
+.bar-r button,.bar-r a{position:relative;display:grid;place-items:center;width:40px;height:40px;color:var(--tx2);border:1px solid transparent;transition:color .2s,border-color .2s}
+.bar-r button:hover,.bar-r a:hover{color:var(--hd);border-color:var(--ln2)}
+.bar-r .i{width:20px;height:20px}
+.bar-r .dot{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 0 2px var(--bg)}
+.bar-sep{width:1px;height:26px;margin:0 8px;background:var(--ln2)}
+.bar-r .bar-med{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px 0 6px;height:40px;border:1px solid var(--ln2);font:700 9.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);cursor:pointer}
+.bar-med .emb{width:24px;height:24px;color:var(--or);transform-origin:50% 15%}
+.bar-r .bar-med:hover{border-color:var(--or);color:var(--hd)}
+html.sensi .bar-med{border-color:var(--or);color:var(--hd);background:rgba(212,85,90,.12)}
+.tremor-1 .emb.tr{animation:trema 3s infinite}.tremor-2 .emb.tr{animation:trema 1.4s infinite}.tremor-3 .emb.tr{animation:trema .55s infinite}
+@keyframes trema{0%,58%,100%{transform:none}64%{transform:rotate(-6deg) translateX(-1px)}70%{transform:rotate(5deg) translateX(1px)}76%{transform:rotate(-3deg)}82%{transform:rotate(2deg)}88%{transform:none}}
+#tip{position:fixed;z-index:90;pointer-events:none;padding:6px 10px;background:var(--pan2);border:1px solid var(--ln3);font:700 9.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--hd);white-space:nowrap}
+
+/* ---------- i sensi da witcher (in tutto il sito) ---------- */
+html.sensi body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(70,0,0,.55) 100%);mix-blend-mode:multiply;animation:pulsa 3.2s ease-in-out infinite}
+html.sensi #app{filter:saturate(.4) contrast(1.06)}
+@keyframes pulsa{0%,100%{opacity:.8}50%{opacity:1}}
+.traccia{position:relative;cursor:help}
+html.sensi .traccia{color:#ff7d82!important;text-shadow:0 0 12px rgba(255,80,86,.85);filter:none}
+html.sensi .traccia::after{content:"";position:absolute;inset:-4px -6px;border:1px dashed rgba(255,110,115,.7);border-radius:3px;animation:pulsa 1.6s infinite;pointer-events:none}
+.orma{position:absolute;width:26px;height:26px;color:transparent;cursor:pointer;z-index:3;transition:color .3s,transform .3s}
+html.sensi .orma{color:#ff6b70;filter:drop-shadow(0 0 8px rgba(255,80,86,.9));animation:pulsa 1.4s infinite}
+html.sensi .orma:hover{transform:scale(1.25)}
+.orma .i{width:26px;height:26px}
+.orma.fatta{display:none}
+</style>
+<style>
+/* ---------- l'ingresso: i sensi ---------- */
+.ing{position:fixed;inset:0;z-index:200;background:#000;overflow:hidden;cursor:none;transition:opacity 1s var(--ease)}
+.ing.via{opacity:0;pointer-events:none}
+.ing-img{position:absolute;inset:-2%;background:var(--img) center/cover;filter:grayscale(1) contrast(1.15) brightness(.72);-webkit-mask:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.6) 45%,transparent 100%);mask:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.6) 45%,transparent 100%)}
+.ing-dim{position:absolute;inset:0;background:var(--img) center/cover;filter:grayscale(1) brightness(.07)}
+.ing-ring{position:absolute;left:var(--x,50%);top:var(--y,50%);width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:1px solid rgba(212,85,90,.35);box-shadow:0 0 60px rgba(212,85,90,.15) inset;pointer-events:none}
+.ing-ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(212,85,90,.25);animation:gira 18s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ing-tr{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;color:#ff5b61;opacity:0;transition:opacity .25s;filter:drop-shadow(0 0 10px rgba(255,60,70,.9));cursor:none}
+.ing-tr .i{width:46px;height:46px;stroke-width:1.6}
+.ing-tr.vista{opacity:1}
+.ing-tr.presa{opacity:1;color:#fff;animation:none}
+.ing-tr.presa::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid #ff5b61;animation:onda 1.2s ease-out forwards}
+@keyframes onda{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}
+.ing-hud{position:absolute;left:40px;bottom:36px;right:40px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;pointer-events:none}
+.ing-hud > *{pointer-events:auto}
+.ing-log{max-width:520px}
+.ing-log p{margin:0 0 8px;font:italic 400 19px/1.45 var(--f-tx);color:#d9d3ca;opacity:0;transform:translateY(8px);animation:entra .8s var(--ease) forwards}
+.ing-log .k{margin-bottom:14px;opacity:1;transform:none;animation:none;color:#ff8a8e}
+@keyframes entra{to{opacity:1;transform:none}}
+.ing-cnt{display:flex;gap:10px}
+.ing-cnt i{display:grid;place-items:center;width:46px;height:46px;border:1px solid #3a3a3a;color:#555;font:700 11px var(--f-ui);font-style:normal}
+.ing-cnt i.ok{border-color:#ff5b61;color:#ff5b61;background:rgba(212,85,90,.12)}
+.ing-cnt .i{width:22px;height:22px}
+.ing-skip{position:absolute;top:26px;right:30px;z-index:3;font:700 10px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#8d877f;cursor:pointer;border-bottom:1px solid #3a3a3a;padding-bottom:4px}
+.ing-skip:hover{color:#fff}
+.ing-cur{position:absolute;left:var(--x,50%);top:var(--y,50%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#ff5b61;box-shadow:0 0 14px #ff5b61;pointer-events:none}
+.ing-top{position:absolute;top:30px;left:40px;display:flex;align-items:center;gap:14px;color:#8d877f}
+.ing-top .emb{width:40px;height:40px;color:#ff5b61}
+.ing-top b{display:block;font:700 10px/1.4 var(--f-ui);letter-spacing:.2em;text-transform:uppercase}
+.ing-top small{font:italic 400 15px var(--f-tx);color:#cfc8bd}
+.ing-fine{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.2),rgba(0,0,0,.85));opacity:0;pointer-events:none;transition:opacity 1.2s;cursor:default}
+.ing.chiusa .ing-fine{opacity:1;pointer-events:auto}
+.ing.chiusa{cursor:default}
+.ing.chiusa .ing-cur,.ing.chiusa .ing-ring{display:none}
+.ing.chiusa .ing-tr,.ing.chiusa .ing-hud,.ing.chiusa .ing-top,.ing.chiusa .ing-skip{opacity:0!important;pointer-events:none;transition:opacity .8s}
+.ing.chiusa .ing-img{-webkit-mask:none;mask:none;filter:grayscale(1) contrast(1.1) brightness(.4);transition:filter 2s}
+.ing-fine h1{margin:0;font:900 clamp(56px,9vw,150px)/.88 var(--f-ti);color:#f6f2ea;text-shadow:5px 5px 0 #5a1a1e}
+.ing-fine h1 small{display:block;font-size:.42em;letter-spacing:.02em}
+.ing-fine p{max-width:620px;margin:22px auto 30px;font:italic 400 20px/1.5 var(--f-tx);color:#d8d1c6}
+.ing-fine .k{justify-content:center;margin-bottom:18px;color:#ff8a8e}
+.contratto{display:inline-block;max-width:520px;margin:0 auto 28px;padding:22px 28px;background:var(--paper);color:var(--ink);text-align:left;transform:rotate(-1.2deg);box-shadow:0 20px 50px rgba(0,0,0,.6);clip-path:polygon(0 2%,6% 0,14% 1.5%,23% 0,35% 2%,47% .5%,59% 2%,72% 0,84% 1.5%,100% 0,99% 22%,100% 48%,98.5% 75%,100% 100%,84% 98%,70% 100%,55% 98.5%,40% 100%,26% 98%,12% 100%,0 98%,1.5% 72%,0 46%,1% 20%)}
+.contratto b{display:block;font:900 30px/1 var(--f-ti);color:var(--ink)}
+.contratto p{margin:10px 0 0;font:400 15.5px/1.5 var(--f-tx);color:var(--ink2);max-width:none;font-style:normal}
+.contratto small{display:block;margin-top:12px;font:700 10px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:#7a2328}
+
+/* ---------- l'ingresso del sito: il crocevia, con l'ora che cambia ---------- */
+.cro{position:relative;min-height:calc(100vh - var(--bar));display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#000}
+.cro-img{position:absolute;inset:0;z-index:-3;background:var(--img) center 60%/cover;filter:var(--img-f);transition:filter 1.4s var(--ease),transform 8s linear;transform:scale(1.04)}
+.cro-sky{position:absolute;inset:0;z-index:-2;transition:background 1.4s var(--ease),opacity 1.4s}
+.cro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,6,6,.92) 0%,rgba(6,6,6,.55) 42%,rgba(6,6,6,.1) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 34%)}
+.cro[data-ora="alba"] .cro-img{filter:grayscale(1) contrast(1.05) brightness(.78)}
+.cro[data-ora="alba"] .cro-sky{background:linear-gradient(180deg,rgba(212,85,90,.18),transparent 55%)}
+.cro[data-ora="giorno"] .cro-img{filter:grayscale(1) contrast(1.02) brightness(1.02)}
+.cro[data-ora="giorno"] .cro-sky{background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 60%)}
+.cro[data-ora="vespro"] .cro-img{filter:grayscale(1) contrast(1.12) brightness(.66)}
+.cro[data-ora="vespro"] .cro-sky{background:linear-gradient(180deg,rgba(212,85,90,.28),rgba(80,10,14,.2) 50%,transparent)}
+.cro[data-ora="notte"] .cro-img{filter:grayscale(1) contrast(1.2) brightness(.36)}
+.cro[data-ora="notte"] .cro-sky{background:radial-gradient(ellipse at 78% 18%,rgba(185,162,220,.16),transparent 40%),linear-gradient(180deg,rgba(0,0,10,.5),transparent 70%)}
+.cro-moon{position:absolute;right:16%;top:13%;width:64px;height:64px;border-radius:50%;z-index:-2;background:radial-gradient(circle at 38% 38%,#f2efe8,#bdb7ad 60%,#8d877e);box-shadow:0 0 60px rgba(242,239,232,.35);opacity:0;transition:opacity 1.4s,transform 1.4s}
+.cro[data-ora="notte"] .cro-moon{opacity:.9}
+.cro-sun{position:absolute;right:20%;top:22%;width:120px;height:120px;border-radius:50%;z-index:-2;background:radial-gradient(circle,rgba(255,240,230,.5),transparent 65%);opacity:0;transition:opacity 1.4s}
+.cro[data-ora="alba"] .cro-sun,.cro[data-ora="vespro"] .cro-sun{opacity:1}
+.cro[data-ora="vespro"] .cro-sun{top:44%;background:radial-gradient(circle,rgba(255,140,140,.45),transparent 65%)}
+.cro canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.cro-in{position:relative;width:100%;max-width:calc(var(--col) + 64px);margin:0 auto;padding:0 32px 70px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:end}
+.cro-t .k{margin-bottom:16px;color:#ffb3b6}
+.cro-t h1{margin:0;font:900 clamp(60px,7.6vw,128px)/.86 var(--f-ti);color:#f6f2ea;text-shadow:5px 5px 0 #5a1a1e}
+.cro-t h1 small{display:block;font-size:.46em;line-height:1}
+.cro-t p:not(.k){max-width:560px;margin:22px 0 28px;padding:14px 18px;border:1px solid rgba(246,242,234,.22);background:rgba(8,8,8,.55);font:500 13px/1.6 var(--f-ui);letter-spacing:.03em;text-transform:uppercase;color:#e8e2d8}
+.cro-t p b{color:#ff8a8e}
+.cro-act{display:flex;flex-wrap:wrap;gap:10px}
+.dial{padding:20px 20px 18px;border:1px solid rgba(246,242,234,.18);background:rgba(8,8,8,.62);backdrop-filter:blur(6px);color:#e8e2d8}
+.dial .k{color:#f6f2ea;margin-bottom:14px}
+.dial-arc{position:relative;height:96px;margin:0 6px 10px}
+.dial-arc svg{width:100%;height:100%;overflow:visible}
+.dial-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dial-btns button{padding:9px 4px;border:1px solid #333;font:700 9.5px/1.2 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#a39e96;transition:all .2s}
+.dial-btns button:hover{color:#fff;border-color:#666}
+.dial-btns button.on{border-color:var(--or);color:#fff;background:rgba(212,85,90,.2)}
+.dial-out{margin:14px 0 0;padding-top:12px;border-top:1px solid #2a2a2a;font:italic 400 14.5px/1.5 var(--f-tx);color:#d8d1c6;min-height:66px}
+.dial-out b{font:700 10px var(--f-ui);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#ff8a8e}
+.cro-scorri{position:absolute;right:30px;bottom:30px;writing-mode:vertical-rl;font:700 9.5px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:#8d877f}
+.cro-scorri::after{content:"";display:block;width:1px;height:46px;margin:12px auto 0;background:linear-gradient(#8d877f,transparent)}
+
+/* ---------- la striscia: tutta larga, una riga ---------- */
+.dash{position:relative;background:#0d0d0d;border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2)}
+html[data-tema="pergamena"] .dash{background:var(--bg2)}
+.dash-in{display:grid;grid-template-columns:.9fr 1fr 1.15fr 1.1fr .9fr 1fr}
+.dash-in > div{min-width:0;padding:30px 26px 32px;border-left:1px solid var(--ln2)}
+.dash-in > div:first-child{border-left:0;padding-left:clamp(28px,3.6vw,64px)}
+.dash-in > div:last-child{padding-right:clamp(28px,3.6vw,64px)}
+.dash .k{margin-bottom:14px}
+.d-row{display:flex;align-items:center;gap:14px}
+.d-row .emb{width:60px;height:60px;color:var(--or);transform-origin:50% 12%}
+.d-n{display:block;font:900 46px/1 var(--f-ti);color:var(--hd)}
+.d-s{display:block;margin-top:4px;font:500 9.5px/1.35 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.d-st{margin:14px 0 0;font:400 14.5px/1.45 var(--f-tx)}
+.d-st b{display:block;margin-bottom:3px;font:900 22px/1 var(--f-ti);color:var(--or)}
+.d-big{display:block;font:900 44px/.9 var(--f-ti);color:var(--hd);text-shadow:var(--sh)}
+.d-y{margin:6px 0 0;font:italic 400 16px/1.2 var(--f-tx)}
+.d-y em{margin-right:4px;font:700 11px var(--f-ui);font-style:normal;color:var(--or)}
+.d-t{margin:10px 0 0;font:400 14.5px/1.5 var(--f-tx)}
+.d-tag{display:inline-block;margin-top:12px;padding:7px 10px;border:1px solid var(--ln3);font:600 9.5px/1.4 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.d-tag span{color:var(--or)}.d-tag b{color:var(--hd)}
+.dash article{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.dash time{font:700 9.5px/1.5 var(--f-ui);text-transform:uppercase;color:var(--or)}
+.dash article b{font:600 15px/1.35 var(--f-tx);color:var(--hd)}
+.dash article p{margin:3px 0 0;font:400 13px/1.45 var(--f-tx);color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.d-list{list-style:none;margin:0;padding:0}
+.d-list li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.d-list li:last-child{border:0}
+.d-list em{font:700 10px/1.8 var(--f-ui);font-style:normal;color:var(--or)}
+.d-list a{display:block;font:700 17px/1.1 var(--f-ti);color:var(--hd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-list small{display:block;margin-top:3px;font:500 9px/1.3 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-cnt{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--ln)}
+.d-cnt b{min-width:34px;font:900 38px/1 var(--f-ti);color:var(--hd)}
+.d-cnt + .d-cnt b{color:var(--or)}
+.d-cnt span{font:500 9.5px/1.35 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.d-on{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0}
+.d-on span{flex-basis:100%;display:flex;align-items:center;gap:7px;font:700 9.5px/1.4 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:#8fc49a}
+.d-on span::before{content:"";width:7px;height:7px;border-radius:50%;background:#6fcf87;box-shadow:0 0 8px #6fcf87}
+.d-on a{font:italic 400 15px/1.3 var(--f-tx);color:var(--hd)}
+.d-q::before{content:"\201C";display:block;height:24px;font:900 54px/1 var(--f-ti);color:var(--or)}
+.d-q p{margin:0;font:italic 400 17px/1.45 var(--f-tx);color:var(--hd)}
+.d-q cite{display:block;margin-top:12px;font:600 9px/1.4 var(--f-ui);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+
+/* ---------- i capitoli: rune e titoli gotici ---------- */
+.cap{padding:90px 0 0}
+.cap-h{display:flex;align-items:flex-end;gap:22px;margin:0 0 26px;padding-bottom:16px;border-bottom:1px solid var(--ln2)}
+.rune{height:84px;width:auto;flex:none;overflow:visible}
+.rune path{fill:none;stroke-linecap:square;stroke-linejoin:miter}
+.rune .o{stroke:var(--or);stroke-width:5.4}.rune .n{stroke:var(--rb,var(--bg));stroke-width:2.4}
+.cap-h h2{margin:0;font:900 clamp(42px,4.6vw,68px)/.9 var(--f-ti);color:var(--hd);text-shadow:var(--sh)}
+.cap-h small{display:block;margin-top:8px;font:700 10px/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--tx2)}
+.cap-r{display:flex;align-items:center;gap:12px;margin-left:auto;padding-bottom:6px}
+.seg{display:flex;border:1px solid var(--ln3)}
+.seg button{padding:10px 14px;font:700 10px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);display:flex;align-items:center;gap:8px}
+.seg button + button{border-left:1px solid var(--ln3)}
+.seg button.on{background:var(--or);color:#140707}
+.seg .i{width:14px;height:14px}
+.cap-stat{font:600 9.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+.cap-stat b{color:var(--hd)}
+
+/* ---------- la bacheca dei contratti ---------- */
+.board{position:relative;padding:34px 30px 30px;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 11px,rgba(0,0,0,.25) 11px 12px,transparent 12px 23px),
+  linear-gradient(180deg,var(--wood2),var(--wood));border:1px solid #2c2925;box-shadow:inset 0 0 0 10px #100f0d,inset 0 0 0 11px #2d2a26,inset 0 0 120px rgba(0,0,0,.7),0 30px 70px rgba(0,0,0,.5)}
+html[data-tema="pergamena"] .board{border-color:#1a1816}
+.board::before{content:"";position:absolute;left:-18px;right:-18px;top:-22px;height:22px;background:linear-gradient(180deg,#24211d,#141210);border:1px solid #2d2a26;clip-path:polygon(2% 0,98% 0,100% 100%,0 100%)}
+.board-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 20px;align-items:start}
+.board-g.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.av{position:relative;display:block;padding:24px 18px 0;background:var(--paper);color:var(--ink);box-shadow:0 14px 26px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.3);transform:rotate(var(--r,0deg));transition:transform .35s var(--ease),box-shadow .35s;clip-path:polygon(0 1%,8% 0,19% 1.2%,31% 0,44% 1%,58% 0,71% 1.4%,85% 0,100% .8%,99.2% 30%,100% 62%,99% 100%,0 100%,.8% 66%,0 34%)}
+.av::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .2  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(60,55,48,.25))}
+.avw{position:relative;width:210px}
+.avw.vivo{filter:drop-shadow(0 0 10px rgba(212,85,90,.55)) drop-shadow(0 0 22px rgba(212,85,90,.3))}
+.avw-m{position:absolute;left:50%;bottom:-13px;z-index:4;display:flex;align-items:center;gap:5px;transform:translateX(-50%);padding:4px 8px;white-space:nowrap;background:#120707;border:1px solid var(--or);color:#ff8a8e;font:700 8px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;animation:pulsa 1.6s infinite}
+.avw-m .i{width:11px;height:11px}
+.av:hover{transform:rotate(0) translateY(-6px) scale(1.03);box-shadow:0 26px 40px rgba(0,0,0,.6);z-index:3}
+.av-pin{position:absolute;top:9px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f07a7e,#8c1f24 70%);box-shadow:0 3px 4px rgba(0,0,0,.5)}
+.av-h{display:block;font:900 25px/1 var(--f-ti);text-align:center;color:var(--ink)}
+.av-h small{display:block;margin-top:5px;font:700 8.5px/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:#7a2328}
+.av-img{display:block;height:92px;margin:12px -6px 10px;background:var(--img) center/cover;filter:grayscale(1) contrast(1.25) brightness(.9);mix-blend-mode:multiply;border-top:1px solid #a39d94;border-bottom:1px solid #a39d94}
+.av-t{display:block;font:400 13.5px/1.4 var(--f-tx);color:var(--ink2)}
+.av-t b{color:var(--ink)}
+.av-m{display:flex;justify-content:space-between;align-items:center;margin:10px 0 0;padding:8px 0 12px;border-top:1px dashed #a39d94;font:700 9px/1.2 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.per{display:inline-flex;gap:2px}
+.per i{width:8px;height:8px;transform:rotate(45deg);border:1px solid currentColor}
+.per i.on{background:currentColor}
+.av .per{color:#8c1f24}
+.av-seal{position:absolute;right:10px;top:46px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#c4444a,#6b161a);color:#f3d6d7;font:900 17px/1 var(--f-ti);transform:rotate(-14deg);box-shadow:0 3px 5px rgba(0,0,0,.4),inset 0 0 0 3px rgba(0,0,0,.18)}
+.av-tabs{display:flex;margin:0 -18px;border-top:1px dashed #8d877e}
+.av-tabs span{flex:1;min-width:0;padding:9px 4px 11px;border-left:1px dashed #8d877e;font:700 8.5px/1.2 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--ink2);writing-mode:horizontal-tb;cursor:pointer;transition:transform .3s var(--ease),opacity .3s,background .2s;background:var(--paper)}
+.av-tabs span:first-child{border-left:0}
+.av-tabs span:hover{background:#c9c4ba;color:var(--ink)}
+.av-tabs span.via{transform:translateY(40px) rotate(14deg);opacity:0}
+.av-nuovo{position:absolute;left:-6px;top:30px;padding:4px 8px;background:var(--or);color:#160606;font:700 8.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-8deg)}
+.av.strappa{animation:strappa .55s var(--ease) forwards}
+@keyframes strappa{to{transform:translateY(-30px) rotate(-10deg) scale(.96);opacity:0}}
+.board-f{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:16px;border-top:1px solid #2d2a26;font:600 9.5px/1.4 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#8d877f}
+.board-f b{color:#e3dfd8}
+
+/* ---------- la mappa del Continente ---------- */
+.mappa{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;border:1px solid var(--ln2);background:var(--pan);min-height:620px}
+.mappa-sv{position:relative;overflow:hidden;background:radial-gradient(ellipse at 40% 45%,#151515,#0b0b0b 70%)}
+html[data-tema="pergamena"] .mappa-sv{background:radial-gradient(ellipse at 40% 45%,#f1ede6,#e1dbd2 70%)}
+.mappa-sv svg{display:block;width:100%;height:100%}
+.m-sea{fill:transparent}
+.m-land{fill:#151515;stroke:#3c3c3c;stroke-width:1.4}
+html[data-tema="pergamena"] .m-land{fill:#efebe4;stroke:#9a9289}
+.m-hatch{fill:url(#mh);opacity:.5}
+.m-bord{fill:none;stroke:#3a3a3a;stroke-width:1;stroke-dasharray:3 5}
+html[data-tema="pergamena"] .m-bord{stroke:#aaa298}
+.m-riv{fill:none;stroke:#4a5560;stroke-width:2;stroke-linecap:round}
+html[data-tema="pergamena"] .m-riv{stroke:#8ea0ad}
+.m-mt{fill:none;stroke:#555;stroke-width:1.2}
+.m-for{fill:#1d221a;stroke:#33402c;stroke-width:.8}
+html[data-tema="pergamena"] .m-for{fill:#d7dccf;stroke:#9eab90}
+.m-lab{font:700 15px var(--f-ti);fill:#8d877f;letter-spacing:.02em;pointer-events:none}
+.m-lab.s{font:italic 500 11px var(--f-sb);fill:#5f5a53}
+html[data-tema="pergamena"] .m-lab{fill:#6b655d}
+.m-path{fill:none;stroke:var(--or);stroke-width:1.4;stroke-dasharray:2 6;opacity:.55}
+.m-pin{cursor:pointer}
+.m-pin circle.r{fill:none;stroke:var(--c,var(--or));stroke-width:1.2;opacity:.6;transform-origin:center;transform-box:fill-box;animation:onda2 2.6s ease-out infinite}
+.m-pin circle.p{fill:var(--bg);stroke:var(--c,var(--or));stroke-width:2.4}
+.m-pin text{font:700 15px var(--f-ti);fill:var(--hd);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.m-pin:hover circle.p,.m-pin.on circle.p{fill:var(--c,var(--or))}
+.m-pin.on text{fill:#fff}
+@keyframes onda2{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.m-pin.quieto circle.r{animation:none;opacity:0}
+.mappa-p{position:relative;border-left:1px solid var(--ln2);display:flex;flex-direction:column;overflow:hidden}
+.mp-img{height:170px;background:var(--img) center/cover;filter:var(--img-f);position:relative}
+.mp-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--pan),transparent 70%)}
+.mp-b{padding:0 24px 22px;margin-top:-34px;position:relative;flex:1;display:flex;flex-direction:column}
+.mp-b h3{margin:0;font:900 38px/.95 var(--f-ti);color:var(--hd);text-shadow:var(--sh)}
+.mp-b .k{margin:6px 0 12px;color:var(--c,var(--or))}
+.mp-b p{margin:0 0 10px;font:400 14.5px/1.5 var(--f-tx)}
+.mp-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:6px 0 14px;font-size:13.5px}
+.mp-dl dt{font:700 9px/1.6 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--or))}
+.mp-dl dd{margin:0;color:var(--tx)}
+.mp-b .btn{margin-top:auto;align-self:flex-start}
+.mp-empty{display:grid;place-items:center;flex:1;padding:30px;text-align:center;font:italic 400 17px/1.5 var(--f-tx);color:var(--tx2)}
+
+/* ---------- la locanda ---------- */
+.loc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ins{position:relative;display:flex;flex-direction:column;min-height:300px;border:1px solid var(--ln2);background:var(--pan);overflow:hidden;transition:border-color .3s}
+.ins:hover{border-color:var(--or)}
+.ins-img{height:150px;background:var(--img) var(--pos,center)/cover;filter:var(--img-f);transition:transform 1s var(--ease)}
+.ins:hover .ins-img{transform:scale(1.05)}
+.ins-sign{position:absolute;top:110px;left:22px;display:grid;place-items:center;width:74px;height:74px;background:var(--wood2);border:2px solid #3a352f;color:var(--or);box-shadow:0 10px 20px rgba(0,0,0,.5);transform:rotate(-4deg);transform-origin:50% -40px;animation:dondola 5s ease-in-out infinite}
+.ins-sign::before,.ins-sign::after{content:"";position:absolute;top:-22px;width:1px;height:22px;background:#55504a}
+.ins-sign::before{left:14px}.ins-sign::after{right:14px}
+.ins:nth-child(2) .ins-sign{animation-delay:-1.6s}.ins:nth-child(3) .ins-sign{animation-delay:-3.1s}
+.ins-sign .i{width:34px;height:34px;stroke-width:1.3}
+@keyframes dondola{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(3deg)}}
+.ins-b{padding:46px 22px 20px;flex:1;display:flex;flex-direction:column}
+.ins-b h3{margin:0 0 6px;font:900 30px/1 var(--f-ti);color:var(--hd)}
+.ins-b p{margin:0;font:400 14.5px/1.5 var(--f-tx);color:var(--tx2)}
+.ins-f{margin-top:auto;padding-top:14px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;font:600 9.5px/1.4 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.ins-f b{color:var(--hd)}
+.tav{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px;margin-top:12px}
+.poker{position:relative;padding:24px 26px;border:1px solid var(--ln2);background:radial-gradient(ellipse at 50% 30%,#1b1a18,#0f0e0d 80%);overflow:hidden}
+html[data-tema="pergamena"] .poker{background:#2a2723;color:#e3dfd8}
+.poker h3{margin:0;font:900 30px/1 var(--f-ti);color:#f6f2ea}
+.poker > p{margin:6px 0 16px;font:italic 400 14.5px/1.5 var(--f-tx);color:#a39e96}
+.pk-row{display:flex;align-items:center;gap:14px;margin:10px 0}
+.pk-row > b{width:96px;font:700 9.5px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#a39e96}
+.pk-dice{display:flex;gap:8px}
+.die{position:relative;width:46px;height:46px;border-radius:9px;background:linear-gradient(145deg,#efebe3,#c9c3b8);box-shadow:0 4px 0 #8d877e,0 8px 12px rgba(0,0,0,.4);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;cursor:pointer;transition:transform .2s}
+.die i{width:8px;height:8px;border-radius:50%;background:#1b1917;place-self:center;opacity:0}
+.die.sel{transform:translateY(-6px);box-shadow:0 4px 0 var(--or),0 0 0 2px var(--or),0 12px 16px rgba(0,0,0,.4)}
+.die.oste{cursor:default;background:linear-gradient(145deg,#3a3632,#24211e);box-shadow:0 4px 0 #111,0 8px 12px rgba(0,0,0,.4)}
+.die.oste i{background:#e3dfd8}
+.die.gira{animation:rotola .5s var(--ease)}
+@keyframes rotola{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(.8)}100%{transform:rotate(360deg) scale(1)}}
+.pk-out{margin:16px 0 14px;min-height:46px;font:italic 400 16px/1.45 var(--f-tx);color:#e3dfd8}
+.pk-out b{font:700 10px var(--f-ui);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#ff8a8e}
+.pk-act{display:flex;gap:8px;flex-wrap:wrap}
+.pk-score{position:absolute;top:24px;right:26px;text-align:right;font:700 9.5px/1.5 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#a39e96}
+.pk-score b{display:block;font:900 30px/1 var(--f-ti);color:#f6f2ea;letter-spacing:0}
+.fuori{display:flex;flex-direction:column;gap:12px}
+.fuori a{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--ln2);background:var(--pan);transition:border-color .2s}
+.fuori a:hover{border-color:var(--or)}
+.fuori .ph{width:64px;height:64px;flex:none;background:var(--img) center/cover;filter:var(--img-f)}
+.fuori span{flex:1;min-width:0}
+.fuori b{display:block;font:900 23px/1 var(--f-ti);color:var(--hd)}
+.fuori small{display:block;margin-top:4px;font:400 13.5px/1.4 var(--f-tx);color:var(--tx2)}
+.fuori em{font:700 9px var(--f-ui);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);white-space:nowrap}
+
+/* ---------- il registro (schedario) ---------- */
+.reg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);border:1px solid var(--ln2);background:var(--pan)}
+.reg-l{position:relative;padding:28px;border-right:1px solid var(--ln2);background:linear-gradient(180deg,rgba(0,0,0,.25),transparent),var(--pan)}
+.reg-l h3{margin:0;font:900 40px/.95 var(--f-ti);color:var(--hd);text-shadow:var(--sh)}
+.reg-l > p{margin:12px 0 18px;font:400 15px/1.55 var(--f-tx);color:var(--tx)}
+.reg-st{list-style:none;margin:0 0 20px;padding:0;counter-reset:s}
+.reg-st li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--ln)}
+.reg-st .rune{height:32px}
+.reg-st b{display:block;font:700 18px/1.1 var(--f-sb);color:var(--hd)}
+.reg-st small{font:500 9.5px/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.reg-lnk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reg-lnk a{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border:1px solid var(--ln2);font:700 9.5px/1.2 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--hd)}
+.reg-lnk a:hover{border-color:var(--or)}
+.reg-lnk em{font-style:normal;color:var(--or)}
+.reg-r{padding:24px 26px}
+.reg-faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+.face{display:block;text-align:left}
+.face i{display:block;aspect-ratio:3/4;margin-bottom:8px;border:1px solid var(--ln3);padding:4px;background:var(--bg2) center/cover;position:relative}
+.face i span{display:block;width:100%;height:100%;background:var(--img) center 20%/cover;filter:grayscale(.2)}
+.face:hover i{border-color:var(--or)}
+.face b{display:block;font:700 15px/1.05 var(--f-sb);color:var(--hd)}
+.face small{font:600 8.5px/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.face.vuota i{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.03) 6px 7px),var(--bg2);display:grid;place-items:center}
+.face.vuota i::after{content:"?";font:900 40px var(--f-ti);color:var(--ln3)}
+.face.vuota b{font:italic 400 14px var(--f-tx);color:var(--tx2)}
+.patrie{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.patria{position:relative;padding:9px 8px 7px;min-height:58px;border:1px solid var(--ln2);background:var(--bg2)}
+.patria b{font:900 20px/1 var(--f-ti);color:var(--c,var(--tx2))}
+.patria span{display:block;margin-top:6px;font:600 8px/1.2 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.patria em{position:absolute;right:6px;top:6px;padding:2px 5px;background:var(--or);color:#160606;font:700 9px/1 var(--f-ui);font-style:normal}
+
+/* ---------- il bivacco (tagboard) ---------- */
+.biv{position:fixed;top:var(--bar);right:0;bottom:0;z-index:60;width:min(440px,100%);display:flex;flex-direction:column;background:#090909;border-left:1px solid var(--ln2);box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .45s var(--ease)}
+html[data-tema="pergamena"] .biv{background:#1a1816;color:#e3dfd8}
+.biv.on{transform:none}
+.biv-h{position:relative;height:190px;flex:none;overflow:hidden;border-bottom:1px solid #2a2a2a}
+.biv-h canvas{position:absolute;inset:0;width:100%;height:100%}
+.biv-h div{position:absolute;left:22px;bottom:16px;right:22px}
+.biv-h h3{margin:0;font:900 38px/1 var(--f-ti);color:#f6f2ea;text-shadow:3px 3px 0 #5a1a1e}
+.biv-h p{margin:4px 0 0;font:italic 400 14px var(--f-tx);color:#cfc8bd}
+.biv-x{position:absolute;top:14px;right:14px;z-index:2;display:grid;place-items:center;width:34px;height:34px;border:1px solid #444;border-radius:50%;color:#ccc}
+.biv-l{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.msg{display:grid;grid-template-columns:34px 1fr;gap:10px;animation:entra .4s var(--ease) both}
+.msg .av2{width:34px;height:34px;border-radius:50%;border:1px solid #444;background:var(--img) center 20%/cover #222}
+.msg b{font:700 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#ff8a8e}
+.msg b small{margin-left:6px;color:#6b665e;letter-spacing:.04em}
+.msg p{margin:3px 0 0;padding:9px 12px;background:#141414;border:1px solid #232323;font:400 14.5px/1.45 var(--f-tx);color:#e3dfd8}
+.msg.mio{grid-template-columns:1fr 34px}
+.msg.mio .av2{order:2}
+.msg.mio p{background:#1d1213;border-color:#3d1d20}
+.biv-f{display:flex;gap:8px;padding:14px 16px;border-top:1px solid #2a2a2a}
+.biv-f input{flex:1;min-width:0;height:42px;padding:0 12px;background:#121212;border:1px solid #2f2f2f;color:#e3dfd8;font:400 15px var(--f-tx)}
+.biv-f input:focus{outline:0;border-color:var(--or)}
+
+/* ---------- i pannelli della barra ---------- */
+.pop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .22s}
+.pop.on{opacity:1;pointer-events:auto}
+.pop-bg{position:absolute;inset:0;background:rgba(5,5,5,.72);backdrop-filter:blur(6px)}
+.pop-c{position:relative;width:min(760px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--pan);border:1px solid var(--ln2);border-top:2px solid var(--or);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(12px);transition:transform .3s var(--ease);scrollbar-width:thin}
+.pop.on .pop-c{transform:none}
+.pop-h{display:flex;align-items:center;gap:16px;padding:22px 24px;border-bottom:1px solid var(--ln2);background:linear-gradient(100deg,rgba(212,85,90,.1),transparent 60%)}
+.pop-h .seal{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b63a40,#6b161a);color:#f6f2ea;box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),0 0 0 1px var(--or)}
+.pop-h .seal .i{width:24px;height:24px}
+.pop-h .ava{width:58px;height:58px;flex:none;padding:3px;border:1px solid var(--or)}
+.pop-h .ava span{display:block;width:100%;height:100%;background:var(--img) center 20%/cover}
+.pop-h small{display:block;font:700 9px/1.3 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+.pop-h h2{margin:4px 0 0;font:900 32px/1 var(--f-ti);color:var(--hd)}
+.pop-h p{margin:4px 0 0;font:italic 400 14px var(--f-tx);color:var(--tx2)}
+.pop-x{margin-left:auto;display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--ln3);border-radius:50%;color:var(--tx2)}
+.pop-x:hover{border-color:var(--or);color:var(--hd)}
+.pop-b{padding:18px 24px 24px}
+.pop-b h3{margin:16px 0 8px;font:700 9.5px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+.pop-b h3:first-child{margin-top:0}
+.pop-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pop-i{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--ln2);border-left:2px solid var(--or3);background:var(--pan2);font:500 14px/1.25 var(--f-tx);color:var(--hd);text-align:left;transition:border-color .2s,background .2s}
+.pop-i i{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--ln3);transform:rotate(45deg)}
+.pop-i i .i{width:14px;height:14px;transform:rotate(-45deg);color:var(--or)}
+.pop-i:hover{border-color:var(--or);background:rgba(212,85,90,.08)}
+.notif{display:flex;flex-direction:column;gap:8px}
+.notif a{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--ln2);background:var(--pan2)}
+.notif a:hover{border-color:var(--or)}
+.notif .ph{width:40px;height:40px;background:var(--img) center 20%/cover;border:1px solid var(--ln3)}
+.notif b{font:600 14.5px/1.35 var(--f-tx);color:var(--hd)}
+.notif small{display:block;font:600 9px/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.notif em{font:700 9px var(--f-ui);font-style:normal;color:var(--or);letter-spacing:.1em;text-transform:uppercase}
+.lettera{margin-top:6px;padding:22px 24px;background:var(--paper);color:var(--ink);font:400 15.5px/1.6 var(--f-tx);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lettera b{display:block;font:900 22px var(--f-ti);margin-bottom:6px}
+.lettera i{display:block;margin-top:10px;text-align:right;color:#7a2328}
+.toast{position:fixed;left:50%;bottom:26px;z-index:150;transform:translate(-50%,20px);max-width:min(620px,calc(100% - 40px));padding:14px 18px;background:var(--pan2);border:1px solid var(--ln3);border-left:3px solid var(--or);box-shadow:0 20px 40px rgba(0,0,0,.5);font:400 15px/1.45 var(--f-tx);color:var(--hd);opacity:0;pointer-events:none;transition:all .3s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{display:block;margin-bottom:3px;font:700 9.5px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+
+/* ---------- alleati e titoli di coda ---------- */
+.ally{max-width:calc(var(--col) + 64px);margin:110px auto 0;padding:0 32px}
+.ally-h{display:flex;align-items:baseline;gap:18px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--ln2)}
+.ally-h h3{margin:0;font:900 38px/1 var(--f-ti);color:var(--hd);text-shadow:var(--sh)}
+.ally-h a{margin-left:auto;font:700 9.5px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.ally-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ally-g span{display:grid;place-items:center;aspect-ratio:88/31;border:1px dashed var(--ln3);font:700 9px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.coda{margin-top:90px;padding:0 0 40px;border-top:1px solid var(--ln2);text-align:center;overflow:hidden}
+.coda-n{margin:44px 0 10px;padding:0 20px;font:900 clamp(48px,7.4vw,140px)/.9 var(--f-ti);white-space:nowrap;color:transparent;-webkit-text-stroke:1.3px var(--or);user-select:none}
+.coda-r{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:center;padding:26px clamp(28px,4vw,64px) 0;border-top:1px solid var(--ln)}
+.coda-r p{margin:0;font:600 9.5px/1.75 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.coda-r p:first-child{text-align:left}.coda-r p:last-child{text-align:right}
+.coda-r b{margin:0 4px;font:900 20px/1 var(--f-ti);letter-spacing:0;text-transform:none;color:var(--hd)}
+.coda-r span{color:var(--or)}
+.coda-r i{font:italic 400 12.5px var(--f-tx);letter-spacing:0;text-transform:none;color:var(--tx)}
+</style>
+<style>
+/* ---------- la testata delle pagine: fascia a tutta larghezza ---------- */
+.band{position:relative;display:flex;align-items:flex-end;min-height:clamp(320px,46vh,460px);border-bottom:1px solid var(--ln2);overflow:hidden;isolation:isolate}
+.band-img{position:absolute;inset:0 0 0 32%;z-index:-2;background:var(--img) center 40%/cover;filter:var(--img-f);-webkit-mask:linear-gradient(90deg,transparent,#000 46%);mask:linear-gradient(90deg,transparent,#000 46%)}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;z-index:-1;background:linear-gradient(0deg,var(--bg),transparent)}
+.band canvas.fx{position:absolute;inset:0 0 0 32%;width:68%;height:100%;z-index:-1;pointer-events:none}
+.band-in{width:100%;max-width:calc(var(--col) + 64px);margin:0 auto;padding:100px 32px 36px}
+.crumbs{display:inline-flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:8px 12px;background:rgba(8,8,8,.7);border:1px solid var(--ln2);font:700 9.5px/1.3 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+html[data-tema="pergamena"] .crumbs{background:rgba(255,255,255,.6)}
+.crumbs i{font-style:normal;color:var(--or)}
+.crumbs b{color:var(--or)}
+.crumbs a:hover{color:var(--hd)}
+.band h1{margin:0;font:900 clamp(58px,7vw,110px)/.86 var(--f-ti);color:var(--hd);text-shadow:4px 4px 0 var(--or3)}
+.band .sub{max-width:640px;margin:14px 0 0;font:italic 400 19px/1.45 var(--f-tx);color:var(--tx)}
+.band-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px;font:700 9.5px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--or))}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--ln3);background:rgba(10,10,10,.6);color:var(--hd)}
+html[data-tema="pergamena"] .chip{background:rgba(255,255,255,.6)}
+.chip .per{color:var(--or)}
+.chip .i{width:14px;height:14px;color:var(--c,var(--or))}
+
+/* ---------- la pagina di un regno ---------- */
+.rg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:0;margin-top:34px;border:1px solid var(--ln2);background:var(--pan)}
+.rg-t{padding:26px 30px;border-right:1px solid var(--ln2)}
+.rg-t p{margin:0 0 12px;font:400 16px/1.65 var(--f-tx)}
+.rg-t p:first-child::first-letter{float:left;margin:6px 12px 0 0;font:700 66px/.78 var(--f-ti);color:var(--c,var(--or))}
+.rg-t h4{margin:18px 0 8px;font:700 10px var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--or))}
+.rg-dl{padding:22px 24px;margin:0}
+.rg-dl dt{font:700 9px/1.4 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--or))}
+.rg-dl dd{margin:3px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--ln);font:400 15px/1.45 var(--f-tx);color:var(--hd)}
+.rg-dl dd:last-child{border:0;margin-bottom:0}
+.sub-h{display:flex;align-items:baseline;gap:16px;margin:44px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--ln2)}
+.sub-h h3{margin:0;font:900 36px/1 var(--f-ti);color:var(--hd);text-shadow:var(--sh)}
+.sub-h .k{color:var(--c,var(--or))}
+.sub-h .btn{margin-left:auto}
+.luoghi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.luogo{position:relative;display:flex;align-items:flex-end;min-height:180px;padding:20px 22px;border:1px solid var(--ln2);border-top:2px solid var(--c,var(--or));overflow:hidden;isolation:isolate;color:#f4eee5}
+.luogo::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover;filter:var(--img-f);transition:transform 1.2s var(--ease)}
+.luogo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,8,8,.94) 10%,rgba(8,8,8,.3))}
+.luogo:hover::before{transform:scale(1.05)}
+.luogo b{display:block;font:900 32px/1 var(--f-ti)}
+.luogo i{display:block;margin-top:6px;font:italic 400 15px/1.4 var(--f-tx);color:#ddd6cc}
+.luogo small{display:block;margin-bottom:6px;font:700 9px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--or))}
+.mostri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mo{perspective:900px;height:250px;cursor:pointer}
+.mo-in{position:relative;width:100%;height:100%;transition:transform .7s var(--ease);transform-style:preserve-3d}
+.mo.flip .mo-in{transform:rotateY(180deg)}
+.mo-f,.mo-b{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--ln2);background:var(--pan);overflow:hidden}
+.mo-f{display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.mo-f svg.sil{position:absolute;right:-14px;top:-10px;width:170px;height:170px;color:var(--ln3);opacity:.9}
+.mo-f .k{color:var(--or);margin-bottom:6px}
+.mo-f > b{position:relative;font:900 30px/1 var(--f-ti);color:var(--hd)}
+.mo-f small{position:relative;margin-top:8px;font:600 9px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.mo-b{transform:rotateY(180deg);padding:18px;background:var(--pan2)}
+.mo-b h4{margin:0 0 10px;font:700 9.5px var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+.mo-b p{margin:0 0 10px;font:400 14px/1.45 var(--f-tx)}
+.deb{display:flex;flex-wrap:wrap;gap:5px}
+.deb span{padding:4px 7px;border:1px solid var(--or3);font:700 8.5px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--or2)}
+.gioc{border:1px solid var(--ln2);background:var(--pan)}
+.gi{display:grid;grid-template-columns:54px minmax(0,1fr) 170px 150px 34px;gap:16px;align-items:center;padding:16px 20px;border-top:1px solid var(--ln);transition:background .2s}
+.gi:first-child{border-top:0}
+.gi:hover{background:var(--pan2)}
+.gi-ic{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--ln3);color:var(--c,var(--or));transform:rotate(45deg)}
+.gi-ic .i{transform:rotate(-45deg);width:20px;height:20px}
+.gi.chiusa .gi-ic{color:var(--mu)}
+.gi b{display:block;font:700 26px/1.02 var(--f-ti);color:var(--hd)}
+.gi p{margin:4px 0 0;font:italic 400 14px/1.4 var(--f-tx);color:var(--tx2)}
+.gi .who{display:flex}
+.gi .who span{width:32px;height:32px;margin-left:-8px;border-radius:50%;border:2px solid var(--pan);background:var(--img) center 20%/cover #222}
+.gi .who span:first-child{margin-left:0}
+.gi small{font:600 9px/1.5 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.gi small b{display:inline;font:inherit;color:var(--hd)}
+.stato{display:inline-block;margin-top:6px;padding:3px 7px;font:700 8.5px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--or3);color:var(--or2)}
+.stato.chiusa{border-color:var(--ln3);color:var(--tx2)}
+
+/* ---------- la giocata ---------- */
+.scena{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;border:1px solid var(--ln2);background:var(--pan)}
+.scena > div{padding:18px 20px;border-left:1px solid var(--ln2)}
+.scena > div:first-child{border-left:0}
+.scena .k{margin-bottom:10px;color:var(--c,var(--or))}
+.scena p{margin:0;font:400 14.5px/1.45 var(--f-tx)}
+.ps{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:4px 0;font:600 9.5px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.ps b{color:var(--hd)}
+.bar2{height:6px;background:var(--ln2);position:relative;overflow:hidden}
+.bar2 i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,var(--or3),var(--or));transition:width .6s var(--ease)}
+.clock{display:flex;align-items:center;gap:12px}
+.clock svg{width:52px;height:52px;flex:none}
+.clock b{display:block;font:700 18px/1.1 var(--f-sb);color:var(--hd)}
+.clock small{font:600 9px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.post{display:grid;grid-template-columns:250px minmax(0,1fr);margin-top:22px;border:1px solid var(--ln2);border-top:2px solid var(--or);background:var(--pan)}
+.post-a{padding:22px 20px;border-right:1px solid var(--ln2);text-align:center}
+.ritr{display:block;position:relative;margin:0 auto 14px;padding:5px;border:1px solid var(--ln3);aspect-ratio:4/5;background:var(--bg2)}
+.ritr span{display:block;width:100%;height:100%;background:var(--img) center 20%/cover}
+.ritr::before,.ritr::after{content:"";position:absolute;width:8px;height:8px;background:var(--or);transform:rotate(45deg)}
+.ritr::before{left:-4px;top:-4px}.ritr::after{right:-4px;bottom:-4px}
+.post-a h4{margin:0;font:900 28px/.95 var(--f-ti);color:var(--hd);text-shadow:var(--sh)}
+.post-a .k{justify-content:center;margin:8px 0 12px;color:var(--tx2);font-size:9px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 12px}
+.mini span{display:flex;justify-content:space-between;padding:5px 6px;border:1px solid var(--ln2);font:700 9px var(--f-ui);letter-spacing:.06em;color:var(--or)}
+.mini b{font:700 14px/1 var(--f-ti);color:var(--hd)}
+.post-b{position:relative;padding:30px 40px 28px;background:
+  radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.028),transparent 64%),
+  radial-gradient(90% 70% at 100% 100%,rgba(0,0,0,.5),transparent 70%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.014) 0 1px,transparent 1px 10px),#090909;box-shadow:inset 0 0 0 1px var(--ln),inset 0 0 0 8px #090909,inset 0 0 0 9px var(--ln2),inset 0 0 140px rgba(0,0,0,.65)}
+html[data-tema="pergamena"] .post-b{background:var(--pan);box-shadow:inset 0 0 0 1px var(--ln),inset 0 0 0 8px var(--pan),inset 0 0 0 9px var(--ln2)}
+.post-h{display:flex;justify-content:space-between;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--ln2);font:600 9.5px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.post-t{font:400 17px/1.75 var(--f-tx);color:var(--tx);text-align:justify;hyphens:auto}
+.post-t p{margin:0 0 14px}
+.ini{float:left;margin:6px 16px 2px 0;padding:8px 12px 10px;min-width:.92em;text-align:center;font:700 4.5em/.8 var(--f-ti);color:var(--or);background:#050505;border:1px solid var(--ln3);box-shadow:inset 0 0 0 3px #050505,inset 0 0 0 4px rgba(212,85,90,.4)}
+html[data-tema="pergamena"] .ini{background:var(--pan2);box-shadow:inset 0 0 0 3px var(--pan2),inset 0 0 0 4px rgba(168,52,58,.4)}
+.say{font-weight:700;color:var(--c,#e9a3a6)}
+.roll{display:grid;grid-template-columns:auto auto 1fr;gap:16px;align-items:center;margin:18px 0;padding:14px 18px;border:1px solid var(--ln2);border-left:3px solid var(--esito,var(--or));background:rgba(0,0,0,.35)}
+.roll .d10{position:relative;width:54px;height:54px}
+.roll .d10 svg{width:54px;height:54px}
+.roll .d10 b{position:absolute;inset:0;display:grid;place-items:center;font:700 18px var(--f-ti);color:var(--hd)}
+.roll .tot{display:grid;place-items:center;width:62px;height:54px;border:1px solid var(--or);font:900 30px/1 var(--f-ti);color:var(--hd)}
+.roll small{display:block;font:700 9.5px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--esito,var(--or))}
+.roll i{display:block;margin-top:3px;font:italic 400 14.5px var(--f-tx);color:var(--tx)}
+.roll em{font:600 9px var(--f-ui);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.post-f{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:12px;border-top:1px solid var(--ln2);font:600 9px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.indizio{position:relative;border-bottom:1px dotted transparent;cursor:help;transition:color .3s,border-color .3s}
+html.sensi .indizio{color:#ff7d82;border-color:#ff7d82;text-shadow:0 0 10px rgba(255,80,86,.7)}
+.bis{margin-top:30px;border:1px solid var(--ln2);background:var(--pan)}
+.bis-h{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--ln2)}
+.bis-h h3{margin:0;font:900 30px/1 var(--f-ti);color:var(--hd)}
+.bis-h .i{width:24px;height:24px;color:var(--or)}
+.bis-h select{margin-left:auto;height:38px;padding:0 10px;background:var(--bg2);border:1px solid var(--ln3);color:var(--hd);font:500 14px var(--f-tx)}
+.bis-b{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.bis-sk{padding:16px 20px;border-right:1px solid var(--ln2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-height:420px;overflow:auto;scrollbar-width:thin}
+.bis-sk h5{margin:0 0 6px;font:700 9.5px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.bis-sk button{display:flex;justify-content:space-between;width:100%;margin-bottom:4px;padding:7px 9px;border:1px solid var(--ln2);background:var(--bg2);font:500 13.5px var(--f-tx);color:var(--hd);text-align:left}
+.bis-sk button em{font:700 11px var(--f-ui);font-style:normal;color:var(--or)}
+.bis-sk button.on{border-color:var(--or);background:rgba(212,85,90,.12)}
+.bis-r{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.cd{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ln3)}
+.cd button{padding:9px 2px;font:700 9.5px var(--f-ui);letter-spacing:.06em;color:var(--tx2)}
+.cd button + button{border-left:1px solid var(--ln3)}
+.cd button.on{background:var(--or);color:#160606}
+.bis-big{display:flex;align-items:center;gap:16px}
+.bis-big .d10{position:relative;width:86px;height:86px;flex:none}
+.bis-big .d10 svg{width:86px;height:86px;color:var(--or)}
+.bis-big .d10 b{position:absolute;inset:0;display:grid;place-items:center;font:900 30px var(--f-ti);color:var(--hd)}
+.bis-big .d10.gira{animation:rotola .6s var(--ease)}
+.bis-out b{display:block;font:900 34px/1 var(--f-ti);color:var(--hd)}
+.bis-out small{display:block;margin-top:4px;font:700 9.5px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--esito,var(--tx2))}
+.bis-out i{display:block;margin-top:4px;font:italic 400 14px var(--f-tx);color:var(--tx2)}
+.code{padding:10px 12px;border:1px dashed var(--ln3);background:var(--bg2);font:500 13px var(--f-ui);color:var(--hd);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.code button{font:700 9px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.risp{margin-top:12px;border:1px solid var(--ln2);background:var(--pan);padding:18px 20px}
+.risp textarea{width:100%;min-height:120px;padding:14px;background:var(--bg2);border:1px solid var(--ln3);color:var(--tx);font:400 16px/1.6 var(--f-tx);resize:vertical}
+.risp textarea:focus{outline:0;border-color:var(--or)}
+.risp-f{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:600 9.5px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+
+/* ---------- la scheda ---------- */
+.sc{display:grid;grid-template-columns:340px minmax(0,1fr);gap:30px;margin-top:34px}
+.sc-l .ritr{aspect-ratio:3/4}
+.sc-q{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--or);background:var(--pan);font:italic 400 17px/1.5 var(--f-tx);color:var(--hd)}
+.sc-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+.sc-chips span{padding:9px 10px;border:1px solid var(--ln2);background:var(--pan)}
+.sc-chips small{display:block;font:700 8.5px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.sc-chips b{font:600 14px/1.3 var(--f-tx);color:var(--hd)}
+.sc-top{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:center;padding:20px;border:1px solid var(--ln2);background:var(--pan)}
+.radar svg{width:100%;height:auto;overflow:visible}
+.radar .web{fill:none;stroke:var(--ln2)}
+.radar .ax{stroke:var(--ln2)}
+.radar .val{fill:rgba(212,85,90,.18);stroke:var(--or);stroke-width:2;transition:all .6s var(--ease)}
+.radar text{font:700 10px var(--f-ui);fill:var(--tx2);letter-spacing:.08em;cursor:pointer}
+.radar text:hover,.radar text.on{fill:var(--or)}
+.radar circle{fill:var(--or)}
+.der{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.der span{padding:10px;border:1px solid var(--ln2);text-align:center;background:var(--bg2)}
+.der b{display:block;font:900 30px/1 var(--f-ti);color:var(--hd)}
+.der small{font:700 8.5px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+.stat-desc{margin:12px 0 0;min-height:44px;font:italic 400 14.5px/1.45 var(--f-tx);color:var(--tx2)}
+.stat-desc b{font:700 10px var(--f-ui);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.sk h5{display:flex;justify-content:space-between;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--ln2);font:700 9.5px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.sk h5 b{color:var(--hd)}
+.sk button{display:grid;grid-template-columns:1fr auto auto;gap:10px;width:100%;padding:6px 0;border-bottom:1px solid var(--ln);text-align:left;font:500 15px/1.2 var(--f-tx);color:var(--hd)}
+.sk button em{font:700 11px var(--f-ui);font-style:normal;color:var(--tx2)}
+.sk button i{font:700 11px var(--f-ui);font-style:normal;color:var(--or)}
+.sk button:hover{color:var(--or)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{padding:6px 10px;border:1px solid var(--or3);font:700 9.5px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--hd)}
+.tags span em{font-style:normal;color:var(--or);margin-left:5px}
+.tags.mag span{border-color:rgba(185,162,220,.4);font:italic 400 14px var(--f-tx);letter-spacing:0;text-transform:none;color:var(--hd)}
+.tags.mag span::before{content:"✦ ";color:var(--lil)}
+.inv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.inv span{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;border:1px solid var(--ln2);background:var(--bg2);text-align:center;font:600 8.5px/1.2 var(--f-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--tx2)}
+.inv span .i{width:26px;height:26px;color:var(--hd)}
+.inv span:hover{border-color:var(--or)}
+.tabs{display:flex;gap:6px;margin:0 0 14px}
+.tabs button{height:34px;padding:0 16px;background:var(--pan3);font:700 9.5px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.tabs button.on{background:var(--or);color:#160606}
+.tab-p{display:none;font:400 16px/1.7 var(--f-tx)}
+.tab-p.on{display:block}
+.tab-p p{margin:0 0 12px}
+.box{margin-top:18px;padding:20px;border:1px solid var(--ln2);background:var(--pan)}
+.box > h4{margin:0 0 12px;font:700 10px var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+
+/* ---------- il bestiario ---------- */
+.fil{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 18px;align-items:center}
+.fil button{padding:8px 12px;border:1px solid var(--ln3);font:700 9.5px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.fil button.on{background:var(--or);border-color:var(--or);color:#160606}
+.fil input{margin-left:auto;height:38px;width:260px;padding:0 12px;background:var(--pan);border:1px solid var(--ln3);color:var(--hd);font:400 15px var(--f-tx)}
+.fil input:focus{outline:0;border-color:var(--or)}
+.best{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.best .mo{height:270px}
+
+/* ---------- il Tomo ---------- */
+.tomo{display:grid;grid-template-columns:260px minmax(0,1fr);margin-top:34px;border:1px solid var(--ln2);background:var(--pan);min-height:640px}
+.tomo-i{padding:24px 18px;border-right:1px solid var(--ln2);background:var(--bg2)}
+.tomo-i .emb{width:44px;height:44px;color:var(--or);margin-bottom:10px}
+.tomo-i h3{margin:0;font:900 38px/1 var(--f-ti);color:var(--hd)}
+.tomo-i > small{display:block;margin:4px 0 18px;font:italic 400 14px var(--f-tx);color:var(--tx2)}
+.tomo-i a{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:9px 6px;border-top:1px solid var(--ln);font:600 15px/1.25 var(--f-tx);color:var(--tx2)}
+.tomo-i a em{font:700 15px var(--f-ti);font-style:normal;color:var(--or)}
+.tomo-i a.on,.tomo-i a:hover{color:var(--hd);background:rgba(212,85,90,.07)}
+.pag{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.pag::before{content:"";position:absolute;left:50%;top:20px;bottom:20px;width:1px;background:linear-gradient(transparent,var(--ln3),transparent)}
+.pag > div{padding:34px 40px}
+.pag h2{margin:0 0 4px;font:900 52px/.95 var(--f-ti);color:var(--hd);text-shadow:var(--sh)}
+.pag .q{margin:10px 0 18px;font:italic 400 18px/1.5 var(--f-tx);color:var(--or2)}
+.pag h4{margin:18px 0 8px;font:700 22px/1.1 var(--f-sb);color:var(--hd)}
+.pag p{margin:0 0 12px;font:400 15.5px/1.7 var(--f-tx)}
+.pag ul{margin:0 0 12px;padding-left:18px}
+.pag li{margin:4px 0;font:400 15px/1.55 var(--f-tx)}
+.pag li::marker{color:var(--or)}
+.pag table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14px}
+.pag td{padding:8px 10px;border:1px solid var(--ln2);vertical-align:top}
+.pag td:first-child{font:700 12px var(--f-ui);color:var(--or);white-space:nowrap}
+.nota{margin:14px 0;padding:14px 16px;border:1px solid var(--ln2);border-left:3px solid var(--lil);background:var(--bg2)}
+.nota b{display:block;margin-bottom:4px;font:700 9.5px var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--lil)}
+.pag-n{display:flex;justify-content:space-between;grid-column:1/-1;padding:14px 40px 20px;border-top:1px solid var(--ln2);font:700 9.5px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+.pag-n a:hover{color:var(--or)}
+
+/* ---------- persi nella nebbia ---------- */
+.perso{position:relative;height:calc(100vh - var(--bar));display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate}
+.perso-img{position:absolute;inset:0;z-index:-3;background:var(--img) center/cover;filter:grayscale(1) brightness(.5)}
+.perso canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.perso h1{margin:0;font:900 clamp(70px,10vw,170px)/.85 var(--f-ti);color:#f6f2ea;text-shadow:5px 5px 0 #5a1a1e}
+.perso p{margin:18px 0 26px;font:italic 400 20px/1.5 var(--f-tx);color:#d8d1c6}
+.perso .k{justify-content:center;color:#ff8a8e;margin-bottom:16px}
+
+/* ---------- comparse e risposte allo schermo ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){ .rv{opacity:1;transform:none} *{animation-duration:.01ms!important} }
+@media (max-width:1300px){ .dash-in{grid-template-columns:repeat(3,1fr)} .dash-in > div:nth-child(n+4){border-top:1px solid var(--ln2)} .dash-in > div:nth-child(4){border-left:0;padding-left:clamp(28px,3.6vw,64px)} .board-g{grid-template-columns:repeat(3,minmax(0,1fr))} .best,.mostri{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:1000px){ .cro-in,.mappa,.reg,.tav,.rg,.sc,.sc-top,.bis-b,.tomo,.pag{grid-template-columns:1fr} .pag::before{display:none} .loc{grid-template-columns:1fr} .bar-nav{display:none} .post{grid-template-columns:1fr} .post-a{border-right:0;border-bottom:1px solid var(--ln2)} .gi{grid-template-columns:46px 1fr} .gi > :nth-child(n+3){display:none} .scena{grid-template-columns:1fr 1fr} .sk{grid-template-columns:1fr 1fr} .patrie{grid-template-columns:repeat(4,1fr)} .reg-faces{grid-template-columns:repeat(3,1fr)} .coda-r{grid-template-columns:1fr} .coda-r p{text-align:center!important} .ally-g{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:640px){ .dash-in,.board-g,.best,.mostri,.luoghi{grid-template-columns:1fr} .dash-in > div{border-left:0!important;border-top:1px solid var(--ln2);padding:22px!important} .pop-g{grid-template-columns:1fr 1fr} .bar-med span{display:none} .inv{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:640px){
+ .bar{gap:10px;padding:0 10px} .bar-logo span,.bar-sep,#tema{display:none} .bar-r{gap:0} .bar-r button{width:36px}
+ .col{padding:0 16px} .cap-h{flex-wrap:wrap;gap:12px 18px} .cap-r{width:100%;margin-left:0;justify-content:space-between;flex-wrap:wrap;gap:10px}
+ .board{padding-left:14px;padding-right:14px} .board > div:first-child{flex-wrap:wrap;gap:10px} .board > div:first-child > .mono{display:none} .board-f{flex-direction:column;align-items:flex-start;gap:6px}
+ .reg-faces{grid-template-columns:repeat(3,minmax(0,1fr))} .sk,.bis-sk{grid-template-columns:1fr} .scena{grid-template-columns:1fr 1fr} .der{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .reg,.sc,.tav,.rg,.tomo,.pag,.mappa,.cro-in,.sc-top,.bis-b{grid-template-columns:minmax(0,1fr)} .reg-lnk{grid-template-columns:1fr} .patrie{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .band-in{padding:90px 16px 28px} .post-b{padding:22px 18px} .ing-hud{left:16px;right:16px;bottom:20px} .ing-log{max-width:62%}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="pop" id="pop" role="dialog" aria-modal="true"><div class="pop-bg"></div><div class="pop-c" id="popC"></div></div>
+<aside class="biv" id="biv" aria-label="Il Bivacco"><div class="biv-h"><canvas id="bivFire"></canvas><button class="biv-x" aria-label="Chiudi il Bivacco"></button><div><h3>Il Bivacco</h3><p>Le chiacchiere attorno al fuoco, fuori dal gioco.</p></div></div><div class="biv-l" id="bivL"></div><form class="biv-f" id="bivF"><input id="bivI" autocomplete="off" placeholder="Siediti al fuoco e scrivi…"><button class="btn red" type="submit">Invia</button></form></aside>
+<div class="toast" id="toast" role="status"></div>
+<div id="tip" hidden></div>
+<script>
+var IC = {"map": "<path d=\"M3.5 6.5 9 4l6 2.5 5.5-2.5v13L15 19.5 9 17l-5.5 2.5Z\"/><path d=\"M9 4v13M15 6.5v13\"/><path d=\"m16.6 9.4 2 2m0-2-2 2\"/><path d=\"M5.6 15.5c1-1.4 2-1.8 3.4-1.4\" stroke-dasharray=\"1.2 1.6\"/>", "home": "<path d=\"M5.5 21V9.5h1.8V6.5h2.1v2h1.6v-2h2v2h1.6v-2h2.1v3h1.8V21\"/><path d=\"M3.5 21h17M10.3 21v-3.4a1.7 1.7 0 0 1 3.4 0V21M12 6.5V2.6l3.6 1.3L12 5.2M8.4 13h1.2M14.4 13h1.2\"/>", "book": "<path d=\"M5 4.5h11.5a2 2 0 0 1 2 2v13.5H7a2 2 0 0 1-2-2Z\"/><path d=\"M5 17.5a2 2 0 0 1 2-2h11.5M18.5 8h1.8v3.4h-1.8\"/><path d=\"m11.7 6.4 1.9 2.9-1.9 2.9-1.9-2.9Z\"/>", "seal": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 9.3v5.4M9.3 12h5.4\"/>", "mask": "<ellipse cx=\"12\" cy=\"12\" rx=\"6.6\" ry=\"8.6\"/><ellipse cx=\"12\" cy=\"12\" rx=\"8.6\" ry=\"10.4\" stroke-dasharray=\"1.4 2.2\"/><circle cx=\"12\" cy=\"9.6\" r=\"2.4\"/><path d=\"M8.2 17.2c.8-2 2.2-3 3.8-3s3 1 3.8 3\"/>", "quill": "<path d=\"M20.5 3C13.5 4 9.8 8.2 8.4 14.4\"/><path d=\"M20.5 3c-.8 4.6-3.5 7.8-10 8.8M10.6 9.4l3 .2M8.4 14.4l-.6 1.8\"/><path d=\"M3.5 16.5h8l-1.2 4.5H4.7Z\"/><path d=\"M5 16.5c0-1.2.9-1.8 2.5-1.8s2.5.6 2.5 1.8\"/>", "scroll": "<path d=\"M7 3.5h11a2 2 0 0 1 2 2v11.5M7 3.5a2 2 0 0 0-2 2v12.5a2.5 2.5 0 0 0 2.5 2.5H18a2 2 0 0 0 2-2V17h-9.5v1.5A2.5 2.5 0 0 1 8 21M7 3.5a2 2 0 0 1 2 2V7H5\"/><path d=\"M11.5 8.5h5M11.5 11.2h3\"/><circle cx=\"16\" cy=\"13.6\" r=\"1.7\"/>", "crown": "<path d=\"M3.5 17.5 5 8l4.5 4.8L12 5.5l2.5 7.3L19 8l1.5 9.5Z\"/><path d=\"M3.5 20.5h17\"/>", "candle": "<path d=\"M9.5 10h5v11h-5Z\"/><path d=\"M12 2.8c1.6 1.6 2 3.6 0 5.4-2-1.8-1.6-3.8 0-5.4Z\"/>", "key": "<circle cx=\"7.4\" cy=\"7.6\" r=\"3.9\"/><circle cx=\"7.4\" cy=\"7.6\" r=\"1.4\"/><path d=\"m10.2 10.4 10 10M16.6 16.8l2-2M14.2 14.4l1.7-1.7M18.9 19.1l1.5-1.5\"/>", "eye": "<path d=\"M2 12c2.6-4.4 6-6.6 10-6.6S19.4 7.6 22 12c-2.6 4.4-6 6.6-10 6.6S4.6 16.4 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 9v6\"/>", "heart": "<path d=\"M12 20.2C5 15.2 3 12 3 8.8 3 6.4 4.8 4.8 7 4.8c2 0 3.6 1.2 5 3.2 1.4-2 3-3.2 5-3.2 2.2 0 4 1.6 4 4 0 3.2-2 6.4-9 11.4Z\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 19.5c.4-3.4 2.6-5.2 6-5.2s5.6 1.8 6 5.2\"/><circle cx=\"17\" cy=\"9\" r=\"2.4\"/><path d=\"M15.8 14.4c2.8.2 4.6 1.8 5.2 4.6\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7v5l3.2 2\"/>", "bell": "<path d=\"M12 2.8v1.7M6.5 17v-5.5a5.5 5.5 0 0 1 11 0V17l1.6 2H4.9Z\"/><path d=\"M10.4 21.2h3.2M9 9.5c.6-1.2 1.6-1.9 3-2\"/>", "sword": "<path d=\"M5 19 18.5 5.5M15 4h5v5M3.5 16.5l4 4M3 21l2-2\"/>", "swords": "<path d=\"M4 4l11 11M12.6 17.4l4.8-4.8M15 15l3.4 3.4M20 4 9 15M6.6 12.6l4.8 4.8M9 15l-3.4 3.4M4 4h2.6M4 4v2.6M20 4h-2.6M20 4v2.6\"/><circle cx=\"19.2\" cy=\"19.2\" r=\"1.2\"/><circle cx=\"4.8\" cy=\"19.2\" r=\"1.2\"/>", "shield": "<path d=\"M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6Z\"/><path d=\"M12 3v18M4.2 11.5h15.6\"/>", "tower": "<path d=\"M7 21V8.5L5.5 7V3.5h2.2V5h2V3.5h4.6V5h2V3.5h2.2V7L17 8.5V21Z\"/><path d=\"M4 21h16M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21M11 11h2\"/>", "mountain": "<path d=\"M2.5 20 9 8.5l3.6 6 2.9-4.3L21.5 20Z\"/><path d=\"m7.4 11.4 1.6 1.4 1.6-1.2\"/>", "tree": "<path d=\"M12 21v-4.5M12 3 6 11h2.8L5 16.5h14L15.2 11H18Z\"/>", "ship": "<path d=\"M3 15.5h18l-2.4 4H5.4Z\"/><path d=\"M12 15.5V3.5M12 4.5l6.5 9H12M12 6.5 6.5 13.5H12\"/>", "river": "<path d=\"M3 7c3-2 6 2 9 0s6-2 9 0M3 12c3-2 6 2 9 0s6-2 9 0M3 17c3-2 6 2 9 0s6-2 9 0\"/>", "coin": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"5.2\"/><path d=\"M12 9.4v5.2\"/>", "hammer": "<path d=\"M13.5 6.5 9 2.8 5.5 6.3l4.4 4.2M9.9 10.5 19.5 20M13.5 6.5l3-3 4 4-3 3Z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8\"/>", "flag": "<path d=\"M5.5 21V3.5M5.5 4.5H18l-2.8 4 2.8 4H5.5\"/>", "road": "<path d=\"M8.5 3 4 21M15.5 3 20 21M12 4.5v2.5M12 10v3M12 16.5V20\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5Z\"/>", "chat": "<path d=\"M6 7.8h9.2V20H6Z\"/><path d=\"M15.2 10.4h2.4a2 2 0 0 1 2 2v2.8a2 2 0 0 1-2 2h-2.4\"/><path d=\"M5.4 7.8c-.2-1.9 1.2-3.1 2.8-2.7.8-1.5 3-1.7 4.2-.5 1.6-.4 3 .6 2.9 2.4\"/><path d=\"M8.8 11v6M12.4 11v6\"/>", "dice": "<path d=\"M12 2.8 20.5 8v8L12 21.2 3.5 16V8Z\"/><path d=\"M3.5 8 12 12.6 20.5 8M12 12.6v8.6\"/><path d=\"M9.6 6.4h4.8\"/>", "flask": "<path d=\"M9.5 3.5h5M10.5 3.5v5L5.2 18a2 2 0 0 0 1.8 2.9h10A2 2 0 0 0 18.8 18l-5.3-9.5v-5\"/><path d=\"M7.5 14h9\"/>", "skull": "<path d=\"M12 3.5c-4.4 0-7.5 3-7.5 7.3 0 2.5 1.2 4.2 3 5.2V19h9v-3c1.8-1 3-2.7 3-5.2 0-4.3-3.1-7.3-7.5-7.3Z\"/><circle cx=\"9.2\" cy=\"11\" r=\"1.6\"/><circle cx=\"14.8\" cy=\"11\" r=\"1.6\"/><path d=\"M10.5 19v-2M13.5 19v-2\"/>", "claws": "<path d=\"M5 20c2-5 2.5-10 1-16M10.5 20c1.5-5 1.8-10 .5-16M16 20c1-5 1.2-10 0-16\"/>", "flame": "<path d=\"M12 2.5c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5Z\"/>", "pin": "<path d=\"M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z\"/><circle cx=\"12\" cy=\"9.8\" r=\"2.3\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"1.5\"/><path d=\"M3.5 9.5h17M8 3v4M16 3v4\"/>", "cloud": "<path d=\"M7 18.5h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7 18.5Z\"/>", "snow": "<path d=\"M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5\"/>", "bolt": "<path d=\"M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8Z\"/>", "rain": "<path d=\"M7 15.5h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7 15.5ZM9 18l-1 3M13 18l-1 3M17 18l-1 3\"/>", "fog": "<path d=\"M4 9h16M2.5 13h19M5 17h14\"/>", "wind": "<path d=\"M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8\"/>", "star": "<path d=\"M12 3 14 10l7 2-7 2-2 7-2-7-7-2 7-2Z\"/>", "moon": "<path d=\"M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6Z\"/>", "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"m15 15 6 6\"/>", "up": "<path d=\"m6 15 6-6 6 6\"/>", "right": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "down": "<path d=\"m6 9 6 6 6-6\"/>", "x": "<path d=\"M6 6l12 12M18 6 6 18\"/>", "arrow": "<path d=\"M4.5 12h15M13.5 6l6 6-6 6\"/>", "left": "<path d=\"M19.5 12h-15M10.5 6l-6 6 6 6\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "refresh": "<path d=\"M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5\"/>", "copy": "<rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"1.5\"/><path d=\"M16 8V4.5H4.5V16H8\"/>", "mail": "<rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"1\"/><path d=\"m3.6 6.4 8.4 6.6 8.4-6.6\"/><circle cx=\"12\" cy=\"14.6\" r=\"2.1\"/><path d=\"M11.2 16.4l-.8 2.1M12.8 16.4l.8 2.1\"/>", "feather": "<path d=\"M20 4c-6 0-11 5-12 12l-3 4M8 16c4 0 8-2 10-6\"/>", "bag": "<path d=\"M5 9.5h14l-1.2 11H6.2Z\"/><path d=\"M8.5 9.5V7a3.5 3.5 0 0 1 7 0v2.5M5 13h14\"/>", "tracks": "<ellipse cx=\"8\" cy=\"15.5\" rx=\"2.6\" ry=\"3.2\"/><circle cx=\"5\" cy=\"10.5\" r=\"1.1\"/><circle cx=\"7.4\" cy=\"9.2\" r=\"1.1\"/><circle cx=\"9.9\" cy=\"9.6\" r=\"1.1\"/><ellipse cx=\"16.5\" cy=\"8\" rx=\"2.3\" ry=\"2.8\"/><circle cx=\"14\" cy=\"3.8\" r=\"1\"/><circle cx=\"16.2\" cy=\"2.8\" r=\".95\"/><circle cx=\"18.4\" cy=\"3.4\" r=\".95\"/>", "drop": "<path d=\"M12 3c3 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.8 6-11Z\"/><path d=\"M9.2 14.5a2.8 2.8 0 0 0 2.4 2.8\"/>", "board": "<path d=\"M4.5 21V6.5M19.5 21V6.5M2.8 7.2 12 3l9.2 4.2\"/><path d=\"M6.4 9h11.2v7.8H6.4Z\"/><path d=\"M8 10.6h3.4v4.2H8ZM12.8 10.6h3.2v2.8h-3.2Z\"/><path d=\"M9.7 10.6v-.8M14.4 10.6v-.8\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"3.8\"/><path d=\"M4.6 20.5c.6-3.9 3.4-6 7.4-6s6.8 2.1 7.4 6\"/>", "edit": "<path d=\"M4 20h4L19 9l-4-4L4 16Z\"/><path d=\"m13.4 6.6 4 4\"/>", "img": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"1\"/><circle cx=\"9\" cy=\"10\" r=\"2\"/><path d=\"m20.5 16-5-5-9 8.5\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3.1\"/><circle cx=\"12\" cy=\"12\" r=\"6.4\"/><path d=\"M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3M5.4 5.4l2.1 2.1M16.5 16.5l2.1 2.1M5.4 18.6l2.1-2.1M16.5 7.5l2.1-2.1\"/>", "out": "<path d=\"M14.5 4H19v16h-4.5\"/><path d=\"M10 16.5 14.5 12 10 7.5M14.5 12H3.5\"/>", "folder": "<path d=\"M3.5 6.5h6l2 2h9v11h-17Z\"/>", "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9.5\" rx=\"1\"/><path d=\"M8 11V7.5a4 4 0 0 1 8 0V11M12 14.5V17\"/>", "trash": "<path d=\"M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 10.5v6M14 10.5v6\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5M12 3.5C9.4 5.9 8.2 8.7 8.2 12s1.2 6.1 3.8 8.5\"/>", "check": "<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>", "text": "<path d=\"M5 6.5V5h14v1.5M12 5v14M9 19h6\"/>", "lantern": "<path d=\"M9 4h6M12 2.5V4M8 7h8l1 2v8l-1 2H8l-1-2V9Z\"/><path d=\"M8 7l1-3h6l1 3M7 9h10M7 17h10M12 11c1.4 1.3 1.4 3.2 0 4.2-1.4-1-1.4-2.9 0-4.2Z\"/>", "medal": "<circle cx=\"12\" cy=\"14\" r=\"6.5\"/><path d=\"M9 3.5h6M12 3.5v4M9.5 12l2.5 4 2.5-4\"/>", "ghost": "<path d=\"M6 20V10a6 6 0 0 1 12 0v10l-2-1.6-2 1.6-2-1.6-2 1.6-2-1.6Z\"/><circle cx=\"9.6\" cy=\"10.5\" r=\"1\"/><circle cx=\"14.4\" cy=\"10.5\" r=\"1\"/>", "fang": "<path d=\"M4 5h16c0 5-3.5 8-8 8S4 10 4 5Z\"/><path d=\"M8 9.5 9.2 15l1.3-4.8M16 9.5 14.8 15l-1.3-4.8\"/>", "spider": "<ellipse cx=\"12\" cy=\"13\" rx=\"3.2\" ry=\"4.2\"/><circle cx=\"12\" cy=\"7.6\" r=\"2\"/><path d=\"M8.8 11 4 8M8.8 13H3.5M8.9 15.2 4.5 19M15.2 11 20 8M15.2 13h5.3M15.1 15.2l4.4 3.8\"/>", "wing": "<path d=\"M3 15c4-1 6-4 7-9 1 4 4 6 11 6-3 2-6 3-9 3 1 2 3 3 6 3-6 2-11 0-15-3Z\"/>", "wolf": "<path d=\"M4 4l4 4h8l4-4-1 8-3 6-4 2-4-2-3-6Z\"/><path d=\"M9 12.5h.01M15 12.5h.01M10.5 16l1.5 1 1.5-1\"/>", "stone": "<path d=\"M6 21 4 9l4-6h8l4 6-2 12Z\"/><path d=\"M12 7v10M9 10l3 2 3-2\"/>", "ogre": "<path d=\"M5 21v-5a7 7 0 0 1 14 0v5\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/><path d=\"M10.5 7h.01M13.5 7h.01M10.5 9.3c1 .6 2 .6 3 0\"/>", "drake": "<path d=\"M3 17c3 0 5-2 6-5l3 3 2-6 2 4 5-6-2 9c-1 4-5 5-9 5-3 0-5-1-7-4Z\"/>", "curse": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M15.5 6.5A6 6 0 1 0 17.5 15 7 7 0 0 1 15.5 6.5Z\"/>", "sword2": "<path d=\"M5 19 17 7M17 7l2-3 1 1-3 2M4 16l4 4M3 21l2-2\"/>", "potion": "<path d=\"M9.5 3h5M10 3v5L5.5 17A2.5 2.5 0 0 0 7.8 21h8.4a2.5 2.5 0 0 0 2.3-4L14 8V3\"/><path d=\"M7 15h10\"/>", "bomb": "<circle cx=\"11\" cy=\"14\" r=\"6.5\"/><path d=\"M15.5 9.5 18 7M18 7l1-2.5M18 7l2.5-1\"/>", "horse": "<path d=\"M5 21v-6l3-6 3-3 1-3 2 3 4 1 1 3-3 1-1 3 1 7\"/><path d=\"M8 15h6\"/>", "pouch": "<path d=\"M8 6h8l-1.5 3c3 1.5 4.5 4 4.5 7a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5c0-3 1.5-5.5 4.5-7Z\"/><path d=\"M9.5 9h5\"/>", "fire": "<path d=\"M12 21c-4 0-6.5-2.6-6.5-6 0-3.5 2.6-5.4 3.4-8.6 2.2 1.4 3.1 3.6 3.1 5.6 1-1 1.6-2.4 1.6-3.8 2.6 1.8 4.9 4.2 4.9 6.8 0 3.4-2.5 6-6.5 6Z\"/><path d=\"M12 21c-1.7 0-2.8-1.1-2.8-2.6 0-1.6 1.3-2.4 2.8-4 1.5 1.6 2.8 2.4 2.8 4 0 1.5-1.1 2.6-2.8 2.6Z\"/>", "hourglass": "<path d=\"M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9\"/>", "sign": "<path d=\"M12 3 21 19H3Z\"/><path d=\"M12 9v5\"/>"};
+var REGNI = [{"k": "cintra", "n": "Cintra", "b": "Cintra", "col": "#d3ad5c", "img": "1598105014233-04a936265c46", "lv": 1, "fx": "dust", "mo": ["Doppler", "Affogatore", "Katakan"], "chi": "La regina Calanthe, la Leonessa di Cintra, e il re Eist Tuirseach, venuto dalle Skellige", "cap": "Cintra, alla foce dello Yaruga", "terra": "Il regno più a sud del Nord: una capitale di mercanti e cavalieri alla foce dello Yaruga, la Valle del Marnadal alle spalle e una corte che non ha mai perso una guerra che contasse.", "oggi": "La principessa Cirilla ha dieci anni e una promessa di matrimonio con il principe di Verden. Oltre le montagne, a sud, l'Impero conta le strade che portano al fiume.", "teme": "I sicari, le promesse fatte troppo tempo fa e quello che si muove oltre il Marnadal.", "luoghi": "il palazzo reale, il porto, il mercato, il tempio di Melitele, la Valle del Marnadal"}, {"k": "fiume", "n": "Sodden, Brugge e Verden", "b": "Yaruga", "col": "#7fa0b8", "img": "1646684662890-a5076aef9010", "lv": 2, "fx": "mist", "mo": ["Affogatore", "Nekker", "Spettro di mezzogiorno"], "chi": "Il re Venzlav a Brugge, legato a Cintra; il re Ervyll a Verden; i signori dell'Alto e del Basso Sodden", "cap": "Lungo lo Yaruga, fino ai confini di Brokilon", "terra": "I regni del fiume: guadi, ponti, campi di grano e boschi che diventano sempre più fitti man mano che si avvicina Brokilon.", "oggi": "Il principe Kistrin di Verden è promesso alla principessa di Cintra. Alla corte di Verden si brinda, a Brugge si contano i debiti, a Sodden si litiga per i pedaggi.", "teme": "Le driadi, le piene dello Yaruga e i pedaggi di ogni signore che possiede un ponte.", "luoghi": "i guadi dello Yaruga, Nastrog, Brugge, l'Alto e il Basso Sodden"}, {"k": "redania", "n": "Redania e Novigrad", "b": "Redania", "col": "#c25458", "img": "1725796063405-cd44639736dd", "lv": 2, "fx": "ash", "mo": ["Affogatore", "Ghoul", "Doppler"], "chi": "Il re Vizimir II a Tretogor; a Novigrad, città libera, il Gerarca e i banchieri", "cap": "Tretogor, e Novigrad sul delta del Pontar", "terra": "Il regno più grande del Nord, e la città più ricca del mondo: Novigrad, con le sue banche, i suoi templi, i suoi bassifondi e l'Accademia di Oxenfurt poco lontano.", "oggi": "A Novigrad il culto del Fuoco Eterno guadagna fedeli e roghi. A Tretogor le spie del re contano tutto, anche i sospiri.", "teme": "I roghi, i ladri dei canali, i mutaforma e le guardie del Gerarca.", "luoghi": "Novigrad, Oxenfurt, Tretogor, il delta del Pontar"}, {"k": "temeria", "n": "Temeria", "b": "Temeria", "col": "#6f8fc9", "img": "1705370560728-e605cbac888f", "lv": 3, "fx": "mist", "mo": ["Ghoul", "Arachas", "Lupo mannaro", "Striga"], "chi": "Il re Foltest, a Vizima", "cap": "Vizima, sul lago", "terra": "Gigli d'argento, paludi senza fine e città fortificate: Vizima, Maribor, Ellander. Più a nord, le terre di Velen, dove la nebbia non si alza mai del tutto.", "oggi": "Il re è forte e vuole che si sappia. A Velen i villaggi pagano due tributi: uno al re e uno a quello che vive nella palude.", "teme": "Le streghe di palude, gli annegati, i banditi e la fame d'inverno.", "luoghi": "Vizima, Maribor, Ellander, Velen"}, {"k": "kaedwen", "n": "Kaedwen", "b": "Kaedwen", "col": "#9fb3c4", "img": "1771131826177-3298b94eaacd", "lv": 3, "fx": "snow", "mo": ["Troll di roccia", "Grifone", "Demonio"], "chi": "Il re Henselt, ad Ard Carraigh", "cap": "Ard Carraigh", "terra": "Foreste, montagne e inverni lunghi. Ban Ard, la scuola dei maghi, e più a est le Montagne Azzurre, dove in una valle nascosta sorge Kaer Morhen.", "oggi": "A Kaer Morhen restano pochi witcher e un vecchio maestro, Vesemir. Tornano d'inverno, quando i sentieri chiudono e nessuno li cerca.", "teme": "I troll di roccia, i grifoni, gli elfi delle montagne e il freddo.", "luoghi": "Ard Carraigh, Ban Ard, le Montagne Azzurre, Kaer Morhen"}, {"k": "kaermorhen", "n": "Kaer Morhen", "b": "Kaer Morhen", "col": "#b7c3cc", "img": "1715435967746-ecd128f73d29", "lv": 2, "fx": "snow", "mo": ["Troll di roccia", "Grifone", "Lupo"], "chi": "Vesemir, l'ultimo maestro della Scuola del Lupo", "cap": "Una rocca in rovina nelle Montagne Azzurre", "terra": "La vecchia fortezza dei witcher del Lupo, in una valle che non compare sulle mappe: mura crollate, una sala grande con il fuoco acceso, il laboratorio e la Strada, il percorso dove si addestravano i ragazzi.", "oggi": "D'estate è vuota. D'inverno tornano in pochi, a raccontarsi l'anno, a curarsi le ferite e a bere. Ragazzi da addestrare non ce ne sono più da tempo.", "teme": "Il passato, e chi non ha mai perdonato ai witcher di esistere.", "luoghi": "la sala grande, la Strada, il laboratorio, le mura, il cimitero"}, {"k": "aedirn", "n": "Aedirn, Lyria e Rivia", "b": "Aedirn", "col": "#c2834f", "img": "1696613025739-7d22980e9f3f", "lv": 2, "fx": "dust", "mo": ["Viverna", "Troll di roccia", "Ghoul"], "chi": "Il re Demavend III a Vengerberg; la regina Meve in Lyria e Rivia", "cap": "Vengerberg, e il lago di Rivia", "terra": "Valli fertili, città di commerci e il lago di Rivia, che i nani di Mahakam chiamano casa quanto i loro monti.", "oggi": "Vengerberg è una città di mercanti e di maghi. Una maga molto famosa ci è nata, e preferisce non parlarne.", "teme": "Le viverne, i briganti delle valli e i debiti con i banchieri nani.", "luoghi": "Vengerberg, Rivia, Lyria, la valle del Pontar"}, {"k": "skellige", "n": "Le Isole Skellige", "b": "Skellige", "col": "#6fa39c", "img": "1570875450638-044bca38ec92", "lv": 3, "fx": "rain", "mo": ["Sirena", "Arpia", "Lupo mannaro"], "chi": "Il re Bran an Craite, a Kaer Trolde, e i jarl dei clan", "cap": "Kaer Trolde, su Ard Skellig", "terra": "Isole di roccia, drakkar, clan, foreste battute dal vento e templi alla dea Freya. Qui si giura sull'onore e si muore con l'ascia in mano.", "oggi": "Eist Tuirseach, che le Skellige mandarono a Cintra come ambasciatore, ne è diventato il re. Le navi dei clan sono sempre più spesso nel porto della Leonessa.", "teme": "Le sirene, le tempeste, le maledizioni e i clan rivali.", "luoghi": "Ard Skellig, Kaer Trolde, Hindarsfjall, Spikeroog, il mare"}, {"k": "kovir", "n": "Kovir e Poviss", "b": "Kovir", "col": "#9a8ccc", "img": "1551309292-e185c0b6e22a", "lv": 1, "fx": "snow", "mo": ["Troll di roccia", "Elementale di terra"], "chi": "Il re Esterad Thyssen", "cap": "Pont Vanis, e Lan Exeter d'estate", "terra": "Il nord del Nord: miniere, porti, banche e una neutralità che nessuno osa toccare, perché metà dei regni del Continente deve soldi a Kovir.", "oggi": "Kovir presta oro a chiunque e non combatte per nessuno. Le sue miniere danno più ferro di tutto il resto del Nord messo insieme.", "teme": "I crolli in miniera, gli elementali di roccia e i debitori insolventi.", "luoghi": "Pont Vanis, Lan Exeter, le miniere di Poviss, la costa"}, {"k": "mahakam", "n": "Mahakam", "b": "Mahakam", "col": "#c49a5a", "img": "1736664031253-d3581dbd9d07", "lv": 2, "fx": "embers", "mo": ["Troll di roccia", "Basilisco", "Elementale di terra"], "chi": "Lo staroste dei nani, Brouver Hoog, e i clan delle gilde", "cap": "Le forge del Monte Carbon", "terra": "Le montagne dei nani: forge, miniere, birra scura e gallerie dove il giorno e la notte sono la stessa cosa. Qui nascono le lame migliori del mondo.", "oggi": "Mahakam commercia con gli umani e se ne fida poco. I giovani nani scendono a valle a cercare fortuna, i vecchi scuotono la testa.", "teme": "I crolli, le creature delle gallerie profonde e i prestiti non restituiti.", "luoghi": "il Monte Carbon, le gallerie delle gilde, il passo di Mahakam"}, {"k": "brokilon", "n": "Dol Blathanna e Brokilon", "b": "Brokilon", "col": "#7fae6a", "img": "1446104838475-bc6508184f08", "lv": 3, "fx": "lights", "mo": ["Leshen", "Demonio", "Nekker"], "chi": "Eithné, la Signora di Brokilon, sulle driadi; gli elfi ricordano quando la Valle dei Fiori era loro", "cap": "Duén Canell, il cuore della foresta", "terra": "La foresta delle driadi, dove chi entra senza invito non esce, e la Valle dei Fiori, l'antica terra degli elfi, oggi dei re umani.", "oggi": "Le driadi non trattano con nessuno. Gli elfi delle montagne ricordano, e alcuni hanno smesso di aspettare.", "teme": "Le frecce delle driadi, i leshen e i soldati che vogliono il legno di Brokilon.", "luoghi": "Duén Canell, i confini di Brokilon, la Valle dei Fiori"}, {"k": "thanedd", "n": "Thanedd e Aretuza", "b": "Thanedd", "col": "#b59bd8", "img": "1514539079130-25950c84af65", "lv": 1, "fx": "sparks", "mo": ["Golem", "Elementale di terra"], "chi": "Il Capitolo della magia; ad Aretuza, la rettrice Tissaia de Vries", "cap": "L'isola di Thanedd, davanti a Gors Velen", "terra": "L'isola dei maghi: Aretuza, l'accademia dove le ragazze diventano maghe, il palazzo di Garstang dove si riunisce il Consiglio e la torre di Tor Lara.", "oggi": "Il Capitolo si dice neutrale. Ogni re del Nord ha un mago di corte, e ogni mago di corte ha i suoi piani.", "teme": "I re che non si fidano più dei maghi, e i maghi che non si fidano di nessuno.", "luoghi": "Aretuza, Garstang, Tor Lara, Gors Velen"}, {"k": "nilfgaard", "n": "L'Impero di Nilfgaard", "b": "Nilfgaard", "col": "#d6b54e", "img": "1668605105253-ed4a17efbfbc", "lv": 1, "fx": "dust", "mo": ["Bruxa", "Basilisco"], "chi": "L'imperatore Emhyr var Emreis, che il Sud chiama il Fiammeggiante", "cap": "La Città d'Oro, oltre l'Amell", "terra": "L'impero del Sole: strade dritte, legioni ordinate, una burocrazia che non dimentica nulla e un sole d'oro su campo nero su ogni stendardo.", "oggi": "L'imperatore è giovane, sul trono da pochi anni, e ha riportato l'ordine. Ora guarda a nord, e chi conosce le mappe sa che la prima porta del Nord si chiama Cintra.", "teme": "Nulla, dicono a corte. Le spie del Nord dicono altro.", "luoghi": "la Città d'Oro, Vicovaro, Etolia, le strade imperiali"}, {"k": "marche", "n": "Toussaint e le Marche del Sud", "b": "Toussaint", "col": "#c27a8c", "img": "1667743537785-d07bd20653a9", "lv": 2, "fx": "dust", "mo": ["Bruxa", "Viverna", "Ghoul"], "chi": "La duchessa di Toussaint, e i re piccoli di Ebbing, Metinna, Nazair e Mag Turga", "cap": "Beauclair, in Toussaint", "terra": "Regni piccoli e antichi tra le montagne e l'Impero: vigne, cavalieri erranti, tornei e confini che cambiano a ogni generazione.", "oggi": "Metà di questi regni paga già un tributo al Sole, l'altra metà finge di non saperlo. In Toussaint si fanno tornei, e si beve.", "teme": "Le bruxe, le viverne, le tasse imperiali e i cavalieri annoiati.", "luoghi": "Beauclair, Ebbing, Metinna, Nazair, Mag Turga"}, {"k": "sentiero", "n": "Il Sentiero", "b": "Il Sentiero", "col": "#a7a194", "img": "1579551049826-7c13b6bc241c", "lv": 3, "fx": "mist", "mo": ["Nekker", "Troll di roccia", "Ghoul", "Lupo mannaro"], "chi": "Nessuno. È per questo che è pericoloso", "cap": "Le locande dei crocevia", "terra": "Le strade del Continente, le locande, i guadi, i crocevia con l'albero degli impiccati: tutto quello che sta tra un luogo e l'altro, dove aspettano i mostri e i contratti.", "oggi": "I witcher sono sempre meno, i mostri no. Su ogni bacheca di villaggio c'è un avviso con una taglia.", "teme": "Gli spettri di mezzogiorno, i nekker, i briganti e il prezzo di un letto per la notte.", "luoghi": "le locande, i crocevia, i guadi, i boschi senza nome"}, {"k": "mappe", "n": "Oltre le mappe", "b": "Oltre", "col": "#c79a62", "img": "1621795307430-3ff25aa08945", "lv": 4, "fx": "dust", "mo": ["Basilisco", "Demonio", "Viverna"], "chi": "Re lontani, khan, sultani e nessuno", "cap": "Dove finiscono le carte del Nord", "terra": "Zerrikania, Ofir, Haakland, il deserto di Korath, il Grande Mare: le terre che i mercanti raccontano e i cartografi disegnano a memoria.", "oggi": "Dalle navi di Ofir arrivano spezie, sete e storie che nessuno può controllare.", "teme": "I draghi, dicono. E le febbri del deserto.", "luoghi": "Zerrikania, Ofir, Haakland, il deserto di Korath"}, {"k": "tempi", "n": "Altri tempi", "b": "Flashback", "col": "#a9a3b8", "img": "1541675154750-0444c7d51e8e", "lv": 1, "fx": "mist", "mo": ["Qualunque cosa la memoria ricordi"], "chi": "Nessuno: qui si gioca il passato", "cap": "Prima del 1262", "terra": "Le giocate che raccontano il passato dei personaggi: l'infanzia, l'addestramento, i vecchi amori e le storie brevi che le ballate raccontano male.", "oggi": "Anche il canone ha un prima. Qui si gioca, con le date ben scritte in testa.", "teme": "Le contraddizioni con il presente.", "luoghi": "ovunque, in qualunque anno"}];
+/* ======================= IL MONDO DEL PROTOTIPO ======================= */
+var U = function (id, w) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 900) + "&q=62&sat=-100"; };
+var IMG = {
+  ingresso: "1544039161-b0c20826c6f6", crocevia: "1579551049826-7c13b6bc241c", schedario: "1685478237597-4b55e1105baf",
+  bacheca: "1566232137428-27dd00f5c6bd", tomo: "1697029749544-ffa7f15f9dd0", alleanze: "1764878239410-269d76d96b3b", ritratti: "1446553009413-64b9505cacb0",
+  chiacchiere: "1635971957909-e3d17895d796", giochi: "1561323587-7464f7689886", concluse: "1491841651911-c44c30c34548",
+  perso: "1541675154750-0444c7d51e8e"
+};
+var RK = {}; REGNI.forEach(function (r) { RK[r.k] = r; });
+var NORD = ["redania", "temeria", "kaedwen", "aedirn", "cintra", "kovir", "skellige", "fiume", "mahakam"];
+var OLTRE = ["nilfgaard", "marche", "brokilon", "sentiero", "mappe", "tempi"];
+var SUBS = { temeria: ["thanedd"], kaedwen: ["kaermorhen"] };
+var PARENT = { thanedd: "temeria", kaermorhen: "kaedwen" };
+var PERICOLO = ["", "Bassa", "Media", "Alta", "Mortale"];
+
+/* i bandi sulla bacheca del crocevia: uno per regno */
+var BANDI = {
+  redania: ["Taglia", "Mutaforma nei magazzini del porto di Novigrad. Il Gerarca paga, ma solo a lavoro finito e senza domande.", 250],
+  temeria: ["Si cerca witcher", "Annegati nella palude di Velen. Il villaggio di Ponte Torto paga in corone, in galline e in gratitudine.", 180],
+  kaedwen: ["Contratto", "Un grifone sulla strada per Ban Ard. I mercanti di Ard Carraigh pagano la testa, e un tanto per artiglio.", 300],
+  aedirn: ["Avviso", "Una viverna sulle creste sopra Vengerberg. Il borgomastro prega di non disturbare i maghi della città.", 220],
+  cintra: ["Bando della corona", "La regina cerca un witcher. Ricompensa da concordare a palazzo, con discrezione.", 0],
+  kovir: ["Si assume", "Le miniere di Poviss cercano guardie che non abbiano paura del buio. Paga kovirana, che vuol dire buona.", 120],
+  skellige: ["Avviso del jarl", "Sirene sugli scogli di Spikeroog. Le barche tornano vuote, quando tornano.", 160],
+  fiume: ["Pedaggio", "Nekker sotto il ponte di Nastrog. Il signore del ponte toglie il pedaggio a chi glieli toglie di torno.", 90],
+  mahakam: ["Si cerca", "Un troll di roccia nella miniera vecchia di Carbon. I nani chiedono di parlarci, prima. Poi vedremo.", 140],
+  nilfgaard: ["Editto imperiale", "L'Impero cerca interpreti per il Nord e uomini che conoscano le strade. Paga in fiorini, puntuale.", 400],
+  marche: ["Torneo", "Il ducato di Toussaint invita i cavalieri erranti alla festa del vino. Si chiacchiera di una bruxa nelle cantine.", 500],
+  brokilon: ["Avvertimento", "Chi passa il confine della foresta non torna. Firmato: nessuno. Scritto in elfico, con una freccia.", 0],
+  sentiero: ["Si cerca witcher", "Qualcosa lungo la strada maestra spaventa i cavalli e le carovane. Qualunque villaggio, qualunque notte.", 100],
+  mappe: ["Mappa strappata", "Zerrikania, Ofir, le terre dei draghi: un mercante cerca scorta per oltre le montagne. Paga in pietre.", 600],
+  tempi: ["Ricordo", "Le storie prima del 1262: Blaviken, Rinde, il banchetto di Cintra. Si raccontano qui.", 0],
+  thanedd: ["Avviso", "Ad Aretuza le allieve dormono con la porta chiusa a chiave.", 0],
+  kaermorhen: ["Lettera", "Vesemir aspetta chi torna per l'inverno.", 0]
+};
+/* dove stanno sulla mappa (1000 x 720) */
+var POS = {
+  kovir: [445, 78], redania: [420, 205], kaedwen: [720, 175], kaermorhen: [872, 128], temeria: [455, 330], thanedd: [262, 322],
+  aedirn: [738, 352], mahakam: [608, 452], brokilon: [392, 470], fiume: [312, 520], cintra: [246, 600], skellige: [118, 448],
+  nilfgaard: [560, 668], marche: [820, 640], mappe: [958, 548], sentiero: [560, 252], tempi: [150, 140]
+};
+/* le giocate, per regno */
+var GIOC = [
+  { id: "lanterna", r: "redania", t: "Una lanterna sul guado", d: "Il guado sul Pontar, un'ora a nord di Oxenfurt. Una lanterna accesa appesa a un ramo, e nessuno lascia lanterne per gentilezza.", chi: ["geralt", "yennefer"], n: 6, ult: "stanotte", st: "aperta" },
+  { id: "banche", r: "redania", t: "Il conto dei Vivaldi", d: "Un nano banchiere, un debito che nessuno vuole pagare e una cassaforte che parla.", chi: ["yennefer"], n: 3, ult: "ieri", st: "aperta" },
+  { id: "tributi", r: "temeria", t: "Due tributi a Velen", d: "A Ponte Torto si paga il re e si paga la palude. Quest'anno la palude ha chiesto di più.", chi: ["geralt"], n: 9, ult: "due ore fa", st: "aperta" },
+  { id: "ellander", r: "temeria", t: "La nebbia di Ellander", d: "Le campane del tempio di Melitele suonano da sole, a mezzanotte.", chi: ["yennefer", "geralt"], n: 4, ult: "ieri", st: "aperta" },
+  { id: "pozzo", r: "temeria", t: "Il pozzo della fattoria vecchia", d: "Un ghoul, un bambino scomparso e una madre che non smette di cercare.", chi: ["geralt"], n: 14, ult: "8 dicembre", st: "conclusa" },
+  { id: "drago", r: "kaedwen", t: "Le montagne del drago", d: "Un drago d'oro sopra Caingorn, re Niedamir, i nani, i cavalieri e un witcher che non vuole uccidere nessuno.", chi: ["geralt", "yennefer"], n: 11, ult: "un'ora fa", st: "aperta" },
+  { id: "vengerberg", r: "aedirn", t: "Un mercato a Vengerberg", d: "Una maga torna nella città dove è nata, per comprare una cosa sola.", chi: ["yennefer"], n: 2, ult: "3 giorni fa", st: "aperta" },
+  { id: "leonessa", r: "cintra", t: "La Leonessa cerca un witcher", d: "Calanthe non dice perché. A palazzo nessuno ha il coraggio di chiederglielo.", chi: ["geralt"], n: 5, ult: "ieri", st: "aperta" }
+];
+var PG = {
+  geralt: { k: "geralt", n: "Geralt di Rivia", ti: "il Lupo Bianco", prof: "Witcher", scuola: "del Lupo", raz: "Witcher", pat: "Rivia, o così dice lui", pk: "aedirn", eta: "quasi un secolo; ne dimostra quaranta",
+    img: "https://64.media.tumblr.com/ade969e844dc5d2a7783bee8e870bd1b/tumblr_pbogrtZcYQ1wftoggo3_250.pnj", q: "Il prezzo si pattuisce prima. Il mostro si uccide dopo.",
+    st: { INT: 6, RIF: 14, DES: 10, FIS: 8, VEL: 9, EMP: 3, MAN: 5, VOL: 8, FOR: 3 }, ps: 55, res: 40, vig: 7, rec: 8, gri: 8, cor: 27, bal: 5, ing: 80, oro: 150,
+    ab: { INT: [["Accortezza", 9], ["Deduzione", 8], ["Sopravvivenza", 9]], RIF: [["Cavalcare", 4], ["Eludere", 10], ["Lame corte", 9], ["Mischia", 7], ["Rissa", 6], ["Scherma", 11]], DES: [["Atletica", 10], ["Balestre", 6], ["Nascondersi", 8]], FIS: [["Prestanza", 6], ["Tempra", 10]], MAN: [["Alchimia", 5]], VOL: [["Intimidire", 9], ["Lanciare incantesimi", 8], ["Resistere a coercizioni", 8], ["Resistere alla magia", 6]] },
+    ex: [["Arte del Witcher", 10], ["Meditazione", 10], ["Fonte magica", 10], ["Eliotropo", 6], ["Stomaco di ferro", 8], ["Frenesia", 8], ["Parare frecce", 10], ["Colpo repentino", 8], ["Turbine", 8]],
+    mg: ["Segno Aard", "Segno Igni", "Segno Yrden", "Segno Quen", "Segno Axii", "Trappola magica", "Spazzata Aard", "Fiammata"],
+    eq: [["sword2", "Spada d'acciaio"], ["sword2", "Spada d'argento"], ["medal", "Medaglione del Lupo"], ["bomb", "Bombe (3)"], ["potion", "Rondine (3)"], ["potion", "Decotto di viverna"], ["flask", "Attrezzi alchemici"], ["horse", "Rutilia"], ["pouch", "150 corone"]],
+    asp: ["Alto, asciutto, fatto di muscoli e di cicatrici. I capelli sono bianchi come la neve da quando aveva meno di vent'anni; gli occhi sono quelli di un gatto, gialli, con la pupilla che si stringe al sole e si allarga al buio.", "Veste di nero e di cuoio consumato, porta due spade sulla schiena e il medaglione del Lupo sul petto. Il medaglione vibra quando c'è magia nell'aria: lui lo sente prima ancora di capire perché."],
+    car: ["Parla poco e, quando parla, è asciutto fino alla scortesia. Dice di non avere sentimenti, che le mutazioni glieli hanno tolti: non è vero, e chi lo conosce lo sa.", "Non sopporta i re, i maghi che giocano con la vita degli altri e chi lo chiama mutante; sopporta a fatica Dandelion. Vuole restare fuori dalla politica, ed è sempre in mezzo a qualcosa."],
+    sto: ["Lo portarono a Kaer Morhen da bambino, dove sopravvisse alla Prova delle Erbe; da quelle prove uscì con i capelli bianchi. Si è dato da solo il nome «di Rivia», per sembrare più affidabile ai clienti.", "A Vizima ha spezzato una maledizione, a Blaviken si è guadagnato un soprannome, a Cintra ha chiesto la Legge della Sorpresa e a Rinde l'ultimo desiderio di un djinn lo ha legato a Yennefer. Nel 1262 è di nuovo in strada, a nord."],
+    leg: [["Yennefer di Vengerberg", "la ama, e non sa se lei lo ami per scelta o per colpa di un desiderio"], ["Dandelion", "il bardo che lo segue ovunque e lo canta meglio di com'è"], ["Vesemir", "l'unico che lo chiama ancora ragazzo"], ["Cirilla di Cintra", "la bambina della Legge della Sorpresa"]] },
+  yennefer: { k: "yennefer", n: "Yennefer di Vengerberg", ti: "la maga dalla stella d'ossidiana", prof: "Maga", scuola: "Aretuza", raz: "Umana, un quarto elfa", pat: "Vengerberg, in Aedirn", pk: "aedirn", eta: "quasi novant'anni; ne dimostra trenta, quando vuole",
+    img: "https://64.media.tumblr.com/631c95b51868cb77255786ff29b0d82b/tumblr_pbr5lpWFnA1wftoggo5_250.pnj", q: "Lillà e uva spina. Ricordatelo, se proprio devi ricordare qualcosa.",
+    st: { INT: 10, RIF: 8, DES: 6, FIS: 7, VEL: 5, EMP: 6, MAN: 8, VOL: 10, FOR: 7 }, ps: 40, res: 40, vig: 25, rec: 8, gri: 8, cor: 15, bal: 3, ing: 70, oro: 2000,
+    ab: { INT: [["Accortezza", 6], ["Istruzione", 9], ["Etichetta", 8]], RIF: [["Cavalcare", 7], ["Eludere", 8], ["Armi in asta", 4]], DES: [["Nascondersi", 8]], FIS: [["Tempra", 5]], EMP: [["Carisma", 5], ["Eleganza", 8], ["Persuasione", 7], ["Seduzione", 10], ["Sensibilità", 10]], VOL: [["Coraggio", 10], ["Intessere fatture", 10], ["Lanciare incantesimi", 10], ["Officiare rituali", 10], ["Resistere alla magia", 10]] },
+    ex: [["Arte del Mago", 10], ["Intrigo", 10], ["Malelingue", 8], ["Risorse", 9], ["Distillazione", 7], ["Mutare", 8], ["Sintonia", 10], ["Magia ampliata", 8]],
+    mg: ["Dissipazione", "Fascino", "Teletrasporto", "Telepatia", "Tuono di Alzur", "Portale", "Comando mentale", "Barriera magica", "il Prurito Perenne"],
+    eq: [["star", "Stella d'ossidiana"], ["sword2", "Stiletto"], ["flask", "Quintessenza (10)"], ["potion", "Lillà e uva spina (3)"], ["book", "Diario"], ["eye", "Specchietto"], ["feather", "Occorrente per scrivere"], ["horse", "Cavallo sellato"], ["pouch", "2000 corone"]],
+    asp: ["Capelli neri, ricci e lucidi; occhi viola, di un viola che non si dimentica. Si veste di nero e di bianco, sempre e soltanto, con una stella d'ossidiana su un nastro di velluto.", "È bellissima, e lo è per scelta: ad Aretuza la bellezza è stata una delle lezioni. Dove passa resta un profumo di lillà e di uva spina."],
+    car: ["Orgogliosa, tagliente, abituata a ottenere quello che vuole e a non chiedere scusa. Ha poca pazienza per gli sciocchi e meno ancora per i re.", "Sotto c'è una ferita che non mostra a nessuno: un desiderio che la magia non le ha mai concesso."],
+    sto: ["Nata a Vengerberg con una schiena storta e un quarto di sangue elfico, è stata venduta per quattro marchi ad Aretuza. Ne è uscita maga, e bellissima.", "Ha servito re e consigli, poi ha smesso. A Rinde ha incontrato un witcher dai capelli bianchi e un djinn; da allora non riesce né a tenerlo né a lasciarlo."],
+    leg: [["Geralt di Rivia", "il witcher che il destino, o un desiderio, le ha messo accanto"], ["Tissaia de Vries", "la rettrice di Aretuza, che le ha insegnato tutto, anche a non piangere"], ["Istredd", "un mago di Aedirn, un vecchio amore e una vecchia ferita"]] }
+};
+var STATN = { INT: "Intelligenza", RIF: "Riflessi", DES: "Destrezza", FIS: "Fisico", VEL: "Velocità", EMP: "Empatia", MAN: "Manualità", VOL: "Volontà", FOR: "Fortuna" };
+var STATD = { INT: "Studio, memoria, colpo d'occhio: capire prima degli altri.", RIF: "La spada, la schivata, la mano che arriva prima del pensiero.", DES: "Mira, equilibrio, la corsa sui tetti.", FIS: "Forza e resistenza: quanto colpisci, quanto incassi.", VEL: "Quanto corri e quanto salti.", EMP: "Leggere le persone, piacere, convincere.", MAN: "Le mani: serrature, alchimia, arte, forgia.", VOL: "La mente: la magia, la paura, la resistenza agli incantesimi.", FOR: "La fortuna: punti da spendere sui tiri, una volta per sessione." };
+/* il bestiario: famiglia, dove, punto debole, note, pericolo, quando esce */
+var FAM = { necrofagi: ["Necrofagi", "skull"], spettri: ["Spettri", "ghost"], maledetti: ["Maledetti", "curse"], ibridi: ["Ibridi", "wing"], insettoidi: ["Insettoidi", "spider"], dragonidi: ["Dragonidi", "drake"], vampiri: ["Vampiri", "fang"], relitti: ["Relitti", "tree"], elementali: ["Elementali", "stone"], orchi: ["Orchi", "ogre"] };
+var MOSTRI = [
+  ["Affogatore", "necrofagi", "Rive, porti, paludi", ["Igni", "Olio contro i necrofagi"], "Escono dall'acqua dove qualcuno è annegato. Da soli sono lenti; in quattro, no.", 1, "notte"],
+  ["Ghoul", "necrofagi", "Cimiteri e campi di battaglia", ["Argento", "Olio contro i necrofagi"], "Arrivano dopo le battaglie. Se ce ne sono molti, la battaglia c'è stata da poco.", 2, "notte"],
+  ["Nekker", "necrofagi", "Boschi e grotte, in branco", ["Igni", "Bombe nei nidi"], "Scavano tane sotto i ponti. Il nido si chiude con una bomba, non con la spada.", 1, "sempre"],
+  ["Spettro di mezzogiorno", "spettri", "Campi assolati", ["Yrden", "Polvere di luna", "Argento"], "Una sposa morta prima delle nozze. Appare quando il sole è a picco e i mietitori sono soli.", 3, "giorno"],
+  ["Spettro di mezzanotte", "spettri", "Rovine e cimiteri", ["Yrden", "Argento"], "Ha un motivo per restare. Trovarlo vale più di qualsiasi lama.", 3, "notte"],
+  ["Lupo mannaro", "maledetti", "Boschi, nelle notti di luna", ["Argento", "Spezzare la maledizione"], "Di giorno è un uomo che non ricorda. A volte si salva, a volte no.", 3, "notte"],
+  ["Striga", "maledetti", "Castelli maledetti", ["Resistere fino all'alba", "Argento"], "Una principessa nata da un peccato. Si spezza la maledizione restando fuori dalla cripta fino al terzo canto del gallo.", 4, "notte"],
+  ["Grifone", "ibridi", "Montagne e altipiani", ["Aard", "Frecce", "Argento"], "Difende il nido come un padre. Se ha attaccato una strada, qualcuno ha toccato le uova.", 3, "giorno"],
+  ["Sirena", "ibridi", "Coste e scogliere", ["Aard", "Frecce"], "Cantano per far avvicinare le barche agli scogli. Non tutte hanno la coda.", 2, "sempre"],
+  ["Arpia", "ibridi", "Scogliere e rupi", ["Frecce", "Bombe"], "Rubano tutto quello che luccica, anche gli anelli dalle dita.", 1, "giorno"],
+  ["Arachas", "insettoidi", "Paludi e foreste", ["Igni", "Olio contro gli insettoidi"], "Una corazza che il ferro non scalfisce. Il fuoco sì.", 3, "sempre"],
+  ["Viverna", "dragonidi", "Creste e alture", ["Quen contro la coda", "Antiveleno"], "Non è un drago, e non le piace sentirselo dire.", 3, "giorno"],
+  ["Basilisco", "dragonidi", "Cantine, rovine, terre calde", ["Argento"], "Lo specchio è una leggenda. Il veleno no.", 3, "sempre"],
+  ["Katakan", "vampiri", "Città, di notte", ["Argento", "Olio contro i vampiri"], "L'aglio non serve. Una porta chiusa a chiave, a volte sì.", 3, "notte"],
+  ["Bruxa", "vampiri", "Corti e ville del Sud", ["Argento", "Quen contro l'urlo"], "Siede a tavola con i nobili e ride delle loro battute. Poi sceglie.", 4, "notte"],
+  ["Leshen", "relitti", "Foreste antiche", ["Igni", "Trovare il suo segno"], "Il bosco gli obbedisce. Il villaggio vicino, quasi sempre, pure.", 4, "sempre"],
+  ["Demonio", "relitti", "Foreste dell'est", ["Aard negli occhi", "Argento"], "Un cervo grande come un carro, con gli occhi di un uomo.", 3, "notte"],
+  ["Doppler", "relitti", "Ovunque ci sia gente", ["Capire chi è"], "Prende la faccia di chi incontra. Non sempre è un nemico, quasi sempre è un mercante.", 1, "sempre"],
+  ["Elementale di terra", "elementali", "Rovine di maghi", ["Dimeritium", "Trovare chi l'ha creato"], "Qualcuno l'ha fatto. Qualcuno, forse, lo controlla ancora.", 3, "sempre"],
+  ["Golem", "elementali", "Torri e laboratori", ["Spezzare la runa"], "Obbedisce a un ordine solo, e quell'ordine potrebbe essere vecchio di cent'anni.", 2, "sempre"],
+  ["Troll di roccia", "orchi", "Ponti e montagne", ["Le parole, prima della spada"], "Vuole il pedaggio e un nome. Spesso si accontenta di una birra.", 2, "sempre"]
+];
+var ORE = [
+  { k: "alba", n: "L'alba", ic: "sun", t: "La nebbia si alza dai fiumi. I necrofagi tornano nelle tane, i grifoni escono a caccia." },
+  { k: "giorno", n: "Il giorno", ic: "sun", t: "Strade piene, mercati aperti. Nei campi a mezzogiorno qualcuno vede una sposa vestita di bianco." },
+  { k: "vespro", n: "Il vespro", ic: "moon", t: "Si accendono le lanterne delle locande. I contadini chiudono le stalle e non guardano verso il bosco." },
+  { k: "notte", n: "La notte", ic: "moon", t: "Il medaglione non sta fermo. Affogatori, ghoul, lupi mannari e cose peggiori: i contratti si fanno di notte." }
+];
+var NEWS = [
+  ["17 dic", "Il Sentiero è aperto", "La bacheca del crocevia si riempie: ogni regno ha il suo bando. Strappa un foglietto e parti."],
+  ["11 dic", "Lo Schedario è aperto", "Prenotate un volto e scrivete la scheda. I personaggi dei libri si prenotano come gli altri."]
+];
+var VOCI = [
+  ["Un drago d'oro è stato visto sopra le montagne di Caingorn. Il re Niedamir ha già mandato a chiamare i cavalieri, e i nani.", "un cacciatore di Holopole"],
+  ["A Novigrad i preti del Fuoco Eterno hanno arrestato un mercante halfling. Giurano che è un mutaforma. Il mercante giura di no.", "un bardo di passaggio"],
+  ["La regina cerca un witcher. Non dice perché, e nessuno a palazzo ha il coraggio di chiederglielo.", "una lavandaia di Cintra"],
+  ["Le driadi di Brokilon hanno rimandato indietro l'ultima ambasceria di Verden. A piedi, senza cavalli e senza stivali.", "un barcaiolo dello Yaruga"],
+  ["Ad Aretuza le allieve sono tornate a dormire con la porta chiusa a chiave. La rettrice non spiega.", "un mercante di Gors Velen"],
+  ["Il contratto dice «un mostro». Non dice quale.", "un vecchio witcher, al bancone"]
+];
+var PATRIE = [["cintra", "Cintra", "#d3ad5c"], ["fiume", "Regni del fiume", "#7fa0b8"], ["redania", "Redania", "#c25458"], ["temeria", "Temeria", "#6f8fc9"], ["kaedwen", "Kaedwen", "#9fb3c4"], ["aedirn", "Aedirn e Rivia", "#c2834f"], ["skellige", "Skellige", "#6fa39c"], ["kovir", "Kovir e Poviss", "#9a8ccc"], ["mahakam", "Mahakam", "#c49a5a"], ["antichi", "Brokilon e le valli", "#7fae6a"], ["nilfgaard", "Nilfgaard", "#d6b54e"], ["sud", "Il Sud", "#c27a8c"], ["oltre", "Oltre le mappe", "#c79a62"]];
+var BIVACCO = [
+  ["Dandelion", "", "Chi ha visto il mio liuto? L'ho lasciato vicino al fuoco. Era un liuto elfico. Era un regalo. Era mio.", "un'ora fa"],
+  ["Vesemir", "", "A Kaer Morhen il fuoco è acceso. Chi torna per l'inverno porti la legna, non le scuse.", "due ore fa"],
+  ["Geralt", PG.geralt.img, "Il liuto è sotto il tuo mantello, Dandelion.", "un'ora fa"],
+  ["Yennefer", PG.yennefer.img, "Qualcuno ha toccato le mie erbe. Lo saprò, e non sarà piacevole.", "poco fa"]
+];
+/* il Tomo: alcuni capitoli */
+var TOMO = [
+  { k: "invito", n: "I", t: "Benvenuti nel Continente", s: "Che cos'è Lilac & Gooseberries, e come si entra", q: "Lillà e uva spina. Ci sono profumi che non si dimenticano.",
+    a: "<p><b>Lilac &amp; Gooseberries</b> è un gioco di ruolo play by forum nel mondo di <i>The Witcher</i>, la saga di Andrzej Sapkowski. Si gioca il canone: siamo nel <b>1262</b>, negli anni dei racconti brevi, prima della saga in cinque libri.</p><p>Si giocano i personaggi dei libri e i personaggi originali, fianco a fianco. Gli eventi principali del canone accadono quando devono accadere: la caccia al drago, la caduta di Cintra, Sodden. Tra un evento e l'altro, la storia è vostra.</p><h4>Che cosa si gioca</h4><ul><li><b>Contratti e mostri</b>: bacheche di villaggio, taglie, tracce nel fango.</li><li><b>Corti e intrighi</b>: re che litigano per un confine, maghe di corte, spie.</li><li><b>La strada</b>: locande, mercati, guadi, bivacchi.</li></ul>",
+    b: "<h4>Come si entra</h4><ul><li>Leggi il Tomo, almeno questo capitolo e quello sul sistema.</li><li>Prenota un volto nei Prestavolti.</li><li>Scrivi la scheda: lo staff la legge e la approva.</li></ul><div class='nota'><b>Il Sentiero</b>Ogni regno ha un bando sulla bacheca del crocevia. Strappi un foglietto e sei in gioco: è così che si apre una giocata.</div><p>Il medaglione in alto vibra quando il Continente è vivo. Cliccalo: con i sensi da witcher vedi le tracce che gli altri non vedono, anche nelle giocate.</p>" },
+  { k: "continente", n: "III", t: "Il Continente nel 1262", s: "Chi comanda, chi trama, chi ha paura", q: "I re del Nord litigano. L'Impero guarda a nord.",
+    a: "<p>I <b>Regni Settentrionali</b> sono tanti, orgogliosi e quasi sempre in lite: Redania, Temeria, Kaedwen, Aedirn, Lyria e Rivia, Kovir, Cintra, i regni del fiume. Ogni re ha un mago di corte, e ogni mago ha i suoi piani.</p><p>Oltre lo Yaruga e le montagne Amell, l'<b>Impero di Nilfgaard</b> conta le strade che portano al fiume. Nessuno al Nord ci crede davvero. Ancora.</p><h4>I witcher</h4><p>Mutanti, cacciatori di mostri, sempre meno. Kaer Morhen è quasi vuota. La gente li chiama quando ha paura e li caccia quando la paura è passata.</p>",
+    b: "<h4>La magia</h4><p>Le maghe si formano ad <b>Aretuza</b>, sull'isola di Thanedd; i maghi a Ban Ard. Il Capitolo e il Consiglio decidono chi può fare cosa: i re pagano, i maghi consigliano, e a volte governano.</p><div class='nota'><b>Il canone</b>Nel 1262 Ciri ha dieci anni ed è a Cintra; Geralt è sul Sentiero; Yennefer è dove le pare. Se il tuo personaggio è dei libri, segue la sua storia; se è tuo, la scrivi tu.</div>" },
+  { k: "sistema", n: "X", t: "Il sistema", s: "Il d10, le difficoltà, i tiri nei messaggi", q: "Il dieci esplode. L'uno tradisce.",
+    a: "<p>Quando un personaggio tenta qualcosa di incerto si tira <b>1d10</b> e si aggiunge la base: <b>statistica + abilità</b>. Se il totale raggiunge la <b>Classe di Difficoltà</b>, riesce.</p><ul><li><b>Il dieci esplode</b>: si ritira e si somma, e se esce ancora dieci, ancora.</li><li><b>L'uno tradisce</b>: si ritira e si sottrae.</li><li><b>La Fortuna</b>: punti da spendere prima del tiro.</li></ul><table><tr><td>CD 10</td><td>Facile: quasi chiunque ci riesce.</td></tr><tr><td>CD 14</td><td>Impegnativo: serve talento o studio.</td></tr><tr><td>CD 18</td><td>Difficile: per chi conosce il mestiere.</td></tr><tr><td>CD 22</td><td>Quasi impossibile: roba da leggenda.</td></tr></table>",
+    b: "<h4>I tiri nei messaggi</h4><p>Nei messaggi si tira con un codice tra parentesi quadre; il forum tira il dado e non lo cambia più. Il modo più comodo è la <b>Bisaccia</b>, sotto la giocata: un clic e il codice è scritto.</p><table><tr><td>[tiro Scherma CD 14]</td><td>1d10 + RIF + Scherma, contro una difficoltà.</td></tr><tr><td>[danni 2d6+2]</td><td>I danni di un'arma.</td></tr><tr><td>[ferita 8]</td><td>Toglie Punti Salute.</td></tr><tr><td>[orologio Nome 2/6]</td><td>Una minaccia che cresce.</td></tr></table><div class='nota'><b>Prova adesso</b>Apri la giocata «Una lanterna sul guado» e usa la Bisaccia: il dado è vero.</div>" },
+  { k: "creazione", n: "VII", t: "Creare il personaggio", s: "Razza, patria, professione, nove statistiche", q: "Nessuno nasce witcher. Lo diventa, o muore.",
+    a: "<p>Si sceglie una <b>razza</b> (umano, elfo, nano, halfling, witcher), una <b>patria</b> e una <b>professione</b>: armigero, artigiano, bardo, criminale, mago, medico, mercante, prete o witcher.</p><p>Le nove statistiche vanno da 1 a 10: Intelligenza, Riflessi, Destrezza, Fisico, Velocità, Empatia, Manualità, Volontà, Fortuna. Da Fisico e Volontà vengono Punti Salute, Resistenza e Recupero.</p>",
+    b: "<h4>La scheda</h4><p>La scheda si scrive con un modello semplice, a righe: il forum la impagina da solo, con il ritratto, le statistiche e le abilità raggruppate. Guarda quella di <a href='#scheda/geralt'>Geralt</a> o di <a href='#scheda/yennefer'>Yennefer</a>.</p><div class='nota'><b>I personaggi dei libri</b>Si prenotano come gli altri, uno per giocatore, finché c'è posto. Chi li prende ne segue la storia canonica.</div>" }
+];
+/* ======================= ATTREZZI ======================= */
+var d = document, html = d.documentElement;
+function $(s, r) { return (r || d).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function ic(k, cls) { return '<svg class="i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (IC[k] || IC.seal) + "</svg>"; }
+function emb(cls) {
+  return '<svg class="emb' + (cls ? " " + cls : "") + '" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">' +
+    '<circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="37" stroke-width="1.5" stroke-dasharray="2 5"/>' +
+    '<path d="M27 73 66 30M66 30l3-9 4 4-9 3M23 69l8 8M21 77l4-4"/><path d="M73 73 34 30M34 30l-3-9-4 4 9 3M77 69l-8 8M79 77l-4-4"/>' +
+    '<g fill="currentColor" stroke="none"><circle cx="50" cy="66" r="3.4"/><circle cx="44.5" cy="71.5" r="2.6"/><circle cx="55.5" cy="71.5" r="2.6"/><circle cx="50" cy="77" r="2.2"/><circle cx="50" cy="16" r="2.4"/></g></svg>';
+}
+var RUNE = ["M14 6V58M14 21 32 8M14 36 32 23", "M12 58V6L32 23V58", "M14 6V58M14 19 30 32 14 45", "M14 6V58M14 8 32 21M14 23 32 36", "M12 58V6L30 18 12 30 32 58", "M32 8 12 32 32 56", "M8 8 36 56M36 8 8 56"];
+function rune(i, cls) { var p = RUNE[i % RUNE.length]; return '<svg class="rune' + (cls ? " " + cls : "") + '" viewBox="0 0 44 64" aria-hidden="true"><path class="o" d="' + p + '"/><path class="n" d="' + p + '"/></svg>'; }
+function per(lv) { var h = '<span class="per" title="Pericolo: ' + PERICOLO[lv] + '">'; for (var i = 1; i <= 4; i++) h += '<i class="' + (i <= lv ? "on" : "") + '"></i>'; return h + "</span>"; }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem("lg-" + k); localStorage.setItem("lg-" + k, v); } catch (e) { return null; } }
+function rand(n) { return 1 + Math.floor(Math.random() * n); }
+var toastT;
+function toast(t, msg) { var el = $("#toast"); el.innerHTML = (t ? "<b>" + esc(t) + "</b>" : "") + msg; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("on"); }, 4800); }
+function bg(id, w) { return "--img:url('" + (/^https?:/.test(id) ? id : U(id, w)) + "')"; }
+
+/* ======================= L'ORA E I MOSTRI ======================= */
+function oraReale() { var h = new Date().getHours(); return h >= 5 && h < 9 ? "alba" : h >= 9 && h < 17 ? "giorno" : h >= 17 && h < 21 ? "vespro" : "notte"; }
+var S = { ora: store("ora") || oraReale(), tracce: (store("tracce") || "").split(",").filter(Boolean) };
+var MK = {}; MOSTRI.forEach(function (m) { MK[m[0].toLowerCase()] = m; });
+function quando(m) { return m ? m[6] : "sempre"; }
+function attivo(nome, ora) {
+  var m = MK[nome.toLowerCase()], q = quando(m);
+  if (q === "sempre") return true;
+  if (q === "notte") return ora === "notte" || ora === "vespro";
+  return ora === "giorno" || ora === "alba";
+}
+function tremore(ora) { return ora === "notte" ? 3 : ora === "vespro" ? 2 : 1; }
+function oraOf(k) { for (var i = 0; i < ORE.length; i++) if (ORE[i].k === k) return ORE[i]; return ORE[3]; }
+function liveRegni(ora) { return NORD.concat(OLTRE).filter(function (k) { return RK[k].mo && RK[k].mo.some(function (m) { return attivo(m, ora); }) && RK[k].lv >= 2; }).length; }
+
+/* ======================= GLI EFFETTI (nebbia, neve, pioggia, braci, cenere, scintille, lucciole) ======================= */
+var SCENES = [];
+function stopScenes() { SCENES.forEach(function (f) { f(); }); SCENES = []; }
+function fx(cv, kind, dens) {
+  if (!cv || !kind) return;
+  var ctx = cv.getContext("2d"), W, H, P = [], run = true, dpr = Math.min(2, window.devicePixelRatio || 1);
+  function size() { var r = cv.getBoundingClientRect(); W = cv.width = Math.max(1, r.width * dpr); H = cv.height = Math.max(1, r.height * dpr); }
+  size();
+  var N = Math.round((kind === "mist" ? 14 : kind === "rain" ? 160 : kind === "snow" ? 120 : 70) * (dens || 1));
+  function mk(init) {
+    var p = { x: Math.random() * W, y: init ? Math.random() * H : (kind === "embers" || kind === "sparks" ? H + 10 : -10), s: Math.random() };
+    if (kind === "mist") { p.r = (160 + Math.random() * 260) * dpr; p.vx = (.08 + Math.random() * .25) * dpr; p.a = .035 + Math.random() * .05; p.y = H * (.35 + Math.random() * .65); }
+    if (kind === "snow") { p.r = (.8 + Math.random() * 2.2) * dpr; p.vy = (.3 + Math.random() * .9) * dpr; p.ph = Math.random() * 6; }
+    if (kind === "rain") { p.l = (10 + Math.random() * 16) * dpr; p.vy = (9 + Math.random() * 6) * dpr; }
+    if (kind === "dust" || kind === "ash") { p.r = (.6 + Math.random() * 1.8) * dpr; p.vy = (kind === "ash" ? .25 + Math.random() * .4 : -.05 + Math.random() * .1) * dpr; p.vx = (.1 + Math.random() * .3) * dpr; p.ph = Math.random() * 6; }
+    if (kind === "embers" || kind === "sparks") { p.r = (.8 + Math.random() * 1.8) * dpr; p.vy = -(.4 + Math.random() * 1.1) * dpr; p.ph = Math.random() * 6; p.life = 1; }
+    if (kind === "lights") { p.r = (1 + Math.random() * 1.6) * dpr; p.ph = Math.random() * 6; p.vx = (Math.random() - .5) * .3 * dpr; p.vy = (Math.random() - .5) * .3 * dpr; }
+    return p;
+  }
+  for (var i = 0; i < N; i++) P.push(mk(true));
+  var t = 0;
+  function step() {
+    if (!run) return;
+    t += .016; ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      if (kind === "mist") { p.x += p.vx; if (p.x - p.r > W) p.x = -p.r; var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, "rgba(220,220,225," + p.a + ")"); g.addColorStop(1, "rgba(220,220,225,0)"); ctx.fillStyle = g; ctx.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); continue; }
+      if (kind === "snow") { p.y += p.vy; p.x += Math.sin(t + p.ph) * .4 * dpr; ctx.fillStyle = "rgba(245,245,250," + (.35 + p.s * .5) + ")"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill(); }
+      if (kind === "rain") { p.y += p.vy; p.x -= p.vy * .18; ctx.strokeStyle = "rgba(200,210,220,.28)"; ctx.lineWidth = dpr; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.l * .18, p.y - p.l); ctx.stroke(); }
+      if (kind === "dust" || kind === "ash") { p.y += p.vy; p.x += p.vx + Math.sin(t * .7 + p.ph) * .2; ctx.fillStyle = kind === "ash" ? "rgba(170,165,160," + (.3 + p.s * .4) + ")" : "rgba(240,235,225," + (.12 + p.s * .3) + ")"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill(); }
+      if (kind === "embers" || kind === "sparks") { p.y += p.vy; p.x += Math.sin(t * 2 + p.ph) * .5 * dpr; p.life -= .004; var a = Math.max(0, p.life) * (.5 + .5 * Math.sin(t * 6 + p.ph)); ctx.fillStyle = kind === "sparks" ? "rgba(200,180,240," + a + ")" : "rgba(255," + (110 + Math.floor(p.s * 80)) + ",70," + a + ")"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill(); if (p.life <= 0) P[i] = mk(false); }
+      if (kind === "lights") { p.x += p.vx + Math.sin(t + p.ph) * .3; p.y += p.vy + Math.cos(t * .8 + p.ph) * .3; var a2 = .3 + .7 * Math.max(0, Math.sin(t * 1.6 + p.ph)); ctx.fillStyle = "rgba(190,230,140," + a2 + ")"; ctx.shadowColor = "rgba(190,230,140,.9)"; ctx.shadowBlur = 8 * dpr; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill(); ctx.shadowBlur = 0; if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) P[i] = mk(true); }
+      if (p.y > H + 20 || p.x < -40 || p.x > W + 40) P[i] = mk(false);
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  addEventListener("resize", size);
+  SCENES.push(function () { run = false; removeEventListener("resize", size); });
+}
+var FXN = { mist: "nebbia", snow: "neve", rain: "pioggia", dust: "polvere e vento", ash: "cenere dei roghi", embers: "braci nel vento", sparks: "scintille di magia", lights: "lucciole" };
+function fxOra(ora) { return ora === "notte" ? "mist" : ora === "giorno" ? "dust" : ora === "vespro" ? "embers" : "mist"; }
+
+/* ======================= LA BARRA ======================= */
+function bar() {
+  var b = d.createElement("header"); b.className = "bar";
+  b.innerHTML = '<a class="bar-logo" href="#">' + emb() + "<span>Lilac &amp; Gooseberries</span></a>" +
+    '<nav class="bar-nav"><a href="#" data-n="home">Il Crocevia</a><a href="#tomo/invito" data-n="tomo">Il Tomo</a><a href="#bestiario" data-n="bestiario">Il Bestiario</a><a href="#giocata" data-n="giocata">Una giocata</a><a href="#scheda/geralt" data-n="scheda">Una scheda</a></nav>' +
+    '<div class="bar-r"><button class="bar-med" id="med" data-t="Sensi da witcher (S)">' + emb("tr") + "<span>Sensi</span></button><span class=\"bar-sep\"></span>" +
+    '<button data-pop="mappa" data-t="La Mappa">' + ic("map") + '</button><button data-biv data-t="Il Bivacco">' + ic("fire") + '<i class="dot"></i></button>' +
+    '<button data-pop="lettere" data-t="La corrispondenza">' + ic("mail") + '<i class="dot"></i></button><button data-pop="notifiche" data-t="Le notifiche">' + ic("bell") + "</button>" +
+    '<button data-pop="account" data-t="Il mio account">' + ic("user") + '</button><span class="bar-sep"></span><button id="tema" data-t="Acciaio o pergamena">' + ic("sun") + "</button></div>";
+  d.body.insertBefore(b, d.body.firstChild);
+}
+function setTremor() { var t = tremore(S.ora); html.classList.remove("tremor-1", "tremor-2", "tremor-3"); html.classList.add("tremor-" + t); }
+function sensi(on) {
+  var v = on === undefined ? !html.classList.contains("sensi") : on;
+  html.classList.toggle("sensi", v);
+  if (v) toast("Sensi da witcher", "Il mondo si fa grigio e le tracce si accendono di rosso. Cerca le orme nascoste nelle pagine, e le parole che brillano nelle giocate. <i>(tasto S)</i>");
+}
+
+/* ======================= L'INGRESSO: SEGUI LE TRACCE ======================= */
+var LOG = [
+  ["tracks", "Impronte. Piedi nudi, troppo profonde per un uomo: qualcosa è uscito dal fiume."],
+  ["drop", "Sangue, ancora caldo. Non è umano: è nero, e sa di palude."],
+  ["claws", "Graffi sulla corteccia, all'altezza di un uomo a cavallo. Andava di fretta."]
+];
+function ingresso() {
+  if ($(".ing")) return;
+  var el = d.createElement("div"); el.className = "ing"; el.setAttribute("style", bg(IMG.ingresso, 2000));
+  var spots = [[27, 58], [66, 44], [48, 74]];
+  el.innerHTML = '<div class="ing-dim"></div><div class="ing-img"></div><div class="ing-ring"></div>' +
+    spots.map(function (p, i) { return '<button class="ing-tr" data-i="' + i + '" style="left:' + p[0] + "%;top:" + p[1] + '%" aria-label="Una traccia">' + ic(LOG[i][0]) + "</button>"; }).join("") +
+    '<div class="ing-top">' + emb() + "<div><b>Il medaglione trema</b><small>Muovi la luce. Cerca le tracce.</small></div></div>" +
+    '<button class="ing-skip" data-salta>Salta l\'ingresso</button>' +
+    '<div class="ing-hud"><div class="ing-log"><p class="k"><b>■</b> Sensi da witcher · 0 / 3</p></div><div class="ing-cnt">' + LOG.map(function (l) { return "<i>" + ic(l[0]) + "</i>"; }).join("") + "</div></div>" +
+    '<div class="ing-cur"></div>' +
+    '<div class="ing-fine"><div><p class="k"><b>■</b> Il Continente · 1262</p><h1><small>Lilac &amp;</small>Gooseberries</h1>' +
+    '<p>Tre tracce, un fiume e una lanterna accesa sulla riva. Qualcuno ha bisogno di un witcher, e non lo sa ancora.</p>' +
+    '<div class="contratto"><b>Si cerca witcher</b><p>Annegati al guado del Pontar. Chi li ha chiamati con una lanterna è ancora lì vicino. Paga da concordare, ma paga.</p><small>Firmato: il barcaiolo · bacheca del crocevia</small></div><br>' +
+    '<button class="btn red" data-accetta>' + ic("swords") + 'Accetta il contratto</button> <a class="btn" href="#tomo/invito" data-accetta-tomo>' + ic("book") + "Prima, il Tomo</a></div></div>";
+  d.body.appendChild(el);
+  var found = 0, log = $(".ing-log", el), cnt = $$(".ing-cnt i", el), trs = $$(".ing-tr", el), done = false;
+  function mv(x, y) {
+    el.style.setProperty("--x", x + "px"); el.style.setProperty("--y", y + "px");
+    trs.forEach(function (t) { var r = t.getBoundingClientRect(), dx = r.left + r.width / 2 - x, dy = r.top + r.height / 2 - y; t.classList.toggle("vista", Math.sqrt(dx * dx + dy * dy) < 150); });
+  }
+  mv(innerWidth / 2, innerHeight / 2);
+  el.addEventListener("mousemove", function (e) { if (!done) mv(e.clientX, e.clientY); });
+  el.addEventListener("touchmove", function (e) { var t = e.touches[0]; if (t && !done) mv(t.clientX, t.clientY); }, { passive: true });
+  el.addEventListener("click", function (e) {
+    if (e.target.closest("[data-salta]") || e.target.closest("[data-accetta]")) { chiudi(); return; }
+    if (e.target.closest("[data-accetta-tomo]")) { e.preventDefault(); chiudi(); go("#tomo/invito"); return; }
+    var t = e.target.closest(".ing-tr");
+    if (!t) { if (!done) mv(e.clientX, e.clientY); return; }
+    if (t.classList.contains("presa") || !t.classList.contains("vista")) return;
+    var i = +t.getAttribute("data-i"); t.classList.add("presa"); cnt[i].classList.add("ok"); found++;
+    $(".k", log).innerHTML = "<b>■</b> Sensi da witcher · " + found + " / 3";
+    var p = d.createElement("p"); p.textContent = LOG[i][1]; log.appendChild(p);
+    if (found === 3) { done = true; setTimeout(function () { el.classList.add("chiusa"); }, 900); }
+  });
+  /* chi non trova niente dopo un po' riceve un aiuto */
+  setTimeout(function () { if (!done && found === 0) trs.forEach(function (t) { t.classList.add("vista"); }); }, 16000);
+  function chiudi() { store("dentro", "1"); el.classList.add("via"); setTimeout(function () { el.remove(); }, 1000); if (location.hash === "#ingresso") go("#"); }
+}
+
+/* ======================= LA PRIMA PAGINA: IL CROCEVIA ======================= */
+function dial(ora) {
+  var i = ["alba", "giorno", "vespro", "notte"].indexOf(ora), ang = Math.PI * (1 - (i + .5) / 4), cx = 150 + 120 * Math.cos(ang), cy = 92 - 80 * Math.sin(ang);
+  return '<svg viewBox="0 0 300 100"><path d="M30 92 A120 80 0 0 1 270 92" fill="none" stroke="#3a3a3a" stroke-width="1.4" stroke-dasharray="3 5"/>' +
+    '<line x1="10" y1="92" x2="290" y2="92" stroke="#3a3a3a"/>' +
+    [0, 1, 2, 3].map(function (j) { var a = Math.PI * (1 - (j + .5) / 4); return '<circle cx="' + (150 + 120 * Math.cos(a)) + '" cy="' + (92 - 80 * Math.sin(a)) + '" r="3" fill="#555"/>'; }).join("") +
+    (ora === "notte" ? '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="#e9e6df"/><circle cx="' + (cx + 6) + '" cy="' + (cy - 4) + '" r="11" fill="#0b0b0b"/>' : '<circle cx="' + cx + '" cy="' + cy + '" r="12" fill="' + (ora === "vespro" ? "#d4555a" : "#f2efe8") + '"/><circle cx="' + cx + '" cy="' + cy + '" r="20" fill="none" stroke="' + (ora === "vespro" ? "#d4555a" : "#f2efe8") + '" stroke-opacity=".35"/>') + "</svg>";
+}
+function oraTesto(ora) {
+  var o = oraOf(ora), att = [];
+  NORD.forEach(function (k) { (RK[k].mo || []).forEach(function (m) { if (attivo(m, ora) && att.indexOf(m) < 0) att.push(m); }); });
+  return "<b>" + esc(o.n) + "</b><br>" + esc(o.t) + "<br><b>Si aggirano adesso</b><br>" + esc(att.slice(0, 7).join(", ")) + ".";
+}
+function pHome() {
+  var o = oraOf(S.ora), vivi = liveRegni(S.ora);
+  var MED = [["Fermo", "Il medaglione tace: il Continente, per ora, dorme."], ["Un fremito", "Qualcosa si muove, lontano. Meglio tenere la spada a portata."], ["Vibra", "C'è magia nell'aria: le strade sono vive."], ["Impazzito", "Il medaglione non si ferma più: il Continente brulica di mostri e di storie."]];
+  var lv = Math.min(3, tremore(S.ora));
+  var games = GIOC.filter(function (g) { return g.st === "aperta"; }).slice(0, 4);
+  var h = '<section class="cro" id="crocevia" data-ora="' + S.ora + '"><div class="cro-img" style="' + bg(IMG.crocevia, 2000) + '"></div><div class="cro-sky"></div><div class="cro-moon"></div><div class="cro-sun"></div><canvas class="fx" id="croFx"></canvas>' +
+    '<a class="orma" data-orma="crocevia" style="left:57%;top:80%" title="Un\'orma">' + ic("tracks") + "</a>" +
+    '<div class="cro-in"><div class="cro-t"><p class="k"><b>■</b> Il Continente · gioco di ruolo · play by forum</p><h1><small>Lilac &amp;</small>Gooseberries</h1>' +
+    "<p><b>Anno 1262.</b> Un anno prima di Cintra. I re del Nord litigano, l'Impero guarda a nord, i witcher sono sempre meno. I mostri no. Le storie, qui, le scrivete voi.</p>" +
+    '<div class="cro-act"><a class="btn red" href="#sentiero">' + ic("board") + 'Leggi la bacheca</a><a class="btn" href="#tomo/invito">' + ic("book") + 'Il Tomo</a><a class="btn" href="#scheda/geralt">' + ic("quill") + "Scrivi la scheda</a></div></div>" +
+    '<div class="dial"><p class="k"><b>■</b> La clessidra · che ora è sul Sentiero</p><div class="dial-arc" id="dialArc">' + dial(S.ora) + '</div><div class="dial-btns">' +
+    ORE.map(function (x) { return '<button data-ora="' + x.k + '" class="' + (x.k === S.ora ? "on" : "") + '">' + esc(x.k) + "</button>"; }).join("") + '</div><p class="dial-out" id="dialOut">' + oraTesto(S.ora) + "</p></div></div>" +
+    '<span class="cro-scorri">Scorri</span></section>';
+  /* la striscia */
+  h += '<section class="dash"><div class="dash-in">' +
+    '<div><p class="k"><b>■</b> Il medaglione</p><div class="d-row">' + emb("tr") + '<span><b class="d-n" id="dVivi">' + vivi + '</b><span class="d-s">regni con mostri<br>in giro adesso</span></span></div><p class="d-st" id="dMed"><b>' + MED[lv][0] + "</b>" + MED[lv][1] + "</p></div>" +
+    '<div><p class="k"><b>■</b> Il Continente</p><b class="d-big">Inverno</b><p class="d-y"><em>1262</em> dicembre</p><p class="d-t">Neve sui passi, lupi alle porte, i witcher a svernare a Kaer Morhen.</p><p class="d-tag"><span>Prossima festa:</span> <b>Midinváerne</b> · fra 4 giorni</p></div>' +
+    '<div><p class="k"><b>■</b> Dalla bacheca</p>' + NEWS.map(function (n) { return "<article><time>" + esc(n[0]) + "</time><div><b>" + esc(n[1]) + "</b><p>" + esc(n[2]) + "</p></div></article>"; }).join("") + "</div>" +
+    '<div><p class="k"><b>■</b> Ultime giocate</p><ol class="d-list">' + games.map(function (g, i) { return "<li><em>0" + (i + 1) + '</em><span><a href="#giocata/' + g.id + '">' + esc(g.t) + "</a><small>" + esc(RK[g.r].n) + " · " + esc(g.ult) + "</small></span></li>"; }).join("") + "</ol></div>" +
+    '<div><p class="k"><b>■</b> Nel Continente adesso</p><p class="d-cnt"><b>2</b><span>personaggi<br>in cammino</span></p><p class="d-cnt"><b>1</b><span>terra abitata<br>su 13</span></p><p class="d-on"><span>Online</span><a href="#scheda/geralt">Skylark</a></p></div>' +
+    '<div><p class="k"><b>■</b> Si dice in locanda</p><blockquote class="d-q" style="margin:0"><p>' + esc(VOCI[0][0]) + "</p><cite>" + esc(VOCI[0][1]) + "</cite></blockquote></div>" +
+    "</div></section>";
+  /* capitolo I: il Sentiero (bacheca o mappa) */
+  h += '<div class="col"><section class="cap rv" id="sentiero"><header class="cap-h">' + rune(0) + '<div><h2>Il Sentiero</h2><small>i luoghi di gioco · i contratti del crocevia</small></div>' +
+    '<div class="cap-r"><span class="cap-stat"><b>15</b> luoghi · <b>' + GIOC.length + "</b> giocate</span>" +
+    '<div class="seg" id="vista"><button data-v="bacheca" class="on">' + ic("board") + 'Bacheca</button><button data-v="mappa">' + ic("map") + "Mappa</button></div></div></header>" +
+    '<div id="sentieroV"></div></section>';
+  /* capitolo II: la locanda */
+  h += '<section class="cap rv" id="locanda"><header class="cap-h">' + rune(1) + '<div><h2>La Locanda del Crocevia</h2><small>per chi arriva · fuori dal gioco</small></div><div class="cap-r"><span class="cap-stat"><b>6</b> sezioni</span></div></header>' +
+    '<div class="loc">' +
+    ins("bacheca", "board", "Bacheca", "Bandi dello staff, eventi, assenze. Chi arriva si presenta qui, davanti al fuoco.", "3 bandi", "#tomo/invito") +
+    ins("tomo", "book", "Il Tomo", "Il manuale: il Continente nel 1262, le regole, il d10 e il bestiario.", "14 capitoli", "#tomo/invito") +
+    ins("alleanze", "seal", "Alleanze", "Forum amici, partner e banner. Si brinda, si scambiano link.", "0 alleati", "#alleati") +
+    '</div><div class="tav"><div class="poker" id="poker"></div><div class="fuori">' +
+    fuori("chiacchiere", "Chiacchiere", "Fuori dal gioco: libri, serie, giochi, davanti a un boccale.", "12 discussioni") +
+    fuori("giochi", "Giochi e contest", "Sfide tra una giocata e l'altra. Gwent e poker coi dadi compresi.", "3 sfide") +
+    fuori("concluse", "Giocate concluse", "Storie finite, rilegate e conservate.", "1 storia") + "</div></div></section>";
+  /* capitolo III: il registro */
+  h += '<section class="cap rv" id="registro"><header class="cap-h">' + rune(2) + '<div><h2>Il Registro di Oxenfurt</h2><small>schede, volti e legami</small></div><div class="cap-r"><span class="cap-stat"><b>2</b> schede · <b>0</b> in revisione</span></div></header>' +
+    '<div class="reg"><div class="reg-l"><p class="k"><b>■</b> Lo Schedario</p><h3>Chi cammina nel Continente</h3><p>Ogni nome che entra nel Continente passa da qui: lo staff lo legge, lo approva e lo mette in archivio, tra un trattato di alchimia e una ballata di Dandelion.</p>' +
+    '<ol class="reg-st"><li>' + rune(3) + "<span><b>Leggi il Tomo</b><small>il mondo nel 1262</small></span></li><li>" + rune(4) + "<span><b>Prenota un volto</b><small>nei Prestavolti</small></span></li><li>" + rune(5) + "<span><b>Scrivi la scheda</b><small>lo staff la approva</small></span></li></ol>" +
+    '<div class="reg-lnk"><a href="#scheda/geralt">Schede approvate <em>2</em></a><a href="#registro">In revisione <em>0</em></a><a href="#registro">Prestavolti <em>2</em></a><a href="#registro">Legami <em>4</em></a></div></div>' +
+    '<div class="reg-r"><p class="k"><b>■</b> I volti</p><div class="reg-faces">' + face("geralt") + face("yennefer") + vuota() + vuota() + vuota() + "</div>" +
+    '<p class="k"><b>■</b> Le terre d\'origine</p><div class="patrie" style="margin-top:12px">' + PATRIE.map(function (p) { return '<span class="patria" style="--c:' + p[2] + '"><b>' + esc(p[1].charAt(0)) + "</b><span>" + esc(p[1]) + "</span>" + (p[0] === "aedirn" ? "<em>2</em>" : "") + "</span>"; }).join("") + "</div>" +
+    '<a class="orma" data-orma="registro" style="right:30px;bottom:26px" title="Un\'orma">' + ic("tracks") + "</a></div></div></section></div>";
+  return { html: h, t: "", after: afterHome };
+}
+function ins(k, i, n, t, c, href) { return '<a class="ins" href="' + href + '"><span class="ins-img" style="' + bg(IMG[k], 800) + '"></span><span class="ins-sign">' + ic(i) + '</span><span class="ins-b"><h3>' + n + "</h3><p>" + t + '</p><span class="ins-f"><span>' + c + "</span><b>Entra →</b></span></span></a>"; }
+function fuori(k, n, t, c) { return '<a href="#perso"><span class="ph" style="' + bg(IMG[k], 300) + '"></span><span><b>' + n + "</b><small>" + t + "</small></span><em>" + c + "</em></a>"; }
+function face(k) { var p = PG[k]; return '<a class="face" href="#scheda/' + k + '"><i><span style="' + bg(p.img) + '"></span></i><b>' + esc(p.n) + "</b><small>" + esc(p.prof) + "</small></a>"; }
+function vuota() { return '<span class="face vuota"><i></i><b>Il prossimo volto</b><small>ancora sulla strada</small></span>'; }
+function avviso(k, i) {
+  var r = RK[k], b = BANDI[k] || ["Avviso", "", 0], subs = (SUBS[k] || []), gs = GIOC.filter(function (g) { return g.r === k; }), rot = [-2.2, 1.6, -1, 2.4, -1.8, 1.1, -2.6, 1.9, -.8][i % 9];
+  var tabs = subs.map(function (s) { return '<span data-go="#regno/' + s + '">' + esc(RK[s].n) + "</span>"; }).concat(gs.slice(0, 2 - Math.min(1, subs.length)).map(function (g) { return '<span data-go="#giocata/' + g.id + '">' + esc(g.t.length > 22 ? g.t.slice(0, 20) + "…" : g.t) + "</span>"; }));
+  return '<a class="av" href="#regno/' + k + '" style="--r:' + rot + "deg;" + bg(r.img, 500) + '"><i class="av-pin"></i>' + (gs.some(function (g) { return /ora|stanotte/.test(g.ult); }) ? '<span class="av-nuovo">Nuovo</span>' : "") +
+    '<span class="av-h">' + esc(b[0]) + "<small>" + esc(r.n) + "</small></span>" + (b[2] ? '<span class="av-seal">' + esc(r.n.charAt(0)) + "</span>" : "") + '<span class="av-img"></span><span class="av-t">' + esc(b[1]) + "</span>" +
+    '<span class="av-m"><span>' + (b[2] ? "<b>" + b[2] + "</b> corone" : "senza paga") + "</span>" + per(r.lv) + "</span>" + (tabs.length ? '<span class="av-tabs">' + tabs.join("") + "</span>" : '<span class="av-tabs"><span data-go="#regno/' + k + '">Leggi il bando</span></span>') + "</a>";
+}
+function bacheca(set) {
+  var ks = set === "oltre" ? OLTRE : NORD;
+  return '<div class="board"><div style="display:flex;justify-content:space-between;align-items:center;margin:-6px 0 22px"><div class="seg" id="setB"><button data-s="nord" class="' + (set !== "oltre" ? "on" : "") + '">I Regni Settentrionali</button><button data-s="oltre" class="' + (set === "oltre" ? "on" : "") + '">Oltre i Regni</button></div>' +
+    '<span class="mono" style="font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#8d877f">Clicca un bando · strappa un foglietto</span></div>' +
+    '<div class="board-g" style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px 22px">' + ks.map(function (k, i) { var r = RK[k], vivo = (S.ora === "notte" || S.ora === "vespro") && r.lv >= 2 && (r.mo || []).some(function (m) { return attivo(m, S.ora); }); return '<div class="avw' + (vivo ? " vivo" : "") + '">' + (vivo ? '<span class="avw-m">' + ic("claws") + "il medaglione vibra</span>" : "") + avviso(k, i) + "</div>"; }).join("") + "</div>" +
+    '<div class="board-f"><span>Bacheca del crocevia · ' + (set === "oltre" ? "6" : "9") + " bandi</span><span>Il medaglione segna <b>" + liveRegni(S.ora) + "</b> regni con mostri in giro, " + esc(oraOf(S.ora).n.toLowerCase()) + "</span></div></div>";
+}
+/* la mappa del Continente, disegnata a mano */
+function mappa() {
+  var pins = Object.keys(POS).filter(function (k) { return k !== "tempi" && RK[k]; }).map(function (k) {
+    var p = POS[k], r = RK[k], q = !(r.mo || []).some(function (m) { return attivo(m, S.ora); });
+    return '<g class="m-pin' + (q ? " quieto" : "") + '" data-k="' + k + '" style="--c:' + r.col + '" transform="translate(' + p[0] + "," + p[1] + ')"><circle class="r" r="10"/><circle class="p" r="' + (PARENT[k] ? 5 : 7) + '"/><text ' + (p[0] > 820 ? 'x="-12" text-anchor="end"' : 'x="12"') + ' y="5">' + esc(PARENT[k] ? r.n : r.b) + "</text></g>";
+  }).join("");
+  var land = "M300 52C352 28 470 18 560 36C650 18 770 26 868 56L1000 66V720H238C214 660 196 610 226 548C196 506 188 456 218 414C198 366 226 324 258 302C236 252 246 200 286 168C266 128 276 88 300 52Z";
+  var svg = '<svg viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet"><defs><pattern id="mh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#2a2a2a" stroke-width="1"/></pattern></defs>' +
+    '<path class="m-land" d="' + land + '"/><path class="m-hatch" d="' + land + '"/>' +
+    '<g class="m-bord"><path d="M300 150C380 160 500 140 610 150"/><path d="M290 268C380 262 520 270 640 260C700 250 780 250 860 230"/><path d="M610 150C620 210 630 250 640 300C650 350 640 400 660 430"/><path d="M640 300C720 310 800 300 900 320"/><path d="M700 440C760 430 840 450 920 440"/><path d="M250 420C330 410 420 420 520 400"/><path d="M226 548C300 560 420 570 520 560C640 570 780 560 1000 570"/></g>' +
+    '<path class="m-riv" d="M860 236C780 246 700 252 620 250C520 252 420 246 330 250C300 252 290 256 282 262"/><path class="m-riv" d="M720 520C640 540 560 530 480 548C400 562 320 566 250 576"/><path class="m-riv" d="M520 400C500 430 480 470 470 520"/>' +
+    '<g class="m-mt">' + [[830, 120], [860, 150], [895, 115], [880, 180], [600, 430], [630, 470], [660, 440], [580, 470], [470, 600], [520, 610], [570, 600], [620, 612], [680, 600]].map(function (m) { return '<path d="M' + (m[0] - 12) + " " + (m[1] + 8) + "L" + m[0] + " " + (m[1] - 10) + "L" + (m[0] + 12) + " " + (m[1] + 8) + '"/>'; }).join("") + "</g>" +
+    '<g class="m-for">' + [[372, 470, 26], [404, 488, 22], [380, 504, 20], [416, 458, 18]].map(function (c) { return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '"/>'; }).join("") + "</g>" +
+    '<g class="m-land"><path d="M96 420l26-8 20 14-6 22-30 6-16-16Z"/><path d="M150 470l20-4 10 14-18 10-14-8Z"/><path d="M70 470l16-2 6 12-14 6Z"/><path d="M246 314l14-6 10 10-8 12-14-2Z"/></g>' +
+    '<path class="m-path" d="M246 600C300 560 330 520 390 470C430 430 450 360 455 330C470 270 540 250 560 252C630 250 690 220 720 175C760 150 820 140 872 128"/>' +
+    '<text class="m-lab s" x="70" y="300">Il Grande Mare</text><text class="m-lab s" x="620" y="700">le montagne Amell · oltre, l\'Impero</text><text class="m-lab s" x="500" y="244">Pontar</text><text class="m-lab s" x="560" y="550">Yaruga</text><text class="m-lab s" x="880" y="600">→ Zerrikania</text>' +
+    pins + "</svg>";
+  return '<div class="mappa"><div class="mappa-sv">' + svg + '</div><div class="mappa-p" id="mapP"><div class="mp-empty">Clicca un luogo sulla mappa.<br>I cerchi che pulsano sono i regni dove, ' + esc(oraOf(S.ora).n.toLowerCase()) + ", i mostri sono in giro.</div></div></div>";
+}
+function mapPanel(k) {
+  var r = RK[k], b = BANDI[k] || ["", ""], att = (r.mo || []).filter(function (m) { return attivo(m, S.ora); });
+  return '<div class="mp-img" style="' + bg(r.img, 700) + '"></div><div class="mp-b" style="--c:' + r.col + '"><h3>' + esc(r.n) + '</h3><p class="k">' + esc(FXN[r.fx] || "") + " · pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + "</p><p>" + esc(r.terra) + '</p><dl class="mp-dl"><dt>Comanda</dt><dd>' + esc(r.chi) + "</dd><dt>Adesso</dt><dd>" + (att.length ? esc(att.join(", ")) : "i mostri dormono") + "</dd><dt>Il bando</dt><dd>" + esc(b[1]) + '</dd></dl><a class="btn red" href="#regno/' + k + '">' + ic("right") + "Vai in " + esc(r.b) + "</a></div>";
+}
+function sentiero(v, set) {
+  var box = $("#sentieroV"); if (!box) return;
+  box.innerHTML = v === "mappa" ? mappa() : bacheca(set);
+  if (v === "mappa") mapPanelOpen("temeria");
+}
+function mapPanelOpen(k) { var p = $("#mapP"); if (!p || !RK[k]) return; p.innerHTML = mapPanel(k); $$(".m-pin").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-k") === k); }); }
+function afterHome() {
+  fx($("#croFx"), fxOra(S.ora), S.ora === "notte" ? 1 : .7);
+  sentiero("bacheca", "nord");
+  poker();
+}
+function setOra(o) {
+  S.ora = o; store("ora", o); setTremor();
+  var c = $("#crocevia"); if (!c) return;
+  c.setAttribute("data-ora", o);
+  $("#dialArc").innerHTML = dial(o); $("#dialOut").innerHTML = oraTesto(o);
+  $$(".dial-btns button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-ora") === o); });
+  stopScenes(); fx($("#croFx"), fxOra(o), o === "notte" ? 1 : .7);
+  var vv = $("#dVivi"); if (vv) vv.textContent = liveRegni(o);
+  var v = $("#vista .on"); sentiero(v ? v.getAttribute("data-v") : "bacheca", ($("#setB .on") || { getAttribute: function () { return "nord"; } }).getAttribute("data-s"));
+  if (o === "notte") toast("La notte", "Il medaglione trema più forte. Sulla bacheca e sulla mappa, i regni con i mostri in giro si accendono.");
+}
+
+/* ======================= IL POKER COI DADI ======================= */
+var PK = { me: [], os: [], fase: 0, sel: [], v: +store("pk-v") || 0, p: +store("pk-p") || 0 };
+var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+function dado(n, cls, i) { var h = '<span class="die ' + (cls || "") + '"' + (i !== undefined ? ' data-d="' + i + '"' : "") + ">"; for (var j = 0; j < 9; j++) h += "<i" + (PIPS[n] && PIPS[n].indexOf(j) >= 0 ? ' style="opacity:1"' : "") + "></i>"; return h + "</span>"; }
+function mano(ds) {
+  var c = {}, v = ds.slice().sort(), counts;
+  ds.forEach(function (x) { c[x] = (c[x] || 0) + 1; });
+  counts = Object.keys(c).map(function (k) { return [c[k], +k]; }).sort(function (a, b) { return b[0] - a[0] || b[1] - a[1]; });
+  var s = v.join("");
+  var rank = counts[0][0] === 5 ? 8 : counts[0][0] === 4 ? 7 : counts[0][0] === 3 && counts[1][0] === 2 ? 6 : s === "23456" ? 5 : s === "12345" ? 4 : counts[0][0] === 3 ? 3 : counts[0][0] === 2 && counts[1][0] === 2 ? 2 : counts[0][0] === 2 ? 1 : 0;
+  var N = ["Niente", "Una coppia", "Doppia coppia", "Tris", "Scala piccola", "Scala grande", "Full", "Poker", "Cinque uguali"];
+  return { r: rank, n: N[rank], k: counts.map(function (x) { return x[1]; }) };
+}
+function cmp(a, b) { if (a.r !== b.r) return a.r - b.r; for (var i = 0; i < Math.min(a.k.length, b.k.length); i++) if (a.k[i] !== b.k[i]) return a.k[i] - b.k[i]; return 0; }
+function poker() {
+  var el = $("#poker"); if (!el) return;
+  var f = PK.fase, out = f === 0 ? "L'oste spinge i dadi verso di te: <b>dieci corone</b> a mano. Tira, scegli i dadi da ritirare, poi vediamo." : f === 1 ? "Scegli i dadi da <b>ritirare</b> (clicca sui tuoi), poi ritira. Oppure tieniti la mano." : PK.msg;
+  el.innerHTML = '<div class="pk-score">vinte <b>' + PK.v + "</b> perse " + PK.p + '</div><h3>Poker coi dadi</h3><p>Il gioco del bancone: cinque dadi, un rilancio, e l\'oste che bara solo quando perde.</p>' +
+    '<div class="pk-row"><b>L\'oste</b><div class="pk-dice">' + (PK.os.length ? PK.os.map(function (n) { return dado(n, "oste"); }).join("") : [1, 2, 3, 4, 5].map(function () { return dado(0, "oste"); }).join("")) + "</div></div>" +
+    '<div class="pk-row"><b>Tu</b><div class="pk-dice">' + (PK.me.length ? PK.me.map(function (n, i) { return dado(n, PK.sel.indexOf(i) >= 0 ? "sel" : "", i); }).join("") : [1, 2, 3, 4, 5].map(function () { return dado(0); }).join("")) + "</div></div>" +
+    '<p class="pk-out">' + out + '</p><div class="pk-act">' + (f === 1 ? '<button class="btn red" data-pk="ritira">' + ic("refresh") + 'Ritira i dadi scelti</button><button class="btn" data-pk="stai">Tieni la mano</button>' : '<button class="btn red" data-pk="tira">' + ic("dice") + (f === 2 ? "Un'altra mano" : "Tira i dadi") + "</button>") + "</div>";
+}
+function pkGira() { $$("#poker .die").forEach(function (x) { x.classList.add("gira"); }); }
+function pkAct(a) {
+  if (a === "tira") { PK.me = [1, 2, 3, 4, 5].map(function () { return rand(6); }); PK.os = [1, 2, 3, 4, 5].map(function () { return rand(6); }); PK.sel = []; PK.fase = 1; poker(); pkGira(); return; }
+  if (a === "ritira" || a === "stai") {
+    if (a === "ritira") PK.sel.forEach(function (i) { PK.me[i] = rand(6); });
+    var mo = mano(PK.os), keep = mo.k[0];
+    if (mo.r < 4) PK.os = PK.os.map(function (n) { return mo.r >= 1 && (n === mo.k[0] || (mo.r === 2 && n === mo.k[1])) ? n : rand(6); });
+    var a1 = mano(PK.me), b1 = mano(PK.os), c = cmp(a1, b1);
+    if (c > 0) { PK.v++; PK.msg = "<b>Hai vinto</b> · " + a1.n + " contro " + b1.n.toLowerCase() + ". L'oste conta le corone sul bancone, una per una, lentamente."; }
+    else if (c < 0) { PK.p++; PK.msg = "<b>Hai perso</b> · " + a1.n + " contro " + b1.n.toLowerCase() + ". «Un'altra?» chiede l'oste, e sorride per la prima volta."; }
+    else PK.msg = "<b>Pari</b> · " + a1.n + " tutti e due. L'oste borbotta che è il dado ad avere torto.";
+    store("pk-v", PK.v); store("pk-p", PK.p); PK.fase = 2; PK.sel = []; poker(); pkGira(); void keep;
+  }
+}
+/* ======================= LA PAGINA DI UN REGNO ======================= */
+var XMO = {
+  "lupo": ["Lupo", "bestie", "Boschi e passi di montagna; d'inverno, alle porte dei villaggi", ["Fuoco", "Spada d'acciaio"], "Un lupo da solo è un cane affamato. Un branco, d'inverno, è un esercito che non si stanca.", 1, "sempre"],
+  "qualunque cosa la memoria ricordi": ["Qualunque cosa la memoria ricordi", "spettri", "Nei ricordi, nelle ballate, nelle storie di prima del 1262", ["Un buon narratore", "La verità"], "Qui si gioca il passato: flashback e ricordi. I mostri sono quelli che c'erano allora.", 1, "sempre"]
+};
+function band(img, crumbs, title, sub, meta, col, fxk) {
+  return '<section class="band" style="' + (col ? "--c:" + col + ";" : "") + '"><div class="band-img" style="' + bg(img, 1800) + '"></div>' + (fxk ? '<canvas class="fx" id="bandFx" data-fx="' + fxk + '"></canvas>' : "") +
+    '<div class="band-in"><p class="crumbs"><a href="#">Il Crocevia</a>' + crumbs.map(function (c) { return "<i>◆</i>" + (c[1] ? '<a href="' + c[1] + '">' + esc(c[0]) + "</a>" : "<b>" + esc(c[0]) + "</b>"); }).join("") + "</p><h1>" + title + "</h1>" + (sub ? '<p class="sub">' + sub + "</p>" : "") + (meta ? '<div class="band-meta">' + meta + "</div>" : "") + "</div></section>";
+}
+function moCard(nome, ora) {
+  var m = MK[nome.toLowerCase()] || XMO[nome.toLowerCase()] || [nome, "relitti", "Dove meno te lo aspetti", ["Da scoprire"], "Il quaderno, su questo, tace.", 2, "sempre"], f = FAM[m[1]] || ["Bestie", "wolf"], on = attivo(nome, ora);
+  return '<div class="mo" tabindex="0" role="button" aria-label="' + esc(m[0]) + ': gira la carta"><div class="mo-in"><div class="mo-f"><svg class="sil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6">' + IC[f[1]] + '</svg><p class="k"><b>■</b> ' + esc(f[0]) + "</p><b>" + esc(m[0]) + "</b><small>" + (on ? '<span style="color:var(--or)">● in giro adesso</span>' : "○ dorme, per ora") + " · " + per(m[5]) + "</small></div>" +
+    '<div class="mo-b"><h4>Dove si trova</h4><p>' + esc(m[2]) + "</p><h4>Il punto debole</h4><div class=\"deb\">" + m[3].map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div><h4 style=\"margin-top:12px\">Dal quaderno</h4><p>" + esc(m[4]) + "</p></div></div></div>";
+}
+function giocRow(g) {
+  var r = RK[g.r];
+  return '<a class="gi' + (g.st === "conclusa" ? " chiusa" : "") + '" href="#giocata/' + g.id + '" style="--c:' + r.col + '"><span class="gi-ic">' + ic(g.st === "conclusa" ? "seal" : "tracks") + "</span><span><b>" + esc(g.t) + "</b><p>" + esc(g.d) + "</p></span>" +
+    '<span class="who">' + g.chi.map(function (c) { return '<span style="' + bg(PG[c].img) + '" title="' + esc(PG[c].n) + '"></span>'; }).join("") + '</span><span><small><b>' + g.n + "</b> messaggi<br>ultimo " + esc(g.ult) + '</small><br><span class="stato' + (g.st === "conclusa" ? " chiusa" : "") + '">' + esc(g.st) + "</span></span>" + ic("right") + "</a>";
+}
+function pRegno(k) {
+  var r = RK[k]; if (!r) return pPerso();
+  var par = PARENT[k] ? RK[PARENT[k]] : null, grp = OLTRE.indexOf(k) >= 0 ? "Oltre i Regni" : "I Regni Settentrionali";
+  var att = (r.mo || []).filter(function (m) { return attivo(m, S.ora); });
+  var cr = [[grp, "#sentiero"]].concat(par ? [[par.n, "#regno/" + par.k]] : []).concat([[r.n]]);
+  var meta = '<span class="chip">' + per(r.lv) + " pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + '</span><span class="chip">' + ic(r.fx === "snow" ? "snow" : r.fx === "rain" ? "rain" : r.fx === "mist" ? "fog" : "wind") + esc(FXN[r.fx] || "") + '</span><span class="chip">' + ic("claws") + (att.length ? "in giro: " + esc(att.join(", ")) : "i mostri dormono") + "</span>";
+  var b = BANDI[k] || ["", ""];
+  var h = band(r.img, cr, esc(r.n), "«" + esc(b[1]) + "»", meta, r.col, r.fx);
+  var gs = GIOC.filter(function (g) { return g.r === k; }), subs = SUBS[k] || [];
+  h += '<div class="col" style="--c:' + r.col + '"><div class="rg rv"><div class="rg-t"><p>' + esc(r.terra) + '</p><h4>Il 1262</h4><p>' + esc(r.oggi) + '</p></div><dl class="rg-dl"><dt>Chi comanda</dt><dd>' + esc(r.chi) + "</dd><dt>Dove</dt><dd>" + esc(r.cap) + "</dd><dt>Che cosa si teme</dt><dd>" + esc(r.teme) + "</dd><dt>Luoghi</dt><dd>" + esc(r.luoghi) + "</dd></dl></div>";
+  if (subs.length) h += '<div class="sub-h"><p class="k"><b>■</b> Qui dentro</p><h3>' + (subs.length === 1 ? "Un luogo" : subs.length + " luoghi") + " dentro " + esc(r.n) + '</h3></div><div class="luoghi">' + subs.map(function (s) { var x = RK[s]; return '<a class="luogo" href="#regno/' + s + '" style="--c:' + x.col + ";" + bg(x.img, 1000) + '"><span><small>' + per(x.lv) + "</small><b>" + esc(x.n) + "</b><i>" + esc(x.terra.split(".")[0]) + ".</i></span></a>"; }).join("") + "</div>";
+  h += '<div class="sub-h"><p class="k"><b>■</b> Il quaderno del witcher</p><h3>Si aggirano</h3><span class="mono" style="margin-left:auto;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)">clicca una carta per girarla · ' + esc(oraOf(S.ora).n.toLowerCase()) + '</span></div><div class="mostri">' + (r.mo || []).map(function (m) { return moCard(m, S.ora); }).join("") + "</div>";
+  h += '<div class="sub-h" style="position:relative"><p class="k"><b>■</b> Le giocate</p><h3>' + (gs.length ? gs.length + (gs.length === 1 ? " giocata" : " giocate") : "Nessuna giocata, per ora") + '</h3><a class="btn red" href="#giocata">' + ic("plus") + "Apri una giocata</a></div>" +
+    '<div class="gioc">' + (gs.length ? gs.map(giocRow).join("") : '<p style="margin:0;padding:34px;text-align:center;font:italic 400 17px var(--f-tx);color:var(--tx2)">La prima giocata qui la apri tu. Il bando è già sulla bacheca.</p>') + "</div>" +
+    '<p style="position:relative;height:30px"><a class="orma" data-orma="' + k + '" style="right:4px;top:0" title="Un\'orma">' + ic("tracks") + "</a></p></div>";
+  return { html: h, t: r.n, after: function () { fx($("#bandFx"), r.fx, .8); } };
+}
+
+/* ======================= UNA GIOCATA ======================= */
+var POSTS = [
+  { pg: "geralt", when: "stanotte, 23:41", n: 1, t: [
+    "La nebbia sul guado era così bassa che il cavallo ci affondava fino al petto, e ogni passo nell'acqua faceva un rumore troppo forte. Geralt tirò le redini. Il medaglione, sotto la giubba, aveva cominciato a tremare un miglio prima, piano, come un cane che sente il temporale.",
+    "Sulla riva opposta qualcuno aveva lasciato una {lanterna accesa|L'olio è fresco: qualcuno l'ha accesa meno di un'ora fa, e il vetro è annerito da un lato solo, quello verso l'acqua.} appesa a un ramo. Nessuno lascia una lanterna accesa sul Pontar, di notte, per gentilezza.",
+    "«Buona, Rutilia» mormorò, smontando. «Vediamo chi ci aspetta.»",
+    "Si accucciò sul fango. Le {impronte|Tre file di impronte, tutte dall'acqua verso la lanterna. Nessuna che torni indietro.} erano fresche: piedi nudi, troppo profonde per un uomo, troppo distanti per un bambino. E lungo la riva, una striscia di {alghe|Alghe di fondale, non di riva: vengono dal punto più profondo del guado.} trascinata fuori dall'acqua."],
+    roll: { sk: "Sopravvivenza", st: "INT", base: 15, d: [7], cd: 14 },
+    coda: "Annegati. Almeno tre. E qualcuno che li aveva chiamati con una lanterna, come si chiamano le falene." },
+  { pg: "yennefer", when: "stanotte, 23:58", n: 2, t: [
+    "Il portale si chiuse alle sue spalle con un sospiro, e per un attimo la nebbia sapeva di {lillà e uva spina|Il suo profumo. Lo riconosceresti in mezzo a mille, e lei lo sa.}.",
+    "«Ti ho trovato seguendo il tuo cattivo umore» disse Yennefer, sollevando l'orlo nero del mantello sopra il fango. «Si sente da Oxenfurt.»",
+    "Guardò la lanterna, poi l'acqua, poi lui. Le dita le si chiusero sulla stella d'ossidiana, che sotto il velluto si era fatta {fredda come il ghiaccio|L'ossidiana si raffredda vicino alla magia dei morti: qualcuno, qui, ha fatto un richiamo necromantico.}.",
+    "«Non sono stati gli annegati ad accenderla, Geralt. È un richiamo. Qualcuno, qui intorno, sta {pescando|Sulla sponda nord, tra le canne, c'è una barca senza remi. Legata bene, da qualcuno che sapeva fare i nodi.}.»"],
+    roll: { sk: "Sensibilità", st: "EMP", base: 16, d: [10, 4], cd: 18 },
+    coda: "Sotto il pelo dell'acqua, qualcosa aprì gli occhi." }
+];
+function testo(s, ip) {
+  return esc(s).replace(/\{([^|}]+)\|([^}]+)\}/g, function (m, a, b) { return '<span class="indizio" data-nota="' + b + '">' + a + "</span>"; })
+    .replace(/«([^»]*)»/g, '<span class="say">«$1»</span>');
+}
+function d10svg() { return '<svg viewBox="0 0 54 54"><path d="M27 3 49 21 41 50H13L5 21Z" fill="rgba(212,85,90,.12)" stroke="currentColor" stroke-width="1.6" style="color:var(--or)"/><path d="M27 3 19 26 27 34 35 26Z M5 21 19 26M49 21 35 26M13 50 27 34 41 50" fill="none" stroke="currentColor" stroke-width=".9" style="color:var(--or);opacity:.55"/></svg>'; }
+function rollHtml(ro) {
+  var d = ro.d, tot = d.reduce(function (a, x, i) { return i && d[0] === 1 ? a - x : a + x; }, 0) + ro.base, ok = tot >= ro.cd;
+  var expl = d[0] === 10 ? " · il dieci esplode: " + d.join(" + ") : d[0] === 1 ? " · l'uno tradisce" : "";
+  return '<div class="roll" style="--esito:' + (ok ? "#8fc49a" : "var(--or)") + '"><span class="d10">' + d10svg() + "<b>" + d[0] + '</b></span><span class="tot">' + tot + "</span><span><small>" + (ok ? "Riuscito" : "Fallito") + "</small><i>" + esc(ro.sk) + ": 1d10 + " + ro.st + " e abilità (" + ro.base + ") = " + tot + " contro CD " + ro.cd + esc(expl) + "</i><em>[tiro " + esc(ro.sk) + " CD " + ro.cd + "]</em></span></div>";
+}
+function post(p) {
+  var g = PG[p.pg], st = g.st;
+  return '<article class="post rv" style="--c:' + (p.pg === "yennefer" ? "#b9a2dc" : "#e9a3a6") + '"><aside class="post-a"><a href="#scheda/' + g.k + '" class="ritr"><span style="' + bg(g.img) + '"></span></a><h4>' + esc(g.n) + '</h4><p class="k">' + esc(g.prof) + " · " + esc(g.pat.split(",")[0]) + '</p><div class="mini">' + ["INT", "RIF", "DES", "FIS", "VEL", "EMP", "MAN", "VOL", "FOR"].map(function (s) { return "<span>" + s + "<b>" + st[s] + "</b></span>"; }).join("") + "</div>" +
+    '<div class="ps"><span>PS</span><span class="bar2" style="--w:100%"><i></i></span><b>' + g.ps + "/" + g.ps + '</b></div><div class="ps"><span>RES</span><span class="bar2" style="--w:' + (p.pg === "yennefer" ? 85 : 100) + '%"><i></i></span><b>' + (p.pg === "yennefer" ? g.res - 6 : g.res) + "/" + g.res + "</b></div></aside>" +
+    '<div class="post-b"><div class="post-h"><span>Inviato ' + esc(p.when) + '</span><span>N° ' + p.n + " · il guado sul Pontar</span></div><div class=\"post-t\">" +
+    p.t.map(function (s, i) { var x = testo(s); if (!i) x = x.replace(/^([^A-Za-zÀ-ÿ]*)([A-Za-zÀ-ÿ])/, '$1<span class="ini">$2</span>'); return "<p>" + x + "</p>"; }).join("") + rollHtml(p.roll) + "<p>" + testo(p.coda) + "</p></div>" +
+    '<div class="post-f"><span>Interpretato da Skylark</span><span>' + ic("pin") + " Redania e Novigrad</span></div></div></article>";
+}
+function clock(n, of, t, s) {
+  var seg = "", cx = 26, cy = 26, r = 22;
+  for (var i = 0; i < of; i++) { var a0 = -Math.PI / 2 + i * 2 * Math.PI / of, a1 = a0 + 2 * Math.PI / of; seg += '<path d="M' + cx + " " + cy + "L" + (cx + r * Math.cos(a0)) + " " + (cy + r * Math.sin(a0)) + "A" + r + " " + r + " 0 0 1 " + (cx + r * Math.cos(a1)) + " " + (cy + r * Math.sin(a1)) + 'Z" fill="' + (i < n ? "var(--or)" : "transparent") + '" stroke="var(--ln3)" stroke-width="1"/>'; }
+  return '<div class="clock"><svg viewBox="0 0 52 52">' + seg + "</svg><span><b>" + esc(t) + "</b><small>" + n + "/" + of + " · " + esc(s) + "</small></span></div>";
+}
+function pGiocata(id) {
+  var g = GIOC.filter(function (x) { return x.id === (id || "lanterna"); })[0] || GIOC[0], r = RK[g.r];
+  var h = band(r.img, [[r.n, "#regno/" + r.k], [g.t]], esc(g.t), esc(g.d), '<span class="chip">' + per(r.lv) + " pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + '</span><span class="chip">' + ic("fog") + 'notte, nebbia, 2°</span><span class="chip">' + ic("users") + g.chi.map(function (c) { return PG[c].n.split(" ")[0]; }).join(", ") + "</span>", r.col, "mist");
+  h += '<div class="col" style="--c:' + r.col + '"><div class="scena rv"><div><p class="k"><b>■</b> La scena</p><p>Il guado sul Pontar, un\'ora a nord di Oxenfurt. Notte fonda, nebbia sull\'acqua.</p></div>' +
+    '<div><p class="k"><b>■</b> Chi c\'è</p>' + g.chi.map(function (c) { var p = PG[c]; return '<div class="ps"><span>' + esc(p.n.split(" ")[0]) + '</span><span class="bar2" style="--w:100%"><i></i></span><b>' + p.ps + "</b></div>"; }).join("") + "</div>" +
+    "<div>" + clock(2, 6, "La nebbia si alza", "orologio") + "</div><div>" + clock(1, 4, "Il pescatore", "orologio") + "</div></div>";
+  if (g.id === "lanterna") h += POSTS.map(post).join("");
+  else h += '<div class="post" style="grid-template-columns:1fr"><div class="post-b"><div class="post-t"><p><span class="ini">N</span>el prototipo i messaggi li ha solo una giocata: <a href="#giocata" style="color:var(--or)">«Una lanterna sul guado»</a>. Questa resta un titolo sulla bacheca, in attesa di chi la apra.</p></div></div></div>';
+  /* la bisaccia */
+  h += '<section class="bis rv" id="bis"><header class="bis-h">' + ic("bag") + '<div><h3>La Bisaccia</h3><span class="mono" style="font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)">scegli un\'abilità, una difficoltà, e tira il d10</span></div><select id="bisPg"><option value="geralt">Geralt di Rivia</option><option value="yennefer">Yennefer di Vengerberg</option></select></header>' +
+    '<div class="bis-b"><div class="bis-sk" id="bisSk"></div><div class="bis-r"><div class="cd" id="bisCd">' + [["", "Senza"], [10, "CD 10"], [14, "CD 14"], [18, "CD 18"], [22, "CD 22"]].map(function (c, i) { return '<button data-cd="' + c[0] + '" class="' + (i === 2 ? "on" : "") + '">' + c[1] + "</button>"; }).join("") + "</div>" +
+    '<div class="bis-big"><span class="d10" id="bisD">' + d10svg() + '<b>?</b></span><div class="bis-out" id="bisO"><b>—</b><small>scegli un\'abilità</small><i>Il dieci esplode, l\'uno tradisce.</i></div></div>' +
+    '<button class="btn red" id="bisTira">' + ic("dice") + 'Tira il d10</button><div class="code"><span id="bisCode">[tiro Scherma CD 14]</span><button id="bisCopy">Nel messaggio</button></div></div></div></section>' +
+    '<div class="risp"><textarea id="risp" placeholder="Rispondi alla giocata… (nel prototipo il messaggio non parte)"></textarea><div class="risp-f"><span>Codici: [tiro], [danni], [ferita], [orologio] · sensi da witcher: tasto S</span><button class="btn" data-fake>' + ic("quill") + "Invia</button></div></div></div>";
+  return { html: h, t: g.t, after: function () { fx($("#bandFx"), "mist", .9); bisaccia("geralt"); } };
+}
+var BIS = { pg: "geralt", sk: "Scherma", st: "RIF", cd: 14 };
+function bisaccia(k) {
+  BIS.pg = k; var p = PG[k], box = $("#bisSk"); if (!box) return;
+  box.innerHTML = Object.keys(p.ab).map(function (s) { return "<div><h5>" + s + " " + p.st[s] + "</h5>" + p.ab[s].map(function (a) { return '<button data-sk="' + esc(a[0]) + '" data-st="' + s + '" data-v="' + a[1] + '">' + esc(a[0]) + "<em>" + (p.st[s] + a[1]) + "</em></button>"; }).join("") + "</div>"; }).join("");
+  var first = $("#bisSk button"); if (first) selSk(first);
+}
+function selSk(b) { $$("#bisSk button").forEach(function (x) { x.classList.toggle("on", x === b); }); BIS.sk = b.getAttribute("data-sk"); BIS.st = b.getAttribute("data-st"); BIS.base = +b.getAttribute("data-v") + PG[BIS.pg].st[BIS.st]; codeUp(); }
+function codeUp() { $("#bisCode").textContent = "[tiro " + BIS.sk + (BIS.cd ? " CD " + BIS.cd : "") + "]"; }
+function tira() {
+  var ds = [rand(10)];
+  if (ds[0] === 10) { var x; do { x = rand(10); ds.push(x); } while (x === 10 && ds.length < 6); }
+  else if (ds[0] === 1) ds.push(rand(10));
+  var tot = BIS.base + (ds[0] === 1 ? 1 - ds[1] : ds.reduce(function (a, b) { return a + b; }, 0)), D = $("#bisD"), O = $("#bisO");
+  D.classList.remove("gira"); void D.offsetWidth; D.classList.add("gira");
+  setTimeout(function () {
+    $("b", D).textContent = ds[0];
+    var ok = !BIS.cd || tot >= BIS.cd;
+    O.style.setProperty("--esito", BIS.cd ? (ok ? "#8fc49a" : "var(--or)") : "var(--tx2)");
+    O.innerHTML = "<b>" + tot + "</b><small>" + (BIS.cd ? (ok ? "Riuscito" : "Fallito") + " contro CD " + BIS.cd : "Senza difficoltà") + "</small><i>" + esc(BIS.sk) + ": " + (ds[0] === 10 ? "il dieci esplode (" + ds.join(" + ") + ")" : ds[0] === 1 ? "l'uno tradisce (1 − " + ds[1] + ")" : "d10 = " + ds[0]) + " + " + BIS.base + "</i>";
+  }, 420);
+}
+
+/* ======================= LA SCHEDA ======================= */
+function radar(st) {
+  var K = ["INT", "RIF", "DES", "FIS", "VEL", "EMP", "MAN", "VOL", "FOR"], cx = 150, cy = 150, R = 110, pts = [], web = "", ax = "", lab = "";
+  for (var l = 1; l <= 4; l++) { var w = []; K.forEach(function (k, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / 9; w.push((cx + R * l / 4 * Math.cos(a)).toFixed(1) + "," + (cy + R * l / 4 * Math.sin(a)).toFixed(1)); }); web += '<polygon class="web" points="' + w.join(" ") + '"/>'; }
+  K.forEach(function (k, i) {
+    var a = -Math.PI / 2 + i * 2 * Math.PI / 9, v = Math.min(15, st[k]) / 15;
+    pts.push((cx + R * v * Math.cos(a)).toFixed(1) + "," + (cy + R * v * Math.sin(a)).toFixed(1));
+    ax += '<line class="ax" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + R * Math.cos(a)).toFixed(1) + '" y2="' + (cy + R * Math.sin(a)).toFixed(1) + '"/>';
+    lab += '<text data-st="' + k + '" x="' + (cx + (R + 22) * Math.cos(a)).toFixed(1) + '" y="' + (cy + (R + 22) * Math.sin(a) + 4).toFixed(1) + '" text-anchor="middle">' + k + " " + st[k] + "</text>";
+  });
+  return '<div class="radar"><svg viewBox="0 0 300 300">' + web + ax + '<polygon class="val" points="' + pts.join(" ") + '"/>' + pts.map(function (p) { var c = p.split(","); return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="3"/>'; }).join("") + lab + "</svg></div>";
+}
+function pScheda(k) {
+  var p = PG[k]; if (!p) return pPerso();
+  var col = "#c2834f";
+  var h = band(IMG.ritratti, [["Lo Schedario", "#registro"], ["Schede approvate", "#registro"], [p.n]], esc(p.n), esc(p.ti), '<span class="chip">' + ic("seal") + "scheda approvata</span><span class=\"chip\">" + ic("user") + esc(p.raz) + '</span><span class="chip">' + ic("pin") + esc(p.pat) + "</span>", col, k === "yennefer" ? "sparks" : "");
+  h += '<div class="col" style="--c:' + col + '"><div class="sc"><aside class="sc-l rv"><div class="ritr"><span style="' + bg(p.img) + '"></span></div><blockquote class="sc-q">«' + esc(p.q) + '»</blockquote><div class="sc-chips"><span><small>Professione</small><b>' + esc(p.prof) + "</b></span><span><small>" + (k === "geralt" ? "Scuola" : "Formazione") + "</small><b>" + esc(p.scuola) + "</b></span><span><small>Età</small><b>" + esc(p.eta) + "</b></span><span><small>Corone</small><b>" + p.oro + "</b></span></div>" +
+    '<div class="box"><h4>Il medaglione e le cose</h4><div class="inv" style="grid-template-columns:repeat(3,1fr)">' + p.eq.map(function (e) { return "<span>" + ic(e[0]) + esc(e[1]) + "</span>"; }).join("") + "</div></div></aside>" +
+    '<div class="sc-r rv"><div class="sc-top">' + radar(p.st) + '<div><p class="k"><b>■</b> Le nove statistiche</p><p class="stat-desc" id="stD">Clicca una statistica sul disegno per leggerla.</p><div class="der">' +
+    [["PS", p.ps], ["RES", p.res], ["Vigore", p.vig], ["Recupero", p.rec], ["Grinta", p.gri], ["Corsa", p.cor], ["Balzo", p.bal], ["Ingombro", p.ing]].map(function (x) { return "<span><b>" + x[1] + "</b><small>" + x[0] + "</small></span>"; }).join("") + "</div></div></div>" +
+    '<div class="box"><h4>Le abilità · clicca per tirare</h4><div class="sk">' + Object.keys(p.ab).map(function (s) { return "<div><h5>" + STATN[s] + "<b>" + p.st[s] + "</b></h5>" + p.ab[s].map(function (a) { return '<button data-roll="' + esc(a[0]) + '" data-b="' + (p.st[s] + a[1]) + '">' + esc(a[0]) + "<em>" + a[1] + "</em><i>" + (p.st[s] + a[1]) + "</i></button>"; }).join("") + "</div>"; }).join("") + "</div></div>" +
+    '<div class="box"><h4>Abilità esclusive</h4><div class="tags">' + p.ex.map(function (e) { return "<span>" + esc(e[0]) + "<em>" + e[1] + "</em></span>"; }).join("") + '</div><h4 style="margin-top:18px">' + (k === "geralt" ? "Segni e magie" : "Incantesimi e fatture") + '</h4><div class="tags mag">' + p.mg.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div></div>" +
+    '<div class="box"><div class="tabs" id="tabs">' + ["Aspetto", "Carattere", "Storia", "Legami"].map(function (t, i) { return '<button class="' + (i ? "" : "on") + '" data-tab="' + i + '">' + t + "</button>"; }).join("") + "</div>" +
+    [p.asp, p.car, p.sto].map(function (ps, i) { return '<div class="tab-p' + (i ? "" : " on") + '">' + ps.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>"; }).join("") +
+    '<div class="tab-p">' + p.leg.map(function (l) { return "<p><b>" + esc(l[0]) + "</b>: " + esc(l[1]) + ".</p>"; }).join("") + "</div></div></div></div>" +
+    '<p style="margin-top:26px;font:600 9.5px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)">Prestavolto e ritratto scelti dal giocatore · interpretato da Skylark · vedi anche <a href="#scheda/' + (k === "geralt" ? "yennefer" : "geralt") + '" style="color:var(--or)">' + (k === "geralt" ? "Yennefer" : "Geralt") + "</a></p></div>";
+  return { html: h, t: p.n, after: function () { if (k === "yennefer") fx($("#bandFx"), "sparks", .6); } };
+}
+
+/* ======================= IL BESTIARIO ======================= */
+var BF = "tutti";
+function pBest() {
+  var h = band("1446104838475-bc6508184f08", [["Il Bestiario"]], "Il Bestiario", "Il contratto dice «un mostro». Non dice quale. Il quaderno di un witcher, ventuno pagine, " + esc(oraOf(S.ora).n.toLowerCase()) + ".", '<span class="chip">' + ic("claws") + MOSTRI.filter(function (m) { return attivo(m[0], S.ora); }).length + " mostri su " + MOSTRI.length + " in giro adesso</span>", "", "mist");
+  h += '<div class="col"><div class="fil" id="fil"><button data-f="tutti" class="on">Tutti</button>' + Object.keys(FAM).map(function (f) { return '<button data-f="' + f + '">' + FAM[f][0] + "</button>"; }).join("") + '<input type="search" id="fQ" placeholder="Cerca un mostro, un segno, un olio…"></div><div class="best" id="best"></div></div>';
+  return { html: h, t: "Il Bestiario", after: function () { fx($("#bandFx"), "mist", .8); bestDraw(); } };
+}
+function bestDraw() {
+  var q = ($("#fQ") || { value: "" }).value.toLowerCase();
+  var list = MOSTRI.filter(function (m) { return (BF === "tutti" || m[1] === BF) && (!q || (m[0] + " " + m[2] + " " + m[3].join(" ") + " " + m[4]).toLowerCase().indexOf(q) >= 0); });
+  $("#best").innerHTML = list.length ? list.map(function (m) { return moCard(m[0], S.ora); }).join("") : '<p style="grid-column:1/-1;text-align:center;font:italic 400 17px var(--f-tx);color:var(--tx2)">Nessun mostro così, nel quaderno. Per fortuna.</p>';
+}
+
+/* ======================= IL TOMO ======================= */
+var ROM = { I: 1, III: 3, VII: 7, X: 10 }; TOMO.sort(function (a, b) { return (ROM[a.n] || 99) - (ROM[b.n] || 99); });
+function pTomo(k) {
+  var i = 0; TOMO.forEach(function (c, j) { if (c.k === k) i = j; });
+  var c = TOMO[i], prev = TOMO[(i + TOMO.length - 1) % TOMO.length], next = TOMO[(i + 1) % TOMO.length];
+  var h = band(IMG.tomo, [["Il Tomo", "#tomo/invito"], [c.t]], "Il Tomo", "il manuale del Continente: si sfoglia come un libro", "", "", "dust");
+  h += '<div class="col"><div class="tomo rv"><nav class="tomo-i">' + emb() + '<h3>Il Tomo</h3><small>quattordici capitoli, quattro nel prototipo</small>' + TOMO.map(function (x) { return '<a href="#tomo/' + x.k + '" class="' + (x === c ? "on" : "") + '"><em>' + x.n + "</em>" + esc(x.t) + "</a>"; }).join("") + '<a href="#bestiario"><em>XIII</em>Il bestiario</a></nav>' +
+    '<div class="pag"><div><p class="k"><b>■</b> Capitolo ' + c.n + "</p><h2>" + esc(c.t) + '</h2><p class="mono" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);margin:6px 0 0">' + esc(c.s) + '</p><p class="q">«' + esc(c.q) + "»</p>" + c.a + "</div><div>" + c.b + '</div><nav class="pag-n"><a href="#tomo/' + prev.k + '">← ' + esc(prev.t) + '</a><a href="#tomo/' + next.k + '">' + esc(next.t) + " →</a></nav></div></div></div>";
+  return { html: h, t: "Il Tomo · " + c.t, after: function () { fx($("#bandFx"), "dust", .6); } };
+}
+
+/* ======================= PERSI NELLA NEBBIA ======================= */
+function pPerso() {
+  return { nofoot: true, t: "Ti sei perso", html: '<section class="perso"><div class="perso-img" style="' + bg(IMG.perso, 2000) + '"></div><canvas id="nebbia"></canvas><div><p class="k"><b>■</b> Questa strada non porta da nessuna parte</p><h1>Ti sei perso<br>nella nebbia</h1><p>Il cavallo si ferma, il medaglione tace. Muovi la mano per diradare la nebbia:<br>il crocevia è da qualche parte, laggiù.</p><a class="btn red" href="#">' + ic("home") + "Torna al crocevia</a></div></section>",
+    after: function () {
+      var cv = $("#nebbia"), ctx = cv.getContext("2d"), W, H;
+      function sz() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; ctx.fillStyle = "rgba(150,150,156,.9)"; ctx.fillRect(0, 0, W, H); }
+      sz();
+      function clear(x, y) { var g = ctx.createRadialGradient(x, y, 0, x, y, 110); g.addColorStop(0, "rgba(0,0,0,.5)"); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = g; ctx.fillRect(x - 110, y - 110, 220, 220); ctx.globalCompositeOperation = "source-over"; }
+      var iv = setInterval(function () { ctx.fillStyle = "rgba(150,150,156,.025)"; ctx.fillRect(0, 0, W, H); }, 120);
+      cv.parentNode.addEventListener("mousemove", function (e) { var r = cv.getBoundingClientRect(); clear(e.clientX - r.left, e.clientY - r.top); });
+      SCENES.push(function () { clearInterval(iv); });
+    } };
+}
+
+/* ======================= I PANNELLI DELLA BARRA ======================= */
+var POPS = {
+  account: function () {
+    var it = [["user", "Il mio profilo"], ["edit", "Modifica profilo"], ["img", "Modifica avatar"], ["quill", "Modifica firma"], ["img", "Album personale"], ["up", "FFUpload"], ["gear", "Impostazioni e lingua"], ["mail", "Email e notifiche"], ["key", "Cambia password"], ["out", "Esci"]];
+    return '<header class="pop-h"><span class="ava"><span style="' + bg(PG.geralt.img) + '"></span></span><div><small>Il Continente · il mio account</small><h2>Skylark</h2><p>Gioca come <b>Geralt di Rivia</b> · <a href="#" data-swap style="color:var(--or)">passa a Yennefer</a></p></div><button class="pop-x" data-x>' + ic("x") + '</button></header><div class="pop-b"><h3>I miei personaggi</h3><div class="pop-g">' +
+      ["geralt", "yennefer"].map(function (k) { return '<a class="pop-i" href="#scheda/' + k + '"><i>' + ic("seal") + "</i>" + esc(PG[k].n) + "</a>"; }).join("") + '<a class="pop-i" href="#registro"><i>' + ic("plus") + "</i>Un nuovo personaggio</a></div><h3>L'account</h3><div class=\"pop-g\">" + it.map(function (x) { return '<button class="pop-i" data-fake><i>' + ic(x[0]) + "</i>" + x[1] + "</button>"; }).join("") + "</div></div>";
+  },
+  lettere: function () {
+    return '<header class="pop-h"><span class="seal">' + ic("mail") + '</span><div><small>Il Continente · la corrispondenza</small><h2>Una lettera sigillata</h2><p>Arrivata con il corriere di Vengerberg</p></div><button class="pop-x" data-x>' + ic("x") + '</button></header><div class="pop-b"><div class="lettera"><b>Geralt,</b>se leggi questa lettera vuol dire che il corriere è sopravvissuto alla strada, il che è più di quanto si possa dire di molti. Al guado del Pontar c\'è qualcosa che non è un mostro. Non andarci da solo. Lo so che ci andrai da solo.<i>— Y.</i></div><h3 style="margin-top:20px">La corrispondenza</h3><div class="pop-g">' +
+      [["mail", "Scrivi una lettera"], ["folder", "Le cartelle"], ["users", "La rubrica"], ["quill", "Il blocco note"], ["seal", "Archivio"], ["eye", "Lettere lette"]].map(function (x) { return '<button class="pop-i" data-fake><i>' + ic(x[0]) + "</i>" + x[1] + "</button>"; }).join("") + "</div></div>";
+  },
+  notifiche: function () {
+    var n = [[PG.yennefer.img, "Yennefer ha risposto a «Una lanterna sul guado»", "stanotte", "#giocata"], ["", "La tua scheda di Geralt è stata approvata", "11 dicembre", "#scheda/geralt"], [RK.cintra.img, "Nuovo bando a Cintra: la Leonessa cerca un witcher", "ieri", "#regno/cintra"], [PG.geralt.img, "Dandelion ti ha citato al Bivacco", "un'ora fa", "#"]];
+    return '<header class="pop-h"><span class="seal">' + ic("bell") + '</span><div><small>Il Continente · le notifiche</small><h2>Mentre eri via</h2></div><button class="pop-x" data-x>' + ic("x") + '</button></header><div class="pop-b"><div class="notif">' + n.map(function (x) { return '<a href="' + x[3] + '"><span class="ph" style="' + (x[0] ? bg(x[0], 200) : "background:var(--pan3)") + '"></span><span><b>' + esc(x[1]) + "</b><small>" + esc(x[2]) + "</small></span><em>apri</em></a>"; }).join("") + "</div></div>";
+  },
+  mappa: function () {
+    var g = [["Il Crocevia", [["#", "home", "La prima pagina"], ["#sentiero", "board", "La bacheca dei contratti"], ["#locanda", "chat", "La Locanda"], ["#registro", "scroll", "Il Registro"]]], ["I Regni Settentrionali", NORD.map(function (k) { return ["#regno/" + k, "pin", RK[k].n]; })], ["Oltre i Regni", OLTRE.map(function (k) { return ["#regno/" + k, "compass", RK[k].n]; })], ["I libri", [["#tomo/invito", "book", "Il Tomo"], ["#bestiario", "claws", "Il Bestiario"], ["#giocata", "quill", "Una giocata"], ["#scheda/geralt", "seal", "Una scheda"], ["#perso", "fog", "Perdersi nella nebbia"]]]];
+    return '<header class="pop-h"><span class="seal">' + ic("map") + '</span><div><small>ogni strada porta da qualche parte</small><h2>La Mappa</h2></div><button class="pop-x" data-x>' + ic("x") + '</button></header><div class="pop-b">' + g.map(function (x, i) { return "<h3>" + rune(i, "") .replace('class="rune"', 'class="rune" style="height:14px;vertical-align:-2px;margin-right:6px"') + esc(x[0]) + '</h3><div class="pop-g">' + x[1].map(function (l) { return '<a class="pop-i" href="' + l[0] + '"><i>' + ic(l[1]) + "</i>" + esc(l[2]) + "</a>"; }).join("") + "</div>"; }).join("") + "</div>";
+  }
+};
+var popOpen = "";
+function openPop(k) { var p = $("#pop"); $("#popC").innerHTML = POPS[k](); p.classList.add("on"); popOpen = k; }
+function closePop() { $("#pop").classList.remove("on"); popOpen = ""; }
+
+/* ======================= IL BIVACCO ======================= */
+var bivRun = null;
+function bivacco(on) {
+  var b = $("#biv"), v = on === undefined ? !b.classList.contains("on") : on;
+  b.classList.toggle("on", v);
+  if (v && !bivRun) bivRun = fuoco($("#bivFire"));
+  if (!v && bivRun) { bivRun(); bivRun = null; }
+}
+function bivList() {
+  var l = JSON.parse(store("biv") || "[]");
+  $("#bivL").innerHTML = BIVACCO.concat(l).map(function (m) { var mio = m[0] === "Skylark"; return '<div class="msg' + (mio ? " mio" : "") + '"><span class="av2" style="' + (m[1] ? bg(m[1], 120) : "") + '"></span><div><b>' + esc(m[0]) + "<small>" + esc(m[3]) + "</small></b><p>" + esc(m[2]) + "</p></div></div>"; }).join("");
+  $("#bivL").scrollTop = 1e6;
+}
+function fuoco(cv) {
+  var ctx = cv.getContext("2d"), W, H, P = [], run = true;
+  function sz() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
+  sz();
+  function mk() { return { x: W / 2 + (Math.random() - .5) * 90, y: H + 10, vx: (Math.random() - .5) * .6, vy: -(1 + Math.random() * 2.2), l: 1, r: 8 + Math.random() * 16, sp: Math.random() < .08 }; }
+  (function step() {
+    if (!run) return;
+    ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "rgba(9,9,9,.35)"; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    for (var i = 0; i < 6; i++) P.push(mk());
+    P = P.filter(function (p) { return p.l > 0; });
+    P.forEach(function (p) {
+      p.x += p.vx + Math.sin(p.y / 20) * .3; p.y += p.vy; p.l -= p.sp ? .006 : .018; p.r *= p.sp ? .995 : .985;
+      var a = Math.max(0, p.l), g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.sp ? 2 : p.r);
+      g.addColorStop(0, "rgba(255," + Math.floor(140 + 100 * a) + "," + Math.floor(60 * a) + "," + (a * .5) + ")"); g.addColorStop(1, "rgba(200,40,30,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.sp ? 2 : p.r, 0, 6.3); ctx.fill();
+    });
+    requestAnimationFrame(step);
+  })();
+  return function () { run = false; };
+}
+
+/* ======================= IN FONDO ======================= */
+function foot() {
+  return '<section class="ally" id="alleati"><div class="ally-h"><p class="k"><b>■</b> Alleanze</p><h3>Forum alleati</h3><a href="#locanda">Chiedi l\'alleanza →</a></div><div class="ally-g">' + [1, 2, 3, 4, 5, 6].map(function () { return "<span>Il tuo banner qui</span>"; }).join("") + "</div></section>" +
+    '<footer class="coda"><p class="coda-n" aria-hidden="true">Lilac &amp; Gooseberries</p><div class="coda-r"><p>Skin e codice di <b>Skylark</b> per <span>Lilac &amp; Gooseberries</span></p><p>Il Continente · 1262 · gdr play by forum<br>Sistema da <i>The Witcher - Gioco di Ruolo</i> (R. Talsorian Games), con parole nostre</p><p>Prototipo «Il Sentiero» · foto Unsplash<br>ispirato alla saga di <i>The Witcher</i> di Andrzej Sapkowski</p></div></footer>';
+}
+
+/* ======================= IL ROUTER ======================= */
+var FORCE = null, route = { p: "home" };
+var ROUTES = { home: pHome, sentiero: pHome, locanda: pHome, registro: pHome, alleati: pHome, regno: pRegno, giocata: pGiocata, scheda: pScheda, bestiario: pBest, tomo: pTomo, perso: pPerso, ingresso: pHome };
+var ANCHOR = { sentiero: 1, locanda: 1, registro: 1, alleati: 1 };
+function render() {
+  stopScenes(); closePop();
+  var h = FORCE !== null ? FORCE : location.hash.replace(/^#/, ""); FORCE = null;
+  var parts = h.split("/"), p = parts[0] || "home", a = parts.slice(1).join("/");
+  var fn = ROUTES[p] || pPerso, out = fn(a), app = $("#app");
+  var same = route.p === "home" && ANCHOR[p] && $("#crocevia");
+  if (!same) {
+    app.innerHTML = out.html + (out.nofoot ? "" : foot());
+    d.title = (out.t ? out.t + " · " : "") + "Lilac & Gooseberries · prototipo «Il Sentiero»";
+    if (out.after) out.after();
+    reveal(); orme();
+  } else if (out.after) { /* resta sulla prima pagina: niente da ridisegnare */ }
+  route = { p: ANCHOR[p] ? "home" : p, a: a };
+  $$(".bar-nav a").forEach(function (x) { var n = x.getAttribute("data-n"); x.classList.toggle("on", n === (ANCHOR[p] || p === "ingresso" ? "home" : p)); });
+  if (ANCHOR[p]) { var t = d.getElementById(p); if (t) setTimeout(function () { scrollTo({ top: t.getBoundingClientRect().top + pageYOffset - 70, behavior: same ? "smooth" : "auto" }); }, same ? 0 : 60); }
+  else scrollTo(0, 0);
+  if (p === "ingresso") ingresso();
+}
+function go(h) { if (location.hash === h || (h === "#" && !location.hash)) render(); else if (h === "#") { try { history.pushState(null, "", location.href.split("#")[0]); } catch (e) { FORCE = ""; } render(); } else location.hash = h; }
+function reveal() {
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .08 });
+  $$(".rv").forEach(function (x) { io.observe(x); });
+}
+var ORME = { crocevia: "Un'orma sotto il segnavia: qualcuno è passato di qui scalzo, verso il guado del Pontar.", registro: "Tra le pagine del registro, un capello bianco come la neve. Non è di un vecchio.", temeria: "Fango di palude sul bordo della bacheca: viene da Velen, e non è secco.", redania: "Cera rossa sul selciato: un sigillo spezzato del Gerarca di Novigrad.", kaedwen: "Una piuma di grifone, lunga come un braccio, incastrata tra le assi.", cintra: "Un nastro verde, da bambina. Sulla riva dello Yaruga." };
+function orme() {
+  $$(".orma").forEach(function (o) { if (S.tracce.indexOf(o.getAttribute("data-orma")) >= 0) o.classList.add("fatta"); });
+}
+
+/* ======================= GLI EVENTI ======================= */
+d.addEventListener("click", function (e) {
+  var t;
+  if ((t = e.target.closest(".orma"))) { e.preventDefault(); if (!html.classList.contains("sensi")) return; var k = t.getAttribute("data-orma"); if (S.tracce.indexOf(k) < 0) S.tracce.push(k); store("tracce", S.tracce.join(",")); t.classList.add("fatta"); toast("Traccia trovata · " + S.tracce.length + " / 6", esc(ORME[k] || "Un'orma, e poi più niente.")); return; }
+  if ((t = e.target.closest(".indizio"))) { if (html.classList.contains("sensi")) toast("Un indizio", esc(t.getAttribute("data-nota"))); else toast("", "Qui c'è qualcosa. Accendi i <b>sensi da witcher</b> (il medaglione in alto, o il tasto S) per vederlo."); return; }
+  if ((t = e.target.closest("[data-go]"))) { e.preventDefault(); e.stopPropagation(); t.classList.add("via"); var h = t.getAttribute("data-go"); setTimeout(function () { go(h); }, 320); return; }
+  if ((t = e.target.closest(".av"))) { e.preventDefault(); t.classList.add("strappa"); var hh = t.getAttribute("href"); setTimeout(function () { go(hh); }, 420); return; }
+  if ((t = e.target.closest("[data-ora]")) && t.tagName === "BUTTON") { setOra(t.getAttribute("data-ora")); return; }
+  if ((t = e.target.closest("#vista button"))) { $$("#vista button").forEach(function (b) { b.classList.toggle("on", b === t); }); sentiero(t.getAttribute("data-v"), "nord"); return; }
+  if ((t = e.target.closest("#setB button"))) { sentiero("bacheca", t.getAttribute("data-s")); return; }
+  if ((t = e.target.closest(".m-pin"))) { mapPanelOpen(t.getAttribute("data-k")); return; }
+  if ((t = e.target.closest("[data-pk]"))) { pkAct(t.getAttribute("data-pk")); return; }
+  if ((t = e.target.closest("#poker .die[data-d]"))) { if (PK.fase !== 1) return; var i = +t.getAttribute("data-d"), j = PK.sel.indexOf(i); if (j >= 0) PK.sel.splice(j, 1); else PK.sel.push(i); t.classList.toggle("sel"); return; }
+  if ((t = e.target.closest(".mo"))) { t.classList.toggle("flip"); return; }
+  if ((t = e.target.closest("#bisSk button"))) { selSk(t); return; }
+  if ((t = e.target.closest("#bisCd button"))) { $$("#bisCd button").forEach(function (b) { b.classList.toggle("on", b === t); }); BIS.cd = +t.getAttribute("data-cd") || 0; codeUp(); return; }
+  if (e.target.closest("#bisTira")) { tira(); return; }
+  if (e.target.closest("#bisCopy")) { var ta = $("#risp"); ta.value += (ta.value ? " " : "") + $("#bisCode").textContent; ta.focus(); toast("La Bisaccia", "Il codice è nel messaggio: il forum tirerà il dado quando lo invii."); return; }
+  if ((t = e.target.closest("[data-roll]"))) { var dd = rand(10), b2 = +t.getAttribute("data-b"); toast(t.getAttribute("data-roll"), "1d10 = <b>" + dd + "</b>" + (dd === 10 ? " (il dieci esplode!)" : dd === 1 ? " (l'uno tradisce…)" : "") + " + " + b2 + " → <b>" + (dd + b2) + "</b>"); return; }
+  if ((t = e.target.closest("[data-st]")) && t.tagName === "text") { $$(".radar text").forEach(function (x) { x.classList.toggle("on", x === t); }); var s = t.getAttribute("data-st"); $("#stD").innerHTML = "<b>" + STATN[s] + "</b> · " + esc(STATD[s]); return; }
+  if ((t = e.target.closest("#tabs button"))) { var n = +t.getAttribute("data-tab"); $$("#tabs button").forEach(function (b, i) { b.classList.toggle("on", i === n); }); $$(".tab-p").forEach(function (p, i) { p.classList.toggle("on", i === n); }); return; }
+  if ((t = e.target.closest("#fil button"))) { BF = t.getAttribute("data-f"); $$("#fil button").forEach(function (b) { b.classList.toggle("on", b === t); }); bestDraw(); return; }
+  if ((t = e.target.closest("[data-pop]"))) { openPop(t.getAttribute("data-pop")); return; }
+  if (e.target.closest("[data-x]") || e.target.classList.contains("pop-bg")) { closePop(); return; }
+  if (e.target.closest("[data-biv]") || e.target.closest(".biv-x")) { bivacco(); return; }
+  if (e.target.closest("#med")) { sensi(); return; }
+  if (e.target.closest("#tema")) { var pg = html.getAttribute("data-tema") === "pergamena"; if (pg) html.removeAttribute("data-tema"); else html.setAttribute("data-tema", "pergamena"); store("tema", pg ? "" : "pergamena"); return; }
+  if (e.target.closest("[data-swap]")) { e.preventDefault(); toast("Gioca come", "Adesso scrivi come <b>Yennefer di Vengerberg</b>. Nei messaggi il ritratto cambia da solo."); closePop(); return; }
+  if (e.target.closest("[data-fake]")) { e.preventDefault(); toast("Prototipo", "Qui, sul forum vero, si apre la pagina di ForumFree."); return; }
+  /* i link interni passano dal router: htmlpreview aggiunge un <base> che li porterebbe altrove */
+  var a = e.target.closest('a[href^="#"]');
+  if (a && !e.defaultPrevented && !e.button && !e.ctrlKey && !e.metaKey) { e.preventDefault(); if (popOpen) closePop(); go(a.getAttribute("href")); }
+});
+d.addEventListener("input", function (e) { if (e.target.id === "fQ") bestDraw(); });
+d.addEventListener("change", function (e) { if (e.target.id === "bisPg") bisaccia(e.target.value); });
+d.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { closePop(); bivacco(false); }
+  if ((e.key === "s" || e.key === "S") && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) sensi();
+  if (e.key === "Enter" && e.target.classList && e.target.classList.contains("mo")) e.target.classList.toggle("flip");
+});
+d.addEventListener("submit", function (e) {
+  if (e.target.id !== "bivF") return; e.preventDefault();
+  var inp = $("#bivI"), v = inp.value.trim(); if (!v) return;
+  var l = JSON.parse(store("biv") || "[]"); l.push(["Skylark", PG.geralt.img, v, "adesso"]); store("biv", JSON.stringify(l.slice(-20))); inp.value = ""; bivList();
+});
+var tip = $("#tip");
+d.addEventListener("mouseover", function (e) {
+  var a = e.target.closest(".bar [data-t]"); if (!a) { tip.hidden = true; return; }
+  var r = a.getBoundingClientRect(); tip.textContent = a.getAttribute("data-t"); tip.hidden = false;
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 10, r.left + r.width / 2 - tip.offsetWidth / 2) + "px"; tip.style.top = r.bottom + 8 + "px";
+});
+addEventListener("hashchange", render);
+
+/* ======================= AVVIO ======================= */
+if (store("tema") === "pergamena") html.setAttribute("data-tema", "pergamena");
+$(".biv-x").innerHTML = ic("x");
+bar(); setTremor(); bivList(); render();
+if (!store("dentro") && !location.hash) ingresso();
+
+</script>
+</body>
+</html>
