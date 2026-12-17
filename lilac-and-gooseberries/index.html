@@ -94,7 +94,7 @@ html.sensi .orma:hover{transform:scale(1.25)}
 /* ---------- l'ingresso: i sensi ---------- */
 .ing{position:fixed;inset:0;z-index:200;background:#000;overflow:hidden;cursor:none;transition:opacity 1s var(--ease)}
 .ing.via{opacity:0;pointer-events:none}
-.ing-img{position:absolute;inset:-2%;background:var(--img) center/cover;filter:grayscale(1) contrast(1.15) brightness(.55);-webkit-mask:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.6) 45%,transparent 100%);mask:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.6) 45%,transparent 100%)}
+.ing-img{position:absolute;inset:-2%;background:var(--img) center/cover;filter:grayscale(1) contrast(1.15) brightness(.72);-webkit-mask:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.6) 45%,transparent 100%);mask:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#000 0,rgba(0,0,0,.6) 45%,transparent 100%)}
 .ing-dim{position:absolute;inset:0;background:var(--img) center/cover;filter:grayscale(1) brightness(.07)}
 .ing-ring{position:absolute;left:var(--x,50%);top:var(--y,50%);width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:1px solid rgba(212,85,90,.35);box-shadow:0 0 60px rgba(212,85,90,.15) inset;pointer-events:none}
 .ing-ring::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(212,85,90,.25);animation:gira 18s linear infinite}
@@ -126,7 +126,7 @@ html.sensi .orma:hover{transform:scale(1.25)}
 .ing.chiusa .ing-fine{opacity:1;pointer-events:auto}
 .ing.chiusa{cursor:default}
 .ing.chiusa .ing-cur,.ing.chiusa .ing-ring{display:none}
-.ing.chiusa .ing-tr,.ing.chiusa .ing-hud,.ing.chiusa .ing-top{opacity:0!important;pointer-events:none;transition:opacity .8s}
+.ing.chiusa .ing-tr,.ing.chiusa .ing-hud,.ing.chiusa .ing-top,.ing.chiusa .ing-skip{opacity:0!important;pointer-events:none;transition:opacity .8s}
 .ing.chiusa .ing-img{-webkit-mask:none;mask:none;filter:grayscale(1) contrast(1.1) brightness(.4);transition:filter 2s}
 .ing-fine h1{margin:0;font:900 clamp(56px,9vw,150px)/.88 var(--f-ti);color:#f6f2ea;text-shadow:5px 5px 0 #5a1a1e}
 .ing-fine h1 small{display:block;font-size:.42em;letter-spacing:.02em}
@@ -245,6 +245,10 @@ html[data-tema="pergamena"] .board{border-color:#1a1816}
 .board-g.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
 .av{position:relative;display:block;padding:24px 18px 0;background:var(--paper);color:var(--ink);box-shadow:0 14px 26px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.3);transform:rotate(var(--r,0deg));transition:transform .35s var(--ease),box-shadow .35s;clip-path:polygon(0 1%,8% 0,19% 1.2%,31% 0,44% 1%,58% 0,71% 1.4%,85% 0,100% .8%,99.2% 30%,100% 62%,99% 100%,0 100%,.8% 66%,0 34%)}
 .av::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .2  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(60,55,48,.25))}
+.avw{position:relative;width:210px}
+.avw.vivo{filter:drop-shadow(0 0 10px rgba(212,85,90,.55)) drop-shadow(0 0 22px rgba(212,85,90,.3))}
+.avw-m{position:absolute;left:50%;bottom:-13px;z-index:4;display:flex;align-items:center;gap:5px;transform:translateX(-50%);padding:4px 8px;white-space:nowrap;background:#120707;border:1px solid var(--or);color:#ff8a8e;font:700 8px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;animation:pulsa 1.6s infinite}
+.avw-m .i{width:11px;height:11px}
 .av:hover{transform:rotate(0) translateY(-6px) scale(1.03);box-shadow:0 26px 40px rgba(0,0,0,.6);z-index:3}
 .av-pin{position:absolute;top:9px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f07a7e,#8c1f24 70%);box-shadow:0 3px 4px rgba(0,0,0,.5)}
 .av-h{display:block;font:900 25px/1 var(--f-ti);text-align:center;color:var(--ink)}
@@ -1093,7 +1097,7 @@ function bacheca(set) {
   var ks = set === "oltre" ? OLTRE : NORD;
   return '<div class="board"><div style="display:flex;justify-content:space-between;align-items:center;margin:-6px 0 22px"><div class="seg" id="setB"><button data-s="nord" class="' + (set !== "oltre" ? "on" : "") + '">I Regni Settentrionali</button><button data-s="oltre" class="' + (set === "oltre" ? "on" : "") + '">Oltre i Regni</button></div>' +
     '<span class="mono" style="font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#8d877f">Clicca un bando · strappa un foglietto</span></div>' +
-    '<div class="board-g" style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px 22px">' + ks.map(function (k, i) { return '<div style="width:210px">' + avviso(k, i) + "</div>"; }).join("") + "</div>" +
+    '<div class="board-g" style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px 22px">' + ks.map(function (k, i) { var r = RK[k], vivo = (S.ora === "notte" || S.ora === "vespro") && r.lv >= 2 && (r.mo || []).some(function (m) { return attivo(m, S.ora); }); return '<div class="avw' + (vivo ? " vivo" : "") + '">' + (vivo ? '<span class="avw-m">' + ic("claws") + "il medaglione vibra</span>" : "") + avviso(k, i) + "</div>"; }).join("") + "</div>" +
     '<div class="board-f"><span>Bacheca del crocevia · ' + (set === "oltre" ? "6" : "9") + " bandi</span><span>Il medaglione segna <b>" + liveRegni(S.ora) + "</b> regni con mostri in giro, " + esc(oraOf(S.ora).n.toLowerCase()) + "</span></div></div>";
 }
 /* la mappa del Continente, disegnata a mano */
