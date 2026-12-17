@@ -2012,6 +2012,7 @@ function pPerso() {
 }
 
 /* ================= AVVIO ================= */
+var FORCE = null;
 var ROUTES = { home: pHome, legame: pLegame, sezione: pSezione, giocata: pGiocata, fascicolo: pFascicolo, codice: pCodice, archivi: pArchivi, parapetto: pParapetto, perso: pPerso };
 function revealInit() {
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
@@ -2019,7 +2020,7 @@ function revealInit() {
 }
 function render() {
   stopScenes(); closePop(); closeIris();
-  var h = location.hash.replace(/^#/, ''), parts = h.split('/'), p = parts[0] || 'home', a = parts.slice(1).join('/');
+  var h = FORCE || location.hash.replace(/^#/, ''); FORCE = null; var parts = h.split('/'), p = parts[0] || 'home', a = parts.slice(1).join('/');
   var fn = ROUTES[p] || pPerso, out = fn(a), app = $('#app');
   app.innerHTML = out.html + (out.nofoot ? '' : foot());
   document.title = (out.t ? out.t + ' · ' : '') + 'Violent Little Things';
@@ -2038,7 +2039,7 @@ function boot() {
   $$('[data-pop]').forEach(function (b) { b.addEventListener('click', function () { openPop(b.getAttribute('data-pop')); }); });
   irisInit(); fxInit(); idleReset();
   addEventListener('hashchange', function () { shade(render); });
-  if (!S.bond && (!location.hash || location.hash === '#home')) { history.replaceState(null, '', '#legame'); }
+  if (!S.bond && (!location.hash || location.hash === '#home')) { try { history.replaceState(null, '', '#legame'); } catch (e) { FORCE = 'legame'; } }
   render();
 }
 document.addEventListener('DOMContentLoaded', boot);
