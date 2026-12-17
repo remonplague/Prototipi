@@ -2039,6 +2039,12 @@ function boot() {
   $$('[data-pop]').forEach(function (b) { b.addEventListener('click', function () { openPop(b.getAttribute('data-pop')); }); });
   irisInit(); fxInit(); idleReset();
   addEventListener('hashchange', function () { shade(render); });
+  /* i link interni passano dal router: htmlpreview aggiunge un <base> che li porterebbe fuori */
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest('a[href^="#"]'); if (!l || e.defaultPrevented && l.getAttribute('href') === '#') { if (l) e.preventDefault(); return; }
+    e.preventDefault(); var h = l.getAttribute('href'); if (!h || h === '#') return;
+    if (location.hash === h) shade(render); else location.hash = h;
+  });
   if (!S.bond && (!location.hash || location.hash === '#home')) { try { history.replaceState(null, '', '#legame'); } catch (e) { FORCE = 'legame'; } }
   render();
 }
