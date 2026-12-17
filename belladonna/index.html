@@ -1145,7 +1145,7 @@ const PAGINE = {};
 let PULISCI = [];
 async function render() {
   let h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-  if (!h && !store.get('gocce') && PRIMA) { PRIMA = false; history.replaceState(null, '', '#gocce'); h = 'gocce'; }
+  if (!h && !store.get('gocce') && PRIMA) { PRIMA = false; try { history.replaceState(null, '', location.href.split('#')[0] + '#gocce'); } catch (e) { } h = 'gocce'; }
   PRIMA = false;
   const [base, a, b] = h.split('/');
   const fn = base === '' ? PAGINE.valle : PAGINE[base];
@@ -1860,6 +1860,12 @@ function apriPop(tipo, arg) {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-pop]'); if (b) { e.preventDefault(); const t = b.dataset.pop; if (!$('#pop').hidden && b.getAttribute('aria-expanded') === 'true') chiudiPop(); else apriPop(t); return; }
   if (e.target.id === 'pop') chiudiPop();
+});
+/* i link interni passano sempre dal router (htmlpreview aggiunge un <base> che li porterebbe altrove) */
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  e.preventDefault(); vai(a.getAttribute('href'));
 });
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { chiudiPop(); $('#pagine').hidden = true; }
