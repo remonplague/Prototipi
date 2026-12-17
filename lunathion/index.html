@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunathion · Le Porte · prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Nero e rosso sangue. Il quarzo delle Porte, la primaluce, le telecamere del Comitium. */
+:root{
+  --bg:#070608;--bg2:#0E0C0F;--panel:#121013;--panel2:#1A171B;--ink:#F1EAE6;--ink2:#C9BFBA;--mut:#887E79;
+  --line:rgba(241,234,230,.1);--line2:rgba(241,234,230,.2);
+  --red:#C8102E;--red2:#E23A4F;--quartz:#EDE6E3;--fl:#FFF1D6;
+  --terra:#C98B4E;--cielo:#A9BCD6;--acque:#4DB6AA;--fiamma:#D9483B;
+}
+/* la barra di scorrimento resta sempre: i pop-up non cambiano la larghezza del sito */
+html{overflow-y:scroll;scrollbar-gutter:stable;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.k{margin:0;font:700 10.5px/1.3 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--red2)}
+.cz{font-family:Cinzel,serif}
+.wrap{width:min(1220px,calc(100% - 40px));margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 24px;border:0;background:var(--red);color:#fff;font:700 13px Manrope;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .2s,box-shadow .2s}
+.btn:hover{background:var(--red2);box-shadow:0 0 30px rgba(226,58,79,.4)}
+.btn.o{background:transparent;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink)}
+.btn.o:hover{box-shadow:inset 0 0 0 1px var(--red2);background:rgba(200,16,46,.12)}
+.btn.sm{min-height:36px;padding:0 16px;font-size:11.5px}
+.grain{position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- una barra sola ---------- */
+.top{position:sticky;top:0;z-index:60;background:rgba(7,6,8,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.top-in{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:32px;height:32px;color:var(--red2)}
+.logo b{font:700 20px Cinzel;letter-spacing:.24em}
+.logo small{display:block;font:700 8.5px 'Space Mono';letter-spacing:.22em;color:var(--mut)}
+.nav{flex:1;display:flex;justify-content:center;gap:4px}
+.nav a{padding:8px 12px;font:700 10.5px 'Space Mono';letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink2)}
+.nav a:hover,.nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--red)}
+.rec{display:flex;align-items:center;gap:8px;font:700 10px 'Space Mono';letter-spacing:.12em;color:var(--mut)}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--red2);animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.gates-btn{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line2);font:700 11px 'Space Mono';letter-spacing:.14em;text-transform:uppercase}
+.gates-btn:hover{box-shadow:inset 0 0 0 1px var(--red2)}
+.gates-btn svg{width:18px;height:18px;color:var(--red2)}
+
+/* ---------- la Porta del Cuore ---------- */
+.hero{position:relative;min-height:calc(100vh - 66px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:30px;overflow:hidden}
+.hero-sky{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 62% 40%,rgba(200,16,46,.32),transparent 60%),linear-gradient(180deg,#0b0508,#070608 70%)}
+.hero-sky svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+.hero-t h1{margin:16px 0 0;font:700 clamp(50px,6.6vw,104px)/.92 Cinzel;letter-spacing:.06em}
+.hero-t h1 span{display:block;color:var(--red2)}
+.hero-t .sub{margin:16px 0 0;font:700 12px 'Space Mono';letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+.hero-t p.l{margin:18px 0 0;max-width:500px;color:var(--ink2);font-size:16.5px}
+.hero-t .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.gate{position:relative;width:min(520px,100%);margin:0 auto;user-select:none;-webkit-user-select:none}
+.gate svg{width:100%;height:auto;overflow:visible}
+.gate .fill{transition:none}
+.podio{position:relative;margin:-10px auto 0;width:230px;padding:16px 18px 14px;text-align:center;background:linear-gradient(180deg,#1b1719,#0e0c0f);box-shadow:inset 0 0 0 1px var(--line2),0 20px 40px rgba(0,0,0,.5);cursor:pointer;touch-action:none}
+.podio .hand{width:66px;height:66px;margin:0 auto;color:var(--quartz);opacity:.75;transition:color .3s,filter .3s}
+.podio.on .hand{color:var(--fl);filter:drop-shadow(0 0 12px var(--fl))}
+.podio b{display:block;margin-top:6px;font:700 10px 'Space Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.meter{display:flex;align-items:center;gap:8px;margin-top:8px;font:700 9.5px 'Space Mono';color:var(--mut)}
+.meter span{flex:1;height:4px;background:var(--panel2);position:relative;overflow:hidden}
+.meter span i{position:absolute;inset:0 auto 0 0;width:var(--p,100%);background:linear-gradient(90deg,#fff,var(--fl));box-shadow:0 0 8px var(--fl)}
+.speak{display:flex;gap:6px;margin:14px auto 0;width:min(420px,100%);animation:rise .4s ease}
+.speak input{flex:1;min-width:0;height:44px;padding:0 14px;border:0;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--red2)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.flyword{position:fixed;z-index:120;pointer-events:none;font:700 15px Cinzel;color:var(--fl);text-shadow:0 0 14px var(--fl);animation:flyw 1.4s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes flyw{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.rete{display:flex;justify-content:center;gap:16px;margin-top:16px}
+.rete span{display:flex;flex-direction:column;align-items:center;gap:4px;font:700 8.5px 'Space Mono';letter-spacing:.08em;color:var(--mut)}
+.rete i{width:12px;height:12px;transform:rotate(45deg);background:color-mix(in srgb,var(--gc) 30%,#000);box-shadow:inset 0 0 0 1px var(--gc);transition:background .3s,box-shadow .3s}
+.rete i.lit{background:var(--gc);box-shadow:0 0 14px var(--gc)}
+
+/* capitoli */
+.ch{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:100px 0 26px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.ch h2{margin:8px 0 0;font:700 clamp(32px,4vw,54px)/1 Cinzel;letter-spacing:.04em}
+.ch p.s{margin:10px 0 0;max-width:620px;color:var(--ink2)}
+.ch .n{font:700 56px/1 Cinzel;color:transparent;-webkit-text-stroke:1px var(--line2)}
+.seg{display:flex;box-shadow:inset 0 0 0 1px var(--line2)}
+.seg button{padding:10px 18px;border:0;background:none;font:700 10.5px 'Space Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+
+/* ---------- la mappa (geografia del forum) ---------- */
+.mapw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.map{position:relative;background:#0a090b}
+.map svg{display:block;width:100%;height:auto}
+.m-sea{fill:#0a090b}
+.m-land-out{fill:#141114;fill-rule:evenodd}
+.m-river{fill:none;stroke:#132629;stroke-width:34;stroke-linecap:round}
+.m-river-in{fill:none;stroke:#1e4c52;stroke-width:2;stroke-dasharray:2 7}
+.m-ring{fill:none;stroke:rgba(241,234,230,.14);stroke-width:1.2;stroke-dasharray:4 6}
+.m-d{fill:var(--dc);fill-opacity:.06;stroke:var(--dc);stroke-opacity:.45;stroke-width:1.3;cursor:pointer;transition:fill-opacity .3s,stroke-opacity .3s}
+.m-d:hover,.m-d.on{fill-opacity:.24;stroke-opacity:1}
+.map.sel .m-d:not(.on):not(:hover){fill-opacity:.02;stroke-opacity:.18}
+.m-road{fill:none;stroke:rgba(241,234,230,.12);stroke-width:1.4}
+.m-bridge{fill:none;stroke:rgba(241,234,230,.5);stroke-width:3}
+.m-boat{fill:none;stroke:#4FD8E0;stroke-width:1.4;stroke-dasharray:3 4}
+.m-ley{fill:none;stroke:rgba(255,241,214,.18);stroke-width:1.2}
+.m-ley.run{stroke:var(--fl);stroke-width:2;stroke-dasharray:10 1400;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--fl));animation:ley 6s linear infinite}
+@keyframes ley{to{stroke-dashoffset:-1410}}
+.m-gate path{fill:none;stroke:var(--gc);stroke-width:1.6}
+.m-gate .g{fill:var(--gc);filter:drop-shadow(0 0 5px var(--gc))}
+.m-gate .h{fill:rgba(7,6,8,.85);stroke:var(--gc);stroke-opacity:.4}
+.m-lbl{font:700 11px 'Space Mono';letter-spacing:.26em;fill:rgba(241,234,230,.38)}
+.m-lbl.riv{fill:#4FD8E0;opacity:.6}
+.m-dn{font:700 13px Cinzel;letter-spacing:.1em;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#070608;stroke-width:4px}
+.dcard{display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.dcard .ph{position:relative;height:200px;overflow:hidden}
+.dcard .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.75)}
+.dcard .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(18,16,19,.95)),linear-gradient(90deg,color-mix(in srgb,var(--dc) 40%,transparent),transparent 70%)}
+.dcard .in{padding:0 24px 24px;margin-top:-50px;position:relative}
+.dcard h3{margin:6px 0 0;font:700 30px/1.05 Cinzel}
+.dcard .q{margin:10px 0 0;font:600 16px/1.4 Manrope;font-style:italic;color:var(--dc)}
+.dcard p{color:var(--ink2)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.meta div{padding:10px;background:var(--panel2)}
+.meta dt{font:700 8.5px 'Space Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.meta dd{margin:3px 0 0;font-weight:700;font-size:13px}
+.risk{display:inline-flex;gap:3px}.risk i{width:12px;height:6px;background:var(--line2)}.risk i.on{background:var(--red2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{padding:4px 10px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--dc) 50%,transparent);font-size:12.5px}
+.slider{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.sl{scroll-snap-align:start;position:relative;height:420px;border:0;padding:0;overflow:hidden;text-align:left;color:#fff;background:#111}
+.sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.7);transition:transform 1s,filter .6s}
+.sl:hover img{transform:scale(1.06);filter:saturate(1) brightness(.85)}
+.sl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(7,6,8,.95));pointer-events:none}
+.sl .in{position:absolute;left:20px;right:20px;bottom:18px;z-index:1}
+.sl .gem{display:inline-block;width:12px;height:12px;transform:rotate(45deg);background:var(--dc);box-shadow:0 0 10px var(--dc)}
+.sl h3{margin:8px 0 0;font:700 26px/1.05 Cinzel}
+.sl p{margin:6px 0 0;font-size:13.5px;color:#d8cfca}
+.sl .cap{position:absolute;top:14px;left:14px;z-index:1;font:700 9.5px 'Space Mono';letter-spacing:.12em;color:#ddd;background:rgba(0,0,0,.5);padding:4px 8px}
+
+/* ---------- le Case ---------- */
+.houses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.house{position:relative;padding:24px 20px 20px;background:var(--panel);box-shadow:inset 0 3px 0 var(--hc),inset 0 0 0 1px var(--line);overflow:hidden}
+.house::before{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--hc) 30%,transparent),transparent 70%)}
+.house svg{width:40px;height:40px;color:var(--hc)}
+.house h3{margin:10px 0 0;font:700 22px/1.1 Cinzel}
+.house .w{margin:4px 0 12px;font-size:13.5px;color:var(--mut)}
+.pop{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.pop b{font:700 12px 'Space Mono';color:var(--hc)}
+.bar{height:4px;margin-top:12px;background:var(--panel2)}.bar i{display:block;height:100%;width:var(--p);background:var(--hc)}
+
+/* ---------- il caso (giocata) ---------- */
+.case{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px}
+.chead{position:relative;height:320px;overflow:hidden;margin-top:40px}
+.chead img{width:100%;height:100%;object-fit:cover;filter:saturate(.5) brightness(.6)}
+.chead::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px),linear-gradient(180deg,transparent 30%,rgba(7,6,8,.95))}
+.chead .osd{position:absolute;top:14px;left:16px;right:16px;z-index:1;display:flex;justify-content:space-between;font:700 11px 'Space Mono';letter-spacing:.1em;color:#fff}
+.chead .osd .r{color:var(--red2)}.chead .osd .r::before{content:"● ";animation:blink 1.2s steps(2) infinite}
+.chead .t{position:absolute;left:28px;right:28px;bottom:24px;z-index:1}
+.chead h2{margin:6px 0 0;font:700 clamp(30px,4vw,52px)/1 Cinzel}
+.post{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding:26px 0;border-bottom:1px solid var(--line2)}
+.cctv{position:relative;aspect-ratio:.8;overflow:hidden;background:#111}
+.cctv img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.85)}
+.cctv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.3) 0 2px,transparent 2px 4px)}
+.cctv span{position:absolute;left:6px;right:6px;bottom:6px;z-index:1;font:700 8.5px 'Space Mono';letter-spacing:.06em;color:#fff;text-shadow:0 1px 2px #000}
+.cctv em{position:absolute;top:6px;right:6px;z-index:1;font:700 8.5px 'Space Mono';font-style:normal;color:var(--red2)}
+.pn b{display:block;margin-top:8px;font:700 17px Cinzel}
+.pn small{font:700 9.5px 'Space Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--hc,var(--mut))}
+.pt .ts{margin:0 0 10px;font:700 10px 'Space Mono';letter-spacing:.12em;color:var(--mut)}
+.pt p{margin:0 0 12px;font-size:16.5px;line-height:1.8;color:var(--ink2)}
+.pt .say{color:var(--ink);font-weight:600}
+.roll{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px 16px;background:var(--panel);box-shadow:inset 3px 0 0 var(--red)}
+.roll .d{width:34px;height:34px;display:grid;place-items:center;background:var(--panel2);font:700 15px 'Space Mono'}
+.roll .d.top{background:var(--quartz);color:#111;box-shadow:0 0 14px var(--fl)}
+.roll small{display:block;font:700 9.5px 'Space Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.roll b{font:700 15px Cinzel}
+.side{position:sticky;top:90px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.box{padding:20px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.box h4{margin:0 0 10px;font:700 16px Cinzel;letter-spacing:.06em}
+.box p{margin:0;font-size:14px;color:var(--ink2)}
+.clock{display:flex;gap:14px;align-items:center}
+.clock svg{width:86px;height:86px;flex:none}
+.clock b{display:block;font:700 22px Cinzel;color:var(--red2)}
+.clock small{font-size:13px;color:var(--ink2)}
+.reply{margin-top:24px;padding:20px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.reply textarea{width:100%;min-height:120px;padding:14px;border:0;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2);resize:vertical;font:16px/1.7 Manrope}
+.reply .rw{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.reply select{height:46px;padding:0 14px;border:0;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2)}
+
+/* ---------- il fascicolo ---------- */
+.file{position:relative;display:grid;grid-template-columns:320px minmax(0,1fr);gap:40px;margin-top:40px;padding:40px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.file::before{content:"REPUBBLICA · COMITIUM DI LUNATHION · PRATICA RISERVATA";position:absolute;top:14px;left:40px;font:700 9.5px 'Space Mono';letter-spacing:.22em;color:var(--mut)}
+.stamp{position:absolute;right:40px;top:40px;padding:8px 18px;border:3px solid var(--red2);color:var(--red2);font:700 22px Cinzel;letter-spacing:.16em;transform:rotate(-8deg);opacity:.85}
+.mug{position:relative}
+.mug .ph{aspect-ratio:.8;overflow:hidden;background:#111;box-shadow:inset 0 0 0 1px var(--line2)}
+.mug .ph img{width:100%;height:100%;object-fit:cover}
+.mug .sc{position:absolute;left:0;right:0;bottom:0;height:40%;background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(241,234,230,.12) 22px 23px);pointer-events:none}
+.mug .id{margin-top:10px;font:700 11px 'Space Mono';letter-spacing:.1em;color:var(--mut)}
+.file h2{margin:10px 0 0;font:700 clamp(38px,4.6vw,60px)/1 Cinzel}
+.file .q{margin:12px 0 0;font-style:italic;color:var(--ink2);font-size:17px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;margin-top:20px}
+.dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+.dl dt{font:700 9px 'Space Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.dl dd{margin:2px 0 0;font-weight:700}
+.attrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.attr{padding:14px;background:var(--panel2)}
+.attr h5{display:flex;justify-content:space-between;margin:0 0 8px;font:700 15px Cinzel}
+.attr h5 span{color:var(--red2)}
+.ac{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:13.5px}
+.ac.z{color:var(--mut)}
+.pips{display:inline-flex;gap:3px}.pips i{width:8px;height:14px;background:var(--line2)}.pips i.on{background:var(--quartz);box-shadow:0 0 6px var(--fl)}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.tracks div{padding:12px 14px;background:var(--panel2)}
+.tracks .k{color:var(--mut)}
+.tk{display:flex;gap:3px;margin-top:8px}.tk i{flex:1;height:10px;background:var(--line2)}.tk i.on{background:var(--red2)}
+
+/* ---------- forgiati nella primaluce ---------- */
+.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.sys .box p{font-size:15px}
+.nb{width:44px;height:44px;border:0;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2);font:700 16px 'Space Mono'}
+.nb[aria-pressed=true]{background:var(--quartz);color:#111;box-shadow:0 0 14px var(--fl)}
+
+/* ---------- il menu delle Porte ---------- */
+#portal{position:fixed;inset:0;z-index:140;display:flex;flex-direction:column;justify-content:center;background:rgba(5,4,6,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#portal h2{margin:0 0 6px;text-align:center;font:700 clamp(28px,4vw,46px) Cinzel;letter-spacing:.1em}
+#portal p.s{margin:0 0 30px;text-align:center;color:var(--ink2)}
+.arches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;width:min(1200px,calc(100% - 40px));margin:0 auto}
+.arch{position:relative;border:0;padding:0;background:none;color:var(--ink);text-align:center}
+.arch .a{position:relative;display:block;aspect-ratio:.6;border-radius:999px 999px 0 0;overflow:hidden;background:#0c0a0d;box-shadow:inset 0 0 0 2px rgba(237,230,227,.55),0 0 0 6px rgba(237,230,227,.08);transition:box-shadow .4s,transform .4s}
+.arch .a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15);transition:opacity .5s,transform 1.2s}
+.arch .a::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 30%,transparent 70%,rgba(255,255,255,.08)),radial-gradient(ellipse at 50% 110%,color-mix(in srgb,var(--gc) 50%,transparent),transparent 60%)}
+.arch:hover .a,.arch:focus-visible .a{transform:translateY(-8px);box-shadow:inset 0 0 0 2px var(--gc),0 0 40px color-mix(in srgb,var(--gc) 50%,transparent)}
+.arch:hover .a img,.arch:focus-visible .a img{opacity:.85;transform:scale(1)}
+.arch .gem{position:absolute;left:50%;top:-8px;z-index:2;width:16px;height:16px;margin-left:-8px;transform:rotate(45deg);background:var(--gc);box-shadow:0 0 14px var(--gc)}
+.arch b{display:block;margin-top:12px;font:700 15px/1.2 Cinzel}
+.arch small{display:block;font:700 9px 'Space Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.arch em{display:block;margin-top:4px;font-size:13px;font-style:normal;color:var(--ink2)}
+.px{position:absolute;top:22px;right:26px;width:48px;height:48px;border:0;background:var(--panel2);font-size:22px}
+
+/* ---------- il telefono: solo la tagboard ---------- */
+.phbtn{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;height:52px;padding:0 18px 0 14px;border:0;background:var(--red);color:#fff;font:700 12px 'Space Mono';letter-spacing:.12em;text-transform:uppercase;box-shadow:0 14px 30px rgba(200,16,46,.35)}
+.phbtn svg{width:22px;height:22px}
+.phbtn em{min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;background:#fff;color:var(--red);font-style:normal;font-size:11px;border-radius:10px}
+.phone{position:fixed;right:22px;bottom:86px;z-index:95;width:320px;height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:36px;padding:10px;background:#18151a;box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1.5px rgba(255,255,255,.14);animation:rise .35s ease}
+.phone .scr{flex:1;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;background:#0c0a0d}
+.phone header{padding:16px 16px 10px;border-bottom:1px solid var(--line);text-align:center}
+.phone header b{display:block;font:700 15px Cinzel;letter-spacing:.08em}
+.phone header small{font:700 9px 'Space Mono';letter-spacing:.12em;color:var(--mut)}
+.feed{flex:1;overflow:auto;padding:12px}
+.tg{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;margin-bottom:10px}
+.tg i{width:10px;height:10px;margin-top:5px;transform:rotate(45deg);background:var(--gc);box-shadow:0 0 6px var(--gc)}
+.tg b{font-size:12.5px;color:var(--gc)}
+.tg small{font:700 9px 'Space Mono';color:var(--mut);margin-left:6px}
+.tg p{margin:1px 0 0;font-size:13.5px;color:var(--ink2)}
+.pform{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.pform select{width:92px;height:38px;border:0;background:var(--panel2);font-size:12px}
+.pform input{flex:1;min-width:0;height:38px;padding:0 12px;border:0;background:var(--panel2)}
+.pform button{width:38px;height:38px;border:0;background:var(--red);color:#fff;font-weight:800}
+
+.toast{position:fixed;left:50%;bottom:28px;z-index:200;transform:translateX(-50%);padding:13px 20px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--red2),0 20px 40px rgba(0,0,0,.5);font-size:14px;max-width:calc(100vw - 40px);animation:rise .3s ease}
+footer.site{margin-top:100px;padding:36px 0 90px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center}
+footer.site b{color:var(--ink)}
+
+@media (max-width:1100px){.arches{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.houses{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:980px){
+  .nav,.rec{display:none}
+  .hero{grid-template-columns:1fr;padding:30px 0}
+  .mapw,.case,.file,.sys{grid-template-columns:1fr}
+  .dcard{border-left:0;border-top:1px solid var(--line)}
+  .side{position:static}
+  .attrs{grid-template-columns:repeat(2,1fr)}
+  .file{padding:40px 20px 24px}.file::before{left:20px}.stamp{right:16px;top:30px;font-size:16px}
+  .file .mug{max-width:280px}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 26px)}
+  .houses,.attrs,.tracks,.dl{grid-template-columns:1fr}
+  .arches{grid-template-columns:repeat(3,1fr)}
+  .post{grid-template-columns:90px minmax(0,1fr);gap:14px}
+  .phone{right:10px;left:10px;width:auto}
+  .logo small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#citta"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M27 5a15 15 0 1 0 8 25A12 12 0 0 1 27 5z"/></svg><span><b>LUNATHION</b><small>CRESCENT CITY · 15026</small></span></a>
+    <nav class="nav" aria-label="Pagine"><a href="#citta">La città</a><a href="#caso">Il caso</a><a href="#fascicolo">Il fascicolo</a><a href="#forgiati">Il sistema</a></nav>
+    <span class="rec"><i></i><span id="clock">23:14:07</span> · COMITIUM</span>
+    <button type="button" class="gates-btn" id="opengates"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 35V17a10 10 0 0 1 20 0v18M5 35h30M15 35V19a5 5 0 0 1 10 0v16"/></svg>Le Porte</button>
+  </div>
+</header>
+
+<main>
+<!-- =================== LA CITTÀ =================== -->
+<section class="pg" id="p-citta" data-t="La città">
+  <div class="wrap hero">
+    <div class="hero-sky"><svg viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true" id="skyline"></svg></div>
+    <div class="hero-t">
+      <p class="k">Midgard · Valbara · inverno del 15026 V.E.</p>
+      <h1>Lunathion<span>Crescent City</span></h1>
+      <p class="sub">Angeli in cielo, lupi al supermercato, gli Asteri ovunque</p>
+      <p class="l">Una città moderna e antichissima nata dove l’Istros piega a mezzaluna. Sette quartieri, sette Porte di quarzo, quattro Case. I personaggi sono tutti vostri; i luoghi e le regole del mondo sono quelli che i lettori conoscono.</p>
+      <div class="row"><button type="button" class="btn" data-gates>Attraversa le Porte</button><a class="btn o" href="#fascicolo">Apri un fascicolo</a></div>
+    </div>
+    <div>
+      <div class="gate" id="gate"></div>
+      <div class="podio" id="podio" role="button" tabindex="0" aria-label="Tieni premuto per appoggiare la mano sul podio">
+        <svg class="hand" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 58V30c0-4 6-4 6 0v8V14c0-4 6-4 6 0v22V10c0-4 6-4 6 0v26V16c0-4 6-4 6 0v26c0 10-6 16-14 16h-4c-6 0-10-4-12-8l-6-10c-2-4 3-7 6-3l2 3"/></svg>
+        <b id="podio-t">Tieni premuta la mano sul podio</b>
+        <div class="meter"><span><i id="flbar"></i></span><em id="flv" style="font-style:normal">100%</em></div>
+      </div>
+      <div id="speakbox"></div>
+      <div class="rete" id="rete"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="ch"><div><p class="k">Libro II · sette quartieri, un fiume</p><h2>La città</h2><p class="s">La geografia è quella dei libri: l’Istros disegna la mezzaluna, la Città Dormiente sta oltre il fiume, le sette Porte sono sulla stessa linea di primaluce. Passa dalla mappa alle sezioni con l’interruttore.</p></div><div class="seg" id="mapseg"><button type="button" data-v="map" aria-pressed="true">Mappa</button><button type="button" data-v="sl" aria-pressed="false">Sezioni</button></div></div>
+    <div id="v-map" class="mapw"><div class="map" id="map"></div><div class="dcard" id="dcard"></div></div>
+    <div id="v-sl" class="slider" hidden></div>
+
+    <div class="ch"><div><p class="k">Libro III · specie, Case, Drop e Natura</p><h2>Le quattro Case</h2><p class="s">Ognuno appartiene a una Casa sola, scelta dal mondo quando nasci. Non c’è una quinta Casa: gli spiritelli sono stati cacciati da Cielo e Aria dopo la Caduta.</p></div><span class="n">IV</span></div>
+    <div class="houses" id="houses"></div>
+
+    <div class="ch"><div><p class="k">Fuori dalle Porte</p><h2>Oltre le mura</h2><p class="s">Valbara, Pangera e la Città Eterna, Avallen nelle sue nebbie, la Fenditura Settentrionale. E l’archivio del Comitium.</p></div><span class="n">✦</span></div>
+    <div class="slider" id="oltre"></div>
+  </div>
+</section>
+
+<!-- =================== IL CASO =================== -->
+<section class="pg wrap" id="p-caso" data-t="Il caso" hidden>
+  <div class="chead"><img src="https://images.unsplash.com/photo-1770047671143-681c246f8418?w=1500&h=640&fit=crop&q=70&auto=format" alt="Mercato della Carne"><div class="osd"><span>CAM 14 · MERCATO DELLA CARNE · MOLO 3</span><span class="r">REC</span></div><div class="t"><p class="k">Mercato della Carne · trama dell’Aux</p><h2>Ogni crimine lascia una traccia</h2><p style="margin:6px 0 0;color:var(--ink2)">Anche nelle telecamere spente.</p></div></div>
+  <div class="case">
+    <div>
+      <div id="posts"></div>
+      <form class="reply" id="reply"><p class="k" style="margin-bottom:10px">Il tuo turno · scrivi come Iris Calloway</p><label class="sr" for="rp">Il tuo post</label><textarea id="rp" placeholder="Racconta cosa fa il tuo personaggio. Metti tra «virgolette» quello che dice."></textarea><div class="rw"><label class="sr" for="ra">Azione</label><select id="ra"><option value="">Nessun tiro</option><option>Persuadere</option><option>Ingannare</option><option>Scrutare</option><option>Muoversi</option><option>Incanalare</option></select><button class="btn" type="submit">Invia</button></div></form>
+    </div>
+    <aside class="side">
+      <div class="box"><h4>Gli orologi</h4><div class="clock"><svg viewBox="0 0 100 100" id="c1"></svg><div><b id="c1n">3/6</b><small>la pattuglia si accorge di noi</small></div></div></div>
+      <div class="box"><h4>Il pedinamento</h4><p>Un furgone dell’Aux è fermo al molo 3 da quaranta minuti. La telecamera 14 ha smesso di registrare alle 23:02.</p></div>
+      <div class="box"><h4>In scena</h4><p>Iris Calloway, mezzosangue.<br>Dax Mercer, lupo dell’Aux.<br>Sable Vire, strega.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- =================== IL FASCICOLO =================== -->
+<section class="pg wrap" id="p-fascicolo" data-t="Il fascicolo" hidden>
+  <div class="file">
+    <span class="stamp">APPROVATA</span>
+    <div class="mug"><div class="ph"><img src="https://images.unsplash.com/photo-1727341557146-4abab94d0812?w=700&h=880&fit=crop&crop=faces&q=70&auto=format" alt="Iris Calloway"></div><span class="sc"></span><p class="id">PRATICA N. 15026-0417 · LNT</p></div>
+    <div>
+      <p class="k">Mezzosangue · Casa di Cielo e Aria</p>
+      <h2>Iris Calloway</h2>
+      <p class="q">«In Piazza Vecchia nessuno ti chiede che cosa sei. Ti chiedono se paghi in contanti.»</p>
+      <dl class="dl"><div><dt>Specie</dt><dd>Mezzosangue, Fae</dd></div><div><dt>Casa</dt><dd style="color:var(--cielo)">Cielo e Aria</dd></div><div><dt>Età</dt><dd>26 anni</dd></div><div><dt>Quartiere</dt><dd>Piazza Vecchia</dd></div><div><dt>Lavoro</dt><dd>tatuatrice</dd></div><div><dt>Drop</dt><dd>no</dd></div><div><dt>Grado</dt><dd>2 su 5</dd></div><div><dt>Vocazione</dt><dd>Informatrice</dd></div><div><dt>Sfogo</dt><dd>corse sui tetti all’alba</dd></div></dl>
+      <div class="attrs" id="attrs"></div>
+      <div class="tracks"><div><p class="k">Sforzo · 3/9</p><div class="tk" id="tk1"></div></div><div><p class="k">Natura · 1/4</p><div class="tk" id="tk2"></div></div><div><p class="k">Cicatrici · 0/4</p><div class="tk" id="tk3"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== FORGIATI NELLA PRIMALUCE =================== -->
+<section class="pg wrap" id="p-forgiati" data-t="Il sistema" hidden>
+  <div class="ch" style="margin-top:50px"><div><p class="k">Libro V · dadi, azioni, vocazioni, talenti</p><h2>Forgiati nella Primaluce</h2><p class="s">Un regolamento casalingo basato su Blades in the Dark (One Seven Design, John Harper, licenza CC BY 3.0), riscritto per la città. Si tirano pochi dadi a sei facce, e si racconta molto.</p></div></div>
+  <div class="sys">
+    <div class="box"><h4>Il tiro</h4><p>Quando un personaggio fa qualcosa di rischioso tira tanti dadi quanto il punteggio dell’azione (da 0 a 4). Conta il dado più alto: 6 riesci, 4 o 5 riesci a un prezzo, da 1 a 3 va male. Con zero punti si tirano due dadi e vale il più basso; due 6 sono un critico.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px"><span class="k" style="color:var(--mut)">Punti</span><button class="nb" data-n="0" aria-pressed="false">0</button><button class="nb" data-n="1" aria-pressed="false">1</button><button class="nb" data-n="2" aria-pressed="true">2</button><button class="nb" data-n="3" aria-pressed="false">3</button><button class="nb" data-n="4" aria-pressed="false">4</button><button class="btn sm" id="roll">Tira</button></div><div id="rollo"></div></div>
+    <div class="box"><h4>Posizione ed effetto</h4><p><b>Controllata</b>: se va male, si riprova in un altro modo. <b>Rischiosa</b>: se va male, qualcosa si rompe. <b>Disperata</b>: se va male, va molto male. L’effetto può essere limitato, standard o grande.</p><h4 style="margin-top:18px">Resistere</h4><p>Una ferita, una telecamera, un’accusa: si resiste con l’attributo adatto e si prende Sforzo, sei meno il dado più alto. Quando lo Sforzo si riempie, si crolla e arriva una cicatrice.</p></div>
+    <div class="box"><h4>Le dodici azioni</h4><p><b style="color:var(--terra)">Forza</b>: Combattere, Sfondare, Comandare.<br><b style="color:var(--cielo)">Istinto</b>: Muoversi, Mirare, Scrutare.<br><b style="color:var(--red2)">Fascino</b>: Persuadere, Legare, Ingannare.<br><b style="color:var(--acque)">Ingegno</b>: Studiare, Congegnare, Incanalare.</p><p style="margin-top:10px">Non hanno niente a che fare con la Casa: un angelo può essere bravissimo a Ingannare, una strega a Combattere.</p></div>
+    <div class="box"><h4>Il Drop e la Natura</h4><p>Il Drop porta un Vanir fino al fondo del proprio potere e lo fa tornare immortale, con un’ancora che lo richiama. Una parte del potere resta alla Repubblica, che la trasforma in primaluce. La Natura, da 0 a 4, misura quanto la specie del personaggio pesa sulle sue scelte.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="site"><div class="wrap"><b>Lunathion</b> · prototipo da cliccare · lunathionprovegdr.forumfree.it · codice e testi di Skylark<br>Crescent City © Sarah J. Maas: gioco amatoriale non ufficiale con personaggi originali. Sistema basato su Blades in the Dark (CC BY 3.0). Fotografie Unsplash.</div></footer>
+
+<div id="portal" hidden role="dialog" aria-label="Le Porte">
+  <button type="button" class="px" id="closegates" aria-label="Chiudi">×</button>
+  <h2>Le sette Porte</h2>
+  <p class="s">Ogni Porta porta in un posto del forum. Passaci sopra: dall’altra parte si vede già il quartiere.</p>
+  <div class="arches" id="arches"></div>
+</div>
+
+<button type="button" class="phbtn" id="phbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>La Rete <em id="phn">3</em></button>
+<div class="phone" id="phone" hidden><div class="scr"><header><b>La Rete delle Porte</b><small>LA TAGBOARD · QUELLO CHE SI DICE AI PODI</small></header><div class="feed" id="feed"></div><form class="pform" id="pform"><label class="sr" for="pg">Da quale Porta</label><select id="pg"></select><label class="sr" for="pi">Messaggio</label><input id="pi" placeholder="Parla alla Porta…" autocomplete="off"><button type="submit" aria-label="Invia">↑</button></form></div></div>
+
+<script>
+var MAPX = {"paths":{"asfo":"M375.5 146.4L382.7 141.7L390 137.1L397.5 132.8L405.1 128.6L412.8 124.7L420.5 120.9L428.4 117.4L436.4 114L444.4 110.9L452.6 108L460.8 105.3L469 102.8L477.4 100.5L485.8 98.5L494.2 96.6L502.7 95L511.2 93.6L519.8 92.5L528.4 91.5L537 90.8L545.6 90.3L554.2 90.1L562.9 90L571.5 90.2L580.1 90.6L588.8 91.3L597.4 92.1L605.9 93.2L614.5 94.5L623 96.1L631.4 97.8L639.8 99.8L648.2 102L656.5 104.4L664.7 107.1L672.9 109.9L680.9 113L688.9 116.2L696.8 119.7L704.7 123.4L712.4 127.3L720 131.4L727.5 135.7L734.9 140.1L730.7 146.9L726.5 153.6L722.3 160.3L718.1 167.1L713.9 173.8L709.6 180.5L705.4 187.2L701.2 194L697 200.7L692.8 207.4L688.6 214.2L684.4 220.9L680.2 227.6L676 234.3L671.8 241.1L667.6 247.8L663.4 254.5L659.2 261.2L655 268L650.8 274.7L646.6 281.4L642.4 288.2L638.2 294.9L634 301.6L629.8 308.3L625.6 315.1L621.4 321.8L617.2 328.5L613 335.3L608.8 342L606.7 340.7L604.6 339.5L602.5 338.4L600.3 337.3L598.2 336.3L595.9 335.3L593.7 334.4L591.5 333.5L589.2 332.8L586.9 332L584.6 331.3L582.3 330.7L579.9 330.2L577.6 329.7L575.2 329.3L572.8 328.9L570.4 328.6L568 328.4L565.6 328.2L563.2 328.1L560.8 328L558.4 328L556 328.1L553.6 328.2L551.2 328.4L548.8 328.7L546.4 329L544 329.4L541.7 329.8L539.3 330.4L537 330.9L534.6 331.6L532.3 332.3L530 333L527.8 333.8L525.5 334.7L523.3 335.6L521.1 336.6L518.9 337.7L516.8 338.8L514.7 339.9L512.6 341.1L510.6 342.4L508.6 343.7L504.1 337.2L499.7 330.6L495.2 324L490.8 317.4L486.4 310.8L481.9 304.3L477.5 297.7L473.1 291.1L468.6 284.5L464.2 278L459.8 271.4L455.3 264.8L450.9 258.2L446.4 251.7L442 245.1L437.6 238.5L433.1 231.9L428.7 225.3L424.3 218.8L419.8 212.2L415.4 205.6L411 199L406.5 192.5L402.1 185.9L397.6 179.3L393.2 172.7L388.8 166.1L384.3 159.6L379.9 153Z","rose":"M734.9 140.1L742.3 144.9L749.6 149.9L756.7 155L763.7 160.4L770.6 165.9L777.3 171.6L783.8 177.5L790.2 183.6L796.4 189.8L802.5 196.2L808.4 202.7L814.1 209.4L819.6 216.3L825 223.3L830.1 230.4L835.1 237.7L839.9 245.1L844.4 252.7L848.8 260.3L852.9 268.1L856.9 275.9L860.6 283.9L864.2 292L867.5 300.2L870.6 308.4L873.4 316.7L876.1 325.1L878.5 333.6L880.7 342.1L882.6 350.7L884.4 359.4L885.9 368L887.2 376.8L888.2 385.5L880.3 386.3L872.4 387.2L864.5 388L856.6 388.8L848.7 389.7L840.9 390.5L833 391.3L825.1 392.1L817.2 393L809.3 393.8L801.4 394.6L793.5 395.5L785.6 396.3L777.7 397.1L769.8 397.9L762 398.8L754.1 399.6L746.2 400.4L738.3 401.3L730.4 402.1L722.5 402.9L714.6 403.7L706.7 404.6L698.8 405.4L690.9 406.2L683.1 407.1L675.2 407.9L667.3 408.7L659.4 409.6L651.5 410.4L651.2 407.9L650.9 405.5L650.4 403.1L650 400.7L649.4 398.3L648.8 395.9L648.1 393.6L647.4 391.2L646.6 388.9L645.7 386.6L644.8 384.3L643.8 382.1L642.8 379.8L641.7 377.6L640.5 375.5L639.3 373.3L638 371.2L636.7 369.2L635.3 367.2L633.9 365.2L632.4 363.2L630.8 361.3L629.2 359.4L627.6 357.6L625.9 355.8L624.2 354.1L622.4 352.4L620.6 350.8L618.7 349.2L616.8 347.6L614.8 346.1L612.8 344.7L610.8 343.3L608.8 342L613 335.3L617.2 328.5L621.4 321.8L625.6 315.1L629.8 308.3L634 301.6L638.2 294.9L642.4 288.2L646.6 281.4L650.8 274.7L655 268L659.2 261.2L663.4 254.5L667.6 247.8L671.8 241.1L676 234.3L680.2 227.6L684.4 220.9L688.6 214.2L692.8 207.4L697 200.7L701.2 194L705.4 187.2L709.6 180.5L713.9 173.8L718.1 167.1L722.3 160.3L726.5 153.6L730.7 146.9Z","luna":"M888.2 385.5L889 394.1L889.5 402.7L889.9 411.4L890 420L889.9 428.6L889.5 437.3L889 445.9L888.2 454.5L887.2 463.1L885.9 471.6L884.5 480.1L882.8 488.6L880.9 497L878.8 505.4L876.4 513.7L873.8 522L871.1 530.2L868.1 538.3L864.9 546.3L861.5 554.2L857.9 562.1L854 569.8L850 577.5L845.8 585L841.4 592.4L836.8 599.7L832 606.9L827 614L826.4 613.6L825.8 613.1L825 612.6L824 611.8L822.7 610.9L821.1 609.8L819.2 608.6L817.1 607.1L814.6 605.5L811.7 603.6L808.5 601.5L804.9 599.2L800.8 596.7L796.3 594L791.4 591.1L785.9 588L779.8 584.6L773.2 581.1L765.9 577.4L758.1 573.6L749.5 569.7L740.3 565.6L730.3 561.5L722.6 558.6L715.2 555.8L708 553.4L701.1 551.1L694.5 549L688.1 547.1L681.9 545.4L676 543.8L670.3 542.4L664.8 541L659.5 539.8L654.4 538.7L649.4 537.7L644.7 536.8L640.1 536L635.7 535.2L631.4 534.6L627.3 533.9L623.3 533.4L619.4 532.8L615.7 532.4L612.1 531.9L608.6 531.6L605.3 531.2L602 530.9L598.8 530.6L595.8 530.1L593.3 522.6L590.9 515L588.4 507.5L590.7 506.7L593 505.9L595.2 505L597.4 504L599.6 503L601.8 502L603.9 500.9L606 499.7L608.1 498.4L610.1 497.2L612.1 495.8L614.1 494.4L616 493L617.9 491.5L619.7 490L621.6 488.4L623.3 486.7L625.1 485.1L626.7 483.3L628.4 481.6L630 479.7L631.5 477.9L633 476L634.4 474.1L635.8 472.1L637.2 470.1L638.4 468.1L639.7 466L640.9 463.9L642 461.8L643 459.6L644 457.4L645 455.2L645.9 453L646.7 450.7L647.5 448.4L648.2 446.1L648.9 443.8L649.5 441.5L650 439.1L650.5 436.8L650.9 434.4L651.2 432L651.5 429.6L651.7 427.2L651.9 424.8L652 422.4L652 420L652 417.6L651.9 415.2L651.7 412.8L651.5 410.4L659.4 409.6L667.3 408.7L675.2 407.9L683.1 407.1L690.9 406.2L698.8 405.4L706.7 404.6L714.6 403.7L722.5 402.9L730.4 402.1L738.3 401.3L746.2 400.4L754.1 399.6L762 398.8L769.8 397.9L777.7 397.1L785.6 396.3L793.5 395.5L801.4 394.6L809.3 393.8L817.2 393L825.1 392.1L833 391.3L840.9 390.5L848.7 389.7L856.6 388.8L864.5 388L872.4 387.2L880.3 386.3Z","mercato":"M389.7 561.5L379.6 565.7L370.2 569.8L361.6 573.8L353.6 577.7L346.3 581.4L339.6 584.9L333.6 588.3L328 591.4L323.1 594.4L318.6 597.1L314.5 599.6L310.9 601.9L307.7 604L304.9 605.8L302.4 607.4L300.3 608.9L298.5 610.1L297 611.2L295.7 612.1L294.7 612.8L294 613.3L293.4 613.7L291.3 611.5L286.3 604.3L281.5 597L276.9 589.5L272.5 582L268.3 574.3L264.3 566.5L260.5 558.6L256.9 550.6L253.6 542.5L250.4 534.3L247.5 526L244.8 517.7L242.3 509.3L240 500.8L238 492.3L236.2 483.7L234.6 475.1L233.3 466.4L232.2 457.7L231.3 449L230.6 440.3L230.2 431.5L238.1 431.2L246.1 431L254 430.7L261.9 430.4L269.8 430.1L277.8 429.9L285.7 429.6L293.6 429.3L301.6 429L309.5 428.7L317.4 428.5L325.3 428.2L333.3 427.9L341.2 427.6L349.1 427.4L357.1 427.1L365 426.8L372.9 426.5L380.8 426.3L388.8 426L396.7 425.7L404.6 425.4L412.6 425.1L420.5 424.9L428.4 424.6L436.3 424.3L444.3 424L452.2 423.8L460.1 423.5L468.1 423.2L468.2 425.7L468.4 428.1L468.6 430.5L468.9 432.9L469.3 435.4L469.7 437.8L470.2 440.2L470.8 442.5L471.4 444.9L472.1 447.2L472.9 449.6L473.7 451.9L474.6 454.1L475.5 456.4L476.5 458.6L477.6 460.8L478.7 463L479.8 465.2L481.1 467.3L482.4 469.3L483.7 471.4L485.1 473.4L486.5 475.4L488 477.3L489.6 479.2L491.2 481L492.8 482.8L494.5 484.6L496.2 486.3L498 488L499.9 489.6L501.7 491.2L503.6 492.7L505.6 494.2L507.6 495.6L509.6 497L511.7 498.3L513.8 499.5L515.9 500.7L518 501.9L520.2 503L522.5 504L524.7 505L527 505.9L529.3 506.7L531.6 507.5L529.1 515L526.7 522.6L524.2 530.1L521.2 530.6L518 530.9L514.7 531.2L511.4 531.6L507.9 531.9L504.3 532.4L500.6 532.8L496.7 533.4L492.7 533.9L488.6 534.6L484.3 535.2L479.9 536L475.3 536.8L470.6 537.7L465.6 538.7L460.5 539.8L455.2 541L449.7 542.4L444 543.8L438.1 545.4L431.9 547.1L425.5 549L418.9 551.1L412 553.4L404.8 555.8L397.4 558.6Z","centro":"M230.2 431.5L230 422.7L230.1 413.9L230.3 405.2L230.8 396.4L231.6 387.6L232.6 378.9L233.8 370.2L235.2 361.5L236.9 352.9L238.8 344.3L240.9 335.8L243.3 327.3L245.9 318.9L248.7 310.6L251.7 302.3L254.9 294.1L258.4 286.1L262.1 278.1L266 270.2L270.1 262.4L274.4 254.7L278.9 247.2L283.6 239.8L288.5 232.5L293.6 225.3L298.8 218.3L304.3 211.4L310 204.6L315.8 198.1L321.8 191.6L327.9 185.4L334.3 179.3L340.8 173.3L347.4 167.6L354.2 162L361.2 156.6L368.2 151.4L375.5 146.4L379.9 153L384.3 159.6L388.8 166.1L393.2 172.7L397.6 179.3L402.1 185.9L406.5 192.5L411 199L415.4 205.6L419.8 212.2L424.3 218.8L428.7 225.3L433.1 231.9L437.6 238.5L442 245.1L446.4 251.7L450.9 258.2L455.3 264.8L459.8 271.4L464.2 278L468.6 284.5L473.1 291.1L477.5 297.7L481.9 304.3L486.4 310.8L490.8 317.4L495.2 324L499.7 330.6L504.1 337.2L508.6 343.7L506.5 345.1L504.6 346.6L502.6 348.1L500.7 349.6L498.9 351.2L497.1 352.9L495.3 354.6L493.6 356.3L491.9 358.1L490.3 360L488.7 361.8L487.2 363.8L485.7 365.7L484.3 367.7L482.9 369.8L481.6 371.8L480.4 373.9L479.2 376.1L478 378.2L476.9 380.4L475.9 382.7L475 384.9L474.1 387.2L473.2 389.5L472.4 391.8L471.7 394.2L471 396.5L470.5 398.9L469.9 401.3L469.5 403.7L469.1 406.1L468.7 408.5L468.4 411L468.2 413.4L468.1 415.9L468 418.3L468 420.8L468.1 423.2L460.1 423.5L452.2 423.8L444.3 424L436.3 424.3L428.4 424.6L420.5 424.9L412.6 425.1L404.6 425.4L396.7 425.7L388.8 426L380.8 426.3L372.9 426.5L365 426.8L357.1 427.1L349.1 427.4L341.2 427.6L333.3 427.9L325.3 428.2L317.4 428.5L309.5 428.7L301.6 429L293.6 429.3L285.7 429.6L277.8 429.9L269.8 430.1L261.9 430.4L254 430.7L246.1 431L238.1 431.2Z","piazza":"M531.6 507.5L529.3 506.7L527 505.9L524.8 505L522.6 504L520.4 503L518.2 502L516.1 500.9L514 499.7L511.9 498.4L509.9 497.2L507.9 495.8L505.9 494.4L504 493L502.1 491.5L500.3 490L498.4 488.4L496.7 486.7L494.9 485.1L493.3 483.3L491.6 481.6L490 479.7L488.5 477.9L487 476L485.6 474.1L484.2 472.1L482.8 470.1L481.6 468.1L480.3 466L479.1 463.9L478 461.8L477 459.6L476 457.4L475 455.2L474.1 453L473.3 450.7L472.5 448.4L471.8 446.1L471.1 443.8L470.5 441.5L470 439.1L469.5 436.8L469.1 434.4L468.8 432L468.5 429.6L468.3 427.2L468.1 424.8L468 422.4L468 420L468 417.6L468.1 415.2L468.3 412.8L468.5 410.4L468.8 408L469.1 405.6L469.5 403.2L470 400.9L470.5 398.5L471.1 396.2L471.8 393.9L472.5 391.6L473.3 389.3L474.1 387L475 384.8L476 382.6L477 380.4L478 378.2L479.1 376.1L480.3 374L481.6 371.9L482.8 369.9L484.2 367.9L485.6 365.9L487 364L488.5 362.1L490 360.3L491.6 358.4L493.3 356.7L494.9 354.9L496.7 353.3L498.4 351.6L500.3 350L502.1 348.5L504 347L505.9 345.6L507.9 344.2L509.9 342.8L511.9 341.6L514 340.3L516.1 339.1L518.2 338L520.4 337L522.6 336L524.8 335L527 334.1L529.3 333.3L531.6 332.5L533.9 331.8L536.2 331.1L538.5 330.5L540.9 330L543.2 329.5L545.6 329.1L548 328.8L550.4 328.5L552.8 328.3L555.2 328.1L557.6 328L560 328L562.4 328L564.8 328.1L567.2 328.3L569.6 328.5L572 328.8L574.4 329.1L576.8 329.5L579.1 330L581.5 330.5L583.8 331.1L586.1 331.8L588.4 332.5L590.7 333.3L593 334.1L595.2 335L597.4 336L599.6 337L601.8 338L603.9 339.1L606 340.3L608.1 341.6L610.1 342.8L612.1 344.2L614.1 345.6L616 347L617.9 348.5L619.7 350L621.6 351.6L623.3 353.3L625.1 354.9L626.7 356.7L628.4 358.4L630 360.3L631.5 362.1L633 364L634.4 365.9L635.8 367.9L637.2 369.9L638.4 371.9L639.7 374L640.9 376.1L642 378.2L643 380.4L644 382.6L645 384.8L645.9 387L646.7 389.3L647.5 391.6L648.2 393.9L648.9 396.2L649.5 398.5L650 400.9L650.5 403.2L650.9 405.6L651.2 408L651.5 410.4L651.7 412.8L651.9 415.2L652 417.6L652 420L652 422.4L651.9 424.8L651.7 427.2L651.5 429.6L651.2 432L650.9 434.4L650.5 436.8L650 439.1L649.5 441.5L648.9 443.8L648.2 446.1L647.5 448.4L646.7 450.7L645.9 453L645 455.2L644 457.4L643 459.6L642 461.8L640.9 463.9L639.7 466L638.4 468.1L637.2 470.1L635.8 472.1L634.4 474.1L633 476L631.5 477.9L630 479.7L628.4 481.6L626.7 483.3L625.1 485.1L623.3 486.7L621.6 488.4L619.7 490L617.9 491.5L616 493L614.1 494.4L612.1 495.8L610.1 497.2L608.1 498.4L606 499.7L603.9 500.9L601.8 502L599.6 503L597.4 504L595.2 505L593 505.9L590.7 506.7L588.4 507.5L590.3 513.2L592.1 518.8L593.9 524.5L595.8 530.1L598.1 530.6L600.4 530.8L602.8 531L605.3 531.2L607.8 531.5L610.4 531.8L613 532.1L615.7 532.4L618.5 532.7L621.4 533.1L624.3 533.5L627.3 533.9L630.4 534.4L633.5 534.9L636.8 535.4L640.1 536L643.5 536.6L647.1 537.3L650.7 538L654.4 538.7L658.2 539.6L662.1 540.4L666.1 541.4L670.3 542.4L674.6 543.4L678.9 544.6L683.5 545.8L688.1 547.1L692.9 548.5L697.8 550L702.8 551.6L708 553.4L713.4 555.2L718.8 557.2L724.5 559.3L730.3 561.5L702.6 551.6L693 548.6L683 545.7L672.4 542.9L661.3 540.2L649.8 537.8L637.8 535.6L625.5 533.7L612.8 532L599.8 530.7L586.7 529.8L573.4 529.2L560 529L546.6 529.2L533.3 529.8L520.2 530.7L507.2 532L494.5 533.7L482.2 535.6L470.2 537.8L458.7 540.2L447.6 542.9L437 545.7L427 548.6L417.4 551.6L389.7 561.5L395.5 559.3L401.2 557.2L406.6 555.2L412 553.4L417.2 551.6L422.2 550L427.1 548.5L431.9 547.1L436.5 545.8L441.1 544.6L445.4 543.4L449.7 542.4L453.9 541.4L457.9 540.4L461.8 539.6L465.6 538.7L469.3 538L472.9 537.3L476.5 536.6L479.9 536L483.2 535.4L486.5 534.9L489.6 534.4L492.7 533.9L495.7 533.5L498.6 533.1L501.5 532.7L504.3 532.4L507 532.1L509.6 531.8L512.2 531.5L514.7 531.2L517.2 531L519.6 530.8L521.9 530.6L524.2 530.1L526.1 524.5L527.9 518.8L529.7 513.2Z","ossa":"M797.3 649.3L792.7 654L787.9 658.7L783.1 663.2L778.2 667.6L773.1 671.9L768 676.2L762.9 680.3L757.6 684.3L752.3 688.2L746.8 692L741.3 695.7L735.8 699.3L730.1 702.8L724.4 706.1L718.7 709.4L712.8 712.5L706.9 715.5L701 718.4L695 721.1L688.9 723.8L682.8 726.3L676.6 728.7L670.4 731L664.1 733.1L657.8 735.2L651.5 737.1L645.1 738.8L638.7 740.5L632.2 742L625.8 743.4L619.3 744.6L612.7 745.8L606.2 746.8L599.6 747.6L593 748.3L586.5 748.9L579.8 749.4L573.2 749.7L566.6 749.9L560 750L553.4 749.9L546.8 749.7L540.2 749.4L533.5 748.9L527 748.3L520.4 747.6L513.8 746.8L507.3 745.8L500.7 744.6L494.2 743.4L487.8 742L481.3 740.5L474.9 738.8L468.5 737.1L462.2 735.2L455.9 733.1L449.6 731L443.4 728.7L437.2 726.3L431.1 723.8L425 721.1L419 718.4L413.1 715.5L407.2 712.5L401.3 709.4L395.6 706.1L389.9 702.8L384.2 699.3L378.7 695.7L373.2 692L367.7 688.2L362.4 684.3L357.1 680.3L352 676.2L346.9 671.9L341.8 667.6L336.9 663.2L332.1 658.7L327.3 654L322.7 649.3L327.9 645.8L333.2 642.3L338.5 638.9L343.9 635.6L349.3 632.3L354.8 629.2L360.3 626.1L365.8 623.1L371.4 620.2L377.1 617.4L382.8 614.6L388.5 612L394.3 609.4L400.1 607L405.9 604.6L411.8 602.3L417.7 600.1L423.7 598L429.7 595.9L435.7 594L441.7 592.2L447.8 590.4L453.9 588.8L460 587.2L466.1 585.7L472.3 584.4L478.5 583.1L484.7 581.9L490.9 580.8L497.1 579.8L503.4 578.9L509.6 578.1L515.9 577.3L522.2 576.7L528.5 576.2L534.8 575.8L541.1 575.4L547.4 575.2L553.7 575L560 575L566.3 575L572.6 575.2L578.9 575.4L585.2 575.8L591.5 576.2L597.8 576.7L604.1 577.3L610.4 578.1L616.6 578.9L622.9 579.8L629.1 580.8L635.3 581.9L641.5 583.1L647.7 584.4L653.9 585.7L660 587.2L666.1 588.8L672.2 590.4L678.3 592.2L684.3 594L690.3 595.9L696.3 598L702.3 600.1L708.2 602.3L714.1 604.6L719.9 607L725.7 609.4L731.5 612L737.2 614.6L742.9 617.4L748.6 620.2L754.2 623.1L759.7 626.1L765.2 629.2L770.7 632.3L776.1 635.6L781.5 638.9L786.8 642.3L792.1 645.8Z"},"river":"M133.1 888.5L135.5 879L138.1 869.6L140.9 860.3L143.9 851L147.1 841.8L150.6 832.6L154.2 823.5L158 814.5L162 805.6L166.3 796.8L170.7 788.1L175.3 779.5L180.1 771L185.1 762.6L190.3 754.3L195.6 746.1L201.2 738.1L206.9 730.2L212.8 722.4L218.8 714.7L225.1 707.2L231.5 699.8L238 692.6L244.7 685.5L251.6 678.6L258.6 671.8L265.8 665.1L273.1 658.7L280.6 652.4L288.2 646.2L296 640.3L303.8 634.5L311.8 628.9L319.9 623.5L328.2 618.2L336.5 613.1L345 608.3L353.6 603.6L362.2 599.1L371 594.8L379.9 590.7L388.8 586.7L397.9 583L407 579.5L416.2 576.2L425.4 573.1L434.8 570.2L444.2 567.6L453.6 565.1L463.1 562.8L472.7 560.8L482.3 558.9L491.9 557.3L501.6 555.9L511.3 554.7L521 553.7L530.7 553L540.5 552.4L550.2 552.1L560 552L569.8 552.1L579.5 552.4L589.3 553L599 553.7L608.7 554.7L618.4 555.9L628.1 557.3L637.7 558.9L647.3 560.8L656.9 562.8L666.4 565.1L675.8 567.6L685.2 570.2L694.6 573.1L703.8 576.2L713 579.5L722.1 583L731.2 586.7L740.1 590.7L749 594.8L757.8 599.1L766.4 603.6L775 608.3L783.5 613.1L791.8 618.2L800.1 623.5L808.2 628.9L816.2 634.5L824 640.3L831.8 646.2L839.4 652.4L846.9 658.7L854.2 665.1L861.4 671.8L868.4 678.6L875.3 685.5L882 692.6L888.5 699.8L894.9 707.2L901.2 714.7L907.2 722.4L913.1 730.2L918.8 738.1L924.4 746.1L929.7 754.3L934.9 762.6L939.9 771L944.7 779.5L949.3 788.1L953.7 796.8L958 805.6L962 814.5L965.8 823.5L969.4 832.6L972.9 841.8L976.1 851L979.1 860.3L981.9 869.6L984.5 879L986.9 888.5","land":"M0 0H1000V900H0Z","roads":"M230 420a330 330 0 1 0 660 0a330 330 0 1 0 -660 0ZM468 420a92 92 0 1 0 184 0a92 92 0 1 0 -184 0ZM508.6 343.7L375.5 146.4M608.8 342L734.9 140.1M608.8 342L734.9 140.1M651.5 410.4L888.2 385.5M651.5 410.4L888.2 385.5M588.4 507.5L730.3 561.5M531.6 507.5L389.7 561.5M468.1 423.2L230.2 431.5M468.1 423.2L230.2 431.5M508.6 343.7L375.5 146.4M550.8 156.2L556.8 328.1M346.6 276.1L483.7 368.6M762.9 272.6L634.4 365.9M335.2 515.4L475.3 455.9M774.2 506.5L645.3 454.5M560 90L554 -10M845.8 255Q957.3 208.7 1010 70M233.2 465.9Q91.1 452.8 -10 480M560 750L564 910","ring":"M221 420a339 339 0 1 0 678 0a339 339 0 1 0 -678 0Z","bridges":"M190 826.3L127.9 798.6M930 826.3L992.1 798.6","boats":"M560 531Q530 553.1 516.3 575.3","gates":{"mortali":[550.8,156.2],"angeli":[346.6,276.1],"rosa":[762.9,272.6],"mercanti":[335.2,515.4],"fiume":[774.2,506.5],"cuore":[560.0,426.0],"morti":[560.0,684.0]},"ley":"M175.9 487.7Q335.2 515.4 340.9 395.7Q346.6 276.1 448.7 216.1Q550.8 156.2 656.8 214.4Q762.9 272.6 768.5 389.6Q774.2 506.5 667.1 466.3Q560 426 560 555L560 684","center":[560.0,420.0]};
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var U = function (id, w, h, f) { return "https://images.unsplash.com/photo-" + id + "?w=" + w + (h ? "&h=" + h : "") + "&fit=crop" + (f ? "&crop=faces" : "") + "&q=68&auto=format"; };
+  function toast(t) { var x = document.createElement("div"); x.className = "toast"; x.innerHTML = t; document.body.appendChild(x); setTimeout(function () { x.style.transition = "opacity .4s"; x.style.opacity = "0"; setTimeout(function () { x.remove(); }, 400); }, 3800); }
+  setInterval(function () { var d = new Date(); $("#clock").textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) { return ("0" + n).slice(-2); }).join(":"); }, 1000);
+
+  /* ---------- le Porte e i quartieri ---------- */
+  var GATES = [
+    ["cuore", "Porta del Cuore", "rubino", "#E23A4F", "Piazza Vecchia", "1708741220029-1bf502fa04c6", "La città", "citta"],
+    ["angeli", "Porta degli Angeli", "oro", "#D4A84F", "Quartiere Centrale", "1613059093860-582e53c584c3", "Il fascicolo", "fascicolo"],
+    ["rosa", "Porta della Rosa", "smeraldo", "#3FD39B", "Cinque Rose", "1749913808368-dd8d0b378397", "Le quattro Case", "case"],
+    ["fiume", "Porta del Fiume", "pietra di luna", "#B9C8FF", "Bosco della Luna", "1534577403868-27b805ca4b9c", "La mappa", "mappa"],
+    ["mercanti", "Porta dei Mercanti", "ambra", "#FFA04D", "Mercato della Carne", "1770047671143-681c246f8418", "Il caso", "caso"],
+    ["mortali", "Porta dei Mortali", "ametista", "#B58BE0", "Prati di Asfodelo", "1550025005-05b9002486c5", "Il sistema", "forgiati"],
+    ["morti", "Porta dei Morti", "onice", "#A6AEC0", "Quartiere delle Ossa", "1643315920750-d0c8980ef92e", "Oltre le mura", "oltre"]
+  ];
+  var GC = {}; GATES.forEach(function (g) { GC[g[0]] = g[3]; });
+  var DIST = [
+    ["piazza", "Piazza Vecchia", "Porta del Cuore · rubino", "#E23A4F", "1708741220029-1bf502fa04c6", "La Porta del Cuore ascolta tutti. Risponde a pochi.", "Il quartiere più antico: vicoli stretti, lampioni di ferro, gallerie d’arte, locali che chiudono all’alba e studenti dell’università in cerca di guai. Qui i mezzosangue trovano casa, perché qui nessuno chiede troppo.", ["La Porta del Cuore", "Le gallerie lungo il fiume", "Il tempio dell’Oracolo", "I locali notturni"], "L’Oracolo", 2],
+    ["centro", "Il Quartiere Centrale", "Porta degli Angeli · oro", "#D4A84F", "1613059093860-582e53c584c3", "Vetro, acciaio e ali: qui la Repubblica guarda dall’alto.", "Grattacieli di vetro, una griglia di strade dritte voluta dal Governatore e telecamere a ogni incrocio. Sopra tutto, le cinque torri del Comitium: da lì la 33ª Legione e gli angeli guardano la città.", ["Il Comitium", "I tribunali", "Le terrazze degli angeli"], "Il Governatore, un Arcangelo", 1],
+    ["rose", "Cinque Rose", "Porta della Rosa · smeraldo", "#3FD39B", "1749913808368-dd8d0b378397", "Ogni rosa ha le spine. Qui le spine hanno un titolo nobiliare.", "Ville bianche, cancelli di ferro e giardini che fioriscono anche d’inverno. È il territorio dei Fae: le famiglie sono antiche, i titoli ancora di più, e ogni festa è una trattativa.", ["Le ville dei Fae", "I giardini pensili", "I circoli privati"], "Il Re d’Autunno", 2],
+    ["luna", "Bosco della Luna", "Porta del Fiume · pietra di luna", "#B9C8FF", "1534577403868-27b805ca4b9c", "Sotto la luna piena il bosco ha un padrone, e ulula.", "Viali alberati, case basse e il tempio di Luna. È il quartiere dei lupi: di giorno tranquillo, nelle notti di luna piena è meglio attraversarlo solo con un permesso.", ["La Tana", "Il tempio di Luna", "Il campo dell’Aux"], "Il Primo dei lupi", 2],
+    ["mercato", "Mercato della Carne", "Porta dei Mercanti · ambra", "#FFA04D", "1770047671143-681c246f8418", "Al Mercato tutto ha un prezzo, anche il silenzio.", "Magazzini sul porto, bische, ring dove si combatte e si scommette, locali dove la musica copre le urla. Il quartiere più pericoloso della città, e anche il più onesto.", ["I moli", "Il mercato coperto", "Il ring sotterraneo"], "La Regina Vipera", 4],
+    ["asfo", "Prati di Asfodelo", "Porta dei Mortali · ametista", "#B58BE0", "1550025005-05b9002486c5", "Nessun Capo, nessuna voce: solo umani che non dimenticano.", "Case popolari, panni stesi tra i balconi, mercati rionali e bambini che giocano a pallone tra le macchine. È il quartiere degli umani: non hanno un Capo e non hanno voce nel governo della città.", ["Il mercato rionale", "I tetti", "Le cliniche gratuite"], "Nessuno", 3],
+    ["ossa", "Il Quartiere delle Ossa", "Porta dei Morti · onice", "#A6AEC0", "1643315920750-d0c8980ef92e", "I morti dormono oltre il fiume. Quasi tutti.", "Oltre l’Istros c’è la Città Dormiente: mausolei, nebbia, silenzio. Ci si arriva solo sulle barche nere, pagando il pedaggio. Non si risponde mai se qualcuno ti chiama per nome.", ["L’approdo delle barche nere", "I mausolei", "I viali di cipressi"], "Il Re di Sotto", 3]
+  ];
+  var DC = {}; DIST.forEach(function (d) { DC[d[0]] = d; });
+
+  /* ---------- la Porta del Cuore, disegnata ---------- */
+  (function () {
+    var s = '<svg viewBox="0 0 400 470" aria-label="La Porta del Cuore">' +
+      '<defs><linearGradient id="qz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".3" stop-color="#EDE6E3" stop-opacity=".07"/><stop offset=".55" stop-color="#e9d6e0" stop-opacity=".2"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient><radialGradient id="behind" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#E23A4F" stop-opacity=".45"/><stop offset="1" stop-color="#E23A4F" stop-opacity="0"/></radialGradient><linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>' +
+      '<linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF1D6"/><stop id="flstop" offset="0" stop-color="#FFF1D6"/><stop id="flstop2" offset="0" stop-color="#FFF1D6" stop-opacity="0"/></linearGradient>' +
+      '<radialGradient id="ruby" cx="35%" cy="30%"><stop offset="0" stop-color="#ffd0d6"/><stop offset=".4" stop-color="#E23A4F"/><stop offset="1" stop-color="#5a0614"/></radialGradient>' +
+      '<filter id="glow"><feGaussianBlur stdDeviation="6"/></filter></defs>' +
+      '<ellipse cx="200" cy="230" rx="230" ry="250" fill="url(#behind)"/><ellipse cx="200" cy="452" rx="190" ry="16" fill="#000" opacity=".6"/>' +
+      '<path d="M40 450V190a160 160 0 0 1 320 0v260h-70V200a90 90 0 0 0-180 0v250z" fill="url(#qz)" stroke="url(#edge)" stroke-width="1.6"/><path d="M52 450V192a148 148 0 0 1 296 0v258 M278 450V200a78 78 0 0 0-156 0v250" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/>' +
+      '<path d="M40 450V190a160 160 0 0 1 320 0v260h-70V200a90 90 0 0 0-180 0v250z" fill="url(#fl)" opacity=".85" id="glowfill"/>' +
+      '<g stroke="rgba(255,255,255,.22)" stroke-width="1" fill="none"><path d="M60 450V196 M80 450V205 M330 450V205 M345 450V198 M70 120l40 40 M330 120l-40 40 M200 32v40 M120 60l20 30 M280 60l-20 30"/><path d="M40 300h70 M290 300h70 M40 380h70 M290 380h70"/></g>' +
+      '<g id="rubyg"><path d="M200 8l16 18-16 22-16-22z" fill="url(#ruby)" stroke="#ffd0d6" stroke-width="1"/><path d="M200 8l16 18-16 22-16-22z" fill="#E23A4F" filter="url(#glow)" opacity=".55" id="rubyglow"/></g>' +
+      '<text x="200" y="470" text-anchor="middle" font-family="Cinzel" font-size="11" letter-spacing="4" fill="rgba(241,234,230,.55)">PORTA DEL CUORE · PIAZZA VECCHIA</text></svg>';
+    $("#gate").innerHTML = s;
+    /* lo skyline */
+    var sk = "", x = 0;
+    while (x < 1600) { var w = 30 + Math.random() * 70, h = 60 + Math.random() * 230; if (Math.random() < .08) h += 120; sk += '<rect x="' + x.toFixed(0) + '" y="' + (400 - h).toFixed(0) + '" width="' + w.toFixed(0) + '" height="' + h.toFixed(0) + '" fill="#0c090b"/>'; for (var i = 0; i < 6; i++) if (Math.random() < .5) sk += '<rect x="' + (x + 6 + Math.random() * (w - 14)).toFixed(0) + '" y="' + (400 - h + 10 + Math.random() * (h - 20)).toFixed(0) + '" width="3" height="4" fill="' + (Math.random() < .2 ? "#E23A4F" : "#FFF1D6") + '" opacity=".55"/>'; x += w + 2; }
+    sk += '<path d="M300 140 v-60 M300 80 l4 -20 4 20" stroke="#0c090b" stroke-width="10"/>';
+    $("#skyline").innerHTML = sk;
+  })();
+  $("#rete").innerHTML = GATES.map(function (g) { return '<span style="--gc:' + g[3] + '"><i data-g="' + g[0] + '"></i>' + g[1].split(" ").pop() + "</span>"; }).join("");
+  var FL = 100;
+  function setFill(p) { $("#flstop").setAttribute("offset", p.toFixed(3)); $("#flstop2").setAttribute("offset", Math.min(1, p + .08).toFixed(3)); $("#rubyglow").setAttribute("opacity", (.55 + p * .45).toFixed(2)); }
+  (function () {
+    var el = $("#podio"), t0 = 0, raf = 0, done = false;
+    function step() { var p = Math.min(1, (performance.now() - t0) / 1600); setFill(p); var cur = Math.max(0, FL - p * 4); $("#flbar").style.setProperty("--p", cur + "%"); $("#flv").textContent = cur.toFixed(0) + "%"; if (p >= 1) { done = true; FL = cur; open(); return; } raf = requestAnimationFrame(step); }
+    function start(e) { if (e.button) return; e.preventDefault(); done = false; el.classList.add("on"); $("#podio-t").textContent = "La Porta beve la tua primaluce…"; t0 = performance.now(); raf = requestAnimationFrame(step); }
+    function stop() { if (!t0) return; cancelAnimationFrame(raf); el.classList.remove("on"); t0 = 0; if (!done) { $("#podio-t").textContent = "Tieni premuta la mano sul podio"; var p = +$("#flstop").getAttribute("offset"); (function back() { p = Math.max(0, p - .05); setFill(p); if (p > 0) requestAnimationFrame(back); })(); $("#flbar").style.setProperty("--p", FL + "%"); $("#flv").textContent = FL.toFixed(0) + "%"; } }
+    el.addEventListener("pointerdown", start); ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { el.addEventListener(ev, stop); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFill(1); FL = Math.max(0, FL - 4); $("#flbar").style.setProperty("--p", FL + "%"); $("#flv").textContent = FL + "%"; open(); } });
+    function open() {
+      $("#podio-t").textContent = "La Porta ti ascolta";
+      if ($("#speakbox form")) return;
+      $("#speakbox").innerHTML = '<form class="speak"><label class="sr" for="sp">Che cosa dici alla Porta</label><input id="sp" placeholder="Un desiderio, una scommessa, un messaggio per la città…" autocomplete="off"><button class="btn sm" type="submit">Parla</button></form>';
+      $("#sp").focus();
+      $("#speakbox form").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#sp").value.trim(); if (!v) return; broadcast("cuore", "Tu", v, true); $("#speakbox").innerHTML = ""; el.classList.remove("on"); $("#podio-t").textContent = "Tieni premuta la mano sul podio"; var p = 1; (function back() { p = Math.max(0, p - .02); setFill(p); if (p > 0) requestAnimationFrame(back); })(); });
+    }
+  })();
+  /* la rete: la voce arriva alle altre Porte */
+  var FEED = [["rosa", "Una voce dalle ville", "Chi ha lasciato le rose nere sul cancello dei Vale? Non è divertente.", "21:40"], ["mercanti", "Anonimo", "Stanotte al ring: due lupi, un vampyr. Quote al Mercato.", "22:05"], ["mortali", "Dalla Porta dei Mortali", "L’Aux ha fermato di nuovo i ragazzi del campo sportivo. Nessun motivo.", "22:51"]];
+  function tg(f) { return '<div class="tg" style="--gc:' + GC[f[0]] + '"><i></i><div><b>' + esc(f[1]) + "</b><small>" + GATES.filter(function (g) { return g[0] === f[0]; })[0][1] + " · " + f[3] + "</small><p>" + esc(f[2]) + "</p></div></div>"; }
+  function renderFeed() { $("#feed").innerHTML = FEED.map(tg).join(""); $("#feed").scrollTop = 9e9; $("#phn").textContent = FEED.length; }
+  renderFeed();
+  $("#pg").innerHTML = GATES.map(function (g) { return '<option value="' + g[0] + '">' + g[1].replace("Porta ", "") + "</option>"; }).join("");
+  function broadcast(gate, who, msg, fly) {
+    var d = new Date(), tm = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+    FEED.push([gate, who, msg, tm]); renderFeed();
+    var order = GATES.map(function (g) { return g[0]; });
+    order.forEach(function (k, i) { setTimeout(function () { var gi = $('#rete i[data-g="' + k + '"]'); if (gi) { gi.classList.add("lit"); setTimeout(function () { gi.classList.remove("lit"); }, 1400); } }, RM ? 0 : i * 140); });
+    if (fly && !RM) { var r = $("#gate").getBoundingClientRect(), b = $("#phbtn").getBoundingClientRect(), w = document.createElement("div"); w.className = "flyword"; w.textContent = msg.length > 40 ? msg.slice(0, 38) + "…" : msg; w.style.left = (r.left + r.width / 2 - 80) + "px"; w.style.top = (r.top + 40) + "px"; w.style.setProperty("--dx", (b.left - r.left - r.width / 2 + 80) + "px"); w.style.setProperty("--dy", (b.top - r.top - 40) + "px"); document.body.appendChild(w); setTimeout(function () { w.remove(); }, 1450); }
+    toast("La " + GATES.filter(function (g) { return g[0] === gate; })[0][1] + " ha preso un po’ di primaluce. La tua voce è arrivata a tutte e sette le Porte.");
+  }
+  $("#phbtn").addEventListener("click", function () { var p = $("#phone"); p.hidden = !p.hidden; if (!p.hidden) $("#feed").scrollTop = 9e9; });
+  $("#pform").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#pi").value.trim(); if (!v) return; broadcast($("#pg").value, "Tu", v, false); $("#pi").value = ""; });
+
+  /* ---------- la mappa ---------- */
+  var X = MAPX, LBL = { piazza: [560, 372], centro: [345, 236], rose: [790, 236], luna: [800, 470], mercato: [300, 560], asfo: [560, 120], ossa: [560, 760] };
+  $("#map").innerHTML = '<svg viewBox="0 0 1000 900" role="group" aria-label="I quartieri di Lunathion"><defs><path id="riv" d="' + X.river + '"/></defs><rect class="m-sea" width="1000" height="900"/><path class="m-land-out" d="' + X.land + '"/><path class="m-river" d="' + X.river + '"/><path class="m-river-in" d="' + X.river + '"/><path class="m-ring" d="' + X.ring + '"/>' +
+    DIST.map(function (d) { return '<path class="m-d" data-d="' + d[0] + '" d="' + X.paths[d[0]] + '" style="--dc:' + d[3] + '"><title>' + d[1] + "</title></path>"; }).join("") +
+    '<path class="m-road" d="' + X.roads + '" pointer-events="none"/><path class="m-bridge" d="' + X.bridges + '" pointer-events="none"/><path class="m-boat" d="' + X.boats + '" pointer-events="none"/><path class="m-ley" d="' + X.ley + '" pointer-events="none"/><path class="m-ley run" d="' + X.ley + '" pointer-events="none"/>' +
+    Object.keys(X.gates).map(function (k) { var g = X.gates[k]; return '<g class="m-gate" transform="translate(' + g[0] + " " + g[1] + ')" style="--gc:' + GC[k] + '" pointer-events="none"><circle class="h" r="15"/><path d="M-6 8V-1a6 6 0 0 1 12 0v9M-9 8h18"/><circle class="g" cy="-10" r="2.8"/></g>'; }).join("") +
+    DIST.map(function (d) { return '<text class="m-dn" x="' + LBL[d[0]][0] + '" y="' + LBL[d[0]][1] + '" text-anchor="middle">' + d[1].replace("Il Quartiere ", "Quartiere ").toUpperCase() + "</text>"; }).join("") +
+    '<text class="m-lbl riv"><textPath href="#riv" startOffset="8%">FIUME ISTROS</textPath></text><text class="m-lbl riv"><textPath href="#riv" startOffset="80%">ISTROS</textPath></text><text class="m-lbl" x="40" y="60">MONTI LACONI</text><text class="m-lbl" x="850" y="40">VALBARA</text></svg>';
+  function showD(k) {
+    var d = DC[k]; $("#map").classList.add("sel");
+    $$("#map .m-d").forEach(function (p) { p.classList.toggle("on", p.dataset.d === k); });
+    var r = ""; for (var i = 1; i <= 5; i++) r += '<i class="' + (i <= d[9] ? "on" : "") + '"></i>';
+    $("#dcard").style.setProperty("--dc", d[3]);
+    $("#dcard").innerHTML = '<div class="ph"><img src="' + U(d[4], 800, 400) + '" alt=""></div><div class="in"><p class="k" style="color:' + d[3] + '">' + d[2] + "</p><h3>" + d[1] + '</h3><p class="q">' + esc(d[5]) + "</p><p>" + esc(d[6]) + '</p><dl class="meta"><div><dt>Capo</dt><dd>' + esc(d[8]) + "</dd></div><div><dt>Rischio</dt><dd><span class=\"risk\">" + r + '</span></dd></div><div><dt>In gioco</dt><dd>' + (k === "mercato" ? "2 giocate" : k === "piazza" ? "3 giocate" : "1 giocata") + '</dd></div></dl><div class="tags">' + d[7].map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") + "</div>" + (k === "mercato" ? '<a class="btn sm" style="margin-top:16px" href="#caso">Ogni crimine lascia una traccia</a>' : "") + "</div>";
+  }
+  $("#map").addEventListener("click", function (e) { var p = e.target.closest(".m-d"); if (p) showD(p.dataset.d); });
+  showD("piazza");
+  $("#v-sl").innerHTML = DIST.map(function (d) { return '<button type="button" class="sl" data-d="' + d[0] + '" style="--dc:' + d[3] + '"><img src="' + U(d[4], 700, 900) + '" alt="" loading="lazy"><span class="cap">' + d[2].toUpperCase() + '</span><span class="in"><span class="gem"></span><h3>' + d[1] + "</h3><p>" + esc(d[5]) + "</p></span></button>"; }).join("");
+  $("#v-sl").addEventListener("click", function (e) { var b = e.target.closest(".sl"); if (!b) return; if (b.dataset.d === "mercato") location.hash = "caso"; else toast("Nel forum questo quartiere apre la sua sezione di gioco."); });
+  $("#mapseg").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; $$("#mapseg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); $("#v-map").hidden = b.dataset.v !== "map"; $("#v-sl").hidden = b.dataset.v !== "sl"; });
+
+  /* ---------- le Case ---------- */
+  var HOUSES = [["terra", "Terra e Sangue", "Umani, mutaforma, streghe", "var(--terra)", [["Umani", 9], ["Mutaforma", 7], ["Streghe", 4], ["Mezzosangue", 3]], '<path d="M20 4c6 8 12 12 12 20a12 12 0 0 1-24 0c0-8 6-12 12-20z M14 26c2 3 4 4 6 4"/>'], ["cielo", "Cielo e Aria", "Fae, angeli ed elementali", "var(--cielo)", [["Fae", 8], ["Angeli", 5], ["Elementali", 2], ["Mezzosangue", 2]], '<path d="M20 30V12 M20 14C14 6 6 6 3 10c4 0 7 2 8 5-3-1-6 0-7 2 4 0 7 1 9 4 M20 14c6-8 14-8 17-4-4 0-7 2-8 5 3-1 6 0 7 2-4 0-7 1-9 4"/>'], ["acque", "Molte Acque", "Mer, ninfe e creature del fiume", "var(--acque)", [["Mer", 4], ["Ninfe", 3], ["Spiriti del fiume", 1]], '<path d="M4 15c4-4 8-4 12 0s8 4 12 0 6-3 8-2 M4 23c4-4 8-4 12 0s8 4 12 0 6-3 8-2 M4 31c4-4 8-4 12 0s8 4 12 0 6-3 8-2"/>'], ["fiamma", "Fiamma e Ombra", "Vampyr, daemonaki, negromanti", "var(--fiamma)", [["Vampyr", 2], ["Daemonaki", 2], ["Negromanti", 1]], '<path d="M20 4c2 7 10 10 10 19a10 10 0 0 1-20 0c0-5 3-8 5-10 0 4 2 6 4 6 0-6-1-10 1-15z"/>']];
+  $("#houses").innerHTML = HOUSES.map(function (h) { var tot = h[4].reduce(function (a, b) { return a + b[1]; }, 0); return '<article class="house" style="--hc:' + h[3] + '"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' + h[5] + "</svg><h3>" + h[1] + '</h3><p class="w">' + h[2] + "</p>" + h[4].map(function (p) { return '<div class="pop"><span>' + p[0] + "</span><b>" + p[1] + "</b></div>"; }).join("") + '<div class="bar" style="--p:' + Math.round(tot / 23 * 100) + '%"><i></i></div><p class="w" style="margin:6px 0 0">' + tot + " personaggi in gioco</p></article>"; }).join("");
+
+  /* ---------- oltre le mura ---------- */
+  var OL = [["Valbara", "Strade dritte, vigneti, il mare: Valbara oltre le mura.", "1782137914133-275b4fd05b46", "#C98B4E"], ["Pangera e la Città Eterna", "Il cuore della Repubblica batte al ritmo dei tamburi di guerra.", "1760995142780-75ee0fa82353", "#D4A84F"], ["Avallen", "Le nebbie decidono chi passa. Non chiedere due volte.", "1662399404380-26673cb476da", "#3FD39B"], ["La Fenditura Settentrionale", "Dall’altra parte del muro, Hel bussa.", "1597407068889-782ba11fb621", "#A6AEC0"], ["Sotto la città", "Sotto l’asfalto ronzano le linee di primaluce, e qualcos’altro.", "1736664030709-0c02b4447177", "#8C9BB8"], ["L’archivio del Comitium", "Storie concluse, archiviate negli schedari.", "1782530707384-16f948c25edc", "#E23A4F"]];
+  $("#oltre").innerHTML = OL.map(function (o) { return '<button type="button" class="sl" style="--dc:' + o[3] + ';height:340px"><img src="' + U(o[2], 700, 800) + '" alt="" loading="lazy"><span class="in"><span class="gem"></span><h3>' + o[0] + "</h3><p>" + esc(o[1]) + "</p></span></button>"; }).join("");
+  $("#oltre").addEventListener("click", function (e) { if (e.target.closest(".sl")) toast("Prima di aprire una giocata fuori città, parlane con lo staff in Bacheca."); });
+
+  /* ---------- il menu delle Porte ---------- */
+  $("#arches").innerHTML = GATES.map(function (g) { return '<button type="button" class="arch" data-go="' + g[7] + '" style="--gc:' + g[3] + '"><span class="a"><img src="' + U(g[5], 400, 660) + '" alt=""></span><span class="gem"></span><b>' + g[1] + "</b><small>" + g[2] + " · " + g[4] + "</small><em>" + g[6] + "</em></button>"; }).join("");
+  function openGates() { $("#portal").hidden = false; }
+  function closeGates() { $("#portal").hidden = true; }
+  $("#opengates").addEventListener("click", openGates);
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-gates]")) openGates(); });
+  $("#closegates").addEventListener("click", closeGates);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeGates(); $("#phone").hidden = true; } });
+  $("#arches").addEventListener("click", function (e) {
+    var b = e.target.closest(".arch"); if (!b) return; var go = b.dataset.go; closeGates();
+    if (go === "citta" || go === "case" || go === "mappa" || go === "oltre") { location.hash = "citta"; setTimeout(function () { var t = go === "case" ? $("#houses") : go === "mappa" ? $("#mapseg") : go === "oltre" ? $("#oltre") : null; if (t) t.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "center" }); }, 80); }
+    else location.hash = go;
+  });
+
+  /* ---------- il caso ---------- */
+  function clock(n, f) { var h = "", r = 40; for (var i = 0; i < n; i++) { var a0 = i / n * 6.283 - 1.571 + .05, a1 = (i + 1) / n * 6.283 - 1.571 - .05; h += '<path d="M50 50L' + (50 + r * Math.cos(a0)).toFixed(1) + " " + (50 + r * Math.sin(a0)).toFixed(1) + "A40 40 0 0 1 " + (50 + r * Math.cos(a1)).toFixed(1) + " " + (50 + r * Math.sin(a1)).toFixed(1) + 'Z" fill="' + (i < f ? "var(--red)" : "transparent") + '" stroke="var(--line2)" stroke-width="1.4"/>'; } return h; }
+  var C1 = 3; function clk() { $("#c1").innerHTML = clock(6, C1); $("#c1n").textContent = C1 + "/6"; } clk();
+  function roll(a, d) { var best = Math.max.apply(null, d), res = d.filter(function (x) { return x === 6; }).length > 1 ? "Critico" : best === 6 ? "Riesci" : best >= 4 ? "Riesci, ma a un prezzo" : "Va male", shown = 0; return '<div class="roll">' + d.map(function (x) { var t = x === best && !shown; if (t) shown = 1; return '<span class="d' + (t ? " top" : "") + '">' + x + "</span>"; }).join("") + "<span><small>" + esc(a) + "</small><b>" + res + "</b></span></div>"; }
+  var PO = [
+    ["Dax Mercer", "Lupo · Terra e Sangue · Aux", "var(--terra)", "1649314988046-c8aaf776365b", "CAM 14 · 23:02:18", "MOLO 3 · 23:02", ["Dax spense la telecamera quattordici con il pollice, come si spegne una sigaretta, e restò a guardare la lucina rossa morire. Il furgone dell’Aux era dietro di lui, il motore acceso, la radio muta.", '<span class="say">«Hai dieci minuti, mezzosangue. Poi la quattordici torna a guardare, e io non ti ho mai vista.»</span>'], ["Comandare", [5, 3]]],
+    ["Sable Vire", "Strega · Terra e Sangue", "var(--terra)", "1513517178-1aca306e52a9", "CAM 09 · 23:06:44", "MERCATO COPERTO · 23:06", ["Sable aveva le mani in un sacchetto di erbe secche e gli occhi sul molo. Al Mercato tutti vendevano qualcosa; lei vendeva il tempo che serviva a farsi dimenticare.", '<span class="say">«Il carico viene da Pangera. Odora di ferro e di Hel. Chiunque lo stia aspettando, non è del Mercato.»</span>'], ["Scrutare", [6, 2, 1]]]
+  ];
+  function post(p) { return '<article class="post" style="--hc:' + p[2] + '"><div class="pn"><div class="cctv"><img src="' + U(p[3], 300, 380, 1) + '" alt=""><em>● REC</em><span>' + p[4] + '</span></div><b>' + p[0] + "</b><small>" + p[1] + '</small></div><div class="pt"><p class="ts">' + p[5] + "</p>" + p[6].map(function (x) { return "<p>" + x + "</p>"; }).join("") + (p[7] ? roll(p[7][0], p[7][1]) : "") + "</div></article>"; }
+  $("#posts").innerHTML = PO.map(post).join("");
+  $("#reply").addEventListener("submit", function (e) {
+    e.preventDefault(); var t = $("#rp").value.trim(); if (!t) { $("#rp").focus(); return; }
+    var a = $("#ra").value, d = null; if (a) { d = []; var n = { Persuadere: 2, Ingannare: 2, Scrutare: 1, Muoversi: 2, Incanalare: 1 }[a]; for (var i = 0; i < n; i++) d.push(1 + (Math.random() * 6 | 0)); if (Math.max.apply(null, d) < 6 && C1 < 6) { C1++; clk(); toast("La pattuglia si avvicina: <b>" + C1 + "/6</b>."); } }
+    var dd = new Date(), ts = [dd.getHours(), dd.getMinutes(), dd.getSeconds()].map(function (x) { return ("0" + x).slice(-2); }).join(":");
+    $("#posts").insertAdjacentHTML("beforeend", post(["Iris Calloway", "Mezzosangue · Cielo e Aria", "var(--cielo)", "1727341557146-4abab94d0812", "CAM 14 · " + ts, "MOLO 3 · adesso", esc(t).split(/\n+/).map(function (x) { return x.replace(/«([^»]+)»/g, '<span class="say">«$1»</span>'); }), d ? [a, d] : null]));
+    $("#rp").value = ""; $("#ra").value = "";
+  });
+
+  /* ---------- il fascicolo ---------- */
+  var AT = [["Forza", "var(--terra)", [["Combattere", 0], ["Sfondare", 0], ["Comandare", 1]]], ["Istinto", "var(--cielo)", [["Muoversi", 2], ["Mirare", 0], ["Scrutare", 1]]], ["Fascino", "var(--red2)", [["Persuadere", 1], ["Legare", 2], ["Ingannare", 2]]], ["Ingegno", "var(--acque)", [["Studiare", 0], ["Congegnare", 0], ["Incanalare", 1]]]];
+  function pips(n) { var s = ""; for (var i = 0; i < 4; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return '<span class="pips">' + s + "</span>"; }
+  $("#attrs").innerHTML = AT.map(function (g) { return '<div class="attr"><h5 style="color:' + g[1] + '">' + g[0] + "<span>" + g[2].filter(function (a) { return a[1]; }).length + "</span></h5>" + g[2].map(function (a) { return '<div class="ac' + (a[1] ? "" : " z") + '"><span>' + a[0] + "</span>" + pips(a[1]) + "</div>"; }).join("") + "</div>"; }).join("");
+  function trk(n, max) { var s = ""; for (var i = 0; i < max; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return s; }
+  $("#tk1").innerHTML = trk(3, 9); $("#tk2").innerHTML = trk(1, 4); $("#tk3").innerHTML = trk(0, 4);
+
+  /* ---------- il sistema ---------- */
+  $("#p-forgiati").addEventListener("click", function (e) {
+    var nb = e.target.closest(".nb"); if (nb) { $$(".nb").forEach(function (x) { x.setAttribute("aria-pressed", x === nb ? "true" : "false"); }); return; }
+    if (!e.target.closest("#roll")) return;
+    var n = +$(".nb[aria-pressed=true]").dataset.n, z = n === 0, d = []; for (var i = 0; i < (z ? 2 : n); i++) d.push(1 + (Math.random() * 6 | 0));
+    if (z) { var lo = Math.min.apply(null, d); $("#rollo").innerHTML = roll("Zero punti: vale il più basso, " + lo, [lo]); } else $("#rollo").innerHTML = roll(n + " punti", d);
+  });
+
+  /* ---------- pagine ---------- */
+  var K = ["citta", "caso", "fascicolo", "forgiati"];
+  function route() { var k = (location.hash || "#citta").slice(1); if (K.indexOf(k) < 0) k = "citta"; K.forEach(function (p) { $("#p-" + p).hidden = p !== k; }); $$(".nav a").forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + k ? "page" : "false"); }); document.title = "Lunathion · " + $("#p-" + k).dataset.t + " · prototipo"; window.scrollTo(0, 0); }
+  addEventListener("hashchange", route); route();
+})();
+</script>
+</body>
+</html>
