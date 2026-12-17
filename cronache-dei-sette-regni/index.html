@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="it" data-t="notte" data-s="estate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cronache dei Sette Regni · prototipo della nuova skin</title>
+<meta name="description" content="Cronache dei Sette Regni, GDR play by forum a Westeros con storia e personaggi originali. Prototipo della skin: la Strada del Re.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+/* ================= Cronache dei Sette Regni · prototipo · «La Strada del Re» ================= */
+@property --a{syntax:'<color>';inherits:true;initial-value:#c23a2b}
+:root{
+ --side:64px; --bar:58px;
+ --page:#0b0b0b; --panel:#111; --panel2:#161616; --panel3:#1d1d1d;
+ --line:#1f1f1f; --line2:#272727; --line3:#3a3a3a;
+ --txt:#e6e2da; --strong:#f6f2ea; --soft:#ded9d0; --mute:#8e8981; --dim:#5f5b55;
+ --blood:#c23a2b; --a2:#e9705f; --ink:#0b0b0b; --onA:#fff;
+ --fh:'Playfair Display', Georgia, serif; --fm:'IBM Plex Mono', ui-monospace, monospace; --fb:'Source Serif 4', Georgia, serif; --fu:'Source Sans 3', 'Segoe UI', Arial, sans-serif; --fx:'UnifrakturMaguntia', var(--fh);
+ --photo:grayscale(1) contrast(1.15) brightness(.6);
+}
+html{--a:#c23a2b; transition:--a .9s ease; background:var(--page); scrollbar-gutter:stable; color-scheme:dark}
+html[data-h=stark]{--a:#5f7d8e; --a2:#b3c6d1} html[data-h=greyjoy]{--a:#b8923c; --a2:#d9b764} html[data-h=tully]{--a:#3d6ea8; --a2:#7ea4d4}
+html[data-h=arryn]{--a:#5f8fca; --a2:#9dbde4} html[data-h=lannister]{--a:#b8282a; --a2:#e0b356} html[data-h=targaryen]{--a:#c23a2b; --a2:#e9705f}
+html[data-h=tyrell]{--a:#4f8a4c; --a2:#d9bd5a} html[data-h=baratheon]{--a:#c99a2e; --a2:#e6c264} html[data-h=martell]{--a:#d2692b; --a2:#f0995d}
+html[data-t=giorno], html[data-t=giorno][data-h]{--a2:color-mix(in srgb, var(--a) 72%, #000)}
+html[data-t=giorno]{--page:#eeece7; --panel:#f7f6f2; --panel2:#f1efe9; --panel3:#e6e3dc; --line:#e0ddd6; --line2:#d3cfc6; --line3:#aaa59b; --txt:#26231f; --strong:#0e0d0b; --soft:#1d1b18; --mute:#6b665e; --dim:#8b867d; --ink:#eeece7; --photo:grayscale(1) contrast(1.05) brightness(1.02); color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0; min-height:100vh; padding-left:var(--side); background:var(--page); color:var(--txt); font:400 16px/1.6 var(--fu); -webkit-font-smoothing:antialiased; transition:background .5s, color .5s}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; cursor:pointer}
+img{display:block; max-width:100%}
+::selection{background:var(--a); color:#fff}
+.k{display:inline-flex; align-items:center; gap:8px; font:700 10px/1 var(--fm); letter-spacing:.14em; text-transform:uppercase; color:var(--a2)}
+.k::before{content:''; flex:none; width:6px; height:6px; background:var(--a)}
+.h{margin:0; font:900 clamp(34px, 4vw, 54px)/.95 var(--fh); text-transform:uppercase; letter-spacing:-.01em; color:var(--strong); text-shadow:3px 3px 0 var(--a)}
+.mono{font:500 10px/1.4 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.btn{display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 18px; border:1px solid var(--line3); background:transparent; font:700 11px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--strong); transition:background .2s, border-color .2s, color .2s}
+.btn:hover{border-color:var(--strong)}
+.btn.main{border-color:var(--a); background:var(--a); color:#fff}
+.btn.main:hover{filter:brightness(1.12)}
+.btn svg{width:15px; height:15px}
+.ico{width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.wrap{width:min(1200px, calc(100% - 64px)); margin:0 auto}
+.ph{background:var(--panel3) center / cover no-repeat; filter:var(--photo)}
+.arr{width:14px; height:14px; transition:transform .2s}
+a:hover>.arr, a:hover .arr{transform:translateX(3px)}
+
+/* ---------- barra laterale ---------- */
+.rail{position:fixed; left:0; top:0; bottom:0; z-index:60; display:flex; flex-direction:column; align-items:center; width:var(--side); padding:12px 0; background:#070707; border-right:1px solid var(--line2)}
+[data-t=giorno] .rail{background:#f7f6f2}
+.who{position:relative; display:grid; place-items:center; width:46px; height:46px; margin:2px 0 8px; padding:0; border:0; background:none}
+.who span{display:block; width:42px; height:42px; overflow:hidden; border-radius:50%; background:var(--panel3) center 20% / cover; box-shadow:0 0 0 1px var(--line3), 0 0 0 3px var(--page), 0 0 0 4px var(--a); transition:box-shadow .3s}
+.who:hover span{box-shadow:0 0 0 1px var(--line3), 0 0 0 3px var(--page), 0 0 0 4px var(--a), 0 0 18px var(--a)}
+.who i{position:absolute; right:0; bottom:0; width:12px; height:12px; border:2px solid var(--page); border-radius:50%; background:#6fb070}
+.rl{display:flex; flex-direction:column; align-items:center; gap:2px; width:100%}
+.rl hr{width:20px; height:1px; margin:10px 0; border:0; background:var(--line3)}
+.ri{position:relative; display:grid; place-items:center; width:44px; height:40px; padding:0; border:0; background:none; color:var(--mute); transition:color .2s}
+.ri:hover{color:var(--a2)}
+.ri.on{color:var(--a2)}
+.ri.on::after{content:''; position:absolute; left:50%; bottom:1px; width:4px; height:4px; margin-left:-2px; background:var(--a); transform:rotate(45deg)}
+.ri b{position:absolute; top:5px; right:6px; min-width:15px; height:15px; padding:0 4px; border-radius:8px; background:var(--a); font:700 9px/15px var(--fm); color:#fff}
+.rfoot{display:flex; flex-direction:column; align-items:center; gap:2px; width:100%; margin-top:auto; padding-top:10px; border-top:1px solid var(--line2)}
+.tip{position:fixed; z-index:3000; padding:6px 10px; border:1px solid var(--line3); background:var(--panel); box-shadow:0 10px 30px rgba(0,0,0,.45); font:700 10px/1.2 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--strong); white-space:nowrap; pointer-events:none}
+.tip::before{content:''; position:absolute; left:-5px; top:50%; width:8px; height:8px; margin-top:-4px; border-left:1px solid var(--line3); border-bottom:1px solid var(--line3); background:var(--panel); transform:rotate(45deg)}
+.tip[hidden]{display:none}
+
+/* ---------- barra in alto ---------- */
+.top{position:fixed; left:var(--side); right:0; top:0; z-index:55; display:flex; align-items:center; gap:18px; height:var(--bar); padding:0 24px; background:rgba(11,11,11,.9); border-bottom:1px solid var(--line2); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:background .4s}
+[data-t=giorno] .top{background:rgba(238,236,231,.92)}
+.top.clear{background:linear-gradient(180deg, rgba(11,11,11,.75), transparent); border-color:transparent}
+[data-t=giorno] .top.clear{background:linear-gradient(180deg, rgba(238,236,231,.85), transparent)}
+.brand{font:900 15px/1 var(--fh); text-transform:uppercase; letter-spacing:.02em; color:var(--strong); text-shadow:2px 2px 0 var(--a); white-space:nowrap}
+.crumb{display:flex; gap:8px; align-items:center; font:500 10px/1 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--mute); white-space:nowrap; overflow:hidden}
+.crumb b{color:var(--a2); font-weight:700}
+.top .sp{flex:1}
+.srch{display:flex; align-items:center; gap:10px; width:230px; height:36px; padding:0 10px; border:1px solid var(--line3); background:var(--panel); font:500 11px/1 var(--fm); color:var(--mute)}
+.srch kbd{margin-left:auto; padding:3px 5px; border:1px solid var(--line3); font:500 9px/1 var(--fm); color:var(--mute)}
+.tb{position:relative; display:grid; place-items:center; width:36px; height:36px; padding:0; border:0; background:none; color:var(--soft)}
+.tb:hover{color:var(--a2)}
+.tb b{position:absolute; top:3px; right:2px; min-width:15px; height:15px; padding:0 4px; border-radius:8px; background:var(--a); font:700 9px/15px var(--fm); color:#fff}
+.tsep{width:1px; height:22px; background:var(--line2)}
+
+/* ---------- barra destra ---------- */
+.dots{position:fixed; right:16px; top:50%; z-index:50; display:flex; flex-direction:column; gap:12px; transform:translateY(-50%)}
+.dots a{position:relative; display:block; width:8px; height:8px; border-radius:50%; background:var(--dim); transition:transform .2s, background .2s}
+.dots a.on{background:var(--a); transform:scale(1.4); box-shadow:0 0 0 3px rgba(0,0,0,.4)}
+.dots a::after{content:attr(data-t); position:absolute; right:18px; top:50%; padding:4px 8px; border:1px solid var(--line3); background:var(--panel); font:700 9px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--strong); white-space:nowrap; opacity:0; transform:translate(6px, -50%); transition:.2s; pointer-events:none}
+.dots a:hover::after{opacity:1; transform:translate(0, -50%)}
+.dots:empty{display:none}
+
+/* ---------- meteo, transizioni, avvisi ---------- */
+#meteo{position:fixed; inset:0; width:100%; height:100%; z-index:45; pointer-events:none}
+#lampo{position:fixed; inset:0; z-index:44; background:#e8eef8; opacity:0; pointer-events:none}
+.stamp{position:fixed; inset:0; z-index:4000; display:grid; place-items:center; background:rgba(8,8,8,.86); opacity:0; pointer-events:none; transition:opacity .22s}
+.stamp.on{opacity:1}
+.stamp i{display:grid; place-items:center; width:120px; height:120px; border-radius:50%; background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--a) 70%, #fff), var(--a) 45%, color-mix(in srgb, var(--a) 60%, #000) 100%); box-shadow:0 0 0 8px color-mix(in srgb, var(--a) 40%, transparent), 0 20px 40px rgba(0,0,0,.6); transform:scale(1.6) rotate(-14deg); opacity:0; transition:transform .3s cubic-bezier(.3,1.6,.5,1), opacity .2s}
+.stamp.on i{transform:none; opacity:1}
+.stamp i svg{width:58px; height:58px; stroke:rgba(255,255,255,.85); stroke-width:1.4; fill:none}
+.toast{position:fixed; left:50%; bottom:28px; z-index:3500; display:flex; align-items:center; gap:12px; max-width:min(560px, calc(100% - 40px)); padding:12px 16px; border:1px solid var(--line3); border-left:3px solid var(--a); background:var(--panel); box-shadow:0 20px 50px rgba(0,0,0,.5); font:italic 400 15px/1.4 var(--fb); color:var(--strong); transform:translate(-50%, 140%); opacity:0; visibility:hidden; transition:transform .45s cubic-bezier(.2,.9,.3,1.1), opacity .3s, visibility 0s .45s}
+.toast.on{transform:translate(-50%, 0); opacity:1; visibility:visible; transition:transform .45s cubic-bezier(.2,.9,.3,1.1), opacity .3s}
+.toast svg{flex:none; width:22px; height:22px; color:var(--a2)}
+.whiteraven{position:fixed; z-index:3400; left:-120px; top:22%; width:90px; pointer-events:none; opacity:0}
+.whiteraven.go{animation:wr 3.6s ease-in-out forwards}
+@keyframes wr{0%{opacity:0; transform:translate(0,0)}10%{opacity:1}100%{opacity:1; transform:translate(calc(100vw + 240px), -60px)}}
+.whiteraven svg{width:90px; fill:#f4f1ea; filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.whiteraven .w{transform-origin:50% 60%; animation:flap .32s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.35)}}
+.pnav{position:fixed; right:18px; bottom:18px; z-index:70; display:flex; align-items:center; gap:10px; height:40px; padding:0 14px 0 6px; border:1px solid var(--line3); background:var(--panel); box-shadow:0 12px 30px rgba(0,0,0,.45); font:700 10px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--strong)}
+.pnav i{display:grid; place-items:center; width:28px; height:28px; background:var(--a); font:400 18px/1 var(--fx); font-style:normal; color:#fff}
+.pnav:hover{border-color:var(--a)}
+
+/* ---------- pagine ---------- */
+main{min-height:100vh}
+.pg{animation:pgIn .5s ease both}
+@keyframes pgIn{from{opacity:0; transform:translateY(10px)}}
+
+/* ---------- testata della homepage ---------- */
+.hero{position:relative; isolation:isolate; height:100vh; height:100svh; min-height:620px; overflow:hidden; background:#0b0b0b; color:#f6f2ea}
+.hero-img{position:absolute; inset:-30px -30px -30px 34%; z-index:-3; background:url('https://karakter.de/wp-content/uploads/2019/11/KAR-GoT2-throneroom-1-2048x1040.jpg') center 45% / cover; filter:grayscale(1) contrast(1.2) brightness(.62); transition:transform .25s ease-out}
+.hero::before{content:''; position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg, #0b0b0b 38%, rgba(11,11,11,.72) 52%, rgba(11,11,11,.1) 78%, rgba(11,11,11,.35)), linear-gradient(0deg, rgba(11,11,11,.9), transparent 30%)}
+[data-t=giorno] .hero{background:#eeece7; color:#0e0d0b}
+[data-t=giorno] .hero-img{filter:grayscale(1) contrast(1.05) brightness(1.12)}
+[data-t=giorno] .hero::before{background:linear-gradient(90deg, #eeece7 36%, rgba(238,236,231,.82) 50%, rgba(238,236,231,.2) 78%, rgba(238,236,231,.45)), linear-gradient(0deg, #eeece7, transparent 32%)}
+.hero-in{position:absolute; left:clamp(28px, 6vw, 96px); bottom:clamp(70px, 13vh, 140px); max-width:680px}
+.hero .k{color:var(--a2); margin-bottom:26px}
+.hero .k b{color:#f6f2ea}
+[data-t=giorno] .hero .k b{color:#0e0d0b}
+.hero h1{margin:0; font:900 clamp(64px, 8.4vw, 150px)/.84 var(--fh); letter-spacing:-.015em; text-transform:uppercase; text-shadow:5px 5px 0 var(--a)}
+.hero h1 span{display:block}
+.hero h1 span:first-child{margin-bottom:.12em; font-size:.42em; letter-spacing:.02em; text-shadow:3px 3px 0 var(--a)}
+.hero h1 em{font-style:normal; display:inline-block; transition:transform .25s, color .25s}
+.hero h1 em:hover{transform:translateY(-6px); color:var(--a2)}
+.hero-tag{max-width:470px; margin:34px 0 0; padding:14px 16px; border:1px solid rgba(246,242,234,.22); font:700 11.5px/1.55 var(--fm); text-transform:uppercase; color:#ded9d0}
+.hero-tag b{color:var(--a2)}
+[data-t=giorno] .hero-tag{border-color:rgba(0,0,0,.18); background:rgba(255,255,255,.55); color:#26231f}
+.hero .cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+.hero .btn{color:#f6f2ea; border-color:rgba(246,242,234,.35)}
+[data-t=giorno] .hero .btn{color:#0e0d0b; border-color:rgba(0,0,0,.3); background:rgba(255,255,255,.5)}
+.hero .btn.main{color:#fff; border-color:var(--a)}
+[data-t=giorno] .hero .btn.main{background:var(--a); border-color:var(--a); color:#fff}
+.scroll{position:absolute; right:clamp(30px, 4vw, 64px); bottom:clamp(30px, 6vh, 64px); display:flex; flex-direction:column; align-items:center; gap:12px; padding:6px; border:0; background:none; color:rgba(246,242,234,.7)}
+[data-t=giorno] .scroll{color:#4a4640}
+.scroll span{writing-mode:vertical-rl; font:700 10px/1 var(--fm); letter-spacing:.2em; text-transform:uppercase}
+.scroll i{position:relative; width:1px; height:56px; overflow:hidden; background:rgba(246,242,234,.25)}
+.scroll i::after{content:''; position:absolute; left:0; top:-40%; width:1px; height:40%; background:var(--a); animation:drop 1.9s ease-in-out infinite}
+@keyframes drop{to{top:100%}}
+.dragon{position:absolute; z-index:-1; top:16%; left:-30%; width:clamp(260px, 30vw, 460px); opacity:0; pointer-events:none; filter:blur(1.5px)}
+.dragon.go{animation:fly 9s linear forwards}
+@keyframes fly{0%{opacity:0; transform:translate(0,40px) rotate(4deg)}8%{opacity:.85}92%{opacity:.85}100%{opacity:0; transform:translate(165vw,-90px) rotate(-6deg)}}
+.dragon svg{width:100%; fill:#050505}
+[data-t=giorno] .dragon svg{fill:#2a2622}
+.dragon .wl, .dragon .wr{transform-box:fill-box; animation:wing .9s ease-in-out infinite alternate}
+.dragon .wl{transform-origin:100% 100%} .dragon .wr{transform-origin:0 100%}
+@keyframes wing{from{transform:scaleY(1)}to{transform:scaleY(-.3)}}
+.dragon-shadow{position:absolute; z-index:-2; bottom:6%; left:-30%; width:clamp(260px, 30vw, 460px); height:60px; border-radius:50%; background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent); opacity:0; pointer-events:none}
+.dragon-shadow.go{animation:fly 9s linear forwards}
+
+/* ---------- la striscia ---------- */
+.strip{display:grid; grid-template-columns:1fr 1.15fr 1fr 1.1fr 1.4fr; border-bottom:1px solid var(--line2)}
+.st{position:relative; display:flex; flex-direction:column; min-width:0; padding:30px 24px; border-left:1px solid var(--line2); text-align:left}
+.st:first-child{border-left:0; padding-left:0}
+.st>.k{margin-bottom:16px; color:var(--mute)}
+.st>b{font:900 32px/.95 var(--fh); text-transform:uppercase; color:var(--strong)}
+a.st>b{font-size:24px; line-height:1}
+.st>em{margin-top:10px; font:italic 400 15px/1.45 var(--fb); color:var(--mute)}
+button.st{border-top:0; border-right:0; border-bottom:0; background:none; padding-top:30px; padding-bottom:30px}
+button.st:hover{background:var(--panel)}
+.st .hint{margin-top:auto; padding-top:12px; font:700 9px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--a2)}
+.st time{align-self:flex-start; margin-top:14px; padding:6px 8px; border:1px solid var(--a); font:700 10px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--a2)}
+.faces{display:flex; align-items:center}
+.faces span{width:34px; height:34px; margin-right:-8px; border-radius:50%; border:2px solid var(--page); background:var(--panel3) center 20% / cover}
+.faces em{margin-left:16px; font:700 10px/1.3 var(--fm); font-style:normal; letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.nums{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.nums b{display:block; font:900 30px/.9 var(--fh); color:var(--strong)}
+.nums small{font:700 9px/1.2 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.rum q{display:block; min-height:3.9em; font:italic 400 17px/1.4 var(--fb); color:var(--soft); quotes:none}
+.rum q::before{content:'\201C'; display:block; margin:0 0 4px; font:900 44px/.6 var(--fh); color:var(--a)}
+.rum button{align-self:flex-start; margin-top:10px; padding:0; border:0; background:none; font:700 9.5px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--a2)}
+.rum .caret{display:inline-block; width:2px; height:1em; margin-left:2px; background:var(--a); vertical-align:-2px; animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- capitoli (testate con il numerale) ---------- */
+.ch{margin:110px 0 0}
+.ch-h{position:relative; display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:end; column-gap:22px; padding:0 0 18px; margin:0 0 30px; border-bottom:1px solid var(--line2)}
+.ch-h>i{grid-row:span 2; margin-bottom:-8px; font:900 104px/.8 var(--fh); font-style:normal; color:transparent; -webkit-text-stroke:1.5px var(--a)}
+.ch-h h2{margin:0; font:900 46px/.95 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:3px 3px 0 var(--a)}
+.ch-h p{margin:12px 0 0; font:700 10.5px/1.3 var(--fm); letter-spacing:.14em; text-transform:uppercase; color:var(--mute)}
+.ch-h .meta{grid-column:3; grid-row:1 / span 2; align-self:end; font:700 10px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--dim)}
+.ch-h .meta b{color:var(--soft)}
+.ch-h::after{content:''; position:absolute; right:0; bottom:-4px; width:30px; height:7px; background:radial-gradient(circle at 3.5px 3.5px, var(--a) 3.5px, transparent 4px) 0 0 / 11px 7px repeat-x}
+
+/* ---------- la Strada del Re ---------- */
+.road{display:grid; grid-template-columns:150px minmax(0, 1fr); gap:34px}
+.road-track{position:sticky; top:calc(var(--bar) + 30px); align-self:start; height:calc(100vh - var(--bar) - 60px); display:flex; flex-direction:column; justify-content:space-between; padding:6px 0}
+.road-track::before{content:''; position:absolute; left:15px; top:10px; bottom:10px; width:2px; background:repeating-linear-gradient(180deg, var(--line3) 0 8px, transparent 8px 14px)}
+.road-track .prog{position:absolute; left:15px; top:10px; width:2px; height:0; background:var(--a); transition:height .3s}
+.road-track a{position:relative; z-index:1; display:flex; align-items:center; gap:12px; font:700 9.5px/1.1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--dim); transition:color .25s}
+.road-track a i{display:grid; place-items:center; flex:none; width:32px; height:32px; border:1px solid var(--line3); background:var(--page); font:900 13px/1 var(--fh); font-style:normal; color:var(--mute); transition:.25s}
+.road-track a.on{color:var(--strong)}
+.road-track a.on i{border-color:var(--vc); background:var(--vc); color:#0b0b0b; transform:rotate(45deg)}
+.road-track a.on i span{transform:rotate(-45deg)}
+.road-track a.past i{border-color:var(--vc); color:var(--vc)}
+.road-track .road-ends{font:italic 400 13px/1.2 var(--fb); color:var(--mute); padding-left:44px}
+.stops{display:flex; flex-direction:column; gap:22px}
+.stop{position:relative; display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr); min-height:360px; border:1px solid var(--line2); background:var(--panel); overflow:hidden; transition:border-color .3s}
+.stop:nth-child(even){grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr)}
+.stop:nth-child(even) .stop-ph{order:2}
+.stop.on{border-color:var(--vc)}
+.stop-ph{position:relative; overflow:hidden}
+.stop-ph .ph{position:absolute; inset:0; transition:transform 1.2s ease, filter .6s}
+.stop:hover .stop-ph .ph{transform:scale(1.05); filter:grayscale(1) contrast(1.15) brightness(.75)}
+.stop-ph::after{content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(11,11,11,.6), transparent 50%)}
+.stop-n{position:absolute; left:16px; top:16px; z-index:2; padding:5px 7px; background:var(--vc); font:700 10px/1 var(--fm); color:#0b0b0b}
+.stop-w{position:absolute; right:16px; top:16px; z-index:2; display:flex; align-items:center; gap:6px; padding:5px 8px; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.55); font:700 9.5px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:#f6f2ea}
+.stop-b{position:relative; display:flex; flex-direction:column; padding:28px 30px 24px}
+.stop-b .ri-ic{position:absolute; right:26px; top:24px; width:44px; height:44px; color:var(--vc); opacity:.9}
+.stop-b .ri-ic svg{width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round}
+.stop-b .k{color:var(--vc)} .stop-b .k::before{background:var(--vc)}
+.stop-b h3{margin:12px 0 0; padding-right:50px; font:900 clamp(30px, 3.2vw, 44px)/.92 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:3px 3px 0 var(--vc)}
+.stop-b blockquote{margin:14px 0 0; font:italic 400 17px/1.45 var(--fb); color:var(--soft)}
+.places{display:flex; flex-wrap:wrap; gap:6px; margin-top:16px}
+.places span{padding:5px 8px; border:1px solid var(--line3); font:700 9px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.stop-f{display:flex; align-items:center; gap:14px; margin-top:auto; padding-top:18px; border-top:1px solid var(--line2)}
+.stop-f .shields{display:flex; gap:4px}
+.stop-f .mono b{color:var(--strong)}
+.stop-f a{margin-left:auto; display:inline-flex; align-items:center; gap:8px; font:700 10px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--strong)}
+.stop-f a:hover{color:var(--vc)}
+.stop.big{grid-template-columns:1fr!important; min-height:560px}
+.stop.big .stop-ph{position:absolute; inset:0; order:0!important}
+.stop.big .stop-ph::after{background:linear-gradient(90deg, rgba(11,11,11,.96) 30%, rgba(11,11,11,.45) 65%, rgba(11,11,11,.15)), linear-gradient(0deg, rgba(11,11,11,.9), transparent 45%)}
+.stop.big .stop-b{max-width:640px; padding:60px 46px 34px; color:#f6f2ea}
+.stop.big .stop-b h3{font-size:clamp(46px, 5.4vw, 80px); text-shadow:4px 4px 0 var(--vc); color:#f6f2ea}
+.stop.big .stop-b blockquote{font-size:20px; color:#ded9d0}
+.stop.big .stop-f{border-color:rgba(255,255,255,.15)}
+.stop.big .stop-f a, .stop.big .stop-f .mono b{color:#f6f2ea}
+.stop.big .places span{border-color:rgba(255,255,255,.25); color:#cfc9bf}
+.throne{margin:18px 0 0; display:grid; gap:8px}
+.throne a{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; padding:10px 12px; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.45); transition:border-color .2s}
+.throne a:hover{border-color:var(--vc)}
+.throne a span{display:block; width:34px; height:34px; border-radius:50%; background:#222 center 20% / cover; box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.throne b{display:block; font:900 16px/1.1 var(--fh); text-transform:uppercase; color:#f6f2ea}
+.throne small{font:500 9px/1.3 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:#b6afa4}
+.throne em{font:700 9px/1 var(--fm); font-style:normal; letter-spacing:.08em; text-transform:uppercase; color:var(--vc)}
+
+/* ---------- stemmi ---------- */
+.shield{display:inline-block; width:30px; height:34px; flex:none}
+.shield svg{width:100%; height:100%; overflow:visible}
+
+/* ---------- la Cittadella ---------- */
+.cit{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.3fr); gap:18px}
+.dos{display:flex; flex-direction:column; border:1px solid var(--line2); background:var(--panel)}
+.dos-ph{position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:250px; padding:22px; overflow:hidden; color:#f6f2ea}
+.dos-ph .ph{position:absolute; inset:0; filter:grayscale(1) contrast(1.15) brightness(.5); transition:transform .8s}
+.dos-ph:hover .ph{transform:scale(1.05)}
+.dos-ph::after{content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(11,11,11,.95), transparent 70%)}
+.dos-ph>*{position:relative; z-index:1}
+.dos-ph strong{font:900 clamp(40px, 4vw, 58px)/.9 var(--fh); text-transform:uppercase; text-shadow:4px 4px 0 var(--a)}
+.dos-ph em{margin-top:10px; font:700 10px/1 var(--fm); font-style:normal; letter-spacing:.12em; text-transform:uppercase; color:#ded9d0}
+.stampbox{position:absolute!important; top:18px; right:18px; padding:7px 9px; border:2px solid var(--a); background:rgba(11,11,11,.55); font:700 9.5px/1.2 var(--fm); letter-spacing:.08em; text-transform:uppercase; text-align:center; color:var(--a2); transform:rotate(-6deg)}
+.dos-b{display:flex; flex-direction:column; flex:1; padding:20px 22px}
+.dos-b>p{margin:0 0 14px; font:400 16px/1.55 var(--fb); color:var(--soft)}
+.dos-r{display:flex; align-items:center; gap:14px; padding:13px 2px; border-top:1px solid var(--line2); color:var(--strong)}
+.dos-r:last-of-type{border-bottom:1px solid var(--line2)}
+.dos-r i{width:22px; font:700 10px/1 var(--fm); font-style:normal; color:var(--a2)}
+.dos-r span{flex:1; font:900 19px/1.1 var(--fh); text-transform:uppercase}
+.dos-r b{font:700 11px/1 var(--fm); color:var(--mute)}
+.dos-r:hover span{color:var(--a2)}
+.steps{margin:22px 0 0; padding:0; list-style:none; counter-reset:s}
+.steps li{counter-increment:s; display:grid; grid-template-columns:34px 1fr; padding:9px 0; border-bottom:1px solid var(--line2)}
+.steps li::before{content:counter(s, upper-roman); grid-row:span 2; font:900 20px/1 var(--fh); color:var(--mute)}
+.steps b{font:900 16px/1.15 var(--fh); text-transform:uppercase; color:var(--strong)}
+.steps small{font:500 9.5px/1.3 var(--fm); letter-spacing:.04em; text-transform:uppercase; color:var(--mute)}
+.court{display:flex; flex-direction:column; padding:22px 24px; border:1px solid var(--line2); background:var(--panel)}
+.court h3{margin:10px 0 0; font:900 clamp(30px, 3vw, 40px)/1 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:3px 3px 0 var(--a)}
+.court>p{margin:10px 0 0; font:500 10px/1.4 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.court>p b{color:var(--strong)} .court>p i{font-style:normal; color:var(--a2)}
+.wall{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-top:12px}
+.face{display:flex; flex-direction:column; min-width:0}
+.face .pic{position:relative; aspect-ratio:3/4; border:1px solid var(--line3); background:var(--panel3) center 20% / cover; box-shadow:inset 0 0 0 4px var(--panel), inset 0 0 0 5px var(--line2); transition:box-shadow .25s}
+.face:hover .pic{box-shadow:inset 0 0 0 4px var(--panel), inset 0 0 0 5px var(--a)}
+.face b{margin-top:9px; font:900 15px/1.05 var(--fh); text-transform:uppercase; color:var(--strong)}
+.face small{margin-top:3px; font:500 9px/1.2 var(--fm); letter-spacing:.04em; text-transform:uppercase; color:var(--mute)}
+.face.empty .pic{background:repeating-linear-gradient(135deg, transparent 0 7px, rgba(255,255,255,.035) 7px 8px), var(--panel2); border-style:dashed}
+.face.empty b{font:italic 400 15px/1.1 var(--fb); text-transform:none; color:var(--mute)}
+.lands{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-top:22px}
+.land{position:relative; display:grid; grid-template-columns:auto 1fr auto; grid-template-areas:"n . ic" "g g g" "f f c"; min-height:86px; padding:10px; border:1px solid var(--line2); background:var(--panel2); color:var(--mute); text-align:left; transition:.2s}
+.land .n{grid-area:n; font:900 22px/1 var(--fh); color:var(--dim)}
+.land svg{grid-area:ic; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; opacity:.5}
+.land .g{grid-area:g; margin-top:6px; font:700 9px/1.25 var(--fm); letter-spacing:.04em; text-transform:uppercase}
+.land .f{grid-area:f; display:flex; margin-top:8px}
+.land .f span{width:22px; height:22px; margin-right:-6px; border-radius:50%; border:1px solid var(--panel2); background:var(--panel3) center 20% / cover}
+.land .c{grid-area:c; align-self:end; padding:3px 6px; background:var(--a); font:700 9.5px/1 var(--fm); color:#fff}
+.land.is-on{color:var(--strong); border-color:var(--line3)}
+.land.is-on .n, .land.is-on svg{color:var(--vc); opacity:1}
+.land.is-on:hover, .land.open{border-color:var(--vc); background:var(--panel3)}
+.drawer{margin-top:10px; border:1px solid var(--vc, var(--line3)); background:var(--panel2); animation:pgIn .3s}
+.drawer-h{display:flex; align-items:center; gap:12px; padding:12px 14px; border-bottom:1px solid var(--line2)}
+.drawer-h b{display:block; font:900 18px/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.drawer-l{display:flex; flex-wrap:wrap; gap:14px; padding:12px 14px}
+.drawer-l a{display:flex; align-items:center; gap:10px}
+.drawer-l a span{width:36px; height:46px; border:1px solid var(--line3); background:var(--panel3) center 20% / cover}
+.drawer-l b{display:block; font:900 14px/1.1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.court-f{display:flex; flex-wrap:wrap; gap:22px; margin-top:auto; padding-top:18px}
+.court-f a{display:inline-flex; align-items:center; gap:8px; font:700 10px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--strong)}
+.court-f a:hover{color:var(--a2)}
+
+/* ---------- le porte, il concilio ---------- */
+.cards{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; counter-reset:c}
+.card{counter-increment:c; position:relative; display:flex; flex-direction:column; border:1px solid var(--line2); background:var(--panel); transition:border-color .25s}
+.card:hover{border-color:var(--line3)}
+.card .ph{aspect-ratio:16/9; transition:filter .4s}
+.card:hover .ph{filter:grayscale(1) contrast(1.15) brightness(.8)}
+.card::after{content:counter(c, decimal-leading-zero); position:absolute; left:14px; top:14px; padding:5px 7px; background:var(--a); font:700 10px/1 var(--fm); color:#fff}
+.card h4{margin:18px 20px 0; font:900 25px/1.02 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:2px 2px 0 var(--a)}
+.card p{margin:10px 20px 18px; font:400 15px/1.5 var(--fb); color:var(--mute)}
+.card .cf{margin-top:auto; padding:12px 20px 14px; border-top:1px solid var(--line2)}
+.council{display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:10px}
+.seat{position:relative; display:flex; flex-direction:column; align-items:center; padding:18px 10px 16px; border:1px solid var(--line2); background:var(--panel); text-align:center; transition:.25s}
+.seat:hover{border-color:var(--a); transform:translateY(-4px)}
+.seat .sp{display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background:var(--panel3) center 20% / cover; box-shadow:0 0 0 1px var(--line3), 0 0 0 4px var(--panel), 0 0 0 5px var(--line2); color:var(--mute)}
+.seat.v .sp{border:1px dashed var(--line3); background:none; box-shadow:none}
+.seat b{margin-top:14px; font:900 14px/1.1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.seat small{margin-top:5px; font:500 9px/1.3 var(--fm); letter-spacing:.04em; text-transform:uppercase; color:var(--a2)}
+.seat p{margin:8px 0 0; font:italic 400 13px/1.35 var(--fb); color:var(--mute)}
+.foot{margin:120px 0 0; padding:40px 0 90px; border-top:1px solid var(--line2); font:500 10px/1.6 var(--fm); letter-spacing:.04em; text-transform:uppercase; color:var(--dim)}
+.foot b{color:var(--mute)}
+
+/* ---------- fasce delle pagine interne ---------- */
+.band{position:relative; isolation:isolate; display:flex; align-items:flex-end; min-height:clamp(320px, 46vh, 460px); overflow:hidden; background:#0b0b0b; color:#f6f2ea}
+.band .ph{position:absolute; inset:0 0 0 36%; z-index:-2}
+.band::before{content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, #0b0b0b 38%, rgba(11,11,11,.55) 62%, rgba(11,11,11,.15))}
+[data-t=giorno] .band{background:#eeece7; color:#0e0d0b}
+[data-t=giorno] .band::before{background:linear-gradient(90deg, #eeece7 38%, rgba(238,236,231,.6) 62%, rgba(238,236,231,.2))}
+.band .wrap{padding:110px 0 40px}
+.band h1{margin:14px 0 0; font:900 clamp(46px, 6vw, 88px)/.92 var(--fh); text-transform:uppercase; letter-spacing:-.01em; text-shadow:4px 4px 0 var(--vc, var(--a))}
+.band p{max-width:640px; margin:16px 0 0; font:italic 400 19px/1.45 var(--fb); color:#ded9d0}
+[data-t=giorno] .band p{color:#3a3631}
+.band .k{color:var(--vc, var(--a2))} .band .k::before{background:var(--vc, var(--a))}
+
+/* ---------- pagina della terra ---------- */
+.rgrid{display:grid; grid-template-columns:minmax(0, 1fr) 320px; gap:22px; margin-top:34px}
+.tabs{display:flex; gap:4px; border-bottom:1px solid var(--line2)}
+.tabs button{padding:14px 14px 12px; border:0; background:none; font:700 10.5px/1 var(--fm); letter-spacing:.12em; text-transform:uppercase; color:var(--mute)}
+.tabs button.on{color:var(--strong); box-shadow:inset 0 -2px 0 var(--a)}
+.pane{padding:20px 0 4px; font:400 17px/1.7 var(--fb); color:var(--txt)}
+.pane dl{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px 20px; margin:0}
+.pane dt{font:700 9.5px/1 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--a2)}
+.pane dd{margin:6px 0 0; font:400 16px/1.4 var(--fb); color:var(--strong)}
+.box{border:1px solid var(--line2); background:var(--panel); padding:20px 22px}
+.games{margin-top:26px}
+.game{display:grid; grid-template-columns:auto minmax(0, 1fr) auto auto; align-items:center; gap:18px; padding:16px 18px; border:1px solid var(--line2); border-top:0; background:var(--panel); transition:background .2s}
+.game:first-of-type{border-top:1px solid var(--line2)}
+.game:hover{background:var(--panel2)}
+.game .gi{display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line3); color:var(--vc, var(--a2))}
+.game h4{margin:0; font:900 20px/1.1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.game p{margin:4px 0 0; font:italic 400 14px/1.3 var(--fb); color:var(--mute)}
+.game .who2{display:flex}
+.game .who2 span{width:30px; height:30px; margin-left:-8px; border-radius:50%; border:2px solid var(--panel); background:var(--panel3) center 20% / cover}
+.chip{display:inline-flex; align-items:center; gap:6px; padding:5px 8px; border:1px solid var(--line3); font:700 9px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--soft); white-space:nowrap}
+.chip.hot{border-color:var(--a); color:var(--a2)}
+.chip.ok{border-color:#3f6b48; color:#8fc29a}
+.side-h{margin:0 0 14px; font:900 22px/1 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:2px 2px 0 var(--a)}
+.hrow{display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line2)}
+.hrow b{display:block; font:900 15px/1.1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.hrow small{font:italic 400 13px/1.2 var(--fb); color:var(--mute)}
+
+/* ---------- la giocata ---------- */
+.tbar{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:26px 0 22px; padding:12px 16px; border:1px solid var(--line2); background:var(--panel)}
+.tbar .sp{flex:1}
+.post{position:relative; display:grid; grid-template-columns:272px minmax(0, 1fr); margin:0 0 34px; border:1px solid var(--line2); background:linear-gradient(180deg, #141414, #0f0f0f); box-shadow:inset 0 1px 0 rgba(255,255,255,.04), 0 34px 60px -34px rgba(0,0,0,.95), 0 0 0 4px var(--page), 0 0 0 5px var(--line)}
+[data-t=giorno] .post{background:linear-gradient(180deg, #fbfaf7, #f3f1ec); box-shadow:0 34px 60px -40px rgba(0,0,0,.35), 0 0 0 4px var(--page), 0 0 0 5px var(--line)}
+.post::before{content:''; position:absolute; z-index:2; left:-1px; right:-1px; top:-1px; height:2px; background:linear-gradient(90deg, var(--a), color-mix(in srgb, var(--a) 25%, transparent) 45%, transparent 80%)}
+.pl{padding:28px 26px 24px; text-align:center; background:radial-gradient(130% 55% at 50% 0%, color-mix(in srgb, var(--a) 10%, transparent), transparent 62%), linear-gradient(180deg, #161616, #121212); box-shadow:inset -1px 0 0 var(--line2)}
+[data-t=giorno] .pl{background:radial-gradient(130% 55% at 50% 0%, color-mix(in srgb, var(--a) 8%, transparent), transparent 62%), #f2f0ea}
+.frame{position:relative; width:212px; max-width:100%; aspect-ratio:3/4; margin:0 auto 18px; padding:7px; border:1px solid var(--line3); background:linear-gradient(180deg, #1d1d1d, #141414); box-shadow:0 18px 30px -16px rgba(0,0,0,.9)}
+[data-t=giorno] .frame{background:#ebe8e1}
+.frame>span{position:absolute; inset:7px; background:var(--panel3) center 18% / cover; border:1px solid rgba(255,255,255,.08)}
+.frame::before{content:''; position:absolute; inset:-5px; z-index:2; pointer-events:none; --dm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L10 5 5 10 0 5z'/%3E%3C/svg%3E"); background:var(--a); -webkit-mask:var(--dm) 0 0 / 10px no-repeat, var(--dm) 100% 0 / 10px no-repeat, var(--dm) 0 100% / 10px no-repeat, var(--dm) 100% 100% / 10px no-repeat; mask:var(--dm) 0 0 / 10px no-repeat, var(--dm) 100% 0 / 10px no-repeat, var(--dm) 0 100% / 10px no-repeat, var(--dm) 100% 100% / 10px no-repeat}
+.frame::after{content:''; position:absolute; left:50%; bottom:-4px; z-index:2; width:46px; height:1px; margin-left:-23px; background:var(--a)}
+.frame em{position:absolute; right:14px; bottom:14px; z-index:3; display:grid; place-items:center; width:26px; height:26px; border:1px solid var(--vc); background:rgba(11,11,11,.85); font:900 13px/1 var(--fh); font-style:normal; color:var(--vc)}
+.frame.faceless>span{display:grid; place-items:center; background:radial-gradient(circle at 50% 35%, #2a2a2a, #121212 70%)}
+.frame.faceless>span svg{width:64%; fill:#0b0b0b; stroke:#3a3a3a; stroke-width:.6}
+.frame.faceless>span small{position:absolute; left:0; right:0; bottom:12px; font:700 8.5px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--mute)}
+.pn{font:900 23px/1.02 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:2px 2px 0 var(--a)}
+.ps{margin-top:8px; font:500 9px/1.4 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--mute)}
+.fd{margin-top:14px; text-align:left}
+.fd-top{display:flex; justify-content:center; gap:6px 10px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--line2); font:700 9.5px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.fd-top b{color:var(--a2)}
+.fd-at{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin-top:12px; border:1px solid var(--line2)}
+.fd-a{padding:9px 6px 7px; min-width:0}
+.fd-a+.fd-a{border-left:1px solid var(--line2)}
+.fd-a header{display:flex; justify-content:space-between; align-items:baseline; margin:0 0 7px; padding-bottom:6px; border-bottom:1px solid var(--line2)}
+.fd-a header b{font:900 13px/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.fd-a header em{font:700 11px/1 var(--fm); font-style:normal; color:var(--a2)}
+.fd-x{margin:0 0 6px}
+.fd-x span{display:block; overflow:hidden; font:600 8.5px/1.1 var(--fm); text-transform:uppercase; white-space:nowrap; text-overflow:ellipsis; color:var(--soft)}
+.fd-x.z span{color:var(--dim)}
+.pips{display:flex; gap:3px; margin-top:3px}
+.pips i{width:8px; height:8px; border:1px solid var(--line3)}
+.pips i.on{border-color:var(--a); background:var(--a)}
+.fd-row{display:flex; align-items:center; gap:8px; margin-top:12px; font:700 9px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.fd-row .pips i{width:11px; height:8px}
+.fd-row em{margin-left:auto; font-style:normal; color:var(--soft)}
+.bal{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:8px; margin-top:12px; font:700 8.5px/1 var(--fm); text-transform:uppercase; color:var(--dim)}
+.bal .on{color:var(--strong)}
+.bal i{position:relative; display:flex; justify-content:space-between; align-items:center; height:12px}
+.bal i::before{content:''; position:absolute; left:0; right:0; top:50%; height:1px; background:var(--line3)}
+.bal i s{position:relative; width:5px; height:5px; border-radius:50%; background:var(--line3)}
+.bal i s.m{width:1px; height:12px; border-radius:0; background:var(--mute)}
+.bal i s.v{width:11px; height:11px; border-radius:0; background:var(--a); transform:rotate(45deg)}
+.gifts{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:14px}
+.gifts span{padding:5px 8px; border:1px solid var(--a); font:700 9px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--a2)}
+.pacc{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid var(--line2); font:400 13px/1.3 var(--fu); color:var(--mute)}
+.pacc b{color:var(--a2)}
+.pacc span{width:22px; height:22px; border-radius:50%; background:#222 center / cover}
+.pacc em{padding:4px 6px; border:1px solid var(--line3); font:700 8.5px/1 var(--fm); font-style:normal; letter-spacing:.08em; text-transform:uppercase}
+.pr{position:relative; padding:36px 50px 30px; background:radial-gradient(90% 60% at 70% 0%, rgba(255,255,255,.025), transparent 70%)}
+.pmeta{display:flex; align-items:center; gap:10px; margin:0 0 20px; padding-bottom:14px; border-bottom:1px solid var(--line2); font:500 10px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.pmeta .sp{flex:1}
+.narr{font:400 18px/1.8 var(--fb); color:var(--txt); text-align:justify; hyphens:auto}
+.narr p{margin:0 0 1.1em}
+.narr p:first-child::first-letter{float:left; margin:7px 14px 2px 0; padding:12px 12px 7px; font:400 3.25em/.82 var(--fx); color:#f4ead6; background:radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--a) 80%, #fff 10%), color-mix(in srgb, var(--a) 70%, #000) 72%); border:3px double rgba(244,234,214,.55); text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.narr .say{font-style:italic; color:var(--strong)}
+.narr .say::before{content:'«'} .narr .say::after{content:'»'}
+.pfoot{display:flex; align-items:center; gap:12px; margin-top:24px; padding-top:14px; border-top:1px solid var(--line2); font:700 10px/1 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.pfoot .n{padding:4px 7px; background:var(--a); color:#fff}
+.pfoot .sp{flex:1}
+.post.master .pl{background:radial-gradient(130% 55% at 50% 0%, rgba(201,154,46,.1), transparent 62%), #121212}
+.seal-m{display:grid; place-items:center; width:120px; height:120px; margin:12px auto 16px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #4a4134, #1f1b16 70%); box-shadow:0 0 0 1px #5a4e3c, 0 0 0 6px #121212, 0 0 0 7px #3a3226}
+.seal-m svg{width:58px; height:58px; fill:none; stroke:#c9a253; stroke-width:1.2}
+/* il tiro, dentro il messaggio */
+.roll{margin:18px 0 6px; border:1px solid var(--line3); background:var(--panel2)}
+.roll-h{display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px 14px; border-bottom:1px solid var(--line2)}
+.roll-h b{font:900 17px/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.roll-b{display:flex; align-items:center; gap:16px; padding:16px 14px}
+.dice{display:flex; flex:none; flex-wrap:wrap; gap:8px}
+.die{display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(3, 1fr); width:46px; height:46px; padding:7px; border:1px solid var(--line3); background:#f1ece2; box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.4)}
+.die i{width:8px; height:8px; margin:auto; border-radius:50%; background:transparent}
+.die.d1 i:nth-child(5), .die.d2 i:nth-child(1), .die.d2 i:nth-child(9), .die.d3 i:nth-child(1), .die.d3 i:nth-child(5), .die.d3 i:nth-child(9), .die.d4 i:nth-child(1), .die.d4 i:nth-child(3), .die.d4 i:nth-child(7), .die.d4 i:nth-child(9), .die.d5 i:nth-child(1), .die.d5 i:nth-child(3), .die.d5 i:nth-child(5), .die.d5 i:nth-child(7), .die.d5 i:nth-child(9), .die.d6 i:nth-child(1), .die.d6 i:nth-child(3), .die.d6 i:nth-child(4), .die.d6 i:nth-child(6), .die.d6 i:nth-child(7), .die.d6 i:nth-child(9){background:#1a1412}
+.die.best{background:#f6e7e2; box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 0 0 2px var(--a), 0 6px 14px rgba(0,0,0,.4)}
+.die.best i{background:transparent}
+.die.best.d1 i:nth-child(5), .die.best.d2 i:nth-child(1), .die.best.d2 i:nth-child(9), .die.best.d3 i:nth-child(1), .die.best.d3 i:nth-child(5), .die.best.d3 i:nth-child(9), .die.best.d4 i:nth-child(1), .die.best.d4 i:nth-child(3), .die.best.d4 i:nth-child(7), .die.best.d4 i:nth-child(9), .die.best.d5 i:nth-child(1), .die.best.d5 i:nth-child(3), .die.best.d5 i:nth-child(5), .die.best.d5 i:nth-child(7), .die.best.d5 i:nth-child(9), .die.best.d6 i:nth-child(1), .die.best.d6 i:nth-child(3), .die.best.d6 i:nth-child(4), .die.best.d6 i:nth-child(6), .die.best.d6 i:nth-child(7), .die.best.d6 i:nth-child(9){background:var(--a)}
+.die.low{opacity:.45}
+.die.spin{animation:spin .55s cubic-bezier(.3,.7,.4,1)}
+@keyframes spin{0%{transform:rotate(-200deg) scale(.6) translateY(-20px)}70%{transform:rotate(12deg) scale(1.08)}100%{transform:none}}
+.out b{display:block; font:900 22px/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.out small{display:block; margin-top:6px; font:italic 400 15px/1.35 var(--fb); color:var(--soft)}
+.out.crit b{color:var(--a2)} .out.bad b{color:#a69e93}
+/* il tavolo dei dadi */
+.table{margin:10px 0 34px; border:1px solid var(--line2); background:var(--panel)}
+.table-h{display:flex; align-items:center; gap:14px; padding:16px 20px; border-bottom:1px solid var(--line2)}
+.table-h h3{margin:0; font:900 26px/1 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:2px 2px 0 var(--a)}
+.table-b{display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr); gap:0}
+.table-b>div{padding:18px 20px}
+.table-b>div+div{border-left:1px solid var(--line2)}
+.opt{margin:0 0 14px}
+.opt>span{display:block; margin-bottom:8px; font:700 9.5px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--mute)}
+.seg{display:flex; flex-wrap:wrap; gap:6px}
+.seg button{padding:7px 10px; border:1px solid var(--line3); background:none; font:700 10px/1 var(--fm); letter-spacing:.04em; text-transform:uppercase; color:var(--soft)}
+.seg button.on{border-color:var(--a); background:var(--a); color:#fff}
+.seg button small{opacity:.7; margin-left:4px}
+.chk{display:flex; gap:14px; flex-wrap:wrap}
+.chk label{display:flex; align-items:center; gap:8px; font:400 14px/1.2 var(--fu); color:var(--soft); cursor:pointer}
+.chk input{accent-color:var(--a)}
+.tens{display:flex; align-items:center; gap:10px; margin-top:6px}
+.tens .pips i{width:16px; height:10px; cursor:pointer}
+.res{display:flex; flex-direction:column; justify-content:center; min-height:180px}
+.res .dice{min-height:46px}
+.res .out{margin-top:16px}
+.res .hint2{font:italic 400 15px/1.4 var(--fb); color:var(--mute)}
+/* la risposta */
+.comp{margin:0 0 40px; border:1px solid var(--line2); background:var(--panel)}
+.comp-h{display:flex; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--line2)}
+.comp-h span{width:30px; height:30px; border-radius:50%; background:#222 center 20% / cover; box-shadow:0 0 0 1px var(--line3)}
+.comp-h b{font:900 18px/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.comp textarea{display:block; width:100%; min-height:140px; padding:18px; border:0; background:none; font:400 17px/1.6 var(--fb); color:var(--strong); resize:vertical; outline:none}
+.comp-f{display:flex; align-items:center; gap:12px; padding:12px 18px; border-top:1px solid var(--line2)}
+.comp-f .sp{flex:1}
+.waxbtn{position:relative; display:inline-flex; align-items:center; gap:10px; height:44px; padding:0 18px 0 6px; border:1px solid var(--a); background:none; font:700 10.5px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--strong)}
+.waxbtn i{display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--a) 70%, #fff), var(--a) 50%, color-mix(in srgb, var(--a) 60%, #000)); box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.waxbtn i svg{width:16px; height:16px; stroke:#fff; fill:none; stroke-width:1.6}
+.waxbtn:hover i{transform:scale(1.1) rotate(-12deg); transition:.2s}
+.sum{margin:0 0 30px; padding:22px 24px; border:1px solid var(--line2); background:var(--panel)}
+.sum-g{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-top:14px}
+.sum-g div{padding:10px 12px; border:1px solid var(--line2)}
+.sum-g span{display:block; font:700 9px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--mute)}
+.sum-g b{display:block; margin-top:6px; font:600 14px/1.2 var(--fu); color:var(--strong)}
+
+/* ---------- la scheda ---------- */
+.sheet{margin:34px 0 40px; border:1px solid var(--line2); background:var(--panel)}
+.sh-hero{display:grid; grid-template-columns:270px minmax(0, 1fr); gap:40px; padding:40px; background:radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--a) 12%, transparent), transparent 60%), linear-gradient(180deg, #171717, #111)}
+[data-t=giorno] .sh-hero{background:radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--a) 10%, transparent), transparent 60%), #f2f0ea}
+.sh-hero .frame{width:100%; margin:0}
+.sh-id h2{margin:12px 0 0; font:900 clamp(44px, 5vw, 78px)/.92 var(--fh); text-transform:uppercase; letter-spacing:-.01em; color:var(--strong); text-shadow:4px 4px 0 var(--a)}
+.sh-sub{margin:16px 0 0; font:700 10.5px/1.4 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--a2)}
+.sh-id blockquote{margin:20px 0 0; padding:4px 0 4px 18px; border-left:2px solid var(--a); font:italic 400 19px/1.45 var(--fb); color:var(--soft)}
+.ids{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); margin-top:26px; border-top:1px solid var(--line2); border-left:1px solid var(--line2)}
+.ids div{padding:14px 16px; border-right:1px solid var(--line2); border-bottom:1px solid var(--line2)}
+.ids span{display:block; margin-bottom:6px; font:700 9px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--mute)}
+.ids b{font:700 16px/1.25 var(--fu); color:var(--strong)}
+.sys{padding:34px 40px 38px; border-top:1px solid var(--line2); border-bottom:1px solid var(--line2); background:linear-gradient(180deg, #0f0f0f, #121212)}
+[data-t=giorno] .sys{background:#efede7}
+.sys-h{display:grid; grid-template-columns:auto 1fr; align-items:end; column-gap:24px; margin:0 0 24px; padding:0 0 16px; border-bottom:1px solid var(--line2)}
+.sys-h .k{grid-column:1 / -1; margin-bottom:8px}
+.sys-h h3{margin:0; font:900 44px/.9 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:3px 3px 0 var(--a)}
+.sys-h p{margin:0; justify-self:end; max-width:440px; font:italic 400 14px/1.4 var(--fb); text-align:right; color:var(--mute)}
+.sy{display:grid; gap:14px}
+.cell{position:relative; min-width:0; padding:16px 18px; border:1px solid var(--line2); background:var(--panel)}
+.cell>b{display:block; margin-top:10px; font:700 16px/1.3 var(--fu); color:var(--strong)}
+.cell>small{display:block; margin-top:6px; font:500 9.5px/1.3 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.cell>em{position:absolute; right:16px; top:14px; font:900 26px/1 var(--fh); font-style:normal; color:var(--strong)}
+.cell>em small{font:700 11px/1 var(--fm); color:var(--mute)}
+.sy-top{display:grid; grid-template-columns:1fr .8fr 1.7fr; gap:14px}
+.arch>b{font:900 38px/.95 var(--fh); text-transform:uppercase; text-shadow:2px 2px 0 var(--a)}
+.rank>b{font:900 44px/.9 var(--fh); color:var(--a2)}
+.rank .pips{position:absolute; right:16px; bottom:18px; gap:5px}
+.rank .pips i{width:12px; height:12px; transform:rotate(45deg)}
+/* la Bilancia, una vera bilancia */
+.scale{display:grid; grid-template-columns:1fr; justify-items:center; margin-top:4px}
+.scale svg{width:100%; max-width:360px; height:150px; overflow:visible}
+.scale .beam{transition:transform .9s cubic-bezier(.3,1.5,.5,1); transform-origin:180px 40px}
+.scale .pan{transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.scale text{font:700 10px var(--fm); letter-spacing:.06em; text-transform:uppercase; fill:var(--soft)}
+.scale-ctl{display:flex; align-items:center; gap:8px; margin-top:4px}
+.scale-ctl button{width:28px; height:28px; padding:0; border:1px solid var(--line3); background:none; font:700 14px/1 var(--fm); color:var(--soft)}
+.scale-ctl button:hover{border-color:var(--a); color:var(--a2)}
+.scale-ctl span{min-width:150px; text-align:center; font:700 9.5px/1.3 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.scale-ctl span b{color:var(--a2)}
+.sy-attrs{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px}
+.sa{padding:0 0 10px; border:1px solid var(--line2); background:var(--panel)}
+.sa header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 6px; padding:16px 18px 14px; border-bottom:1px solid var(--line2); background:linear-gradient(90deg, color-mix(in srgb, var(--a) 12%, transparent), transparent 70%)}
+.sa header b{display:block; font:900 28px/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.sa header span{display:block; margin-top:5px; font:500 9.5px/1 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--mute)}
+.sa header em{display:grid; place-items:center; flex:none; width:46px; height:46px; border:1px solid var(--a); box-shadow:inset 0 0 0 3px var(--panel), inset 0 0 0 4px color-mix(in srgb, var(--a) 45%, transparent); font:900 26px/1 var(--fh); font-style:normal; color:var(--a2)}
+.sact{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 18px; transition:background .2s}
+.sact:hover{background:var(--panel2)}
+.sact span{font:700 11px/1 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--strong)}
+.sact.z span{color:var(--dim)}
+.sact .pips{gap:5px} .sact .pips i{width:13px; height:13px}
+.sact small{display:none}
+.sy-state{display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:14px}
+.ten .pips{margin-top:14px; gap:4px}
+.ten .pips i{width:22px; height:14px; cursor:pointer; transition:.15s}
+.ten .pips i:hover{border-color:var(--a)}
+.scars{display:flex; gap:6px; margin-top:12px}
+.scars i{width:14px; height:14px; border:1px solid var(--line3); transform:rotate(45deg)}
+.gift-row{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px}
+.flip{position:relative; min-height:150px; perspective:900px; cursor:pointer}
+.flip>div{position:absolute; inset:0; padding:18px 18px 16px 54px; border:1px solid var(--line2); background:var(--panel); backface-visibility:hidden; transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.flip>div:last-child{transform:rotateY(180deg); padding-left:18px; background:var(--panel2)}
+.flip.on>div:first-child{transform:rotateY(-180deg)}
+.flip.on>div:last-child{transform:none}
+.flip.blood>div:first-child{border-color:color-mix(in srgb, var(--a) 55%, transparent); background:linear-gradient(90deg, color-mix(in srgb, var(--a) 15%, transparent), var(--panel) 70%)}
+.flip>div:first-child::before{content:''; position:absolute; left:20px; top:22px; width:16px; height:16px; border:1px solid var(--line3); transform:rotate(45deg)}
+.flip.blood>div:first-child::before{border-color:var(--a); background:var(--a)}
+.flip b{display:block; margin-top:8px; font:900 20px/1.1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.flip p{margin:8px 0 0; font:italic 400 14px/1.4 var(--fb); color:var(--soft)}
+.flip .turn{position:absolute; right:14px; bottom:12px; font:700 8.5px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--mute)}
+.sy-res{display:grid; grid-template-columns:1fr 1fr 1fr 2fr; gap:14px}
+.coins{display:flex; gap:5px; margin-top:14px}
+.coins i{width:15px; height:15px; border-radius:50%; border:1px solid var(--line3)}
+.coins i.on{border-color:#c9a253; background:radial-gradient(circle at 35% 30%, #f0d48a, #b08a3a)}
+.bar{display:block; height:6px; margin-top:18px; background:var(--line2)}
+.bar i{display:block; height:100%; background:var(--a)}
+.dragon-card{display:grid; grid-template-columns:240px minmax(0, 1fr); margin:0; border-top:1px solid var(--line2)}
+.dragon-card .ph{min-height:240px}
+.dragon-card>div:last-child{padding:30px 34px}
+.dragon-card h4{margin:10px 0 0; font:900 34px/1 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:3px 3px 0 var(--a)}
+.dragon-card p{font:400 17px/1.65 var(--fb); color:var(--txt)}
+.dragon-card .burden{padding:10px 14px; border-left:2px solid var(--a); background:color-mix(in srgb, var(--a) 8%, transparent); font:500 11px/1.5 var(--fm); letter-spacing:.02em; text-transform:uppercase; color:var(--a2)}
+.sh-tabs{padding:0 40px}
+.sh-pane{padding:24px 40px 34px; font:400 17px/1.75 var(--fb); color:var(--txt)}
+.bonds{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0 40px 40px}
+.bond{display:flex; gap:14px; padding:16px; border:1px solid var(--line2); background:var(--panel2)}
+.bond svg{flex:none; color:var(--a2)}
+.bond b{display:block; font:900 18px/1.1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.bond p{margin:4px 0 0; font:400 15px/1.4 var(--fb); color:var(--soft)}
+
+/* ---------- le casate ---------- */
+.banners{display:grid; grid-template-columns:repeat(9, minmax(0, 1fr)); gap:10px; margin-top:34px; padding-top:20px; border-top:6px solid #2a2a2a; box-shadow:inset 0 6px 0 #161616}
+.bn{position:relative; display:flex; flex-direction:column; align-items:center; padding:0; border:0; background:none; transform-origin:50% 0; transition:transform .4s}
+.bn:hover{animation:sway 1.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(0)}30%{transform:rotate(2.2deg)}70%{transform:rotate(-2deg)}}
+.bn .cloth{position:relative; display:flex; flex-direction:column; align-items:center; width:100%; padding:22px 6px 40px; background:var(--c1); clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bn .cloth::before{content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.25), transparent 20%, transparent 80%, rgba(0,0,0,.3)), repeating-linear-gradient(90deg, transparent 0 3px, rgba(0,0,0,.04) 3px 4px)}
+.bn .cloth svg{position:relative; width:54%; height:auto; aspect-ratio:1; fill:none; stroke:var(--c2); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
+.bn .cloth b{position:relative; margin-top:14px; font:900 12px/1.05 var(--fh); text-transform:uppercase; color:var(--c2); text-align:center}
+.bn small{margin-top:10px; font:italic 400 13px/1.25 var(--fb); color:var(--mute); text-align:center}
+.bn.on .cloth{box-shadow:inset 0 0 0 2px var(--c2)}
+.hs{margin-top:34px; border:1px solid var(--line2); background:var(--panel); animation:pgIn .4s}
+.hs-h{display:grid; grid-template-columns:auto minmax(0, 1fr) auto; gap:26px; align-items:center; padding:28px 30px; border-bottom:1px solid var(--line2); background:linear-gradient(90deg, color-mix(in srgb, var(--c1) 35%, transparent), transparent 60%)}
+.hs-h .big-shield{width:96px; height:110px}
+.hs-h h2{margin:8px 0 0; font:900 52px/.92 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:3px 3px 0 var(--a)}
+.hs-h p{margin:10px 0 0; font:italic 400 19px/1.3 var(--fb); color:var(--soft)}
+.hs-b{display:grid; grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr); gap:0}
+.hs-b>div{padding:24px 30px}
+.hs-b>div+div{border-left:1px solid var(--line2)}
+.pil{display:grid; grid-template-columns:90px 1fr 30px; align-items:center; gap:12px; margin:0 0 12px}
+.pil span{font:700 10px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--soft)}
+.pil i{display:flex; gap:4px}
+.pil i s{flex:1; height:12px; border:1px solid var(--line3)}
+.pil i s.on{border-color:var(--a); background:var(--a)}
+.pil b{font:900 18px/1 var(--fh); color:var(--strong); text-align:right}
+.tri{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-top:18px}
+.tri div{padding:12px; border:1px solid var(--line2); text-align:center}
+.tri b{display:block; font:900 28px/1 var(--fh); color:var(--strong)}
+.tri span{font:700 9px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--mute)}
+.tri .hot b{color:var(--a2)}
+.hold{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line2); font:400 15px/1.3 var(--fb); color:var(--strong)}
+.hold small{margin-left:auto; font:700 9px/1 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--mute)}
+.council-roll{display:flex; align-items:center; gap:14px; margin-top:18px; padding:14px; border:1px dashed var(--line3)}
+.council-roll p{margin:0; flex:1; font:italic 400 14px/1.4 var(--fb); color:var(--soft)}
+
+/* ---------- il manuale ---------- */
+.book{display:grid; grid-template-columns:260px minmax(0, 1fr); gap:22px; margin:34px 0 60px}
+.toc{position:sticky; top:calc(var(--bar) + 20px); align-self:start; padding:16px 0; border:1px solid var(--line2); background:var(--panel)}
+.toc a{display:grid; grid-template-columns:34px 1fr; align-items:baseline; padding:9px 16px; font:400 15px/1.2 var(--fb); color:var(--soft); transition:background .2s}
+.toc a i{font:900 13px/1 var(--fh); font-style:normal; color:var(--mute)}
+.toc a:hover{background:var(--panel2)}
+.toc a.on{background:var(--panel2); color:var(--strong); box-shadow:inset 2px 0 0 var(--a)}
+.toc a.on i{color:var(--a2)}
+.leaf{border:1px solid var(--line2); background:var(--panel)}
+.leaf-h{position:relative; padding:40px 40px 26px; border-bottom:1px solid var(--line2); overflow:hidden}
+.leaf-h>i{position:absolute; right:24px; top:-10px; font:900 200px/1 var(--fh); font-style:normal; color:transparent; -webkit-text-stroke:1.5px color-mix(in srgb, var(--a) 55%, transparent)}
+.leaf-h h2{position:relative; margin:12px 0 0; font:900 clamp(44px, 5vw, 70px)/.92 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:4px 4px 0 var(--a)}
+.leaf-h p{position:relative; margin:12px 0 0; font:italic 400 19px/1.4 var(--fb); color:var(--soft)}
+.leaf-b{padding:30px 40px 40px; font:400 17px/1.75 var(--fb); color:var(--txt)}
+.leaf-b h3{margin:34px 0 10px; display:flex; align-items:baseline; gap:12px; font:900 24px/1.05 var(--fh); text-transform:uppercase; color:var(--strong)}
+.leaf-b h3 small{font:700 10px/1 var(--fm); letter-spacing:.06em; color:var(--a2)}
+.leaf-b p{margin:0 0 1em}
+.otab{width:100%; border-collapse:collapse; margin:6px 0 16px; font:400 15px/1.4 var(--fu)}
+.otab th{padding:8px 12px; border-bottom:1px solid var(--line3); font:700 9.5px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:var(--a2); text-align:left}
+.otab td{padding:10px 12px; border-bottom:1px solid var(--line2); color:var(--strong)}
+.otab tr.hl td{background:color-mix(in srgb, var(--a) 12%, transparent)}
+.grid-pe{display:grid; grid-template-columns:110px repeat(3, minmax(0, 1fr)); gap:4px; margin:10px 0 18px; font:400 13px/1.35 var(--fu)}
+.grid-pe>*{padding:10px; border:1px solid var(--line2); background:var(--panel2); color:var(--soft)}
+.grid-pe .gh{background:none; border:0; font:700 9.5px/1.2 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--mute); display:flex; align-items:flex-end}
+.grid-pe .rh{font:700 10px/1.2 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--strong); display:flex; align-items:center}
+.grid-pe .on{border-color:var(--a); background:color-mix(in srgb, var(--a) 15%, var(--panel2)); color:var(--strong)}
+.clocks{display:flex; flex-wrap:wrap; gap:26px; margin:12px 0 18px}
+.clock{display:flex; flex-direction:column; align-items:center; gap:10px; width:150px}
+.clock svg{width:130px; height:130px; cursor:pointer}
+.clock svg path{fill:var(--panel2); stroke:var(--line3); stroke-width:1.5; transition:fill .25s}
+.clock svg path.on{fill:var(--a)}
+.clock svg path:hover{stroke:var(--a)}
+.clock b{font:900 15px/1.1 var(--fh); text-transform:uppercase; color:var(--strong); text-align:center}
+.clock small{font:700 9px/1 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--mute)}
+.note{margin:18px 0; padding:14px 18px; border-left:2px solid var(--a); background:color-mix(in srgb, var(--a) 7%, transparent); font:italic 400 16px/1.5 var(--fb); color:var(--soft)}
+.lic{margin-top:30px; padding-top:14px; border-top:1px solid var(--line2); font:500 10px/1.6 var(--fm); letter-spacing:.03em; text-transform:uppercase; color:var(--dim)}
+
+/* ---------- pop-up ---------- */
+.pop-bg{position:fixed; inset:0; z-index:2500; background:rgba(0,0,0,.55); opacity:0; transition:opacity .25s; pointer-events:none}
+.pop-bg.on{opacity:1; pointer-events:auto}
+.pop{position:fixed; z-index:2600; top:calc(var(--bar) + 12px); right:22px; display:flex; flex-direction:column; width:min(420px, calc(100% - 30px)); max-height:calc(100vh - var(--bar) - 40px); border:1px solid var(--line3); background:var(--panel); box-shadow:0 30px 80px rgba(0,0,0,.6); opacity:0; transform:translateY(-12px); transition:.25s; pointer-events:none}
+.pop.on{opacity:1; transform:none; pointer-events:auto}
+.pop.w{width:min(640px, calc(100% - 30px))}
+.pop.c{left:50%; right:auto; top:14vh; transform:translate(-50%, -12px)}
+.pop.c.on{transform:translate(-50%, 0)}
+.pop-h{display:flex; align-items:center; gap:12px; padding:16px 18px; border-bottom:1px solid var(--line2)}
+.pop-h i{display:grid; place-items:center; flex:none; width:36px; height:36px; border:1px solid var(--a); color:var(--a2)}
+.pop-h b{display:block; font:900 20px/1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.pop-h small{display:block; margin-top:4px; font:500 9.5px/1.2 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.pop-h div{flex:1; min-width:0}
+.pop-x{width:32px; height:32px; padding:0; border:1px solid var(--line3); background:none; font:300 22px/1 var(--fu); color:var(--soft)}
+.pop-x:hover{border-color:var(--a); color:var(--a2)}
+.pop-b{overflow-y:auto; padding:8px 0}
+.pli{display:flex; align-items:center; gap:12px; padding:11px 18px; border-bottom:1px solid var(--line2); transition:background .2s}
+.pli:hover{background:var(--panel2)}
+.pli>span{flex:none; width:36px; height:36px; border-radius:50%; background:var(--panel3) center 20% / cover; box-shadow:0 0 0 1px var(--line3)}
+.pli div{flex:1; min-width:0}
+.pli b{display:block; font:700 14px/1.2 var(--fu); color:var(--strong)}
+.pli small{display:block; margin-top:3px; font:italic 400 13px/1.3 var(--fb); color:var(--mute)}
+.pli em{font:700 9px/1 var(--fm); font-style:normal; letter-spacing:.06em; text-transform:uppercase; color:var(--a2)}
+.pli.new{box-shadow:inset 2px 0 0 var(--a)}
+.q{display:block; width:calc(100% - 36px); margin:10px 18px; padding:12px 14px; border:1px solid var(--line3); background:var(--page); font:400 16px/1 var(--fu); color:var(--strong); outline:none}
+.q:focus{border-color:var(--a)}
+.pgl a{display:grid; grid-template-columns:40px 1fr; align-items:center; gap:12px; padding:11px 18px; border-bottom:1px solid var(--line2)}
+.pgl a:hover{background:var(--panel2)}
+.pgl a i{display:grid; place-items:center; width:32px; height:32px; background:var(--a); font:400 18px/1 var(--fx); font-style:normal; color:#fff}
+.pgl b{display:block; font:900 15px/1.1 var(--fh); text-transform:uppercase; color:var(--strong)}
+.pgl small{display:block; margin-top:3px; font:italic 400 13px/1.3 var(--fb); color:var(--mute)}
+
+/* ---------- la Corveria ---------- */
+.cv{position:fixed; z-index:2700; left:calc(var(--side) + 24px); bottom:30px; display:flex; flex-direction:column; width:390px; height:min(640px, calc(100vh - 120px)); padding:22px 16px 20px; border:1px solid var(--line3); background:linear-gradient(180deg, #151515, #0e0e0e); box-shadow:0 0 0 6px #0b0b0b, 0 0 0 7px var(--line2), 0 40px 90px rgba(0,0,0,.65); transform:translate(-30px, 118%) rotate(-3deg); transform-origin:0 100%; transition:transform .55s cubic-bezier(.2,.9,.25,1.12)}
+[data-t=giorno] .cv{background:linear-gradient(180deg, #f7f6f2, #efede7); box-shadow:0 0 0 6px #eeece7, 0 0 0 7px var(--line2), 0 40px 90px rgba(0,0,0,.25)}
+.cv.on{transform:none}
+.rod{position:absolute; left:-12px; right:-12px; top:-9px; height:12px; border:1px solid #333; background:linear-gradient(180deg, #2a2a2a, #121212); box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.rod.b{top:auto; bottom:-9px}
+.rod::before, .rod::after{content:''; position:absolute; top:-3px; width:12px; height:16px; background:var(--a)}
+.rod::before{left:-10px} .rod::after{right:-10px}
+.cv-h{display:flex; align-items:center; gap:12px; padding:4px 6px 14px; border-bottom:1px solid var(--line2)}
+.cv-h .av{display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--a); color:var(--a2); transform:rotate(45deg)}
+.cv-h .av svg{transform:rotate(-45deg)}
+.cv-h div{flex:1}
+.cv-h b{display:block; font:900 24px/1 var(--fh); text-transform:uppercase; color:var(--strong); text-shadow:2px 2px 0 var(--a)}
+.cv-h small{display:block; margin-top:5px; font:500 9.5px/1.3 var(--fm); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.cv-w{margin:12px 4px 0; padding:8px 10px; border:1px dashed color-mix(in srgb, var(--a) 50%, transparent); font:500 9.5px/1.4 var(--fm); text-transform:uppercase; text-align:center; color:var(--a2)}
+.cv-f{display:grid; grid-template-columns:1fr auto; gap:8px; margin:12px 0 0}
+.cv-f input{min-width:0; padding:10px 12px; border:1px solid var(--line3); background:var(--page); font:italic 400 15px/1.3 var(--fb); color:var(--strong); outline:none}
+.cv-f input:focus{border-color:var(--a)}
+.cv-l{flex:1; min-height:0; margin-top:12px; padding:10px 6px 10px 0; overflow-y:auto; border-top:1px solid var(--line2); scrollbar-width:thin}
+.day{display:flex; align-items:center; gap:10px; margin:6px 0 10px; font:700 9px/1 var(--fm); letter-spacing:.14em; text-transform:uppercase; color:var(--mute)}
+.day::before, .day::after{content:''; flex:1; height:1px; background:var(--line2)}
+.lt{display:grid; grid-template-columns:34px minmax(0, 1fr); gap:10px; margin:0 0 10px}
+.lt>span{width:34px; height:34px; margin-top:4px; border-radius:50%; background:var(--a) center 20% / cover; box-shadow:0 0 0 2px var(--panel), 0 0 0 3px var(--a)}
+.lt>div{position:relative; padding:10px 14px 9px; border:1px solid var(--line2); border-left:2px solid var(--line3); background:var(--panel2); clip-path:polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%)}
+.lt>div::after{content:''; position:absolute; right:0; top:0; width:12px; height:12px; background:linear-gradient(225deg, transparent 50%, var(--line3) 50%)}
+.lt b{font:700 9.5px/1.2 var(--fm); letter-spacing:.08em; text-transform:uppercase; color:var(--a2)}
+.lt b::before{content:'da '; color:var(--mute); font-weight:500}
+.lt p{margin:5px 0 0; font:italic 400 15.5px/1.45 var(--fb); color:var(--strong)}
+.lt time{display:block; margin-top:5px; text-align:right; font:500 9px/1 var(--fm); color:var(--mute)}
+.lt.me{grid-template-columns:minmax(0, 1fr) 34px}
+.lt.me>span{order:2}
+.lt.me>div{border-left:1px solid var(--line2); border-right:2px solid var(--a); background:linear-gradient(90deg, var(--panel2), color-mix(in srgb, var(--a) 12%, var(--panel2))); clip-path:polygon(0 12px, 12px 0, 100% 0, 100% 100%, 0 100%); text-align:right}
+.lt.me>div::after{left:0; right:auto; background:linear-gradient(135deg, transparent 50%, var(--line3) 50%)}
+.lt.me b::before{content:'tu, '}
+.lt.fresh{animation:fresh .6s ease}
+@keyframes fresh{from{opacity:0; transform:translateY(-12px) scale(.96)}}
+.flyraven{position:fixed; z-index:2800; width:70px; pointer-events:none; animation:away 1.6s ease-in forwards}
+.flyraven svg{width:70px; fill:#0d0d0d; stroke:#3a3a3a; stroke-width:.5}
+[data-t=giorno] .flyraven svg{fill:#1b1916}
+@keyframes away{to{transform:translate(70vw, -70vh) scale(.4) rotate(-18deg); opacity:0}}
+
+/* ---------- l'ingresso: la lettera sigillata ---------- */
+.gate{position:fixed; inset:0; z-index:5000; display:grid; place-items:center; padding:24px; background:radial-gradient(60% 60% at 50% 45%, #1a1716, #060606 75%); overflow:auto}
+.gate::before{content:''; position:absolute; inset:0; background:url('https://karakter.de/wp-content/uploads/2019/11/KAR-GoT4-redkeep-2-768x464.jpg') center / cover; filter:grayscale(1) brightness(.25) blur(2px); opacity:.6}
+.letter{position:relative; width:min(560px, 100%); padding:54px 50px 46px; background:#e9e1cf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); color:#2a2219; box-shadow:0 40px 90px rgba(0,0,0,.7), inset 0 0 70px rgba(120,90,50,.35); transform:rotate(-1.2deg); transition:transform .8s}
+.letter h2{margin:0; font:400 46px/1 var(--fx); color:#5b1a12; text-align:center}
+.letter .from{margin:6px 0 20px; font:700 10px/1 var(--fm); letter-spacing:.14em; text-transform:uppercase; text-align:center; color:#7a6a52}
+.letter p{margin:0 0 14px; font:italic 400 18px/1.55 var(--fb)}
+.letter .sig{margin-top:20px; text-align:right; font:400 26px/1 var(--fx); color:#3a2c1e}
+.wax{position:absolute; left:50%; bottom:-58px; display:grid; place-items:center; width:116px; height:116px; margin-left:-58px; border:0; border-radius:47% 53% 50% 50% / 52% 48% 52% 48%; background:radial-gradient(circle at 35% 30%, #d0574a, #9c241b 55%, #5c120d); box-shadow:0 10px 24px rgba(0,0,0,.55), inset 0 -4px 10px rgba(0,0,0,.35); cursor:pointer; touch-action:none}
+.wax svg{width:54px; height:54px; fill:none; stroke:rgba(255,235,220,.75); stroke-width:1.5}
+.wax .ring{position:absolute; inset:-10px; width:136px; height:136px; transform:rotate(-90deg)}
+.wax .ring circle{fill:none; stroke:#e9c87a; stroke-width:3; stroke-dasharray:408; stroke-dashoffset:408}
+.wax .crack{position:absolute; inset:0; opacity:0; stroke:rgba(40,8,6,.8); stroke-width:2; fill:none}
+.wax.broken{animation:breakwax .7s forwards}
+@keyframes breakwax{0%{transform:scale(1)}30%{transform:scale(1.12) rotate(-6deg)}100%{transform:scale(.2) rotate(40deg) translateY(80px); opacity:0}}
+.holdtxt{position:absolute; left:0; right:0; bottom:-98px; font:700 10px/1 var(--fm); letter-spacing:.16em; text-transform:uppercase; text-align:center; color:#c9b89a}
+.oath{position:relative; width:min(980px, 100%); text-align:center; color:#f6f2ea; animation:pgIn .7s}
+.oath h2{margin:0; font:900 clamp(40px, 5vw, 66px)/.95 var(--fh); text-transform:uppercase; text-shadow:4px 4px 0 var(--a)}
+.oath>p{margin:14px auto 0; max-width:560px; font:italic 400 18px/1.45 var(--fb); color:#ded9d0}
+.oath-g{display:grid; grid-template-columns:repeat(9, minmax(0, 1fr)); gap:10px; margin:34px 0 0}
+.oath-g button{display:flex; flex-direction:column; align-items:center; gap:10px; padding:14px 6px 12px; border:1px solid rgba(255,255,255,.12); background:rgba(0,0,0,.45); transition:.25s}
+.oath-g button:hover, .oath-g button.on{border-color:var(--c2); background:rgba(0,0,0,.7); transform:translateY(-4px)}
+.oath-g .shield{width:54px; height:62px}
+.oath-g b{font:900 12px/1.1 var(--fh); text-transform:uppercase; color:#f6f2ea}
+.oath-g small{font:italic 400 12px/1.2 var(--fb); color:#b6afa4}
+.oath-f{display:flex; justify-content:center; align-items:center; gap:14px; margin-top:28px}
+.oath-f .chosen{min-width:260px; font:italic 400 17px/1.3 var(--fb); color:#ded9d0}
+.oath-f .chosen b{font-style:normal; color:var(--a2)}
+.skip{position:absolute; top:20px; right:24px; z-index:2; padding:8px 12px; border:1px solid rgba(255,255,255,.2); background:rgba(0,0,0,.4); font:700 10px/1 var(--fm); letter-spacing:.1em; text-transform:uppercase; color:#ded9d0}
+
+/* ---------- pagina d'errore ---------- */
+.lost{position:relative; height:100vh; overflow:hidden; background:#050505; cursor:none}
+.lost .map{position:absolute; inset:0; background:url('https://karakter.de/wp-content/uploads/2019/11/KAR-GoT7-map-768x920.jpg') center / cover; filter:sepia(.6) brightness(.9) contrast(1.1); -webkit-mask:radial-gradient(circle 170px at var(--x, 50%) var(--y, 50%), #000 30%, transparent 100%); mask:radial-gradient(circle 170px at var(--x, 50%) var(--y, 50%), #000 30%, transparent 100%)}
+.lost .flame{position:absolute; left:var(--x, 50%); top:var(--y, 50%); width:16px; height:26px; margin:-30px 0 0 -8px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:radial-gradient(circle at 50% 70%, #fff6d0, #ffb347 45%, rgba(255,120,40,0) 70%); filter:blur(.5px); animation:fl .18s infinite alternate; pointer-events:none}
+@keyframes fl{to{transform:scale(1.08, .94) translateY(1px)}}
+.lost-in{position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); text-align:center; color:#f6f2ea; pointer-events:none}
+.lost-in h1{margin:0; font:400 clamp(60px, 10vw, 140px)/.9 var(--fx); color:#e8dcc4; text-shadow:0 0 30px rgba(0,0,0,.9)}
+.lost-in p{margin:16px 0 0; font:italic 400 20px/1.4 var(--fb); color:#cfc4b0; text-shadow:0 2px 10px #000}
+.lost-in .btn{margin-top:26px; pointer-events:auto; cursor:pointer; color:#f6f2ea}
+
+/* ---------- telefono ---------- */
+@media (max-width:1100px){
+ .strip{grid-template-columns:1fr 1fr 1fr}
+ .st:nth-child(4){border-left:0; padding-left:0}
+ .st:nth-child(n+4){border-top:1px solid var(--line2)}
+ .council{grid-template-columns:repeat(4, minmax(0, 1fr))}
+ .banners, .oath-g{grid-template-columns:repeat(5, minmax(0, 1fr))}
+ .sy-top{grid-template-columns:1fr 1fr} .sy-top .bl{grid-column:1 / -1}
+ .sy-state, .sy-res{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+ :root{--side:0px}
+ body{padding-bottom:58px}
+ .rail{top:auto; right:0; width:auto; height:58px; flex-direction:row; padding:0 8px; border-right:0; border-top:1px solid var(--line2)}
+ .rl{flex-direction:row; width:auto; flex:1; overflow-x:auto; scrollbar-width:none}
+ .rl hr{width:1px; height:20px; margin:0 6px}
+ .rfoot{flex-direction:row; width:auto; margin:0; padding:0 0 0 6px; border-top:0; border-left:1px solid var(--line2)}
+ .rfoot .ud{display:none}
+ .who{margin:0 6px 0 0}
+ .top{padding:0 12px; gap:10px} .srch, .crumb, .tsep{display:none}
+ .wrap{width:calc(100% - 32px)}
+ .dots{display:none}
+ .hero-img{inset:0}
+ .hero::before{background:linear-gradient(0deg, #0b0b0b 12%, rgba(11,11,11,.55) 60%, rgba(11,11,11,.35))}
+ .scroll{display:none}
+ .strip{grid-template-columns:1fr 1fr}
+ .st{padding:20px 16px}
+ .st:first-child, .st:nth-child(4){padding-left:16px}
+ .st:nth-child(odd){border-left:0}
+ .st:nth-child(n+3){border-top:1px solid var(--line2)}
+ .st.rum{grid-column:1 / -1}
+ .road{grid-template-columns:1fr} .road-track{display:none}
+ .stop, .stop:nth-child(even){grid-template-columns:1fr}
+ .stop .stop-ph{min-height:200px; order:0!important}
+ .ch-h>i{font-size:72px} .ch-h h2{font-size:32px} .ch-h .meta{display:none}
+ .cit, .rgrid, .table-b, .hs-b, .book{grid-template-columns:1fr}
+ .table-b>div+div, .hs-b>div+div{border-left:0; border-top:1px solid var(--line2)}
+ .cards{grid-template-columns:1fr 1fr}
+ .council{grid-template-columns:1fr 1fr}
+ .post{grid-template-columns:1fr}
+ .pr{padding:24px 20px}
+ .sh-hero, .dragon-card{grid-template-columns:1fr; padding:22px}
+ .sh-hero .frame{max-width:240px}
+ .sys, .sh-pane{padding:24px 18px} .sh-tabs, .bonds{padding-left:18px; padding-right:18px}
+ .sys-h{grid-template-columns:1fr} .sys-h p{justify-self:start; text-align:left; margin-top:10px}
+ .sy-attrs, .gift-row, .bonds{grid-template-columns:1fr}
+ .ids{grid-template-columns:1fr 1fr}
+ .banners, .oath-g{grid-template-columns:repeat(3, minmax(0, 1fr))}
+ .toc{position:static}
+ .sum-g{grid-template-columns:1fr 1fr}
+ .cv{left:10px; right:10px; width:auto; bottom:70px}
+ .pnav span{display:none} .pnav{bottom:70px}
+ .lands, .wall{grid-template-columns:repeat(2, minmax(0, 1fr))}
+ .game{grid-template-columns:auto minmax(0, 1fr)} .game .who2, .game .chip{grid-column:2}
+ .letter{padding:40px 26px 40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important; transition-duration:.01ms!important}}
+@media (max-width:560px){.cards{grid-template-columns:1fr} .card{min-width:0}}
+</style>
+</head>
+<body>
+<canvas id="meteo" aria-hidden="true"></canvas>
+<div id="lampo" aria-hidden="true"></div>
+
+<nav class="rail" aria-label="Menu laterale">
+ <button class="who" type="button" data-pop="conto" data-t="Visenya Targaryen · gioca come"><span style="background-image:url('https://64.media.tumblr.com/42f21d1515a3a6c5f50ed83bcd56bf33/cd0cdaecd288dc47-ac/s1280x1920/e381e5bf24f4ec7052d8778dd3df9769ab73b3f6.png')"></span><i></i></button>
+ <div class="rl" id="rl"></div>
+ <div class="rfoot">
+  <button class="ri ud" type="button" data-act="su" data-t="Torna su"></button>
+  <button class="ri" type="button" data-act="tema" data-t="Giorno o notte"></button>
+  <button class="ri ud" type="button" data-act="giu" data-t="Vai in fondo"></button>
+ </div>
+</nav>
+
+<header class="top" id="top">
+ <a class="brand" href="#">Cronache dei Sette Regni</a>
+ <span class="crumb" id="crumb"></span>
+ <span class="sp"></span>
+ <button class="srch" type="button" data-pop="cerca"><span id="srchI"></span>Cerca nel regno<kbd>Ctrl K</kbd></button>
+ <span class="tsep"></span>
+ <button class="tb" type="button" data-pop="posta" data-t="Lettere sigillate" id="tbPosta"><b>2</b></button>
+ <button class="tb" type="button" data-pop="turni" data-t="Tocca a te" id="tbTurni"><b>1</b></button>
+ <button class="tb" type="button" data-pop="notifiche" data-t="Le campane" id="tbNot"></button>
+ <button class="tb" type="button" data-pop="concilio" data-t="Il Concilio (staff)" id="tbCon"></button>
+</header>
+
+<nav class="dots" id="dots" aria-label="Sezioni della pagina"></nav>
+<main id="app"></main>
+
+<div class="pop-bg" id="popBg"></div>
+<section class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="popT"></section>
+
+<section class="cv" id="cv" role="dialog" aria-label="La Corveria">
+ <span class="rod" aria-hidden="true"></span>
+ <header class="cv-h"><span class="av" id="cvAv"></span><div><b>La Corveria</b><small>i corvi della Cittadella · per tutto il regno</small></div><button class="pop-x" type="button" data-act="cvx" aria-label="Chiudi">&times;</button></header>
+ <p class="cv-w">Un corvo, un messaggio. Le ali si stancano: scrivi breve.</p>
+ <form class="cv-f" id="cvF"><input id="cvI" maxlength="180" placeholder="Il messaggio da legare alla zampa…" autocomplete="off"><button class="waxbtn" type="submit"><i id="cvSeal"></i>Manda il corvo</button></form>
+ <div class="cv-l" id="cvL"></div>
+ <span class="rod b" aria-hidden="true"></span>
+</section>
+
+<div class="stamp" id="stamp" aria-hidden="true"><i id="stampI"></i></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="whiteraven" id="wr" aria-hidden="true"></div>
+<span class="tip" id="tip" hidden></span>
+<button class="pnav" type="button" data-pop="proto" aria-label="Pagine del prototipo"><i>C</i><span>Pagine del prototipo</span></button>
+<div id="gateHost"></div>
+<script>
+(function () {
+"use strict";
+var d = document, html = d.documentElement;
+function $(s, r) { return (r || d).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+/* ---------- icone (tratto sottile, 24x24) ---------- */
+var I = {
+ home: "M4 21V9.5l1.5-1V5H8v2h2V5h4v2h2V5h2.5v3.5l1.5 1V21M3 21h18M10 21v-4.5a2 2 0 0 1 4 0V21M7.5 12.5h1M15.5 12.5h1",
+ book: "M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5M19 8.5h2v4h-2M12 6.5v7M9.5 9h5",
+ road: "M8 21l2-18M16 21l-2-18M12 5v2M12 10v3M12 16v3M4 21h16",
+ helm: "M5.5 21v-6.5C5.5 9 8.4 5 12 5s6.5 4 6.5 9.5V21zM5.5 14h13M12 14v7M8.5 17.5h1.5M14 17.5h1.5M12 5V2.5M10.5 3.5h3",
+ scroll: "M7 3h11a2 2 0 0 1 2 2v12M7 3a2 2 0 0 0-2 2v13a3 3 0 0 0 3 3h10a2 2 0 0 0 2-2v-2H10v2a2 2 0 0 1-2 2M7 3a2 2 0 0 1 2 2v1H5M11 8.5h5M11 12h5",
+ shield: "M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6zM12 3v18M4.2 11.5h15.6",
+ quill: "M20 3.5C13 4 8 9 6 16.5L5 21M20 3.5c-.5 6.5-4.5 10.5-11.5 11.5M15 7.5l-5.5 5.5",
+ raven: "M2.5 20.5 8 15M8 15c-.6-4.4 1.6-8 5-9.6 1.6-1.6 3.8-2 5.4-1.2L21.5 6l-2.8.9c.6 4.6-1.8 8.8-6.4 10.1M8 15c1.9.6 3.8.8 5.3 1.7M11.5 17l-.8 4.5M14 17l1.2 4.5M16.6 6.2h.01",
+ letter: "M3 6.5h18v11H3zM3 6.5l9 6 9-6M9.8 15.4a2.2 2.2 0 1 0 4.4 0 2.2 2.2 0 1 0-4.4 0",
+ bell: "M12 3v1.5M7 16.5 8 10a4 4 0 0 1 8 0l1 6.5zM5 16.5h14M10.5 19.5a1.5 1.5 0 0 0 3 0",
+ glass: "M7 3h10M7 21h10M8 3c0 4.5 8 5.5 8 9s-8 4.5-8 9M16 3c0 4.5-8 5.5-8 9s8 4.5 8 9M10 18.5h4",
+ crown: "M3 18.5h18M4 18.5 3 8l5 4.2L12 5l4 7.2L21 8l-1 10.5M12 5V3.5M7.5 21h9",
+ search: "M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15.5 15.5l5.5 5.5M10.5 7v7M7 10.5h7",
+ up: "M12 20V5M7.5 9.5 12 5l4.5 4.5M10 20l2-2 2 2",
+ down: "M12 4v15M7.5 14.5 12 19l4.5-4.5M10 4l2 2 2-2",
+ moon: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
+ sun: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+ arrow: "M5 12h14M13 6l6 6-6 6",
+ dice: "M4 4h16v16H4zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01",
+ swords: "M4 4l11 11M15 15l2 3 2-2-3-2M20 4L9 15M9 15l-2 3-2-2 3-2M4 4l3 .5M20 4l-.5 3",
+ link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+ eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+ pin: "M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+ flame: "M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .5 1.5 1.5 2 2.5 2C11 7.5 11 5 12 3z"
+};
+function svg(n, cls, sw) { return '<svg class="' + (cls || "ico") + '" viewBox="0 0 24 24"' + (sw ? ' style="stroke-width:' + sw + '"' : "") + ' aria-hidden="true"><path d="' + (I[n] || n) + '"/></svg>'; }
+var RAVEN_BIG = '<svg viewBox="0 0 120 70"><path class="w" d="M58 34C46 14 26 6 4 10c18 3 32 12 44 28z"/><path class="w" d="M62 34c12-20 32-28 54-24-18 3-32 12-44 28z"/><path d="M48 36c2-6 8-9 14-8 5 1 9 3 11 6l9 1-9 3c-2 5-7 8-13 8l-5 7v-7c-5-1-8-5-7-10z"/></svg>';
+var DRAGON = '<svg viewBox="0 0 400 200"><path class="wl" d="M180 92C150 40 90 14 20 22c40 10 62 28 78 52-28-6-52 0-70 14 34-2 58 6 80 22z"/><path class="wr" d="M222 92c30-52 90-78 160-70-40 10-62 28-78 52 28-6 52 0 70 14-34-2-58 6-80 22z"/><path d="M130 112c20-14 46-20 70-18 30 2 50 12 64 26 18 0 34-6 46-16-6 18-22 28-42 32 10 6 26 6 40 0-14 14-36 18-56 12-20 10-48 12-72 6-22 10-48 12-72 4 18-2 30-8 38-16-10-2-18-6-24-12 14 2 26 0 36-6zM264 108c10-14 26-22 42-22-6 6-8 12-6 18 10-2 18 0 26 6-18 0-34 6-46 14z"/></svg>';
+
+var KAR = function (f) { return "https://karakter.de/wp-content/uploads/" + f; };
+var UNS = function (id) { return "https://images.unsplash.com/photo-" + id + "?w=1200&q=60&auto=format&fit=crop&sat=-100"; };
+var VIS = "https://64.media.tumblr.com/42f21d1515a3a6c5f50ed83bcd56bf33/cd0cdaecd288dc47-ac/s1280x1920/e381e5bf24f4ec7052d8778dd3df9769ab73b3f6.png";
+var RI = {
+ nord: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 5l2.5-1.5M9.5 20.5L12 19l2.5 1.5M3 10.2l2.6.2-.9 2.5M21 13.8l-2.6-.2.9-2.5M3 13.8l2.6-.2-.9-2.5M21 10.2l-2.6.2.9 2.5"/>',
+ isole: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10.5h8M5 14c0 4 3.2 7 7 7s7-3 7-7M5 14l-2 1.5M19 14l2 1.5"/>',
+ fiumi: '<path d="M3 12c3-4 8-5.5 12-3l4-3v12l-4-3c-4 2.5-9 1-12-3z"/><path d="M8 11.5h.01M2 20c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/>',
+ valle: '<path d="M2 21l6.5-10 4 5.5 3-4L22 21z"/><path d="M16.5 3.2a4 4 0 1 0 3.3 6.3 3.2 3.2 0 0 1-3.3-6.3z"/>',
+ ovest: '<path d="M4 20l9-9M13 11c1-3 4-6 8-6-1 4-4 7-7 8M8 7c-3 0-5 2-5 4 2 0 4-1 5-4z"/><circle cx="17.5" cy="17.5" r="3"/>',
+ corona: '<path d="M3 18h18M4 18L3 7l5 4 4-6 4 6 5-4-1 11"/><path d="M8 21h8"/>',
+ altopiano: '<path d="M12 21v-7M12 14c-4 0-6-3-6-6 2 0 4 1 5 3M12 14c4 0 6-3 6-6-2 0-4 1-5 3M9 6c0-2 1.5-3 3-3s3 1 3 3-1.5 3-3 3-3-1-3-3zM12 18c-2-1.5-4-1.5-5 0"/>',
+ tempesta: '<path d="M13 2L5 13.5h6L9.5 22 19 9.5h-6.5z"/>',
+ dorne: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ barriera: '<path d="M3 21V9h18v12M3 13h18M3 17h18M8 9v4M14 9v4M11 13v4M17 13v4M6 17v4M13 17v4M19 17v4M3 9l2-4h14l2 4"/>',
+ mare: '<path d="M3 16l2 4h14l2-4zM12 3v13M12 4.5l6 9.5h-6M12 6.5L7 14h5"/>'
+};
+var SIG = {
+  lupo: '<path d="M5 3.5l3.6 5h6.8L19 3.5l.8 7.6-2.9 3.9-3 1.6L12 21l-1.9-4.4-3-1.6-2.9-3.9z"/><path d="M9.3 11.4l1.4.7M14.7 11.4l-1.4.7M11.2 17.4h1.6"/>',
+  piovra: '<path d="M12 3.2c2.6 0 4.3 1.9 4.3 4.3 0 1.6-.7 2.6-1.3 3.4M12 3.2c-2.6 0-4.3 1.9-4.3 4.3 0 1.6.7 2.6 1.3 3.4"/><path d="M9 10.9c-1.6 2.8-3.4 3.8-5.6 3.6M10.4 11.4c-.8 3.6-2.2 6-4.3 7.6M12 11.6v8.6M13.6 11.4c.8 3.6 2.2 6 4.3 7.6M15 10.9c1.6 2.8 3.4 3.8 5.6 3.6"/>',
+  trota: '<path d="M3 12c3-4 8-5.5 12-3l4-3v12l-4-3c-4 2.5-9 1-12-3z"/><path d="M8 11.5h.01"/>',
+  falco: '<path d="M12 9.5c-1.2-2.8-4-4.6-8.5-4.2 1.4 1.4 2.2 3 2.6 4.9-1.3.1-2.4.6-3.3 1.4 2.6.3 4.7 1.2 6.3 2.8L8 20l4-2.6L16 20l-1.1-5.6c1.6-1.6 3.7-2.5 6.3-2.8-.9-.8-2-1.3-3.3-1.4.4-1.9 1.2-3.5 2.6-4.9-4.5-.4-7.3 1.4-8.5 4.2z"/>',
+  leone: '<path d="M12 3.5l2 2.2 2.9-.7.6 2.9 2.7 1.3-1.3 2.7 1.3 2.7-2.7 1.3-.6 2.9-2.9-.7-2 2.2-2-2.2-2.9.7-.6-2.9-2.7-1.3 1.3-2.7-1.3-2.7 2.7-1.3.6-2.9 2.9.7z"/><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM11 13.6h2"/>',
+  cervo: '<path d="M12 21v-5.5M9.2 15.5h5.6l-.9 3.2h-3.8z"/><path d="M12 15.5L8 10.5M12 15.5l4-5M8 10.5L4.8 7.8M8 10.5V5.5M8 7.6L5.6 4.4M16 10.5l3.2-2.7M16 10.5V5.5M16 7.6l2.4-3.2"/>',
+  rosa: '<path d="M12 21v-7M12 14c-4 0-6-3-6-6 2 0 4 1 5 3M12 14c4 0 6-3 6-6-2 0-4 1-5 3M9 6c0-2 1.5-3 3-3s3 1 3 3-1.5 3-3 3-3-1-3-3zM12 18c-2-1.5-4-1.5-5 0"/>',
+  sole: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><path d="M4 20L20 4"/>',
+  drago: '<path d="M4 18c2.5-.3 4.6-1.6 6-4 .3 1.8 1.3 3 3 3.6-.6-2.4 0-4.6 2-6.6.2 2.4 1.4 4 3.6 4.8-.2-3.2-1.5-6-4-8.2 1.6-.4 3.1-1.2 4.4-2.6-3.4-.6-6.4.2-9 2.4-.4-1.6-1.4-2.8-3-3.4.4 2.4-.2 4.6-1.8 6.6C4.6 12.6 4 15.2 4 18z"/><path d="M15.2 7.6h.01"/>',
+  corona: '<path d="M3 18h18M4 18L3 7l5 4 4-6 4 6 5-4-1 11"/><path d="M8 21h8"/>',
+  torre: '<path d="M7 21V9h10v12M5.5 9h13l-1-3H6.5zM6.5 6V3.5h2V5h2V3.5h3V5h2V3.5h2V6M10.5 21v-4a1.5 1.5 0 0 1 3 0v4M11 12.5h2"/>',
+  spada: '<path d="M12 2.5l1.6 2.5v10h-3.2V5zM7.5 15h9M12 15v4.2M10.6 20.6a1.4 1.4 0 1 0 2.8 0 1.4 1.4 0 0 0-2.8 0"/>',
+  stella: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/>',
+  albero: '<path d="M12 21v-6M12 15c-4.5 0-7-2.6-7-5.8 0-2.6 1.8-4.5 4-4.9C9.6 2.9 10.7 2.2 12 2.2s2.4.7 3 2.1c2.2.4 4 2.3 4 4.9 0 3.2-2.5 5.8-7 5.8zM9.5 21h5"/>',
+  nave: '<path d="M3 16l2 4h14l2-4zM12 3v13M12 4.5l6 9.5h-6M12 6.5L7 14h5"/>',
+  luna: '<path d="M15.5 3.5a8.5 8.5 0 1 0 5 15 7 7 0 0 1-5-15z"/>',
+  ascia: '<path d="M8 21L19 6M14 4.5c2.6-.4 5 .6 6.5 2.6L17 11.8c-.7-2.3-1.7-4-3-5.1z"/>',
+  chiave: '<circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10M17 12v3M20 12v2"/>',
+  fiamma: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.7-5.2 3.6-8.8 1.3 1.4 1.7 2.8 1.6 4.3 1.7-1.3 2.6-3.7 2.3-7.3 3.4 2.5 6 6.4 6 11.2 0 4.2-2.8 6.8-7 6.8z"/>'
+};
+
+
+/* ---------- il regno ---------- */
+var REG = [
+ { k: "barriera", n: "Oltre la Barriera", l: "B", c: "#CFE3EA", img: KAR("2019/12/KAR-GoT7-eastwatch2-768x433.jpg"), q: "Oltre il ghiaccio, la notte è più lunga.", w: "neve", wl: "Bufera", pl: ["Castello Nero", "La Foresta Stregata", "Il Pugno dei Primi Uomini"], h: [], g: 0, d: "Dove finiscono le mappe dei maestri comincia la notte lunga: il Popolo Libero, i Guardiani in nero, gli alberi che ricordano." },
+ { k: "nord", n: "Il Nord", l: "N", c: "#A3B1B8", img: KAR("2019/11/KAR-GoT8-winterfell3-768x395.jpg"), q: "Nel Nord la neve cancella le orme, non i torti.", w: "neve", wl: "Neve", pl: ["Grande Inverno", "Porto Bianco", "Moat Cailin", "Il Bosco dei Lupi"], h: ["stark"], g: 0, d: "Il regno più vasto e più vuoto: foreste di pini, laghi ghiacciati e lord che contano gli inverni come altri contano le monete." },
+ { k: "isole", n: "Le Isole di Ferro", l: "I", c: "#5E8C80", img: KAR("2019/11/KAR-GoT8-silence-1-768x415.jpg"), q: "Ciò che il mare prende, il ferro lo riscatta.", w: "pioggia", wl: "Pioggia e sale", pl: ["Pyke", "Harlaw", "Vecchia Wyk"], h: ["greyjoy"], g: 0, d: "Scogli neri nel mare del tramonto. Qui il prezzo del ferro si paga, non si compra." },
+ { k: "fiumi", n: "Le Terre dei Fiumi", l: "F", c: "#4A86A8", img: KAR("2019/11/KAR-GoT2-harrenhal2-1-768x429.jpg"), q: "Ogni guado ha visto passare un esercito.", w: "pioggia", wl: "Pioggia", pl: ["Delta delle Acque", "Harrenhal", "Le Torri Gemelle"], h: ["tully"], g: 0, d: "Il cuore fertile e ferito del regno: tre fiumi, cento ponti, e ogni guerra passa di qui." },
+ { k: "valle", n: "La Valle di Arryn", l: "V", c: "#8EB2E0", img: UNS("1715435967746-ecd128f73d29"), q: "Alti come le vette, e altrettanto freddi.", w: "nebbia", wl: "Nebbia", pl: ["Il Nido dell'Aquila", "Porto Gabbiano", "Le Montagne della Luna"], h: ["arryn"], g: 0, d: "Una valle chiusa tra montagne che nessun esercito ha mai valicato. La nebbia sale al mattino e non scende più." },
+ { k: "ovest", n: "Le Terre dell'Ovest", l: "O", c: "#D4A72C", img: UNS("1629274747234-3607bb8b8334"), q: "L'oro scorre nelle colline come il sangue nelle vene.", w: "oro", wl: "Polvere d'oro", pl: ["Castel Granito", "Lannisport", "Dente d'Oro"], h: ["lannister"], g: 0, d: "Colline cave di miniere e porti pieni di vele. Il debito più antico del regno porta un nome di qui." },
+ { k: "corona", n: "Le Terre della Corona", l: "C", c: "#B03A2E", img: KAR("2019/11/KAR-GoT4-redkeep-2-768x464.jpg"), q: "Mille torri, mille orecchie, un solo trono.", w: "cenere", wl: "Cenere e braci", pl: ["Approdo del Re", "Roccia del Drago", "La Baia delle Acque Nere"], h: ["targaryen"], g: 1, big: true, d: "Il cuore del potere: la Fortezza Rossa sulla collina di Aegon, la Baia delle Acque Nere, e un trono che non dà mai pace a chi ci siede." },
+ { k: "altopiano", n: "L'Altopiano", l: "A", c: "#7AA255", img: KAR("2019/11/KAR-GoT6-oldtown-768x430.jpg"), q: "Anche la rosa più dolce nasconde le spine.", w: "petali", wl: "Petali", pl: ["Alto Giardino", "Vecchia Città", "La Cittadella"], h: ["tyrell"], g: 0, d: "Il granaio del regno: tornei, canzoni, e la Cittadella dove i maestri forgiano le loro catene." },
+ { k: "tempesta", n: "Le Terre della Tempesta", l: "T", c: "#8A7BB8", img: KAR("2019/11/KAR-GoT3-dragonstine-768x665.jpg"), q: "Qui le tempeste hanno un nome, e un rancore.", w: "tempesta", wl: "Tempesta", pl: ["Capo Tempesta", "Tarth", "Il Bosco della Pioggia"], h: ["baratheon"], g: 0, d: "Scogliere battute dal mare e un castello che nessuna tempesta ha mai abbattuto." },
+ { k: "dorne", n: "Dorne", l: "D", c: "#D9783A", img: KAR("2019/11/KAR-GoT6-mereen-park-768x432.jpg"), q: "Il sole non perdona, e Dorne nemmeno.", w: "sabbia", wl: "Vento di sabbia", pl: ["Lancia del Sole", "I Giardini dell'Acqua", "Le Montagne Rosse"], h: ["martell"], g: 0, d: "Deserti rossi e giardini d'acqua. Dorne non è mai stata conquistata: si è soltanto sposata." },
+ { k: "mare", n: "Oltre il Mare Stretto", l: "E", c: "#B0619A", img: KAR("2019/11/KAR-GoT5-bravos-768x368.jpg"), q: "Ogni porto ha un prezzo, ogni prezzo un porto.", w: "nebbia", wl: "Nebbia di mare", pl: ["Braavos", "Pentos", "Volantis"], h: [], g: 0, d: "Le Città Libere: banchieri, mercenari e uomini senza volto. Tutto si compra, anche l'esilio." }
+];
+var R = {}; REG.forEach(function (r) { R[r.k] = r; });
+var HOUSES = [
+ { k: "stark", n: "Stark", m: "L'inverno sta arrivando", s: "Grande Inverno", r: "nord", c1: "#e4e9ec", c2: "#55636d", sig: "lupo", p: [4, 1, 3, 1, 3], t: 4, i: 1, hold: [["Grande Inverno", "Castello"], ["Porto Bianco", "Porto"], ["Il parco degli dei", "Bosco sacro"], ["Umber e Karstark", "Alfieri"]] },
+ { k: "greyjoy", n: "Greyjoy", m: "Noi non seminiamo", s: "Pyke", r: "isole", c1: "#141517", c2: "#c9a54a", sig: "piovra", p: [1, 2, 4, 1, 4], t: 4, i: 3, hold: [["Pyke", "Castello"], ["La Flotta di Ferro", "Flotta"], ["Harlaw e Blacktyde", "Alfieri"]] },
+ { k: "tully", n: "Tully", m: "Famiglia, Dovere, Onore", s: "Delta delle Acque", r: "fiumi", c1: "#2b4f7e", c2: "#d9dee4", sig: "trota", p: [3, 2, 2, 3, 2], t: 5, i: 1, hold: [["Delta delle Acque", "Castello"], ["I guadi del Tridente", "Strada o ponte"], ["Mallister e Blackwood", "Alfieri"]] },
+ { k: "arryn", n: "Arryn", m: "Alto come l'onore", s: "Il Nido dell'Aquila", r: "valle", c1: "#6f9bd1", c2: "#f2f4f6", sig: "falco", p: [2, 2, 3, 2, 3], t: 5, i: 1, hold: [["Il Nido dell'Aquila", "Castello"], ["Porto Gabbiano", "Porto"], ["La Porta Insanguinata", "Strada o ponte"]] },
+ { k: "lannister", n: "Lannister", m: "Ascoltate il mio ruggito", s: "Castel Granito", r: "ovest", c1: "#8e1b1b", c2: "#d9ae4a", sig: "leone", p: [1, 4, 3, 3, 1], t: 10, i: 2, hold: [["Castel Granito", "Castello"], ["Le miniere d'oro", "Rendita"], ["Lannisport", "Porto"], ["Marbrand e Westerling", "Alfieri"]] },
+ { k: "targaryen", n: "Targaryen", m: "Fuoco e sangue", s: "Approdo del Re e Roccia del Drago", r: "corona", c1: "#141011", c2: "#c23a2b", sig: "drago", p: [1, 3, 3, 4, 1], t: 8, i: 4, hold: [["La Fortezza Rossa", "Castello"], ["Roccia del Drago", "Castello"], ["La Fossa del Drago", "Dominio"], ["Velaryon e Celtigar", "Alleati"]] },
+ { k: "tyrell", n: "Tyrell", m: "Crescendo forti", s: "Alto Giardino", r: "altopiano", c1: "#2f6b3a", c2: "#e0be55", sig: "rosa", p: [4, 3, 2, 2, 1], t: 8, i: 1, hold: [["Alto Giardino", "Castello"], ["I campi dell'Altopiano", "Rendita"], ["Florent e Tarly", "Alfieri"]] },
+ { k: "baratheon", n: "Baratheon", m: "Nostra è la furia", s: "Capo Tempesta", r: "tempesta", c1: "#d6aa3c", c2: "#15110c", sig: "cervo", p: [2, 1, 4, 2, 3], t: 4, i: 2, hold: [["Capo Tempesta", "Castello"], ["Le Marche", "Strada o ponte"], ["Tarth e Swann", "Alfieri"]] },
+ { k: "martell", n: "Martell", m: "Fieri, invitti, intatti", s: "Lancia del Sole", r: "dorne", c1: "#d06b2a", c2: "#7a1a12", sig: "sole", p: [2, 2, 2, 3, 3], t: 5, i: 2, hold: [["Lancia del Sole", "Castello"], ["I Giardini dell'Acqua", "Dominio"], ["Dayne e Yronwood", "Alfieri"]] }
+];
+var HS = {}; HOUSES.forEach(function (h) { HS[h.k] = h; });
+var PILL = ["Terre", "Oro", "Spade", "Voce", "Popolo"];
+function shield(h, cls) {
+ return '<span class="shield ' + (cls || "") + '" title="Casa ' + h.n + '"><svg viewBox="0 0 100 106"><path d="M4 3h92v40c0 34-20 52-46 60C24 95 4 77 4 43z" fill="' + h.c1 + '" stroke="rgba(255,255,255,.25)" stroke-width="2"/><path d="M10 9h80v34c0 30-17 46-40 53C27 89 10 73 10 43z" fill="none" stroke="' + h.c2 + '" stroke-opacity=".35" stroke-width="1.5"/><g transform="translate(22 20) scale(2.35)" fill="none" stroke="' + h.c2 + '" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">' + (SIG[h.sig] || "") + "</g></svg></span>";
+}
+var ATTR = [
+ { k: "piuma", n: "Piuma", s: "mente e astuzia", a: ["Osservare", "Studiare", "Cacciare", "Tramare"] },
+ { k: "ferro", n: "Ferro", s: "armi e corpo", a: ["Combattere", "Tirare", "Cavalcare", "Muoversi"] },
+ { k: "gemma", n: "Gemma", s: "corte e parola", a: ["Persuadere", "Ingannare", "Comandare", "Frequentare"] }
+];
+var ACTDESC = { Osservare: "notare, scrutare, leggere una stanza", Studiare: "sapere, ricordare, decifrare", Cacciare: "seguire una traccia, scovare", Tramare: "preparare, ordire, prevedere", Combattere: "spada, scudo, mischia", Tirare: "arco, balestra, lancio", Cavalcare: "cavalli, draghi, inseguimenti", Muoversi: "arrampicarsi, sgattaiolare, correre", Persuadere: "convincere con ragioni e grazia", Ingannare: "mentire, recitare, depistare", Comandare: "ordinare, intimidire, guidare", Frequentare: "corte, contatti, pettegolezzi" };
+var VISENYA = { n: "Visenya Targaryen", pic: VIS, arch: "Erede", r: "corona", rank: 4, rankN: "Sangue reale", P: ["Dovere", "Libertà"], bal: -1, ten: 2, act: { Studiare: 1, Cavalcare: 2, Persuadere: 1, Comandare: 2, Frequentare: 1 }, gifts: ["Cavalcadraghi (Vhaelar)", "Sogni di drago"], dote: "Il nome apre le porte", coins: 2, chest: 25, xp: 0 };
+function attrVal(c, A) { return A.a.filter(function (x) { return (c.act[x] || 0) > 0; }).length; }
+function pips(n, max) { var o = ""; for (var i = 1; i <= max; i++) o += "<i" + (i <= n ? ' class="on"' : "") + "></i>"; return '<span class="pips">' + o + "</span>"; }
+var RUMORS = [
+ "Qualcuno giura di aver visto un corvo bianco sopra Capo Tempesta, fuori stagione.",
+ "Lord Celtigar ha chiesto un seggio più vicino al fuoco. Nessuno sa perché.",
+ "Alla Fossa del Drago le uova tremano, dicono gli stallieri. I maestri dicono che è il vento.",
+ "A Vecchia Città un novizio ha forgiato un anello d'acciaio valyriano. È sparito il giorno dopo.",
+ "Nelle taverne del Fondo delle Pulci si scommette su chi siederà sul trono a primavera.",
+ "Un mercante di Braavos paga in oro i debiti di una casata del Nord. Quale, non lo dice."
+];
+var SEASONS = { estate: ["Estate", "La Cittadella non ha ancora mandato i corvi bianchi.", "oro"], autunno: ["Autunno", "Le foglie degli alberi diga cadono rosse come sangue.", "foglie"], inverno: ["Inverno", "I corvi bianchi sono partiti da Vecchia Città.", "neve"], primavera: ["Primavera", "Il disgelo apre i passi delle montagne.", "petali"] };
+var SORDER = ["estate", "autunno", "inverno", "primavera"];
+
+/* ---------- la barra laterale ---------- */
+var RAIL = [["home", "#", "La Strada del Re"], ["book", "#manuale/dadi", "Il manuale"], ["road", "#terra/corona", "Le terre"], "hr", ["helm", "#scheda/visenya", "La tua scheda"], ["scroll", "#giocata", "Giocate"], ["shield", "#casate", "Le casate"], "hr", ["raven", "!corvi", "La Corveria", 3]];
+function buildRail() {
+ $("#rl").innerHTML = RAIL.map(function (x) {
+  if (x === "hr") return "<hr>";
+  if (x[1].charAt(0) === "!") return '<button class="ri" type="button" data-act="corvi" data-t="' + x[2] + '">' + svg(x[0]) + (x[3] ? "<b>" + x[3] + "</b>" : "") + "</button>";
+  return '<a class="ri" href="' + x[1] + '" data-t="' + x[2] + '">' + svg(x[0]) + "</a>";
+ }).join("");
+ $('[data-act="su"]').innerHTML = svg("up");
+ $('[data-act="giu"]').innerHTML = svg("down");
+ themeIcon();
+ $("#srchI").innerHTML = svg("search");
+ $("#tbPosta").insertAdjacentHTML("afterbegin", svg("letter"));
+ $("#tbTurni").insertAdjacentHTML("afterbegin", svg("glass"));
+ $("#tbNot").innerHTML = svg("bell");
+ $("#tbCon").innerHTML = svg("crown");
+ $("#cvAv").innerHTML = svg("raven", "ico", 1.5);
+ $("#cvSeal").innerHTML = svg("crown");
+ $("#stampI").innerHTML = '<svg viewBox="0 0 24 24"><path d="' + I.crown + '"/></svg>';
+ $("#wr").innerHTML = RAVEN_BIG;
+}
+function themeIcon() { $('[data-act="tema"]').innerHTML = svg(html.getAttribute("data-t") === "giorno" ? "moon" : "sun"); }
+
+/* ---------- il meteo ---------- */
+var MW = { mode: "", parts: [], cv: null, ctx: null, w: 0, h: 0, on: store("cdsr-meteo") !== "no", t: 0, flash: 0 };
+function meteoInit() {
+ MW.cv = $("#meteo"); MW.ctx = MW.cv.getContext("2d");
+ function rs() { var r = window.devicePixelRatio > 1 ? 1.5 : 1; MW.w = innerWidth; MW.h = innerHeight; MW.cv.width = MW.w * r; MW.cv.height = MW.h * r; MW.ctx.setTransform(r, 0, 0, r, 0, 0); }
+ rs(); addEventListener("resize", function () { rs(); seed(); });
+ requestAnimationFrame(loop);
+}
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function mk(m, fresh) {
+ var p = { x: rnd(0, MW.w), y: fresh ? rnd(-MW.h, MW.h) : rnd(-60, -10), a: rnd(0, 6.28), s: rnd(.5, 1) };
+ if (m === "neve") { p.r = rnd(.8, 2.8); p.vy = rnd(.35, 1.1); p.vx = rnd(-.3, .3); }
+ if (m === "pioggia" || m === "tempesta") { p.l = rnd(10, 20); p.vy = rnd(9, 15); p.vx = -1.6; }
+ if (m === "nebbia") { p.r = rnd(140, 280); p.vx = rnd(.12, .35); p.vy = 0; p.y = rnd(0, MW.h); p.x = fresh ? rnd(-200, MW.w) : -280; p.al = rnd(.025, .06); }
+ if (m === "oro") { p.r = rnd(.6, 1.7); p.vy = -rnd(.15, .5); p.vx = rnd(-.2, .2); if (!fresh) p.y = MW.h + 10; }
+ if (m === "cenere") { p.em = Math.random() < .45; p.r = p.em ? rnd(.8, 2) : rnd(1, 2.6); p.vy = p.em ? -rnd(.4, 1.1) : rnd(.25, .7); p.vx = rnd(-.3, .3); if (!fresh && p.em) p.y = MW.h + 10; }
+ if (m === "petali" || m === "foglie") { p.r = rnd(3, 6); p.vy = rnd(.5, 1.3); p.vx = rnd(-.5, .6); p.rot = rnd(0, 6.28); p.vr = rnd(-.03, .03); }
+ if (m === "sabbia") { p.r = rnd(.6, 1.6); p.vx = rnd(2, 5); p.vy = rnd(-.2, .2); p.y = rnd(0, MW.h); p.x = fresh ? rnd(0, MW.w) : -10; }
+ return p;
+}
+function seed() {
+ var m = MW.mode, n = { neve: 120, pioggia: 140, tempesta: 200, nebbia: 9, oro: 70, cenere: 90, petali: 46, foglie: 40, sabbia: 140 }[m] || 0;
+ n = Math.round(n * Math.min(1.4, (MW.w * MW.h) / (1440 * 820)));
+ MW.parts = []; for (var i = 0; i < n; i++) MW.parts.push(mk(m, true));
+}
+function setW(m) { if (!MW.on) m = ""; if (MW.mode === m) return; MW.mode = m; seed(); }
+function loop(t) {
+ requestAnimationFrame(loop);
+ var c = MW.ctx; if (!c) return;
+ c.clearRect(0, 0, MW.w, MW.h);
+ if (!MW.mode || d.hidden) return;
+ var light = html.getAttribute("data-t") === "giorno", m = MW.mode;
+ MW.parts.forEach(function (p, i) {
+  p.a += .02; p.x += p.vx + (m === "neve" || m === "petali" || m === "foglie" ? Math.sin(p.a) * .45 : 0); p.y += p.vy;
+  if (p.y > MW.h + 30 || p.y < -80 || p.x > MW.w + 300 || p.x < -320) { MW.parts[i] = mk(m, false); if (m === "pioggia" || m === "tempesta" || m === "neve" || m === "petali" || m === "foglie") MW.parts[i].x = rnd(-50, MW.w + 50); return; }
+  if (m === "neve") { c.fillStyle = light ? "rgba(110,124,138,.55)" : "rgba(240,244,248," + (.45 + p.s * .35) + ")"; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.28); c.fill(); }
+  else if (m === "pioggia" || m === "tempesta") { c.strokeStyle = light ? "rgba(70,90,110,.3)" : "rgba(170,190,215,.32)"; c.lineWidth = 1; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x + p.vx * 1.2, p.y + p.l); c.stroke(); }
+  else if (m === "nebbia") { var g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, light ? "rgba(255,255,255," + p.al * 3 + ")" : "rgba(220,225,232," + p.al + ")"); g.addColorStop(1, "rgba(220,225,232,0)"); c.fillStyle = g; c.fillRect(p.x - p.r, p.y - p.r, p.r * 2, p.r * 2); }
+  else if (m === "oro") { var tw = .4 + Math.abs(Math.sin(p.a * 2)) * .6; c.fillStyle = "rgba(232,196,106," + tw * .8 + ")"; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.28); c.fill(); }
+  else if (m === "cenere") { if (p.em) { var tw2 = .5 + Math.abs(Math.sin(p.a * 3)) * .5; c.fillStyle = "rgba(255," + Math.round(120 + tw2 * 60) + ",60," + tw2 * .85 + ")"; c.shadowColor = "rgba(255,110,40,.9)"; c.shadowBlur = 6; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.28); c.fill(); c.shadowBlur = 0; } else { c.fillStyle = light ? "rgba(90,86,80,.45)" : "rgba(170,166,160,.45)"; c.fillRect(p.x, p.y, p.r, p.r * .7); } }
+  else if (m === "petali" || m === "foglie") { p.rot += p.vr; c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = m === "petali" ? (i % 3 ? "rgba(240,214,220,.75)" : "rgba(255,248,240,.75)") : (i % 3 ? "rgba(168,38,29,.8)" : "rgba(201,87,44,.8)"); c.beginPath(); c.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.28); c.fill(); c.restore(); }
+  else if (m === "sabbia") { c.fillStyle = "rgba(214,150,90," + (.25 + p.s * .3) + ")"; c.fillRect(p.x, p.y + Math.sin(p.a + p.x * .01) * 3, p.r * 2.2, p.r * .8); }
+ });
+ if (m === "tempesta" && Math.random() < .004) { var L = $("#lampo"); L.style.transition = "none"; L.style.opacity = ".35"; setTimeout(function () { L.style.transition = "opacity .6s"; L.style.opacity = "0"; }, 70); }
+}
+
+/* ---------- i pop-up (la barra di scorrimento resta: niente overflow:hidden sul body) ---------- */
+var popOpen = "";
+function pop(icon, title, sub, body, cls, after) {
+ var p = $("#pop");
+ p.className = "pop " + (cls || "");
+ p.innerHTML = '<header class="pop-h"><i>' + svg(icon) + '</i><div><b id="popT">' + title + "</b><small>" + sub + '</small></div><button class="pop-x" type="button" data-act="px" aria-label="Chiudi">&times;</button></header><div class="pop-b">' + body + "</div>";
+ requestAnimationFrame(function () { p.classList.add("on"); $("#popBg").classList.add("on"); });
+ if (after) after(p);
+}
+function closePop() { $("#pop").classList.remove("on"); $("#popBg").classList.remove("on"); popOpen = ""; }
+var POPS = {
+ cerca: function () {
+  var idx = [].concat(
+   REG.map(function (r) { return [r.n, "Terra · " + r.q, "#terra/" + r.k, r.img]; }),
+   HOUSES.map(function (h) { return ["Casa " + h.n, "«" + h.m + "» · " + h.s, "#casate/" + h.k, ""]; }),
+   [["Visenya Targaryen", "Erede · Terre della Corona", "#scheda/visenya", VIS], ["Cenere e ceralacca", "Giocata · La Fortezza Rossa, al tramonto", "#giocata", ""], ["I dadi", "Manuale · capitolo III", "#manuale/dadi", ""], ["Gli archetipi", "Manuale · capitolo VI", "#manuale/archetipi", ""], ["I doni del sangue", "Manuale · capitolo IX", "#manuale/doni", ""]]
+  );
+  pop("search", "Cerca nel regno", "terre, casate, personaggi, giocate, manuale", '<input class="q" id="q" placeholder="Approdo del Re, Stark, Visenya…" autocomplete="off"><div id="qr"></div>', "c w", function (p) {
+   var q = $("#q", p), out = $("#qr", p);
+   function draw() { var v = q.value.toLowerCase().trim(); out.innerHTML = idx.filter(function (x) { return !v || (x[0] + " " + x[1]).toLowerCase().indexOf(v) > -1; }).slice(0, 8).map(function (x) { return '<a class="pli" href="' + x[2] + '"><span style="' + (x[3] ? "background-image:url('" + x[3] + "')" : "") + '"></span><div><b>' + x[0] + "</b><small>" + x[1] + "</small></div></a>"; }).join("") || '<p class="pli"><small>Nessuna voce nei registri dei maestri.</small></p>'; }
+   q.addEventListener("input", draw); draw(); setTimeout(function () { q.focus(); }, 60);
+  });
+ },
+ posta: function () {
+  pop("letter", "Lettere sigillate", "2 da aprire · messaggi privati", [["Corvo Nero", "Il torneo della Mano: ti segno tra gli sfidanti?", "ieri", 1], ["Skylark", "Ho letto la scheda di Visenya: sigillata!", "2 giorni fa", 1], ["Lyra di Vecchia Città", "Ti va una giocata nella Cittadella?", "6 dicembre", 0]].map(function (m) { return '<a class="pli' + (m[3] ? " new" : "") + '" href="#"><span></span><div><b>' + m[0] + "</b><small>" + m[1] + "</small></div><em>" + m[2] + "</em></a>"; }).join(""));
+ },
+ turni: function () {
+  pop("glass", "Tocca a te", "una giocata aspetta la tua risposta", '<a class="pli new" href="#giocata"><span style="background-image:url(\'' + VIS + '\')"></span><div><b>Il torneo della Mano</b><small>Visenya · tocca a te da 2 giorni</small></div><em>5 giorni</em></a><a class="pli" href="#giocata"><span style="background-image:url(\'' + VIS + '\')"></span><div><b>Cenere e ceralacca</b><small>tocca a Ser Corwyn Celtigar</small></div><em>6 giorni</em></a><p class="pli"><small>Ogni turno dura 7 giorni. Le assenze in Bacheca fermano la clessidra.</small></p>');
+ },
+ notifiche: function () {
+  pop("bell", "Le campane", "ultime novità per te", [["Ser Corwyn ha risposto in «Cenere e ceralacca»", "un'ora fa"], ["Il Concilio ha sigillato la tua scheda", "6 dicembre"], ["Nuovo evento: Il torneo della Mano", "5 dicembre"]].map(function (m, i) { return '<a class="pli' + (i ? "" : " new") + '" href="#giocata"><span></span><div><b>' + m[0] + "</b><small>" + m[1] + "</small></div></a>"; }).join(""));
+ },
+ concilio: function () {
+  pop("crown", "Il Concilio", "lo staff del forum", '<a class="pli" href="#"><span style="background-image:url(\'' + VIS + '\')"></span><div><b>Skylark</b><small>Mano del Re · amministrazione</small></div><em>online</em></a><p class="pli"><small>Gli altri seggi del Concilio sono vacanti: si scelgono all\'apertura.</small></p>');
+ },
+ conto: function () {
+  pop("helm", "Gioca come", "Skylark · il tuo account", '<a class="pli new" href="#scheda/visenya"><span style="background-image:url(\'' + VIS + '\')"></span><div><b>Visenya Targaryen</b><small>Erede · Terre della Corona</small></div><em>attiva</em></a><a class="pli" href="#"><span></span><div><b>Nuovo personaggio</b><small>prenota un volto, poi scrivi la scheda</small></div></a><a class="pli" href="#ingresso"><span></span><div><b>Rinnova il giuramento</b><small>cambia la casata a cui giuri fedeltà</small></div></a>');
+ },
+ proto: function () {
+  var P = [["L", "La lettera sigillata", "l'ingresso e il giuramento", "#ingresso"], ["S", "Homepage", "la Strada del Re, la Cittadella, le Porte", "#"], ["C", "Le Terre della Corona", "una terra: giocate, casate, geografia", "#terra/corona"], ["N", "Il Nord", "un'altra terra, sotto la neve", "#terra/nord"], ["G", "La giocata", "Cenere e ceralacca, con il tavolo dei dadi", "#giocata"], ["V", "La scheda di Visenya", "la Bilancia, i doni, il drago", "#scheda/visenya"], ["R", "Il registro delle casate", "gli stendardi e i cinque pilastri", "#casate/targaryen"], ["M", "Il manuale", "capitolo III: i dadi e gli orologi", "#manuale/dadi"], ["A", "Gli archetipi", "capitolo VI del manuale", "#manuale/archetipi"], ["K", "La Corveria", "i corvi, da ogni pagina", "#corveria"], ["H", "Pagina d'errore", "hic sunt dracones", "#perso"]];
+  pop("book", "Pagine del prototipo", "Cronache dei Sette Regni · «La Strada del Re»", '<div class="pgl">' + P.map(function (p) { return '<a href="' + p[3] + '"><i>' + p[0] + "</i><span><b>" + p[1] + "</b><small>" + p[2] + "</small></span></a>"; }).join("") + "</div>", "w", function (b) { $$("a", b).forEach(function (a) { a.addEventListener("click", closePop); }); });
+ }
+};
+
+/* ---------- la Corveria ---------- */
+var LETTERS = [
+ ["oggi", "Corvo Nero", "Il torneo della Mano apre le iscrizioni il 20: chi porta la lancia?", "21:04", 0, ""],
+ ["oggi", "Skylark", "Benvenuti a corte. Il registro delle casate è aperto: scegliete con giudizio.", "18:31", 1, VIS],
+ ["ieri", "Lyra di Vecchia Città", "Qualcuno ha visto il corvo bianco? Alla Cittadella non parlano d'altro.", "23:12", 0, ""],
+ ["ieri", "Corvo Nero", "Valar morghulis, e buonanotte.", "01:40", 0, ""]
+];
+function cvDraw() {
+ var last = "";
+ $("#cvL").innerHTML = LETTERS.map(function (m, i) {
+  var day = m[0] !== last ? '<div class="day">' + m[0] + "</div>" : ""; last = m[0];
+  return day + '<div class="lt' + (m[4] ? " me" : "") + (m[6] ? " fresh" : "") + '"><span style="' + (m[5] ? "background-image:url('" + m[5] + "')" : "") + '"></span><div><b>' + m[1] + "</b><p>" + m[2] + "</p><time>" + m[3] + "</time></div></div>";
+ }).join("");
+ LETTERS.forEach(function (m) { m[6] = 0; });
+}
+function corvi(on) { var cv = $("#cv"); cv.classList.toggle("on", on === undefined ? !cv.classList.contains("on") : on); }
+function sendRaven(e) {
+ e.preventDefault();
+ var inp = $("#cvI"), v = inp.value.trim(); if (!v) { inp.focus(); return; }
+ var now = new Date();
+ LETTERS.unshift(["oggi", "Skylark", v.replace(/</g, "&lt;"), ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2), 1, VIS, 1]);
+ inp.value = "";
+ var r = d.createElement("div"); r.className = "flyraven"; r.innerHTML = RAVEN_BIG;
+ var b = $("#cvSeal").getBoundingClientRect(); r.style.left = b.left + "px"; r.style.top = b.top - 30 + "px";
+ d.body.appendChild(r); setTimeout(function () { r.remove(); }, 1700);
+ cvDraw();
+}
+
+/* ---------- avvisi ---------- */
+var tT;
+function toast(msg, ic) { var t = $("#toast"); t.innerHTML = svg(ic || "raven") + "<span>" + msg + "</span>"; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(function () { t.classList.remove("on"); }, 4200); }
+function whiteRaven() { var w = $("#wr"); w.classList.remove("go"); void w.offsetWidth; w.classList.add("go"); }
+
+/* =====================================================================
+   LE PAGINE
+   ===================================================================== */
+function chHead(n, t, sub, meta) { return '<header class="ch-h"><i>' + n + "</i><h2>" + t + "</h2><p>" + sub + "</p>" + (meta ? '<span class="meta">' + meta + "</span>" : "") + "</header>"; }
+function home() {
+ var s = html.getAttribute("data-s") || "estate", S = SEASONS[s];
+ var stops = REG.map(function (r, i) {
+  var hs = r.h.map(function (k) { return shield(HS[k]); }).join("");
+  var big = r.big;
+  return '<article class="stop' + (big ? " big" : "") + '" id="st-' + r.k + '" data-k="' + r.k + '" style="--vc:' + r.c + '"><div class="stop-ph"><div class="ph" style="background-image:url(\'' + r.img + '\')"></div><span class="stop-n">' + ("0" + (i + 1)).slice(-2) + '</span><span class="stop-w">' + svg(r.w === "neve" ? "moon" : "flame", "ico", 1.6).replace('class="ico"', 'class="ico" style="width:12px;height:12px"') + r.wl + '</span></div><div class="stop-b"><span class="ri-ic"><svg viewBox="0 0 24 24">' + RI[r.k] + '</svg></span><span class="k">' + (big ? "Il cuore del regno" : "Tappa " + (i + 1) + " della Strada del Re") + "</span><h3>" + r.n + "</h3><blockquote>" + r.q + '</blockquote><div class="places">' + r.pl.map(function (p) { return "<span>" + p + "</span>"; }).join("") + "</div>" +
+   (big ? '<div class="throne"><a href="#giocata"><span style="background-image:url(\'' + VIS + '\')"></span><div><b>Cenere e ceralacca</b><small>La Fortezza Rossa, al tramonto · tocca a Ser Corwyn</small></div><em>In corso</em></a><a href="#giocata"><span></span><div><b>Il torneo della Mano</b><small>Evento · la lizza sotto la Collina di Rhaenys</small></div><em>Tra 3 giorni</em></a></div>' : "") +
+   '<div class="stop-f"><span class="shields">' + hs + '</span><span class="mono"><b>' + r.g + "</b> " + (r.g === 1 ? "giocata" : "giocate") + '</span><a href="#terra/' + r.k + '">Entra' + svg("arrow", "arr") + "</a></div></div></article>";
+ }).join("");
+ var track = REG.map(function (r) { return '<a href="#st-' + r.k + '" data-k="' + r.k + '" style="--vc:' + r.c + '"><i><span>' + r.l + "</span></i>" + r.n.replace(/^(Le |La |Il |L')/, "") + "</a>"; }).join("");
+ var lands = REG.map(function (r) { var on = r.k === "corona"; return '<button class="land' + (on ? " is-on" : "") + '" type="button" data-k="' + r.k + '" style="--vc:' + r.c + '"><span class="n">' + r.l + '</span><svg viewBox="0 0 24 24">' + RI[r.k] + '</svg><span class="g">' + r.n + "</span>" + (on ? '<span class="f"><span style="background-image:url(\'' + VIS + '\')"></span></span><span class="c">1</span>' : "") + "</button>"; }).join("");
+ return '<div class="pg">' +
+ '<section class="hero" id="s-testata"><div class="hero-img" id="heroImg"></div><div class="dragon-shadow" id="dragS"></div><div class="dragon" id="drag">' + DRAGON + '</div>' +
+ '<div class="hero-in"><span class="k"><b>Westeros</b>&nbsp;· gioco di ruolo · play by forum</span><h1><span>Cronache dei</span><span>' + "SETTE".split("").map(function (c) { return "<em>" + c + "</em>"; }).join("") + "</span><span>" + "REGNI".split("").map(function (c) { return "<em>" + c + "</em>"; }).join("") + '</span></h1><p class="hero-tag"><b>L\'epoca è ancora da scegliere.</b> Le casate contano alleanze e debiti. Le storie, qui, le scrivete voi.</p><div class="cta"><a class="btn main" href="#st-barriera" data-go="strada">Percorri la Strada del Re</a><a class="btn" href="#manuale/dadi">Il manuale</a><a class="btn" href="#scheda/visenya">Scrivi la scheda</a></div></div>' +
+ '<button class="scroll" type="button" data-act="scorri"><span>Scorri</span><i></i></button></section>' +
+ '<div class="wrap"><section class="strip">' +
+ '<button class="st" type="button" data-act="stagione"><span class="k">Nel regno</span><b id="sN">' + S[0] + '</b><em id="sT">' + S[1] + '</em><span class="hint">Cambia stagione ' + svg("arrow", "arr") + "</span></button>" +
+ '<a class="st" href="#giocata"><span class="k">Evento</span><b>Il torneo della Mano</b><time id="cd">&nbsp;</time></a>' +
+ '<div class="st"><span class="k">A corte ora</span><div class="faces"><span style="background-image:url(\'' + VIS + '\')"></span><span></span><span></span><em>3 a corte</em></div><span class="hint" style="color:var(--mute)">Skylark, Corvo Nero, Lyra</span></div>' +
+ '<div class="st"><span class="k">I registri</span><div class="nums"><div><b>3</b><small>giocatori</small></div><div><b>1</b><small>personaggi</small></div><div><b>27</b><small>discussioni</small></div><div><b>9</b><small>casate</small></div></div></div>' +
+ '<div class="st rum"><span class="k">Si dice</span><q id="rum"></q><button type="button" data-act="sussurro">Un altro sussurro ' + svg("arrow", "arr") + "</button></div>" +
+ "</section>" +
+ '<section class="ch" id="s-strada">' + chHead("I", "La Strada del Re", "Dalla Barriera alle sabbie di Dorne · il meteo cambia con le terre", "<b>11</b> terre · <b>1</b> giocata in corso") +
+ '<div class="road"><nav class="road-track" id="track"><span class="prog" id="prog"></span>' + track + '</nav><div class="stops">' + stops + "</div></div></section>" +
+ '<section class="ch" id="s-cittadella">' + chHead("II", "La Cittadella", "Personaggi, casate e volti", "<b>5</b> sezioni · <b>11</b> discussioni") +
+ '<div class="cit"><div class="dos"><a class="dos-ph" href="#scheda/visenya"><div class="ph" style="background-image:url(\'' + KAR("2019/11/KAR-GoT6-citadel-768x906.jpg") + '\')"></div><span class="stampbox">Archivio<br>dei maestri</span><strong>La Cittadella</strong><em>Personaggi, casate e volti</em></a><div class="dos-b"><p>Ogni nome che entra nei Sette Regni passa da qui: i maestri leggono, sigillano e archiviano.</p>' +
+ [["Schede approvate", 1, "#scheda/visenya"], ["Schede in revisione", 0, "#scheda/visenya"], ["Casate", 10, "#casate"], ["Prestavolti", 0, "#"], ["Richieste e legami", 0, "#"]].map(function (x, i) { return '<a class="dos-r" href="' + x[2] + '"><i>0' + (i + 1) + "</i><span>" + x[0] + "</span><b>" + (x[1] || "") + "</b>" + svg("arrow", "arr") + "</a>"; }).join("") +
+ '<span class="k" style="margin-top:22px">Come si entra nel regno</span><ol class="steps"><li><b>Prenota un volto</b><small>nei Prestavolti, prima di tutto il resto</small></li><li><b>Scrivi la scheda</b><small>in Schede in revisione, dal modello del capitolo XII</small></li><li><b>Attendi il sigillo</b><small>i maestri la leggono e la approvano</small></li></ol></div></div>' +
+ '<aside class="court"><span class="k">I registri dei regni</span><h3>Chi cammina a Westeros</h3><p><b>1</b> personaggio sigillato <i>/</i> <b>1</b> terra abitata <i>/</i> <b>0</b> in attesa</p><span class="k" style="margin-top:22px">I volti della corte</span><div class="wall"><a class="face" href="#scheda/visenya"><span class="pic" style="background-image:url(\'' + VIS + '\')"></span><b>Visenya Targaryen</b><small>Erede · Terre della Corona</small></a>' + [1, 2, 3].map(function () { return '<span class="face empty"><span class="pic"></span><b>Il prossimo volto</b><small>scelto dai maestri</small></span>'; }).join("") + '</div><div class="lands" id="lands">' + lands + '</div><div id="drawer"></div><div class="court-f"><a href="#scheda/visenya">Tutte le schede ' + svg("arrow", "arr") + '</a><a href="#">Prenota un volto ' + svg("arrow", "arr") + "</a></div></aside></div></section>" +
+ '<section class="ch" id="s-porte">' + chHead("III", "Le Porte", "Primi passi", "<b>4</b> sezioni") + '<div class="cards">' +
+ [["Manuale", "Regolamento, ambientazione e sistema di gioco: tutto ciò che serve prima di varcare le porte.", KAR("2019/11/KAR-GoT7-archmaester-768x415.jpg"), "#manuale/dadi"], ["Presentazioni", "Ogni viaggiatore si annuncia al cancello: presentati alla corte e agli altri giocatori.", KAR("2019/11/KAR-GoT6-mereen-gates-768x430.jpg"), "#"], ["Bacheca", "Bandi e annunci dello staff, eventi in arrivo e assenze dei giocatori.", KAR("2019/11/KAR-GoT7-map-768x920.jpg"), "#"], ["Alleanze", "Affiliazioni e forum amici: stendardi giunti da altre terre.", KAR("2019/12/KAR-GoT5-bank-768x646.jpg"), "#"]].map(function (c) { return '<a class="card" href="' + c[3] + '"><div class="ph" style="background-image:url(\'' + c[2] + '\')"></div><h4>' + c[0] + "</h4><p>" + c[1] + '</p><span class="cf mono">Nessun messaggio, per ora.</span></a>'; }).join("") + "</div></section>" +
+ '<section class="ch" id="s-concilio">' + chHead("IV", "Il Concilio ristretto", "Chi governa il forum", "<b>1</b> seggio su 7") + '<div class="council">' +
+ [["Mano del Re", "Skylark", "amministra il regno e risponde di tutto", 1], ["Gran Maestro", "", "custodisce il manuale e le schede"], ["Maestro dei Sussurri", "", "eventi, trame, segreti"], ["Maestro del Conio", "", "monete, forzieri, premi"], ["Maestro delle Leggi", "", "regole e moderazione"], ["Maestro delle Navi", "", "grafica e codice"], ["Lord Comandante", "", "accoglie i nuovi arrivati"]].map(function (x) { return '<div class="seat' + (x[3] ? "" : " v") + '"><span class="sp" style="' + (x[3] ? "background-image:url('" + VIS + "')" : "") + '">' + (x[3] ? "" : svg("crown")) + "</span><b>" + (x[1] || "Seggio vacante") + "</b><small>" + x[0] + "</small><p>" + x[2] + "</p></div>"; }).join("") + "</div></section>" +
+ '<footer class="foot"><b>Cronache dei Sette Regni</b> · GDR play by forum su ForumFree · prototipo della skin «La Strada del Re».<br>Il sistema di gioco si basa su Blades in the Dark (bladesinthedark.com), un prodotto di One Seven Design, sviluppato e scritto da John Harper, usato con la licenza Creative Commons Attribution 3.0 Unported.<br>Immagini segnaposto: concept art di Game of Thrones dello studio Karakter e foto Unsplash · ritratto di Visenya: il prestavolto della scheda.</footer>' +
+ "</div></div>";
+}
+function homeAfter() {
+ /* il conto alla rovescia */
+ var t = Date.parse("2026-12-20T21:00:00"), cd = $("#cd");
+ function tick() { if (!cd.isConnected) return; var s = Math.max(0, Math.round((t - Date.now()) / 1000)), g = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); cd.textContent = s ? "tra " + (g ? g + " giorni " : "") + h + " h " + ("0" + m).slice(-2) + " min" : "in corso"; setTimeout(tick, 30000); }
+ tick();
+ rumor(0);
+ /* il drago */
+ function fly() { var a = $("#drag"), b = $("#dragS"); if (!a || !a.isConnected) return; [a, b].forEach(function (x) { x.classList.remove("go"); void x.offsetWidth; x.classList.add("go"); }); setTimeout(fly, 17000); }
+ setTimeout(fly, 2200);
+ /* parallasse */
+ var hero = $(".hero"), img = $("#heroImg");
+ hero.addEventListener("mousemove", function (e) { var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; img.style.transform = "translate(" + (-x * 22).toFixed(1) + "px," + (-y * 16).toFixed(1) + "px)"; });
+ /* la strada */
+ var stops = $$(".stop"), track = $("#track"), cur = "";
+ var io = new IntersectionObserver(function (es) {
+  es.forEach(function (e) { if (e.isIntersecting) { cur = e.target.getAttribute("data-k"); paint(); } });
+ }, { rootMargin: "-45% 0px -45% 0px" });
+ stops.forEach(function (s) { io.observe(s); });
+ function paint() {
+  var idx = REG.findIndex(function (r) { return r.k === cur; });
+  $$("a", track).forEach(function (a, i) { a.classList.toggle("on", i === idx); a.classList.toggle("past", i < idx); });
+  stops.forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-k") === cur); });
+  var on = $("a.on", track); if (on) $("#prog").style.height = on.offsetTop + 12 + "px";
+  weatherNow();
+ }
+ $$("a", track).forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); var el = $(a.getAttribute("href")); if (el) scrollTo({ top: el.getBoundingClientRect().top + pageYOffset - 120, behavior: "smooth" }); }); });
+ /* la Cittadella: le terre si aprono */
+ $("#lands").addEventListener("click", function (e) {
+  var b = e.target.closest(".land"); if (!b) return;
+  var r = R[b.getAttribute("data-k")], dr = $("#drawer"), was = b.classList.contains("open");
+  $$(".land", $("#lands")).forEach(function (x) { x.classList.remove("open"); });
+  if (was) { dr.innerHTML = ""; return; }
+  b.classList.add("open");
+  var who = r.k === "corona" ? '<a href="#scheda/visenya"><span style="background-image:url(\'' + VIS + '\')"></span><div><b>Visenya Targaryen</b><small class="mono">Erede</small></div></a>' : '<p class="mono" style="margin:0">Ancora nessuno: la terra aspetta il primo nome.</p>';
+  dr.innerHTML = '<div class="drawer" style="--vc:' + r.c + '"><div class="drawer-h"><svg viewBox="0 0 24 24" class="ico" style="color:' + r.c + '">' + RI[r.k] + '</svg><div><b>' + r.n + '</b><small class="mono">' + r.q + '</small></div><a class="mono" href="#terra/' + r.k + '" style="color:var(--a2)">vai alla terra</a></div><div class="drawer-l">' + who + "</div></div>";
+ });
+ dotsFor([["s-testata", "Testata"], ["s-strada", "La Strada del Re"], ["s-cittadella", "La Cittadella"], ["s-porte", "Le Porte"], ["s-concilio", "Il Concilio"]]);
+}
+var rumI = 0, rumT;
+function rumor(step) {
+ var q = $("#rum"); if (!q) return;
+ rumI = (rumI + step + RUMORS.length) % RUMORS.length;
+ var txt = RUMORS[rumI], k = 0; clearTimeout(rumT);
+ (function type() { if (!q.isConnected) return; q.innerHTML = txt.slice(0, k) + '<span class="caret"></span>'; if (k++ < txt.length) rumT = setTimeout(type, 22); else q.textContent = txt; })();
+}
+var homeVisible = false;
+function weatherNow() {
+ var road = $("#s-strada"), s = html.getAttribute("data-s") || "estate";
+ if (road && route.p === "home") {
+  var r = road.getBoundingClientRect();
+  if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) { var on = $(".stop.on"); if (on) return setW(R[on.getAttribute("data-k")].w); }
+ }
+ if (route.p === "terra" && R[route.a]) return setW(R[route.a].w);
+ if (route.p === "perso") return setW("");
+ setW(SEASONS[s][2]);
+}
+
+/* ---------- una terra ---------- */
+function terra(k) {
+ var r = R[k] || R.corona, i = REG.indexOf(r);
+ var games = k === "corona" ? [["Cenere e ceralacca", "La Fortezza Rossa, al tramonto", "tocca a Ser Corwyn", "hot", [VIS, ""], "#giocata"], ["Il torneo della Mano", "Evento · la lizza sotto la Collina di Rhaenys", "iscrizioni aperte", "ok", [], "#giocata"], ["La lettera verde", "Roccia del Drago · conclusa", "conclusa", "", [VIS], "#giocata"]] : [];
+ var hs = r.h.map(function (h) { var H = HS[h]; return '<a class="hrow" href="#casate/' + H.k + '">' + shield(H) + "<div><b>Casa " + H.n + "</b><small>«" + H.m + "» · " + H.s + "</small></div></a>"; }).join("") || '<p class="mono">Nessuna grande casata: qui comandano altri.</p>';
+ return '<div class="pg"><section class="band" style="--vc:' + r.c + '"><div class="ph" style="background-image:url(\'' + r.img + '\')"></div><div class="wrap"><span class="k">Tappa ' + (i + 1) + " della Strada del Re · " + r.wl + "</span><h1>" + r.n + "</h1><p>" + r.d + '</p><div class="places">' + r.pl.map(function (p) { return "<span>" + p + "</span>"; }).join("") + '</div></div></section><div class="wrap"><div class="rgrid"><div>' +
+ '<div class="tabs" role="tablist"><button class="on" data-tab="geo">Geografia</button><button data-tab="sto">Storia</button><button data-tab="num">I numeri</button></div>' +
+ '<div class="pane" data-pane="geo"><dl><div><dt>Capitale</dt><dd>' + r.pl[0] + "</dd></div><div><dt>Clima</dt><dd>" + r.wl + " per buona parte dell'anno</dd></div><div><dt>Luoghi</dt><dd>" + r.pl.join(", ") + "</dd></div><div><dt>Si dice</dt><dd><i>«" + r.q + '»</i></dd></div></dl></div><div class="pane" data-pane="sto" hidden><p>' + r.d + " La sua storia si scrive nelle giocate: ogni scena conclusa entra negli archivi della Cittadella e diventa canone del forum.</p></div>" +
+ '<div class="pane" data-pane="num" hidden><dl><div><dt>Giocate in corso</dt><dd>' + r.g + "</dd></div><div><dt>Personaggi</dt><dd>" + (k === "corona" ? 1 : 0) + "</dd></div><div><dt>Casate</dt><dd>" + r.h.length + "</dd></div><div><dt>Meteo</dt><dd>" + r.wl + "</dd></div></dl></div>" +
+ '<div class="games"><span class="k" style="margin-bottom:14px">Le giocate</span>' + (games.length ? games.map(function (g) { return '<a class="game" href="' + g[5] + '"><span class="gi">' + svg(g[3] === "ok" ? "swords" : "scroll") + "</span><div><h4>" + g[0] + "</h4><p>" + g[1] + '</p></div><span class="who2">' + g[4].map(function (p) { return '<span style="' + (p ? "background-image:url('" + p + "')" : "") + '"></span>'; }).join("") + '</span><span class="chip ' + g[3] + '">' + g[2] + "</span></a>"; }).join("") : '<div class="box"><p class="mono" style="margin:0">Nessuna giocata, per ora. La prima scena di ' + r.n + " la apri tu.</p></div>") + '<div style="margin-top:14px"><a class="btn main" href="#giocata">' + svg("quill") + "Apri una giocata</a></div></div></div>" +
+ '<aside><div class="box"><h3 class="side-h">Le casate</h3>' + hs + '</div><div class="box" style="margin-top:14px"><h3 class="side-h">Il meteo</h3><p class="mono" style="margin:0">' + r.wl + ': lo senti già sullo schermo. Ogni terra ha il suo, la homepage segue le stagioni.</p></div></aside></div></div></div>';
+}
+function tabsAfter(root) {
+ $$(".tabs", root).forEach(function (t) {
+  t.addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (!b) return; $$("button", t).forEach(function (x) { x.classList.toggle("on", x === b); }); var host = t.parentNode; $$("[data-pane]", host).forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== b.getAttribute("data-tab"); }); });
+ });
+}
+
+/* ---------- la giocata ---------- */
+function fdBlock(c) {
+ return '<div class="fd"><div class="fd-top"><b>' + c.arch + "</b> Rango " + c.rank + " · " + c.rankN + '</div><div class="fd-at">' + ATTR.map(function (A) { return '<div class="fd-a"><header><b>' + A.n + "</b><em>" + attrVal(c, A) + "</em></header>" + A.a.map(function (x) { var v = c.act[x] || 0; return '<div class="fd-x' + (v ? "" : " z") + '"><span>' + x + "</span>" + pips(v, 4) + "</div>"; }).join("") + "</div>"; }).join("") + '</div><div class="fd-row">Tensione ' + pips(c.ten, 9) + "<em>" + c.ten + '/9</em></div><div class="bal"><span class="on">' + c.P[0] + "</span><i>" + [-3, -2, -1, 0, 1, 2, 3].map(function (v) { return "<s" + (v === c.bal ? ' class="v"' : v === 0 ? ' class="m"' : "") + "></s>"; }).join("") + "</i><span>" + c.P[1] + '</span></div><div class="gifts">' + c.gifts.map(function (g) { return "<span>" + g + "</span>"; }).join("") + "</div></div>";
+}
+var FACELESS = '<svg viewBox="0 0 100 120"><path d="M50 8c18 0 30 14 30 32 0 12-6 22-14 28l20 10c8 4 12 12 12 22v20H2v-20c0-10 4-18 12-22l20-10c-8-6-14-16-14-28C20 22 32 8 50 8z"/></svg>';
+function giocata() {
+ var c = VISENYA;
+ return '<div class="pg"><section class="band" style="--vc:#B03A2E"><div class="ph" style="background-image:url(\'' + KAR("2019/11/KAR-GoT4-redkeep-2-768x464.jpg") + '\')"></div><div class="wrap"><span class="k">Le Terre della Corona · Approdo del Re</span><h1>Cenere e ceralacca</h1><p>La Fortezza Rossa, al tramonto. Una lettera sigillata di verde, un Concilio che aspetta.</p></div></section><div class="wrap">' +
+ '<div class="tbar"><span class="chip hot">' + svg("glass", "ico").replace('class="ico"', 'class="ico" style="width:12px;height:12px"') + ' Tocca a Ser Corwyn · 6 giorni</span><span class="chip">' + svg("pin", "ico").replace('class="ico"', 'class="ico" style="width:12px;height:12px"') + ' La Fortezza Rossa</span><span class="chip">3 messaggi</span><span class="sp"></span><a class="btn" href="#terra/corona">' + svg("up") + ' Torna alla terra</a><a class="btn main" href="#rispondi">' + svg("quill") + " Rispondi</a></div>" +
+ '<article class="post"><div class="pl"><div class="frame" style="--vc:#B03A2E"><span style="background-image:url(\'' + VIS + '\')"></span><em>C</em></div><div class="pn">Visenya<br>Targaryen</div><div class="ps">Erede · Terre della Corona</div>' + fdBlock(c) + '<div class="pacc"><span style="background-image:url(\'' + VIS + '\')"></span>Interpretato da <b>Skylark</b><em>Mano</em></div></div>' +
+ '<div class="pr"><div class="pmeta">Inviato il 6/12/2026 · 19:25<span class="sp"></span>1570 caratteri</div><div class="narr">' +
+ "<p>Il vento che saliva dalla Baia delle Acque Nere portava odore di sale e di pece, e Visenya lo lasciò entrare dalla finestra aperta come si lascia entrare un ospite scomodo: senza voltarsi a guardarlo. Sotto di lei la città si accendeva un fuoco alla volta, dal Fondo delle Pulci fino alla Collina di Visenya, quella che portava il suo stesso nome e che i lord di provincia, arrivando a corte, nominavano sempre con un mezzo sorriso.</p>" +
+ '<p>Sul tavolo la lettera era ancora sigillata. Ceralacca verde, una torre in fiamme. Non aveva bisogno di aprirla per sapere cosa dicesse: le stesse parole che dicevano tutti, da quando suo padre aveva smesso di scendere a cena. <span class="say">Con il più profondo rispetto</span>, <span class="say">nell\'interesse del reame</span>, <span class="say">finché la successione non sarà chiara</span>.</p>' +
+ '<p><span class="say">La successione è chiarissima</span> mormorò, e passò il pollice sul sigillo senza romperlo. <span class="say">Sono solo loro a fingere di non vederla.</span></p>' +
+ "<p>Dietro di lei la porta si aprì appena. Non si girò. Conosceva il passo di Ser Corwyn come conosceva il proprio respiro: lento, pesante, l'acciaio che sfiorava lo stipite.</p>" +
+ '<p><span class="say">Principessa. Il Concilio si riunisce al tramonto. Lord Celtigar chiede se intendete presenziare.</span></p>' +
+ "<p>Visenya lasciò cadere la lettera nel braciere. La ceralacca si piegò, poi si sciolse in una goccia scura che sfrigolò tra i carboni.</p>" +
+ '<p><span class="say">Dite a lord Celtigar che ci sarò.</span> Si voltò, finalmente, e le braci le accesero gli occhi di un viola quasi nero. <span class="say">E ditegli di sedersi più vicino al fuoco, stasera. Voglio vedere bene il suo viso, quando parlerà di successione.</span></p>' +
+ '</div><div class="pfoot"><span class="n">N° 1</span><span class="sp"></span>' + svg("pin", "ico").replace('class="ico"', 'class="ico" style="width:13px;height:13px"') + " Approdo del Re, la Fortezza Rossa</div></div></article>" +
+ '<article class="post"><div class="pl"><div class="frame faceless" style="--vc:#7a8a96"><span>' + FACELESS + '<small>Volto da scegliere</small></span><em>C</em></div><div class="pn">Ser Corwyn<br>Celtigar</div><div class="ps">Cavaliere · Guardia della Principessa</div><div class="fd"><div class="fd-top"><b>Cavaliere</b> Rango 2 · Nobile minore</div><div class="fd-row">Tensione ' + pips(4, 9) + '<em>4/9</em></div><div class="bal"><span>Onore</span><i><s></s><s></s><s></s><s class="m"></s><s class="v"></s><s></s><s></s></i><span class="on">Sopravvivenza</span></div></div><div class="pacc"><span></span>Interpretato da <b>Corvo Nero</b></div></div>' +
+ '<div class="pr"><div class="pmeta">Inviato il 8/12/2026 · 22:10<span class="sp"></span>640 caratteri</div><div class="narr"><p>Ser Corwyn non rispose subito. Guardò la goccia verde annerire tra le braci, e per un momento sembrò che volesse raccoglierla, come si raccoglie un pegno caduto in un torneo.</p><p><span class="say">Lord Celtigar è mio zio, Principessa</span> disse infine, e la voce gli uscì più bassa di quanto avrebbe voluto. <span class="say">Se stasera parla di successione, non sarà lui a scegliere le parole.</span></p><p>Fece un passo indietro, la mano sull\'elsa, gli occhi fissi sulla porta che dava sul ballatoio. Dalla corte saliva il suono di una lira, poi una risata, poi niente.</p></div><div class="pfoot"><span class="n">N° 2</span><span class="sp"></span>la Fortezza Rossa, il ballatoio</div></div></article>' +
+ '<article class="post master"><div class="pl"><div class="seal-m">' + '<svg viewBox="0 0 24 24"><path d="' + I.book + '"/></svg>' + '</div><div class="pn">Il Maestro</div><div class="ps">La voce del mondo · narrazione</div><div class="pacc"><span></span>Interpretato dallo <b>staff</b></div></div>' +
+ '<div class="pr"><div class="pmeta">Inviato il 9/12/2026 · 21:00<span class="sp"></span>tiro d\'azione</div><div class="narr"><p>Al tramonto il Concilio si raccoglie nella sala piccola, quella senza finestre. Lord Celtigar siede vicino al fuoco, come gli è stato chiesto, e il fuoco non gli rende il viso più facile da leggere. Visenya parla per prima: vuole che il Concilio riconosca il suo diritto prima che il re muoia, non dopo.</p></div>' +
+ '<div class="roll"><div class="roll-h">' + svg("dice") + '<b>Persuadere</b><span class="chip">Gemma</span><span class="chip">1 dado</span><span class="chip hot">Rischiosa</span><span class="chip">Effetto normale</span></div><div class="roll-b"><div class="dice"><span class="die d4 best"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="out"><b>4 · Successo con un prezzo</b><small>Il Concilio la ascolta e prende tempo. Ma Lord Celtigar ha capito fin dove è disposta ad arrivare: +1 Inimicizie per i Targaryen.</small></div></div></div>' +
+ '<div class="pfoot"><span class="n">N° 3</span><span class="sp"></span>la sala piccola del Concilio</div></div></article>' +
+ '<section class="table" id="tavolo"><header class="table-h">' + svg("dice") + '<h3>Il tavolo dei dadi</h3><span class="mono" style="margin-left:auto">tira come Visenya · capitolo III</span></header><div class="table-b"><div>' +
+ '<div class="opt"><span>L\'azione</span><div class="seg" id="tAct">' + ATTR.map(function (A) { return A.a.map(function (x) { return '<button type="button" data-a="' + x + '"' + (x === "Persuadere" ? ' class="on"' : "") + ">" + x + "<small>" + (c.act[x] || 0) + "</small></button>"; }).join(""); }).join("") + "</div></div>" +
+ '<div class="opt"><span>La posizione</span><div class="seg" id="tPos"><button type="button" data-v="0">Controllata</button><button type="button" data-v="1" class="on">Rischiosa</button><button type="button" data-v="2">Disperata</button></div></div>' +
+ '<div class="opt"><span>L\'effetto</span><div class="seg" id="tEff"><button type="button" data-v="0">Scarso</button><button type="button" data-v="1" class="on">Normale</button><button type="button" data-v="2">Grande</button></div></div>' +
+ '<div class="opt"><span>Spingersi oltre</span><div class="chk"><label><input type="checkbox" id="tPush"> +1 dado, 2 Tensione</label><label><input type="checkbox" id="tHelp"> Qualcuno ti aiuta (+1 dado)</label></div></div>' +
+ '<div class="opt"><span>La Tensione di Visenya</span><div class="tens" id="tTen"></div></div>' +
+ '<button class="btn main" type="button" id="tRoll">' + svg("dice") + ' Tira i dadi</button></div><div class="res" id="tRes"><p class="hint2">Scegli l\'azione, la posizione e l\'effetto, poi tira. Conta solo il dado più alto: 6 è un successo, 4 o 5 un successo con un prezzo, da 1 a 3 va male. Due 6: critico.</p></div></div></section>' +
+ '<section class="comp" id="rispondi"><header class="comp-h"><span style="background-image:url(\'' + VIS + '\')"></span><div><b>Visenya Targaryen</b><div class="mono">scrivi come · cambia personaggio dal ritratto</div></div></header><textarea placeholder="Il fuoco crepita. Tocca a te, quando sarà il tuo turno…"></textarea><div class="comp-f"><span class="mono">Il primo paragrafo prende il capolettera miniato</span><span class="sp"></span><button class="waxbtn" type="button" data-act="sigilla"><i>' + '<svg viewBox="0 0 24 24"><path d="' + I.crown + '"/></svg>' + "</i>Sigilla e invia</button></div></section>" +
+ '<section class="sum"><span class="k">Riepilogo</span><h3 class="side-h" style="margin-top:10px">La giocata</h3><div class="sum-g"><div><span>Luogo</span><b>Le Terre della Corona</b></div><div><span>Iniziata</span><b>6/12/2026, 19:25</b></div><div><span>Messaggi</span><b>3</b></div><div><span>Tiri</span><b>1 · successo con un prezzo</b></div></div></section>' +
+ "</div></div>";
+}
+var TEN = VISENYA.ten;
+function giocataAfter() {
+ function tens() { $("#tTen").innerHTML = '<span class="pips">' + Array.apply(null, Array(9)).map(function (_, i) { return '<i data-i="' + (i + 1) + '"' + (i < TEN ? ' class="on"' : "") + "></i>"; }).join("") + '</span><span class="mono">' + TEN + "/9" + (TEN >= 9 ? " · trauma: una cicatrice" : "") + "</span>"; }
+ tens();
+ $("#tTen").addEventListener("click", function (e) { var i = e.target.getAttribute && e.target.getAttribute("data-i"); if (i) { TEN = +i === TEN ? +i - 1 : +i; tens(); } });
+ ["#tAct", "#tPos", "#tEff"].forEach(function (s) { $(s).addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; $$("button", $(s)).forEach(function (x) { x.classList.toggle("on", x === b); }); }); });
+ $("#tRoll").addEventListener("click", roll);
+}
+var OUT = {
+ crit: ["Critico", ["Ci riesci, e meglio di quanto sperassi: effetto aumentato.", "Ci riesci con un effetto maggiore, e nessun prezzo.", "Contro ogni probabilità: ci riesci, con effetto aumentato."]],
+ six: ["Successo pieno", ["Ottieni quello che volevi.", "Ottieni quello che volevi, senza conseguenze.", "Ce la fai, anche se eri con le spalle al muro."]],
+ mid: ["Successo con un prezzo", ["Ci riesci, ma con una complicazione minore o un effetto ridotto.", "Ci riesci, ma paghi: un danno, una complicazione o una posizione peggiore.", "Ci riesci, ma paghi caro: danno grave o complicazione seria."]],
+ low: ["Va male", ["Fallisci, ma puoi riprovare da una posizione rischiosa.", "Va male: danno, complicazione o la posizione diventa disperata.", "Va malissimo: danno grave, complicazione seria, occasione perduta."]]
+};
+function roll() {
+ var act = $("#tAct .on").getAttribute("data-a"), pos = +$("#tPos .on").getAttribute("data-v"), eff = $("#tEff .on").textContent;
+ var n = (VISENYA.act[act] || 0) + ($("#tPush").checked ? 1 : 0) + ($("#tHelp").checked ? 1 : 0);
+ if ($("#tPush").checked) { TEN = Math.min(9, TEN + 2); $("#tTen").dispatchEvent(new Event("x")); }
+ var zero = n === 0, k = zero ? 2 : n, ds = [];
+ for (var i = 0; i < k; i++) ds.push(1 + Math.floor(Math.random() * 6));
+ var top = zero ? Math.min.apply(null, ds) : Math.max.apply(null, ds), sixes = ds.filter(function (x) { return x === 6; }).length;
+ var key = !zero && sixes > 1 ? "crit" : top === 6 ? "six" : top >= 4 ? "mid" : "low";
+ var topI = ds.indexOf(top);
+ var res = $("#tRes");
+ res.innerHTML = '<div class="dice">' + ds.map(function (v, i) { return '<span class="die spin d' + v + (i === topI ? " best" : zero ? "" : " low") + '" style="animation-delay:' + i * 70 + 'ms"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>'; }).join("") + '</div><div class="out ' + (key === "crit" ? "crit" : key === "low" ? "bad" : "") + '"><b>' + (zero ? "Due dadi, il più basso: " : "") + top + " · " + OUT[key][0] + "</b><small>" + OUT[key][1][pos] + " Effetto " + eff.toLowerCase() + ".</small></div><p class=\"mono\" style=\"margin:14px 0 0\">" + act + " · " + (zero ? "0 punti" : n + (n === 1 ? " dado" : " dadi")) + ($("#tPush").checked ? " · ti sei spinta oltre: +2 Tensione" : "") + "</p>";
+ var t = $("#tTen"); t.innerHTML = '<span class="pips">' + Array.apply(null, Array(9)).map(function (_, i) { return '<i data-i="' + (i + 1) + '"' + (i < TEN ? ' class="on"' : "") + "></i>"; }).join("") + '</span><span class="mono">' + TEN + "/9" + (TEN >= 9 ? " · trauma: una cicatrice" : "") + "</span>";
+}
+
+/* ---------- la scheda ---------- */
+function scaleSvg(v) {
+ var ang = v * 7;
+ return '<svg viewBox="0 0 360 150"><line x1="180" y1="40" x2="180" y2="140" stroke="var(--line3)" stroke-width="3"/><path d="M150 140h60" stroke="var(--line3)" stroke-width="4"/><circle cx="180" cy="40" r="6" fill="var(--a)"/>' +
+ '<g class="beam" style="transform:rotate(' + ang + 'deg)"><line x1="50" y1="40" x2="310" y2="40" stroke="var(--soft)" stroke-width="3"/>' +
+ '<g class="pan" style="transform:rotate(' + (-ang) + 'deg); transform-origin:50px 40px"><line x1="50" y1="40" x2="28" y2="88" stroke="var(--line3)"/><line x1="50" y1="40" x2="72" y2="88" stroke="var(--line3)"/><path d="M20 88h60c-4 12-14 18-30 18s-26-6-30-18z" fill="' + (v < 0 ? "var(--a)" : "var(--panel3)") + '" stroke="var(--line3)"/><text x="50" y="126" text-anchor="middle">' + VISENYA.P[0] + "</text></g>" +
+ '<g class="pan" style="transform:rotate(' + (-ang) + 'deg); transform-origin:310px 40px"><line x1="310" y1="40" x2="288" y2="88" stroke="var(--line3)"/><line x1="310" y1="40" x2="332" y2="88" stroke="var(--line3)"/><path d="M280 88h60c-4 12-14 18-30 18s-26-6-30-18z" fill="' + (v > 0 ? "var(--a)" : "var(--panel3)") + '" stroke="var(--line3)"/><text x="310" y="126" text-anchor="middle">' + VISENYA.P[1] + "</text></g></g></svg>";
+}
+var BAL = VISENYA.bal;
+function balTxt(v) { return v === 0 ? "in equilibrio" : "<b>" + Math.abs(v) + "</b> verso " + (v < 0 ? VISENYA.P[0] : VISENYA.P[1]) + (Math.abs(v) === 3 ? " · il Bivio!" : ""); }
+function scheda() {
+ var c = VISENYA;
+ return '<div class="pg"><div class="wrap"><div class="sheet">' +
+ '<div class="sh-hero"><div class="frame" style="--vc:#B03A2E"><span style="background-image:url(\'' + VIS + '\')"></span><em>C</em></div><div class="sh-id"><span class="k">Scheda personaggio · sigillata dai maestri</span><h2>Visenya Targaryen</h2><div class="sh-sub">Erede · Terre della Corona · Casa Targaryen</div><blockquote>Mi hanno insegnato a sorridere ai lord. Nessuno mi ha mai insegnato a dimenticarne i nomi.</blockquote>' +
+ '<div class="ids">' + [["Regione", "Terre della Corona"], ["Ruolo", "Erede"], ["Titolo", "Principessa di Roccia del Drago, Erede al Trono di Spade"], ["Luogo di nascita", "Approdo del Re"], ["Casata", "Targaryen"], ["Età", "18 anni"], ["Fede", "I Sette per dovere, il fuoco per sangue"], ["Temperamento", "Fiera, paziente, implacabile"], ["Interpretata da", "Skylark"]].map(function (x) { return "<div><span>" + x[0] + "</span><b>" + x[1] + "</b></div>"; }).join("") + "</div></div></div>" +
+ '<section class="sys"><header class="sys-h"><span class="k">Il personaggio in gioco</span><h3>Sistema</h3><p>Azioni da 0 a 4: il valore di un attributo è il numero delle sue azioni con almeno un punto. Passa sulle azioni, gira i doni, prova la Bilancia.</p></header><div class="sy">' +
+ '<div class="sy-top"><div class="cell arch"><span class="k">Archetipo</span><b>Erede</b><small>Principi: Dovere · Libertà</small></div><div class="cell rank"><span class="k">Rango</span><b>4</b><small>Sangue reale</small>' + pips(4, 4) + '</div><div class="cell bl"><span class="k">La Bilancia</span><div class="scale" id="scale">' + scaleSvg(BAL) + '</div><div class="scale-ctl" style="justify-content:center"><button type="button" data-b="-1" title="Verso Dovere">&minus;</button><span id="balT">' + balTxt(BAL) + '</span><button type="button" data-b="1" title="Verso Libertà">+</button></div></div></div>' +
+ '<div class="sy-attrs">' + ATTR.map(function (A) { return '<div class="sa"><header><div><b>' + A.n + "</b><span>" + A.s + "</span></div><em>" + attrVal(c, A) + "</em></header>" + A.a.map(function (x) { var v = c.act[x] || 0; return '<div class="sact' + (v ? "" : " z") + '" title="' + ACTDESC[x] + '"><span>' + x + "</span>" + pips(v, 4) + "</div>"; }).join("") + "</div>"; }).join("") + "</div>" +
+ '<div class="sy-state"><div class="cell ten"><span class="k">Tensione</span><em>' + c.ten + "<small>/9</small></em>" + pips(c.ten, 9) + '</div><div class="cell"><span class="k">Cicatrici</span><span class="scars"><i></i><i></i><i></i><i></i></span><b>nessuna</b></div><div class="cell"><span class="k">Ferite</span><b>nessuna</b></div><div class="cell"><span class="k">Armatura</span><b>nessuna</b></div></div>' +
+ '<div class="gift-row">' +
+ '<div class="flip blood" tabindex="0"><div><span class="k">Dono del sangue</span><b>Cavalcadraghi</b><p>Vhaelar risponde a lei sola, e a nessun altro sulla sua schiena.</p><span class="turn">gira: il fardello</span></div><div><span class="k">Il fardello</span><p>Quando un tiro che coinvolge Vhaelar fa 1-3, il drago agisce da sé. Ogni volta che combatte, la casata Targaryen prende 2 Inimicizie.</p><span class="turn">gira</span></div></div>' +
+ '<div class="flip blood" tabindex="0"><div><span class="k">Dono del sangue</span><b>Sogni di drago</b><p>Fuoco sull\'acqua, una corona spezzata in tre, un inverno senza neve.</p><span class="turn">gira: il fardello</span></div><div><span class="k">Il fardello</span><p>Ogni sogno costa 2 Tensione, e chi la sente parlarne la crede folle o pericolosa.</p><span class="turn">gira</span></div></div>' +
+ '<div class="flip" tabindex="0"><div><span class="k">Dote</span><b>Il nome apre le porte</b><p>Una volta per giocata, un Targaryen entra dove nessun altro entrerebbe.</p><span class="turn">gira</span></div><div><span class="k">Come si usa</span><p>Spendi la dote per avere effetto Grande su Comandare o Frequentare a corte.</p><span class="turn">gira</span></div></div></div>' +
+ '<div class="sy-res"><div class="cell"><span class="k">Monete</span><em>2<small>/4</small></em><span class="coins"><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="cell"><span class="k">Forziere</span><em>25<small>/40</small></em><span class="bar"><i style="width:62%"></i></span></div><div class="cell"><span class="k">Esperienza</span><em>0<small> px</small></em><span class="bar"><i style="width:2%"></i></span></div><div class="cell"><span class="k">Conforto</span><b style="font:italic 400 16px/1.45 var(--fb)">La famiglia, il fratello minore Daeron, l\'unico che non le chiede niente.</b></div></div>' +
+ "</div></section>" +
+ '<div class="dragon-card"><div class="ph" style="background-image:url(\'' + KAR("2019/11/KAR-GoT7-dragonstone3-768x432.jpg") + '\')"></div><div><span class="k">Il drago</span><h4>Vhaelar</h4><p>Un drago adulto, dalle scaglie color osso venate d\'argento e le ali grigie come cenere fredda. Si è legato a Visenya quando lei aveva tredici anni, nella Fossa del Drago, e da allora non ha accettato nessun altro sulla schiena. Obbedisce agli ordini in alto valyriano, quando ne ha voglia.</p><p class="burden">Fardello: quando un tiro che coinvolge Vhaelar fa 1-3, il drago agisce da sé.</p></div></div>' +
+ '<div class="sh-tabs"><div class="tabs"><button class="on" data-tab="asp">Aspetto</button><button data-tab="car">Carattere</button><button data-tab="sto">Storia</button></div>' +
+ '<div class="sh-pane" data-pane="asp">Capelli d\'argento chiarissimo, intrecciati alla maniera dell\'antica Valyria; occhi viola cupo, quasi neri a lume di candela. È alta e sottile e si muove con la calma di chi sa di essere guardata. Veste di nero e di rosso, i colori della sua casata, e al collo porta un drago a tre teste di rubini che fu di sua nonna.</div>' +
+ '<div class="sh-pane" data-pane="car" hidden>Paziente come chi è cresciuta in una corte che aspetta la sua morte, fiera come chi sa di non poterlo mostrare. Ascolta più di quanto parli, ricorda tutto, perdona poco. Con il fratello minore Daeron torna la ragazza che faceva le corse sui bastioni di Roccia del Drago.</div>' +
+ '<div class="sh-pane" data-pane="sto" hidden>Prima figlia del re, nata ad Approdo del Re e cresciuta a Roccia del Drago. Da quando il padre ha smesso di scendere a cena, la successione è diventata la parola più pronunciata a corte, e la meno detta ad alta voce. Visenya ha deciso di non aspettare che altri scelgano per lei.</div></div>' +
+ '<div class="bonds"><div class="bond">' + svg("link") + '<div><b>Il re suo padre</b><p>Lo ama e lo teme in parti uguali; da lui ha imparato a tacere.</p></div></div><div class="bond">' + svg("link") + "<div><b>Ser Corwyn Celtigar</b><p>Il suo scudo giurato, l'unico a cui volti le spalle senza pensarci.</p></div></div></div>" +
+ "</div></div></div>";
+}
+function schedaAfter() {
+ $$(".flip").forEach(function (f) { function t() { f.classList.toggle("on"); } f.addEventListener("click", t); f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } }); });
+ $(".scale-ctl").addEventListener("click", function (e) { var b = e.target.closest("button[data-b]"); if (!b) return; BAL = Math.max(-3, Math.min(3, BAL + +b.getAttribute("data-b"))); $("#scale").innerHTML = scaleSvg(BAL); $("#balT").innerHTML = balTxt(BAL); if (Math.abs(BAL) === 3) toast("Il Bivio: abbracciare il principio (+2 px), spezzarsi con una cicatrice, o tradirlo. Capitolo VII.", "crown"); });
+}
+
+/* ---------- le casate ---------- */
+function casate(k) {
+ var h = HS[k];
+ return '<div class="pg"><section class="band" style="--vc:#B03A2E"><div class="ph" style="background-image:url(\'' + KAR("2019/12/KAR-GoT8-kingslanding12-768x432.jpg") + '\')"></div><div class="wrap"><span class="k">La Cittadella · capitolo X del manuale</span><h1>Il registro delle casate</h1><p>Ogni stemma racconta una guerra, ogni motto una promessa. Passa sugli stendardi, aprili: dentro ci sono le terre, l\'oro e i debiti.</p></div></section><div class="wrap"><div class="banners" id="banners">' +
+ HOUSES.map(function (H) { return '<button class="bn' + (H.k === k ? " on" : "") + '" type="button" data-k="' + H.k + '" style="--c1:' + H.c1 + ";--c2:" + H.c2 + '"><span class="cloth"><svg viewBox="0 0 24 24">' + SIG[H.sig] + "</svg><b>" + H.n + "</b></span><small>«" + H.m + "»</small></button>"; }).join("") +
+ '</div><div id="hsHost">' + (h ? houseSheet(h) : '<p class="mono" style="margin:30px 0 60px; text-align:center">Scegli uno stendardo per aprire la casata.</p>') + "</div></div></div>";
+}
+function houseSheet(h) {
+ var r = R[h.r];
+ return '<section class="hs" style="--c1:' + h.c1 + ";--c2:" + h.c2 + '"><header class="hs-h">' + shield(h, "big-shield") + '<div><span class="k">Rango V · ' + (h.k === "targaryen" ? "casata reale" : "grande casata") + " · " + r.n + "</span><h2>Casa " + h.n + "</h2><p>«" + h.m + "»</p></div><div class=\"mono\" style=\"text-align:right\">Seggio<br><b style=\"color:var(--strong); font:900 18px/1.2 var(--fh)\">" + h.s + '</b></div></header><div class="hs-b"><div><span class="k" style="margin-bottom:16px">I cinque pilastri</span>' +
+ PILL.map(function (p, i) { var v = h.p[i], s = ""; for (var j = 1; j <= 4; j++) s += "<s" + (j <= v ? ' class="on"' : "") + "></s>"; return '<div class="pil"><span>' + p + "</span><i>" + s + "</i><b>" + v + "</b></div>"; }).join("") +
+ '<div class="tri"><div><b>Salda</b><span>Presa</span></div><div><b>' + h.t + '<small style="font-size:12px; color:var(--mute)">/12</small></b><span>Tesoro</span></div><div class="' + (h.i >= 4 ? "hot" : "") + '"><b>' + h.i + '<small style="font-size:12px; color:var(--mute)">/9</small></b><span>Inimicizie</span></div></div>' +
+ '<div class="council-roll"><p>Il consiglio del mese: ogni casata sceglie un\'azione (amministrare, fortificare, intrigare, commerciare…) e tira sul pilastro giusto.</p><button class="btn" type="button" data-act="consiglio" data-p="' + h.p.join(",") + '">' + svg("dice") + " Tira per il consiglio</button></div></div>" +
+ '<div><span class="k" style="margin-bottom:12px">I possedimenti</span>' + h.hold.map(function (x) { return '<div class="hold">' + svg("shield", "ico").replace('class="ico"', 'class="ico" style="width:15px;height:15px;color:var(--a2)"') + x[0] + "<small>" + x[1] + "</small></div>"; }).join("") + '<span class="k" style="margin:22px 0 12px">I membri</span>' + (h.k === "targaryen" ? '<a class="hrow" href="#scheda/visenya"><span class="face" style="width:40px"><span class="pic" style="background-image:url(\'' + VIS + '\'); box-shadow:none"></span></span><div><b>Visenya Targaryen</b><small>Erede · Skylark</small></div></a>' : '<p class="mono" style="margin:0">Nessun membro ancora. Il primo nome di questa casata può essere il tuo.</p>') + "</div></div></section>";
+}
+function casateAfter() {
+ $("#banners").addEventListener("click", function (e) { var b = e.target.closest(".bn"); if (!b) return; location.hash = "#casate/" + b.getAttribute("data-k"); });
+}
+
+/* ---------- il manuale ---------- */
+var CH = [["I", "regolamento", "Il regolamento"], ["II", "mondo", "Il mondo"], ["III", "dadi", "I dadi"], ["IV", "personaggio", "Creare il personaggio"], ["V", "azioni", "Le azioni"], ["VI", "archetipi", "Gli archetipi"], ["VII", "bilancia", "La Bilancia"], ["VIII", "tensione", "Tensione e cicatrici"], ["IX", "doni", "I doni del sangue"], ["X", "casate", "Le casate"], ["XI", "guerra", "La guerra"], ["XII", "modelli", "I modelli"]];
+var ARCH = [["Erede", "Dovere", "Libertà", "Il nome che porti è un trono o una condanna."], ["Cavaliere", "Onore", "Sopravvivenza", "Hai giurato. Ora devi decidere a chi."], ["Tessitore", "Lealtà", "Ambizione", "Ogni filo che tiri ne muove un altro."], ["Maestro", "Verità", "Servizio", "La catena pesa più di quanto sembri."], ["Mercenario", "Oro", "Parola data", "Il prezzo è il prezzo, finché qualcuno non paga di più."], ["Cortigiano", "Maschera", "Volto", "A corte si sopravvive recitando bene."], ["Bastardo", "Appartenenza", "Rivalsa", "Un nome di neve, di sabbia, di fiumi."], ["Ramingo", "Giuramento", "Libertà", "La strada è l'unica casa che non ti tradisce."]];
+var GIFTS = [["Cavalcadraghi", "Un drago risponde a te.", "Il drago agisce da sé quando le cose vanno male."], ["Sogni di drago", "Sogni ciò che verrà.", "Ogni sogno costa Tensione, e la gente ti teme."], ["Metamorfo", "Entri nella mente di un animale.", "Ogni volta, un po' meno umano."], ["Veggenza verde", "Vedi attraverso gli alberi diga.", "Il passato non ti lascia andare."], ["Il fuoco rosso", "Le fiamme ti mostrano visioni.", "Il Signore della Luce chiede sempre qualcosa."], ["Magia del sangue", "Il sangue apre ciò che è chiuso.", "Il prezzo è sempre una vita."]];
+function manuale(k) {
+ var ch = CH.filter(function (x) { return x[1] === k; })[0] || CH[2];
+ var body = "";
+ if (ch[1] === "dadi") body =
+  '<h3><small>§ 01</small>Quando si tira</h3><p>Si tira quando un personaggio tenta qualcosa di rischioso o incerto e l\'esito conta per la storia. Se non c\'è pericolo e non c\'è fretta, si scrive e basta: nessuno tira per salire le scale del proprio castello.</p>' +
+  '<h3><small>§ 02</small>Il tiro d\'azione</h3><p>Tira tanti dadi quanti sono i punti nell\'azione, da 0 a 4. Con 0 punti tiri due dadi e tieni il più basso. Conta solo il dado più alto.</p><table class="otab"><tr><th>Dado più alto</th><th>Esito</th></tr><tr><td>Due 6</td><td>Critico: ci riesci, con un vantaggio in più</td></tr><tr><td>6</td><td>Successo pieno</td></tr><tr class="hl"><td>4 o 5</td><td>Successo con un prezzo</td></tr><tr><td>da 1 a 3</td><td>Va male</td></tr></table>' +
+  '<h3><small>§ 03</small>Posizione ed effetto</h3><p>Prima di tirare si decide quanto si rischia (la posizione) e quanto si ottiene (l\'effetto). Tocca una casella: è la combinazione del tiro di Visenya al Concilio.</p><div class="grid-pe" id="pe"><span class="gh"></span><span class="gh">Scarso</span><span class="gh">Normale</span><span class="gh">Grande</span>' + ["Controllata", "Rischiosa", "Disperata"].map(function (p, i) { return '<span class="rh">' + p + "</span>" + ["Ottieni poco, rischi poco", "Ottieni il giusto, rischi poco", "Ottieni molto, rischi poco", "Ottieni poco, rischi il giusto", "Il tiro standard", "Ottieni molto, rischi il giusto", "Ottieni poco, rischi tutto", "Ottieni il giusto, rischi tutto", "Il tutto per tutto"].slice(i * 3, i * 3 + 3).map(function (t, j) { return '<span class="' + (i === 1 && j === 1 ? "on" : "") + '" data-pe="1">' + t + "</span>"; }).join(""); }).join("") + "</div>" +
+  '<h3><small>§ 04</small>Spingersi oltre e resistere</h3><p>Puoi spingerti oltre per un dado in più o un effetto migliore: costa 2 Tensione. Puoi resistere a una conseguenza tirando l\'attributo giusto: la Tensione che paghi è 6 meno il dado più alto. Prova tutto al <a href="#giocata" style="color:var(--a2)">tavolo dei dadi</a> nella giocata.</p>' +
+  '<h3><small>§ 05</small>Gli orologi</h3><p>Le imprese lunghe, i pericoli che crescono, le trame del Concilio: si misurano con orologi da 4, 6 o 8 spicchi. Tocca gli spicchi per riempirli.</p><div class="clocks" id="clocks">' + [["La successione", 8, 3], ["Le guardie si insospettiscono", 4, 1], ["Il torneo della Mano", 6, 2]].map(function (c, i) { return '<div class="clock" data-n="' + c[1] + '" data-v="' + c[2] + '"><svg viewBox="0 0 100 100"></svg><b>' + c[0] + "</b><small>" + c[2] + " su " + c[1] + "</small></div>"; }).join("") + "</div>" +
+  '<p class="note">Non ci sono Difficoltà da superare. Da una situazione all\'altra cambiano la posizione e l\'effetto.</p>';
+ else if (ch[1] === "archetipi") body = "<p>Otto archetipi, ognuno con due principi in tensione tra loro. Il personaggio si muove sulla Bilancia tra i due: è il suo arco, la sua storia.</p>" + '<div class="gift-row" style="grid-template-columns:repeat(2, minmax(0, 1fr))">' + ARCH.map(function (a) { return '<div class="flip" tabindex="0" style="min-height:130px"><div><span class="k">Archetipo</span><b>' + a[0] + "</b><p>" + a[3] + '</p><span class="turn">gira: i principi</span></div><div><span class="k">I principi</span><b>' + a[1] + " · " + a[2] + '</b><p>Quando agisci secondo un principio, la Bilancia si sposta verso di lui.</p><span class="turn">gira</span></div></div>'; }).join("") + "</div>";
+ else if (ch[1] === "doni") body = "<p>La magia non sta negli attributi: è un dono del sangue, raro, approvato dallo staff, e ognuno ha il suo fardello.</p>" + '<div class="gift-row">' + GIFTS.map(function (g) { return '<div class="flip blood" tabindex="0"><div><span class="k">Dono del sangue</span><b>' + g[0] + "</b><p>" + g[1] + '</p><span class="turn">gira: il fardello</span></div><div><span class="k">Il fardello</span><p>' + g[2] + '</p><span class="turn">gira</span></div></div>'; }).join("") + "</div>";
+ else if (ch[1] === "bilancia") body = '<p>La Bilancia va da 3 verso il primo principio a 3 verso il secondo. Si muove a fine giocata, quando ti appelli a un principio (una volta per giocata, +1 dado) o quando altri ti mettono di fronte alle tue parole.</p><div class="cell bl" style="max-width:460px"><span class="k">Prova la Bilancia di Visenya</span><div class="scale" id="scale">' + scaleSvg(BAL) + '</div><div class="scale-ctl" style="justify-content:center"><button type="button" data-b="-1">&minus;</button><span id="balT">' + balTxt(BAL) + '</span><button type="button" data-b="1">+</button></div></div><h3><small>§ 02</small>Il Bivio</h3><p>A 3, il personaggio è al Bivio: abbraccia il principio (+2 px), si spezza con una cicatrice, o lo tradisce. Solo dopo il Bivio arriva l\'ora della verità: una volta sola, con la Bilancia a 0, un successo critico con effetto grande.</p>';
+ else body = "<p>" + { regolamento: "Le regole della corte: rispetto, consenso, niente mastering obbligatorio. Ogni giocatore narra liberamente e i maestri intervengono negli eventi.", mondo: "Westeros e il Mare Stretto in un'epoca ancora da scegliere: i Sette Regni, le grandi casate, la Cittadella e i draghi.", personaggio: "Scegli un archetipo, distribuisci 7 punti nelle azioni (massimo 2 alla creazione), il rango, le monete e il conforto.", azioni: "Le dodici azioni, quattro per attributo: Piuma (mente), Ferro (armi), Gemma (corte).", tensione: "Nove caselle di Tensione: quando si riempiono, una cicatrice. La quarta cicatrice chiude la storia del personaggio.", casate: "Ogni casata ha cinque pilastri (Terre, Oro, Spade, Voce, Popolo), una Presa, un Tesoro e le Inimicizie. Ogni mese, il consiglio.", guerra: "Schiere, comandanti, orologi di battaglia, assedi e draghi.", modelli: "I modelli da copiare: la scheda del personaggio e la scheda della casata." }[ch[1]] + '</p><p class="note">Nel prototipo questo capitolo è un riassunto: il testo completo è già sul forum.</p>';
+ return '<div class="pg"><div class="wrap"><div class="book"><nav class="toc">' + CH.map(function (x) { return '<a href="#manuale/' + x[1] + '"' + (x === ch ? ' class="on"' : "") + "><i>" + x[0] + "</i>" + x[2] + "</a>"; }).join("") + '</nav><article class="leaf"><header class="leaf-h"><i>' + ch[0] + '</i><span class="k">Il manuale · capitolo ' + ch[0] + " di XII</span><h2>" + ch[2] + "</h2><p>" + ({ dadi: "Azioni, posizione, effetto e orologi", archetipi: "Otto strade, due principi ciascuna", doni: "La magia ha sempre un prezzo", bilancia: "Il tuo arco, tra due principi" }[ch[1]] || "Cronache dei Sette Regni · Forged in the Dark") + '</p></header><div class="leaf-b">' + body + '<p class="lic">Questo lavoro si basa su Blades in the Dark (bladesinthedark.com), un prodotto di One Seven Design, sviluppato e scritto da John Harper, e usato con la licenza Creative Commons Attribution 3.0 Unported.</p></div></article></div></div></div>';
+}
+function clockSvg(n, v) {
+ var o = "", cx = 50, cy = 50, r = 46;
+ for (var i = 0; i < n; i++) { var a1 = (i / n) * 6.283 - 1.5708, a2 = ((i + 1) / n) * 6.283 - 1.5708; o += '<path data-i="' + (i + 1) + '" class="' + (i < v ? "on" : "") + '" d="M50 50L' + (cx + r * Math.cos(a1)).toFixed(2) + " " + (cy + r * Math.sin(a1)).toFixed(2) + "A46 46 0 0 1 " + (cx + r * Math.cos(a2)).toFixed(2) + " " + (cy + r * Math.sin(a2)).toFixed(2) + 'Z"/>'; }
+ return o;
+}
+function manualeAfter() {
+ $$(".clock").forEach(function (c) {
+  var n = +c.getAttribute("data-n"), v = +c.getAttribute("data-v"), s = $("svg", c);
+  function draw() { s.innerHTML = clockSvg(n, v); $("small", c).textContent = v + " su " + n + (v === n ? " · scattato!" : ""); }
+  draw();
+  s.addEventListener("click", function (e) { var i = e.target.getAttribute("data-i"); if (!i) return; v = +i === v ? v - 1 : +i; draw(); if (v === n) toast("L'orologio «" + $("b", c).textContent + "» è scattato: succede quello che doveva succedere.", "glass"); });
+ });
+ var pe = $("#pe"); if (pe) pe.addEventListener("click", function (e) { var x = e.target.closest("[data-pe]"); if (!x) return; $$("[data-pe]", pe).forEach(function (y) { y.classList.toggle("on", y === x); }); });
+ $$(".flip").forEach(function (f) { f.addEventListener("click", function () { f.classList.toggle("on"); }); });
+ var sc = $(".scale-ctl"); if (sc) sc.addEventListener("click", function (e) { var b = e.target.closest("button[data-b]"); if (!b) return; BAL = Math.max(-3, Math.min(3, BAL + +b.getAttribute("data-b"))); $("#scale").innerHTML = scaleSvg(BAL); $("#balT").innerHTML = balTxt(BAL); });
+}
+
+/* ---------- pagina d'errore ---------- */
+function perso() {
+ return '<div class="lost" id="lost"><div class="map"></div><span class="flame"></span><div class="lost-in"><h1>Hic sunt dracones</h1><p>Questa pagina non è sulle mappe dei maestri. Muovi la candela, se hai coraggio.</p><a class="btn" href="#">Torna sulla Strada del Re</a></div></div>';
+}
+function persoAfter() {
+ var l = $("#lost");
+ l.addEventListener("mousemove", function (e) { l.style.setProperty("--x", e.clientX - (innerWidth > 860 ? 64 : 0) + "px"); l.style.setProperty("--y", e.clientY + "px"); });
+}
+
+/* ---------- l'ingresso: la lettera sigillata e il giuramento ---------- */
+function gate() {
+ var host = $("#gateHost");
+ host.innerHTML = '<div class="gate" id="gate"><button class="skip" type="button" data-act="gatex">Salta l\'ingresso</button><div class="letter" id="letter"><h2>Al lettore</h2><div class="from">Dal Concilio ristretto · Approdo del Re</div><p>Il re non scende più a cena. Le casate contano i loro alfieri, i maestri contano i corvi, e la città conta i giorni.</p><p>Se leggi queste righe, sei atteso a corte. Spezza il sigillo e giura fedeltà: da quel momento, ogni tua parola avrà un peso.</p><div class="sig">il Concilio</div><button class="wax" type="button" id="wax" aria-label="Tieni premuto per spezzare il sigillo"><svg class="ring" viewBox="0 0 136 136"><circle cx="68" cy="68" r="65"/></svg><svg viewBox="0 0 24 24"><path d="' + I.crown + '"/></svg><svg class="crack" viewBox="0 0 116 116"><path d="M58 8l-6 26 10 12-8 20 6 14-4 28M58 46l22-8M54 66l-24 10"/></svg></button><span class="holdtxt">Tieni premuto per spezzare il sigillo</span></div></div>';
+ var wax = $("#wax"), ring = $("circle", wax), crack = $(".crack", wax), t0 = 0, raf = 0, done = false;
+ function prog(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 1200); ring.style.strokeDashoffset = 408 * (1 - p); crack.style.opacity = p > .5 ? (p - .5) * 2 : 0; if (p >= 1) { breakIt(); return; } raf = requestAnimationFrame(prog); }
+ function start(e) { if (done) return; e.preventDefault(); t0 = 0; raf = requestAnimationFrame(prog); }
+ function stop() { if (done) return; cancelAnimationFrame(raf); ring.style.transition = "stroke-dashoffset .3s"; ring.style.strokeDashoffset = 408; crack.style.opacity = 0; setTimeout(function () { ring.style.transition = ""; }, 300); }
+ wax.addEventListener("pointerdown", start); wax.addEventListener("pointerup", stop); wax.addEventListener("pointerleave", stop);
+ wax.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") breakIt(); });
+ function breakIt() {
+  done = true; wax.classList.add("broken"); $(".holdtxt").textContent = "";
+  setTimeout(function () {
+   var cur = store("cdsr-casa") || "";
+   $("#gate").innerHTML = '<button class="skip" type="button" data-act="gatex">Salta</button><div class="oath"><span class="k">Il giuramento</span><h2>A chi giuri fedeltà?</h2><p>Scegli una casata: i suoi colori ti seguiranno in tutto il regno. Puoi cambiarla quando vuoi, dal tuo ritratto.</p><div class="oath-g">' + HOUSES.map(function (h) { return '<button type="button" data-k="' + h.k + '" style="--c2:' + h.c2 + '"' + (h.k === cur ? ' class="on"' : "") + ">" + shield(h) + "<b>" + h.n + "</b><small>«" + h.m + "»</small></button>"; }).join("") + '</div><div class="oath-f"><span class="chosen" id="chosen">' + (cur ? "Hai giurato a <b>Casa " + HS[cur].n + "</b>" : "Nessuna casata: sei una spada libera.") + '</span><a class="btn main" href="#" data-act="giura">Entra nel regno ' + svg("arrow", "arr") + "</a></div></div>";
+   $(".oath-g").addEventListener("click", function (e) { var b = e.target.closest("button[data-k]"); if (!b) return; var k = b.getAttribute("data-k"); $$(".oath-g button").forEach(function (x) { x.classList.toggle("on", x === b); }); house(k); $("#chosen").innerHTML = "Hai giurato a <b>Casa " + HS[k].n + "</b> · «" + HS[k].m + "»"; });
+  }, 650);
+ }
+}
+function house(k) { if (k && HS[k]) { html.setAttribute("data-h", k); store("cdsr-casa", k); } }
+function closeGate(msg) {
+ var g = $("#gate"); if (!g) return;
+ store("cdsr-letta", "1"); g.style.transition = "opacity .5s"; g.style.opacity = "0";
+ setTimeout(function () { $("#gateHost").innerHTML = ""; }, 500);
+ var k = store("cdsr-casa");
+ if (msg && k && HS[k]) toast("Hai giurato fedeltà a Casa " + HS[k].n + ": «" + HS[k].m + "»", "crown");
+}
+
+/* =====================================================================
+   IL ROUTER
+   ===================================================================== */
+var route = { p: "home", a: "" };
+var CRUMB = { home: "", terra: "Le terre", giocata: "Le Terre della Corona · <b>Cenere e ceralacca</b>", scheda: "La Cittadella · <b>Visenya Targaryen</b>", casate: "La Cittadella · <b>Le casate</b>", manuale: "Le Porte · <b>Il manuale</b>", perso: "<b>Fuori dalle mappe</b>" };
+function dotsFor(list) { $("#dots").innerHTML = list.map(function (x) { return '<a href="#' + x[0] + '" data-id="' + x[0] + '" data-t="' + x[1] + '"></a>'; }).join(""); }
+var FORCE = null;
+function parse() {
+ var h = FORCE !== null ? FORCE : location.hash.replace(/^#/, ""); FORCE = null; var parts = h.split("/");
+ if (!h || h === "corveria" || h === "ingresso") return { p: "home", a: "", x: h };
+ if (/^(s-|st-)/.test(h)) return { p: "home", a: "", anchor: h };
+ var ok = { terra: 1, giocata: 1, scheda: 1, casate: 1, manuale: 1, perso: 1 };
+ if (!ok[parts[0]]) return { p: "perso", a: "" };
+ return { p: parts[0], a: parts[1] || "" };
+}
+var first = true;
+function render() {
+ var nr = parse(), same = nr.p === route.p && nr.a === route.a && !first && nr.p === "home";
+ if (nr.anchor && route.p === "home" && !first) { var el = $("#" + nr.anchor); if (el) scrollTo({ top: el.getBoundingClientRect().top + pageYOffset - 100, behavior: "smooth" }); return; }
+ if (same) { extras(nr); return; }
+ var go = function () {
+  route = nr;
+  var app = $("#app");
+  $("#dots").innerHTML = "";
+  if (nr.p === "home") app.innerHTML = home();
+  else if (nr.p === "terra") app.innerHTML = terra(nr.a);
+  else if (nr.p === "giocata") app.innerHTML = giocata();
+  else if (nr.p === "scheda") app.innerHTML = scheda();
+  else if (nr.p === "casate") app.innerHTML = casate(nr.a);
+  else if (nr.p === "manuale") app.innerHTML = manuale(nr.a);
+  else app.innerHTML = perso();
+  $("#crumb").innerHTML = nr.p === "terra" ? "Le terre · <b>" + (R[nr.a] || R.corona).n + "</b>" : CRUMB[nr.p] || "";
+  $$("#rl a.ri").forEach(function (a) { var h = a.getAttribute("href"); a.classList.toggle("on", h === "#" ? nr.p === "home" : h.indexOf("#" + nr.p) === 0 || (nr.p === "terra" && h.indexOf("#terra") === 0)); });
+  if (nr.p === "home") homeAfter();
+  if (nr.p === "terra") tabsAfter($("#app"));
+  if (nr.p === "giocata") giocataAfter();
+  if (nr.p === "scheda") { schedaAfter(); tabsAfter($("#app")); }
+  if (nr.p === "casate") casateAfter();
+  if (nr.p === "manuale") manualeAfter();
+  if (nr.p === "perso") persoAfter();
+  scrollTo(0, nr.anchor ? 0 : 0);
+  if (nr.anchor) setTimeout(function () { var el = $("#" + nr.anchor); if (el) scrollTo({ top: el.getBoundingClientRect().top + pageYOffset - 100 }); }, 60);
+  if (nr.p === "giocata" && location.hash === "#rispondi") { }
+  onScroll(); weatherNow(); extras(nr);
+ };
+ if (first) { first = false; go(); return; }
+ var st = $("#stamp"); st.classList.add("on");
+ setTimeout(function () { go(); setTimeout(function () { st.classList.remove("on"); }, 160); }, 260);
+}
+function extras(nr) {
+ if (nr.x === "corveria") setTimeout(function () { corvi(true); }, 400);
+ if (nr.x === "ingresso") gate();
+}
+function onScroll() {
+ var y = pageYOffset;
+ $("#top").classList.toggle("clear", (route.p === "home" || route.p === "perso") && y < innerHeight * .6);
+ var ds = $$("#dots a"), cur = null;
+ ds.forEach(function (a) { var el = $("#" + a.getAttribute("data-id")); if (el && el.getBoundingClientRect().top < innerHeight * .45) cur = a; });
+ ds.forEach(function (a) { a.classList.toggle("on", a === cur); });
+ if (route.p === "home") weatherNow();
+}
+
+/* ---------- clic ovunque ---------- */
+d.addEventListener("click", function (e) {
+ var t = e.target.closest("[data-pop],[data-act]");
+ var a = e.target.closest("a[href]");
+ if (a && $("#pop").classList.contains("on") && !t) closePop();
+ if (!t) return;
+ var p = t.getAttribute("data-pop");
+ if (p) { e.preventDefault(); if (popOpen === p) { closePop(); return; } popOpen = p; POPS[p](); return; }
+ var act = t.getAttribute("data-act");
+ if (act === "px") closePop();
+ else if (act === "su") scrollTo({ top: 0, behavior: "smooth" });
+ else if (act === "giu") scrollTo({ top: d.documentElement.scrollHeight, behavior: "smooth" });
+ else if (act === "tema") { var g = html.getAttribute("data-t") === "giorno" ? "notte" : "giorno"; html.setAttribute("data-t", g); store("cdsr-tema", g); themeIcon(); }
+ else if (act === "corvi") { e.preventDefault(); corvi(); }
+ else if (act === "cvx") corvi(false);
+ else if (act === "scorri") { var s = $(".strip"); scrollTo({ top: s.getBoundingClientRect().top + pageYOffset - 70, behavior: "smooth" }); }
+ else if (act === "sussurro") rumor(1);
+ else if (act === "stagione") {
+  var cur = html.getAttribute("data-s") || "estate", nx = SORDER[(SORDER.indexOf(cur) + 1) % 4];
+  html.setAttribute("data-s", nx); $("#sN").textContent = SEASONS[nx][0]; $("#sT").textContent = SEASONS[nx][1];
+  whiteRaven(); toast("Dalla Cittadella partono i corvi bianchi: è " + (nx === "estate" ? "l'Estate" : nx === "autunno" ? "l'Autunno" : nx === "inverno" ? "l'Inverno" : "la Primavera") + ".", "raven");
+  weatherNow();
+ }
+ else if (act === "gatex") closeGate(false);
+ else if (act === "giura") { e.preventDefault(); closeGate(true); if (location.hash === "#ingresso") { try { history.replaceState(null, "", location.href.split("#")[0]); } catch (er) { } } }
+ else if (act === "sigilla") { var ta = $("#rispondi textarea"); var st = $("#stamp"); st.classList.add("on"); setTimeout(function () { st.classList.remove("on"); }, 700); toast(ta && ta.value.trim() ? "Messaggio sigillato e inviato. Nel prototipo non parte davvero." : "Prima scrivi qualcosa: un sigillo su una pergamena vuota non convince nessuno.", "quill"); }
+ else if (act === "consiglio") { var pv = t.getAttribute("data-p").split(",").map(Number), pi = Math.floor(Math.random() * 5), n = pv[pi], ds = []; for (var i = 0; i < Math.max(1, n); i++) ds.push(1 + Math.floor(Math.random() * 6)); var top = n ? Math.max.apply(null, ds) : Math.min.apply(null, ds); toast("Consiglio del mese su " + PILL[pi] + " (" + n + " " + (n === 1 ? "dado" : "dadi") + "): " + ds.join(", ") + " → " + (top === 6 ? "successo pieno" : top >= 4 ? "successo con un prezzo" : "va male, le Inimicizie salgono"), "dice"); }
+});
+d.addEventListener("keydown", function (e) {
+ if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); popOpen = "cerca"; POPS.cerca(); }
+ if (e.key === "Escape") { closePop(); corvi(false); }
+});
+/* i link interni passano sempre dal router: htmlpreview aggiunge un <base> che li porterebbe altrove */
+d.addEventListener("click", function (e) {
+ if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+ var a = e.target.closest('a[href^="#"]'); if (!a) return;
+ e.preventDefault();
+ var h = a.getAttribute("href"), id = h.slice(1), el = id && !/\//.test(id) && d.getElementById(id);
+ if (el && !/^(terra|giocata|scheda|casate|manuale|perso|corveria|ingresso)$/.test(id)) { scrollTo({ top: el.getBoundingClientRect().top + pageYOffset - 90, behavior: "smooth" }); return; }
+ if (h === "#") {
+  if (a.closest(".pop")) return;
+  if (route.p === "home" && !location.hash) { scrollTo({ top: 0, behavior: "smooth" }); return; }
+  try { history.pushState(null, "", location.href.split("#")[0]); } catch (er) { FORCE = ""; }
+  render(); return;
+ }
+ if (location.hash === h) render(); else location.hash = h;
+});
+$("#popBg").addEventListener("click", closePop);
+$("#cvF").addEventListener("submit", sendRaven);
+/* il nome delle voci, al passaggio */
+var tip = $("#tip");
+d.addEventListener("mouseover", function (e) {
+ var a = e.target.closest(".rail [data-t], .top [data-t]"); if (!a) { tip.hidden = true; return; }
+ var r = a.getBoundingClientRect(); tip.textContent = a.getAttribute("data-t");
+ if (a.closest(".rail") && innerWidth > 860) { tip.style.left = r.right + 12 + "px"; tip.style.top = r.top + r.height / 2 - 13 + "px"; tip.classList.remove("tb-tip"); }
+ else { tip.style.left = Math.min(innerWidth - 200, r.left - 20) + "px"; tip.style.top = r.bottom + 10 + "px"; }
+ tip.hidden = false;
+});
+addEventListener("scroll", function () { requestAnimationFrame(onScroll); }, { passive: true });
+addEventListener("hashchange", render);
+
+/* ---------- avvio ---------- */
+var th = store("cdsr-tema"); if (th) html.setAttribute("data-t", th);
+var hk = store("cdsr-casa"); if (hk && HS[hk]) html.setAttribute("data-h", hk);
+buildRail(); cvDraw(); meteoInit(); render();
+if (!store("cdsr-letta") && !location.hash) gate();
+})();
+</script>
+</body>
+</html>
