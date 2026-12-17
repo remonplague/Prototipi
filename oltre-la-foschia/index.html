@@ -214,7 +214,8 @@ html.mortale .hero .fogs i{opacity:.9}
 .blk{padding:84px 0 0}
 /* ---------- la mappa del Campo ---------- */
 .mappa{position:relative; padding:0; overflow:hidden}
-.mappa svg{display:block; width:100%; height:auto}
+.mappa>svg:first-child{display:block; width:100%; height:auto}
+.mappa .rosa{width:62px; height:62px}
 .mappa .hot{cursor:pointer}
 .mappa .hot .zone{fill:rgba(239,230,214,0); stroke:none; transition:fill .3s}
 .mappa .hot:hover .zone, .mappa .hot.on .zone{fill:rgba(239,230,214,.05)}
@@ -509,7 +510,7 @@ html.mortale .pc-n small{color:var(--mut)}
 .dc{float:left; display:grid; place-items:center; width:64px; height:64px; margin:6px 16px 0 0; border:1px solid color-mix(in srgb, var(--gc) 60%, transparent); background:#0c0b09; box-shadow:inset 0 0 0 3px #0c0b09, inset 0 0 0 4px color-mix(in srgb, var(--gc) 30%, transparent), 4px 4px 0 color-mix(in srgb, var(--gc) 25%, transparent); position:relative}
 .dc::before, .dc::after{content:''; position:absolute; width:7px; height:7px; background:var(--gc); transform:rotate(45deg)}
 .dc::before{left:-4px; top:-4px} .dc::after{right:-4px; bottom:-4px}
-.dc b{font:700 40px/1 'Cinzel Decorative', var(--f-t); color:var(--gc); transform:translateY(1px)}
+.dc b{font:700 38px/1 var(--f-t); color:var(--gc); transform:translateY(1px)}
 .dlg{color:var(--gc); font-weight:600}
 html.mortale .dlg{color:var(--bone)}
 .narr .ms .m{font-style:italic; background:rgba(233,236,232,.07); padding:0 3px}
@@ -912,6 +913,11 @@ html:not(.mortale) .ms-m, html.mortale .ms-s{display:none}
 
 #iride.on ~ #proto, #iride.on ~ #proto-p{opacity:0; pointer-events:none}
 html.mortale *, html.mortale *::before, html.mortale *::after{--gc:#a39d92!important; --sc:#a39d92!important; --mc:#a39d92!important}
+
+#soglia{-webkit-user-select:none; user-select:none}
+#soglia img{-webkit-user-drag:none; pointer-events:none}
+#soglia.chiara .soglia-skip{opacity:0; pointer-events:none}
+.soglia-skip{transition:opacity .5s}
 
 </style>
 </head>
@@ -1535,12 +1541,12 @@ var MAN = [
       var dist = Math.hypot(px - lx, py - ly), steps = Math.max(1, Math.ceil(dist / 14));
       for (var i = 1; i <= steps; i++) {
         var x = lx + (px - lx) * i / steps, y = ly + (py - ly) * i / steps;
-        if (down) brush(x, y, 95, .55); else brush(x, y, 46, .12);
+        if (down) brush(x, y, 120, .7); else brush(x, y, 50, .14);
       }
       if (down && Math.random() < .7) puff(px, py, 1);
       lx = px; ly = py;
     }
-    function dn(e) { down = true; lente.classList.add("giu"); mv(e); puff(px, py, 6); if (e.cancelable && e.touches) e.preventDefault(); }
+    function dn(e) { if (e.target.closest && e.target.closest(".soglia-skip")) return; down = true; lente.classList.add("giu"); mv(e); puff(px, py, 6); if (e.cancelable) e.preventDefault(); }
     function up() { down = false; lente.classList.remove("giu"); }
     S.addEventListener("mousemove", mv); S.addEventListener("mousedown", dn); W.addEventListener("mouseup", up);
     S.addEventListener("touchstart", dn, { passive: false }); S.addEventListener("touchmove", function (e) { mv(e); e.preventDefault(); }, { passive: false }); S.addEventListener("touchend", up);
@@ -1548,8 +1554,8 @@ var MAN = [
     function measure() {
       var data = cx.getImageData(0, 0, mk.width, mk.height).data, n = 0, c = 0;
       for (var i = 3; i < data.length; i += 16) { n++; if (data[i] < 110) c++; }
-      cleared = c / n; barI.style.width = Math.min(100, cleared / .42 * 100) + "%";
-      if (cleared > .42) finish();
+      cleared = c / n; barI.style.width = Math.min(100, cleared / .34 * 100) + "%";
+      if (cleared > .34) finish();
     }
     function finish() {
       if (done) return; done = true;
@@ -1563,7 +1569,7 @@ var MAN = [
       if (!SOG.on) return;
       frame++;
       if (!done) {
-        if (!down) { cx.fillStyle = "rgba(255,255,255,.012)"; cx.fillRect(0, 0, mk.width, mk.height); }
+        if (!down && frame % 2 === 0) { cx.fillStyle = "rgba(255,255,255,.006)"; cx.fillRect(0, 0, mk.width, mk.height); }
         if (frame % 2 === 0) { var u = "url(" + mk.toDataURL() + ")"; mpg.style.webkitMaskImage = u; mpg.style.maskImage = u; mpg.style.webkitMaskSize = mpg.style.maskSize = "100% 100%"; }
         if (frame % 18 === 0) measure();
       }
@@ -2079,6 +2085,14 @@ var MAN = [
   }
 
   /* ================= GLI EVENTI ================= */
+  /* htmlpreview aggiunge un <base>: i link "#..." resterebbero fuori dalla pagina */
+  d.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^='#']");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var h = a.getAttribute("href");
+    if (location.hash === h) route(); else location.hash = h;
+  }, true);
   d.addEventListener("click", function (e) {
     var t = e.target;
     var b;
