@@ -1206,6 +1206,11 @@ window.MB = (function () {
     h.innerHTML = liveSec() + pianetaSec() + cittaSec() + originiSec() + heliosSec() + iconeSec() + fazioniSec() + creaSec() + minacceSec() + offSec() + footer();
     liveLive(q("#s-home", h)); pianetaLive(q("#s-pianeta", h)); cittaLive(q("#s-citta", h)); originiLive(q("#s-origini", h)); heliosLive(q("#s-helios", h)); iconeLive(q("#s-icone", h)); creaLive(q("#s-crea", h)); minacceLive(q("#s-minacce", h));
     reveal(h); HOME_BUILT = true;
+    if (window.IntersectionObserver) {
+      var map = { "s-home": "", "s-pianeta": "pianeta", "s-citta": "citta", "s-origini": "origini", "s-helios": "helios", "s-icone": "icone", "s-fazioni": "icone", "s-crea": "crea", "s-minacce": "minacce", "s-archivio": "minacce" };
+      var spy = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting && curView === "home") navOn(map[x.target.id]); }); }, { rootMargin: "-45% 0px -50% 0px" });
+      Object.keys(map).forEach(function (k) { var el = q("#" + k); if (el) spy.observe(el); });
+    }
   }
   function reveal(root) {
     var els = qa(".rv", root);
