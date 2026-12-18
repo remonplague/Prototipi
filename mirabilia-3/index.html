@@ -2069,6 +2069,10 @@ html.pls-skin.pls-giorno .pls-ny2 .m-out{fill:#ece7db;stroke:rgba(0,0,0,.15)}
 html.pls-skin.pls-giorno .pls-ny2 .m-bor{fill:#f6f3ec;stroke:#c8c1b0}
 html.pls-skin.pls-giorno .pls-ny2 .m-grid{stroke:rgba(0,0,0,.06)}
 html.pls-skin.pls-giorno .pls-ny2 .m-lbl{fill:rgba(0,0,0,.3)}
+html.pls-skin #pls-mappa .iv-p[data-p="map"]:not([hidden]){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+html.pls-skin #pls-mappa .iv-p[data-p="map"] .pls-mapwrap{flex:1 1 auto;min-height:0}
+html.pls-skin #pls-mappa.m-alt{height:auto!important}
+html.pls-skin #pls-mappa .m4-t{flex:none}
 </style>
 </head>
 <body class="v-home">
@@ -3274,6 +3278,7 @@ window.MB = (function () {
       qa("#ivT button", s).forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-iv") === m); });
       qa(".iv-p", s).forEach(function (p) { p.hidden = p.getAttribute("data-p") !== m; });
       if (!built[m]) { built[m] = true; if (m === "sez") scrollerLive(q('[data-p="sez"]', s)); if (m === "pla") pianetaLive(q('[data-p="pla"]', s)); }
+      s.classList.toggle("m-alt", m !== "map");
       if (m === "map") layout();
     };
     q("#ivT", s).addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) s._mode(b.getAttribute("data-iv")); });
