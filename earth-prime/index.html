@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="it" class="g">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earth Prime · prototipo GDR DC</title>
+<script>try{var c=JSON.parse(localStorage.getItem("ep:city")||"null");if(c==="m"){document.documentElement.className="m";}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=JetBrains+Mono:wght@400;500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>/* ============ Earth Prime · prototipo DC fotorealistico ============ */
+html{overflow-y:scroll;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+html.g{--bg:#05070a;--bg2:#0b0f15;--bg3:#121821;--ink:#edf1f6;--ink2:#c2cbd6;--ink3:#8692a0;--ink4:#566170;--line:rgba(200,220,240,.1);--line2:rgba(200,220,240,.22);--acc:#f2b134;--acc2:#ffd27a;--on:#0b0b0b;--hot:#e5393b;--glass:rgba(8,11,16,.74);--shadow:0 30px 70px -30px #000;--board:#14171c;--ok:#5fd38a}
+html.m{--bg:#f3f6fa;--bg2:#fff;--bg3:#e6ecf4;--ink:#0a1526;--ink2:#26364d;--ink3:#58687f;--ink4:#8c9ab0;--line:rgba(10,21,38,.09);--line2:rgba(10,21,38,.2);--acc:#1b67ff;--acc2:#5d95ff;--on:#fff;--hot:#e0262b;--glass:rgba(255,255,255,.8);--shadow:0 30px 60px -30px rgba(10,30,70,.35);--board:#e7ebf0;--ok:#16a35a}
+html{--fh:"Barlow Condensed","Oswald","Arial Narrow",sans-serif;--fb:"Barlow","Helvetica Neue",Arial,sans-serif;--fn:"Playfair Display",Georgia,serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;--fg:"UnifrakturMaguntia",serif;--tb:64px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;transition:background .6s,color .6s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+html.m .g-only,html.g .m-only{display:none!important}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+::selection{background:var(--acc);color:var(--on)}
+.muted{color:var(--ink3);font-size:14px}
+.live{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 0 var(--hot);animation:live 1.8s infinite;vertical-align:1px}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(229,57,59,.6)}70%{box-shadow:0 0 0 9px rgba(229,57,59,0)}100%{box-shadow:0 0 0 0 rgba(229,57,59,0)}}
+
+/* bottoni e intestazioni */
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 24px;border:1px solid var(--line2);border-radius:3px;background:transparent;font:600 14px/1 var(--fh);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);overflow:hidden;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::after{left:130%}
+.btn:hover{border-color:var(--acc);transform:translateY(-1px)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn.ghost{border-color:transparent}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.k{display:inline-flex;align-items:center;gap:8px;font:600 13px/1.3 var(--fh);letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.sec{position:relative;padding:130px 0}
+.sh{max-width:820px;margin-bottom:56px}
+.sh h2,.h2s{margin:14px 0 18px;font:800 clamp(52px,6.4vw,104px)/.86 var(--fh);letter-spacing:-.01em;text-transform:uppercase}
+.sh h2 em,.h2s em,.vh h1 em{font:italic 400 .78em/1 var(--fn);text-transform:none;letter-spacing:-.01em;color:var(--acc)}
+.h2s{font-size:clamp(40px,4.6vw,70px);margin-bottom:34px}
+.sh p{margin:0;max-width:640px;font-size:18px;color:var(--ink2)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- la barra ---------- */
+.tb{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;gap:26px;height:var(--tb);padding:0 26px;color:#fff;background:linear-gradient(rgba(0,0,0,.55),transparent);transition:background .35s,color .35s,box-shadow .35s}
+.tb.solid,body:not(.v-home) .tb{background:var(--glass);color:var(--ink);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--line)}
+.tb-logo{display:flex;align-items:baseline;gap:6px;flex:none;font:800 26px/1 var(--fh);letter-spacing:.04em;text-transform:uppercase}
+.tb-logo span{color:transparent;-webkit-text-stroke:1.2px #fff}
+.tb.solid .tb-logo span,body:not(.v-home) .tb-logo span{-webkit-text-stroke-color:var(--ink)}
+.tb-logo small{margin-left:8px;font:600 10px/1 var(--fh);letter-spacing:.22em;opacity:.6}
+.tb-nav{display:flex;gap:4px;margin:0 auto}
+.tb-nav a{position:relative;padding:10px 13px;font:600 13.5px/1 var(--fh);letter-spacing:.18em;text-transform:uppercase;opacity:.75;transition:opacity .2s}
+.tb-nav a:hover,.tb-nav a.on{opacity:1}
+.tb-nav a.on::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;background:var(--acc)}
+.tb-r{display:flex;align-items:center;gap:10px;flex:none}
+.tb-ic,.tb-city,.tb-cave{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;border:1px solid rgba(127,140,160,.35);border-radius:999px;background:transparent;font:600 12px/1 var(--fh);letter-spacing:.16em;text-transform:uppercase;color:inherit;transition:.25s}
+.tb-ic:hover,.tb-city:hover{border-color:var(--acc)}
+.tb-ic.on{background:#2a8cff;border-color:#2a8cff;color:#fff;box-shadow:0 0 18px rgba(42,140,255,.6)}
+.tb-city .cb-k{display:grid;place-items:center;width:24px;height:24px;margin-left:-8px;border-radius:50%;background:var(--acc);color:var(--on)}
+.tb-clues{font:600 12px/1 var(--fm);letter-spacing:.04em;color:#ff9d2e}
+.tb-cave{color:var(--acc);border-color:var(--acc)}
+.tb-me img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--acc)}
+
+/* ---------- la soglia ---------- */
+.gate[hidden],#other[hidden],#home[hidden]{display:none!important}
+.gate{position:fixed;inset:0;z-index:100;display:flex;background:#000;color:#fff;transition:opacity .8s}
+.gate.out{opacity:0;pointer-events:none}
+.gt-side{position:relative;flex:1 1 0;min-width:0;overflow:hidden;transition:flex-grow .9s cubic-bezier(.7,0,.2,1)}
+.gt-side:hover{flex-grow:1.75}
+.gt-ph{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s}
+.gt-side:hover .gt-ph{transform:scale(1.02)}
+.gt-m .gt-ph{filter:saturate(1.05) brightness(1.02)}
+.gt-g .gt-ph{filter:saturate(.7) contrast(1.1) brightness(.7)}
+.gt-side::after{content:"";position:absolute;inset:0;pointer-events:none}
+.gt-m::after{background:linear-gradient(to top,rgba(4,22,60,.78),rgba(4,22,60,.1) 55%,transparent),linear-gradient(90deg,rgba(4,22,60,.35),transparent 60%)}
+.gt-g::after{background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.2) 60%),linear-gradient(270deg,rgba(0,0,0,.45),transparent 60%)}
+.gt-t{position:absolute;z-index:2;bottom:8vh;left:5vw;right:5vw;transition:opacity .5s}
+.gt-g .gt-t{text-align:right}
+.gate:hover .gt-side:not(:hover) .gt-t{opacity:.45}
+.gt-t small{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--fh);letter-spacing:.26em;text-transform:uppercase;opacity:.8}
+.gt-t h2{margin:10px 0 6px;font:800 clamp(60px,6.8vw,130px)/.85 var(--fh);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.gt-t p{margin:0;font:italic 400 22px/1.3 var(--fn);opacity:.9}
+.gt-k{display:inline-block;margin-top:16px;padding:6px 10px;border:1px solid rgba(255,255,255,.35);border-radius:3px;font:600 11px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.gt-seam{position:relative;z-index:4;flex:0 0 0;transition:opacity .4s}
+.gt-seam::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:linear-gradient(transparent,rgba(255,255,255,.9) 30%,rgba(255,255,255,.9) 70%,transparent);box-shadow:0 0 22px rgba(255,255,255,.8)}
+.gt-mid{position:absolute;top:50%;left:0;width:250px;padding:22px 20px;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);text-align:center;pointer-events:none}
+.gt-mid b{display:block;font:800 34px/1 var(--fh);letter-spacing:.04em;text-transform:uppercase}
+.gt-mid b i{font-style:normal;color:transparent;-webkit-text-stroke:1.2px #fff}
+.gt-mid small{display:block;margin-top:8px;font:italic 15px/1.3 var(--fn);opacity:.85}
+.gate.done .gt-seam,.gate.done .gt-t{opacity:0}
+.gate.pick-m .gt-m,.gate.pick-g .gt-g{flex-grow:1}
+.gate.pick-m .gt-g,.gate.pick-g .gt-m{flex-grow:.0001}
+.gate.done .gt-ph{transform:scale(1)}
+
+/* ---------- I. la città ---------- */
+.hero{position:relative;height:100vh;min-height:700px;overflow:hidden;color:#fff;background:#000;isolation:isolate}
+.h-ph{position:absolute;inset:-24px;background-size:cover;background-position:center 40%;transform:scale(1.08);transition:opacity 1.2s,transform .5s ease-out;z-index:-3}
+.h-g{filter:saturate(.65) contrast(1.12) brightness(.72)}
+.h-m{filter:saturate(1.08) contrast(1.02)}
+html.g .h-m,html.m .h-g{opacity:0}
+.h-rain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html.m .h-rain{display:none}
+.h-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(3,5,8,.86) 0%,rgba(3,5,8,.45) 42%,transparent 70%),linear-gradient(to top,var(--bg) 0,rgba(3,5,8,.4) 20%,transparent 46%),linear-gradient(rgba(0,0,0,.45),transparent 22%)}
+html.m .h-veil{background:linear-gradient(90deg,rgba(4,24,66,.7) 0%,rgba(4,24,66,.3) 42%,transparent 70%),linear-gradient(to top,rgba(4,24,66,.55) 0,transparent 40%),linear-gradient(rgba(0,20,60,.35),transparent 22%)}
+.h-flash{position:absolute;inset:0;z-index:-1;background:#d8e6ff;opacity:0;mix-blend-mode:screen;pointer-events:none}
+.h-flash.on{animation:flash 1.3s ease-out}
+@keyframes flash{0%{opacity:0}3%{opacity:.55}7%{opacity:.05}11%{opacity:.42}30%,100%{opacity:0}}
+.h-beam{position:absolute;left:73%;bottom:30%;width:1px;height:1px;z-index:-2}
+.b-rot{position:absolute;left:0;top:0;width:0;height:0;animation:sweep 17s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-30deg)}to{transform:rotate(16deg)}}
+.b-cone{position:absolute;left:-70px;bottom:0;width:140px;height:64vh;background:linear-gradient(to top,rgba(255,236,190,.42),rgba(255,236,190,.1) 80%,transparent);clip-path:polygon(47% 100%,53% 100%,100% 0,0 0);filter:blur(6px);mix-blend-mode:screen;pointer-events:none}
+.b-disc{position:absolute;left:-140px;bottom:calc(64vh - 80px);width:280px;height:150px;padding:0;border:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,242,205,.55),rgba(255,242,205,.2) 60%,transparent);filter:blur(2px);mix-blend-mode:screen;cursor:pointer}
+.hero.ping .b-disc{animation:ping 1s}
+@keyframes ping{40%{background:radial-gradient(closest-side,rgba(255,248,220,.95),rgba(255,242,205,.4) 60%,transparent)}}
+.h-flare{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at var(--fx,72%) 12%,rgba(255,250,232,.5),transparent 30%),radial-gradient(circle at calc(100% - var(--fx,72%)) 70%,rgba(180,210,255,.12),transparent 12%);mix-blend-mode:screen}
+.h-streak{position:absolute;left:-12%;top:20%;z-index:1;width:180px;height:14px;padding:0;border:0;background:none;opacity:0;pointer-events:none}
+.h-streak i{display:block;height:3px;margin-top:5px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85) 85%,#fff);box-shadow:0 0 14px #fff,0 0 4px #d33}
+.h-streak.go{animation:streak 2.6s cubic-bezier(.45,0,.55,1) forwards;pointer-events:auto}
+@keyframes streak{0%{transform:translate(0,60px) rotate(-6deg);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translate(128vw,-40px) rotate(-6deg);opacity:0}}
+.h-in{position:absolute;left:0;right:0;bottom:130px;z-index:2}
+.h-k{display:flex;align-items:center;margin:0 0 14px;font:600 14px/1 var(--fh);letter-spacing:.26em;text-transform:uppercase;opacity:.85}
+.h-t{margin:0;font:800 clamp(90px,12vw,210px)/.8 var(--fh);letter-spacing:-.015em;text-transform:uppercase;white-space:nowrap}
+.h-t span{display:inline-block;animation:tin 1.2s cubic-bezier(.2,.8,.2,1) both}
+.h-t b{display:inline-block;margin-left:.16em;font-weight:800;color:transparent;-webkit-text-stroke:2px #fff;animation:tin 1.2s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tin{from{opacity:0;transform:translateY(40px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.h-sub{margin:16px 0 10px;font:italic 400 clamp(24px,2.4vw,36px)/1.15 var(--fn)}
+.h-lede{max-width:560px;margin:0 0 30px;font-size:17px;line-height:1.55;opacity:.86}
+.h-acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn{color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .btn.on{color:var(--on);border-color:var(--acc)}
+.h-live{position:absolute;right:40px;bottom:130px;z-index:2;width:290px;padding:18px 20px;background:rgba(5,8,12,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:6px}
+html.m .h-live{background:rgba(6,26,70,.35)}
+.hl-h{margin:0 0 10px;font:600 11px/1 var(--fh);letter-spacing:.26em;text-transform:uppercase;opacity:.65}
+.hl-c{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-bottom:18px}
+.hl-c a{display:block}
+.hl-c small{display:block;font:600 11px/1 var(--fh);letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.hl-c b{display:block;margin:3px 0 1px;font:500 24px/1 var(--fm)}
+.hl-c em{font:italic 13px/1 var(--fn);opacity:.75}
+.hl-f{display:flex;align-items:center}
+.hl-f .face{margin-right:-8px}
+.hl-f b{margin-left:16px;font:700 14px/1 var(--fh);letter-spacing:.1em}
+.ticker{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;height:48px;align-items:stretch;background:rgba(0,0,0,.72);border-top:1px solid var(--acc);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.m .ticker{background:rgba(255,255,255,.92);color:var(--ink)}
+.ticker>b{display:flex;align-items:center;gap:8px;flex:none;padding:0 22px;background:var(--hot);color:#fff;font:700 14px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase}
+.tk{flex:1;overflow:hidden;display:flex;align-items:center;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-in{display:flex;white-space:nowrap;animation:tick 70s linear infinite}
+.tk-in span{padding:0 34px;font:600 15px/1 var(--fh);letter-spacing:.08em;text-transform:uppercase}
+.tk-in span::before{content:"◆";margin-right:34px;color:var(--acc);font-size:9px;vertical-align:2px}
+.ticker:hover .tk-in{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* facce */
+.face{display:inline-block;flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--bg3);box-shadow:0 0 0 2px var(--bg)}
+.face img{width:100%;height:100%;object-fit:cover}
+.face.canon{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--acc)}
+.hero .face{box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+
+/* indizi e modalità detective */
+.clue{position:absolute;z-index:7;width:34px;height:34px;padding:0;border:0;background:none;opacity:0;pointer-events:none;transition:opacity .4s}
+html.det .clue{opacity:1;pointer-events:auto;z-index:86}
+.clue i{display:block;width:14px;height:14px;margin:10px;border-radius:50%;background:#ff9d2e;box-shadow:0 0 18px #ff9d2e;animation:clue 1.5s infinite}
+.clue.got i{background:#5be08a;box-shadow:0 0 14px #5be08a;animation:none}
+@keyframes clue{0%{box-shadow:0 0 0 0 rgba(255,157,46,.8),0 0 18px #ff9d2e}100%{box-shadow:0 0 0 22px rgba(255,157,46,0),0 0 18px #ff9d2e}}
+html.det body::before{content:"";position:fixed;inset:0;z-index:79;pointer-events:none;background:rgba(30,120,255,.5);mix-blend-mode:color}
+html.det body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;background:linear-gradient(rgba(120,200,255,0) 0,rgba(120,200,255,.22) 50%,rgba(120,200,255,0) 51%) 0 0/100% 260px no-repeat,repeating-linear-gradient(0deg,rgba(140,210,255,.05) 0 1px,transparent 1px 4px),radial-gradient(ellipse at center,transparent 45%,rgba(0,12,30,.62));animation:scanv 3.4s linear infinite}
+@keyframes scanv{from{background-position:0 -260px,0 0,0 0}to{background-position:0 110vh,0 0,0 0}}
+.det-hud{position:fixed;left:50%;bottom:22px;z-index:87;transform:translate(-50%,40px);padding:9px 16px;border:1px solid rgba(120,200,255,.5);border-radius:3px;background:rgba(0,14,32,.8);color:#9fd6ff;font:500 12px/1 var(--fm);letter-spacing:.08em;opacity:0;pointer-events:none;transition:.4s}
+html.det .det-hud{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- II. la Torre ---------- */
+.torre{--ink:#e9eef5;--ink2:#b7c3d2;--ink3:#7d8b9c;--line:rgba(160,200,255,.12);--line2:rgba(160,200,255,.26);background:#02040a;color:var(--ink);overflow:hidden}
+html.m .torre{--acc:#5d95ff;--on:#fff}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.8;background:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 30%,#cfe3ff,transparent),radial-gradient(1px 1px at 85% 70%,#fff,transparent),radial-gradient(1px 1px at 55% 55%,#fff,transparent),radial-gradient(1px 1px at 18% 62%,#cfe3ff,transparent),radial-gradient(1.5px 1.5px at 92% 12%,#fff,transparent);background-size:340px 340px}
+.wt{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:60px;align-items:center}
+.wt-globe{position:relative;width:min(600px,100%);aspect-ratio:1;margin:0 auto;border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.wt-globe.grab{cursor:grabbing}
+.wt-earth{position:absolute;inset:0;border-radius:50%;background-size:auto 112%;background-position:50% 50%;transition:opacity 1s;box-shadow:0 0 90px rgba(80,150,255,.28),0 0 0 1px rgba(150,200,255,.25)}
+html.g .e-m,html.m .e-g{opacity:0}
+.wt-shade{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 36% 32%,transparent 38%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.92) 100%);box-shadow:inset 0 0 40px rgba(120,180,255,.35)}
+.wt-grid{position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:.35;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 59px,rgba(140,200,255,.3) 59px 60px),repeating-conic-gradient(from 0deg,transparent 0 14deg,rgba(140,200,255,.25) 14deg 14.3deg)}
+.wt-sweep{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgba(130,200,255,.32),transparent 22%);animation:inc-spin 6s linear infinite;mix-blend-mode:screen}
+@keyframes inc-spin{to{transform:rotate(360deg)}}
+.wt-ring{position:absolute;left:50%;top:50%;border:1px solid rgba(150,200,255,.2);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotateX(72deg) rotate(0deg)}
+.wt-ring.r1{width:122%;height:122%;animation:orb 30s linear infinite}
+.wt-ring.r2{width:140%;height:140%;border-style:dashed;opacity:.6;animation:orb 50s linear infinite reverse}
+@keyframes orb{to{transform:translate(-50%,-50%) rotateX(72deg) rotate(360deg)}}
+.wt-pin{position:absolute;z-index:3;padding:0;border:0;background:none;transform:translate(-50%,-50%);transition:opacity .3s}
+.wt-pin i{display:block;width:12px;height:12px;border-radius:50%;background:#7fd0ff;box-shadow:0 0 0 3px rgba(127,208,255,.25),0 0 14px #7fd0ff}
+.wt-pin.lv4 i,.wt-pin.lv5 i{background:#ff4a4a;box-shadow:0 0 0 3px rgba(255,74,74,.25),0 0 14px #ff4a4a}
+.wt-pin.lv3 i{background:#ffc04a;box-shadow:0 0 0 3px rgba(255,192,74,.25),0 0 14px #ffc04a}
+.wt-pin::before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;border:1px solid #7fd0ff;opacity:0;animation:pinr 2.6s infinite}
+.wt-pin.lv5::before,.wt-pin.lv4::before{border-color:#ff4a4a}
+@keyframes pinr{0%{transform:scale(1);opacity:.8}100%{transform:scale(4.5);opacity:0}}
+.wt-pin span{position:absolute;left:18px;top:50%;transform:translateY(-50%);padding:4px 8px;background:rgba(0,8,20,.72);border:1px solid rgba(140,200,255,.25);font:500 11px/1 var(--fm);letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;color:#cfe7ff;transition:.25s}
+.wt-pin:hover span,.wt-pin.sel span{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.wt-pin.sel i{transform:scale(1.4)}
+.wt-globe.focus .wt-pin:not(.sel){opacity:.6}
+.wt-pin.blip i{animation:blip .8s}
+@keyframes blip{30%{transform:scale(2.2);filter:brightness(1.8)}}
+.wt-card{position:relative;overflow:hidden;background:rgba(6,12,24,.75);border:1px solid var(--line2);border-radius:8px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wt-card.in>*{animation:cin .6s cubic-bezier(.2,.8,.2,1) both}
+.wt-card.in .wc-in{animation-delay:.06s}
+@keyframes cin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wc-ph{position:relative;height:180px;background-size:cover;background-position:center;filter:saturate(.85)}
+.wc-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(6,12,24,.95))}
+.wc-tag{position:absolute;left:16px;top:14px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;background:rgba(0,0,0,.6);font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase}
+.wc-in{padding:4px 24px 24px}
+.wc-in small{font:italic 16px/1.2 var(--fn);color:var(--ink2)}
+.wc-in h3{margin:4px 0 14px;font:800 46px/.9 var(--fh);text-transform:uppercase}
+.wc-thr{display:flex;align-items:center;gap:12px;margin-bottom:14px;font:600 12px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.wc-thr b{color:var(--ink)}
+.thr{display:inline-flex;gap:3px}
+.thr i{width:16px;height:8px;background:rgba(150,180,220,.2);transform:skewX(-20deg)}
+.thr i.on{background:#7fd0ff}
+.thr.t3 i.on{background:#ffc04a}.thr.t4 i.on,.thr.t5 i.on{background:#ff4a4a}
+.wc-in dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 14px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wc-in dt{font:600 11px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.wc-in dd{margin:4px 0 0;font:500 15px/1.2 var(--fm)}
+.wc-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.wc-l span{margin-right:4px;font:600 11px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.wc-l a,.chip{display:inline-block;padding:5px 10px;border:1px solid var(--line2);border-radius:999px;font:600 13px/1 var(--fh);letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.wc-l a:hover,.chip:hover{border-color:var(--acc);color:var(--acc)}
+.wc-l.bad a,.chip.bad{border-color:rgba(255,74,74,.45);color:#ff8a8a}
+.wc-in .btn{margin-top:10px;width:100%;justify-content:center}
+.wt-log{margin-top:50px;border:1px solid var(--line2);border-radius:8px;background:rgba(2,8,18,.75);font-family:var(--fm)}
+.wt-lh{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.wt-lh b{display:flex;align-items:center;color:var(--ink);font-weight:500}
+.wt-log ol{list-style:none;margin:0;padding:8px 18px 14px;min-height:190px}
+.wt-log li{display:grid;grid-template-columns:96px 140px 1fr;gap:12px;padding:5px 0;font-size:13px;color:#9fd6ff;animation:cin .4s both}
+.wt-log li time{color:var(--ink4)}
+.wt-log li b{font-weight:500;color:var(--acc)}
+.wt-log li:first-child span::after{content:"▌";animation:caret 1s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
+
+/* ---------- III. la prima pagina ---------- */
+.giornale{background:radial-gradient(70% 60% at 50% 40%,rgba(242,177,52,.07),transparent 70%),var(--bg)}
+html.m .giornale{background:radial-gradient(70% 60% at 50% 40%,rgba(27,103,255,.06),transparent 70%),var(--bg)}
+.desk{position:relative;perspective:1800px}
+.paper{position:relative;max-width:1080px;margin:0 auto;padding:30px 40px 36px;background:#f3f2ee;color:#121212;box-shadow:0 50px 80px -40px rgba(0,0,0,.85),0 2px 0 #fff inset;transform:rotate(-.5deg);transition:transform .5s;transform-origin:20% 50%}
+.paper::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.paper:hover{transform:rotate(0)}
+.paper.turn{transform:rotateY(-14deg) translateX(-40px);opacity:0;transition:transform .38s cubic-bezier(.6,0,.4,1),opacity .38s}
+.paper.turn2{animation:turnin .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes turnin{from{transform:rotateY(14deg) translateX(40px);opacity:0}to{transform:rotate(-.5deg);opacity:1}}
+.pp-mast{display:grid;grid-template-columns:150px 1fr 150px;align-items:center;gap:20px;padding-bottom:12px}
+.pp-mast h3{margin:0;text-align:center;font:900 clamp(46px,6vw,82px)/1 var(--fn);letter-spacing:-.01em;text-transform:uppercase}
+.p-g .pp-mast h3{font:400 clamp(52px,6.6vw,92px)/1 var(--fg);text-transform:none;letter-spacing:0}
+.pp-ear{padding:8px 10px;border:1px solid #121212;text-align:center;font:600 11px/1.3 var(--fh);letter-spacing:.14em;text-transform:uppercase}
+.pp-ear b{display:block;font:italic 700 17px/1.1 var(--fn);text-transform:none;letter-spacing:0}
+.pp-line{display:flex;justify-content:space-between;padding:7px 0;border-top:3px double #121212;border-bottom:1px solid #121212;font:600 12px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase}
+.pp-body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;padding-top:22px}
+.pp-k{font:700 12px/1 var(--fh);letter-spacing:.24em;text-transform:uppercase;color:#c0161c}
+.pp-main h4{margin:8px 0 10px;font:900 clamp(38px,4.4vw,62px)/.98 var(--fn);letter-spacing:-.015em}
+.pp-dk{margin:0 0 18px;font:italic 400 20px/1.35 var(--fn);color:#333}
+.pp-fig{margin:0 0 16px}
+.pp-fig img{width:100%;height:330px;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.pp-fig figcaption{margin-top:6px;font:italic 12px/1 Georgia,serif;color:#555}
+.pp-cols{columns:2;column-gap:28px;font:16px/1.6 Georgia,"Times New Roman",serif;text-align:justify;hyphens:auto}
+.pp-cols p{margin:0 0 12px}
+.pp-cols p:nth-child(2)::first-letter{float:left;margin:6px 8px 0 0;font:900 58px/.8 var(--fn)}
+.pp-by{font:700 12px/1 var(--fh)!important;letter-spacing:.18em;text-transform:uppercase;text-align:left!important}
+.pp-side{padding-left:24px;border-left:1px solid #121212}
+.pp-side>b{display:block;padding-bottom:8px;margin-bottom:6px;border-bottom:3px double #121212;font:700 12px/1 var(--fh);letter-spacing:.24em;text-transform:uppercase}
+.pp-side button{display:block;width:100%;padding:12px 0;border:0;border-bottom:1px solid rgba(0,0,0,.2);background:none;text-align:left;font:700 21px/1.1 var(--fn);color:#121212;transition:color .2s,padding .2s}
+.pp-side button small{display:block;margin-bottom:5px;font:700 10.5px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase;color:#c0161c}
+.pp-side button:hover{color:#c0161c;padding-left:6px}
+.pp-ad{margin-top:20px;padding:16px;border:2px solid #121212;text-align:center;font:italic 700 17px/1.25 var(--fn)}
+.pp-ad small{display:block;margin-bottom:6px;font:600 10px/1 var(--fh);font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:#555}
+.desk-ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:34px;font:600 13px/1 var(--fh);letter-spacing:.24em;text-transform:uppercase;color:var(--ink3)}
+.dk-b{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line2);border-radius:50%;background:none;color:var(--ink);transition:.25s}
+.dk-b:hover{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.cup{position:absolute;right:3%;bottom:7%;width:120px;height:120px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 52%,rgba(120,80,40,.22) 54%,rgba(120,80,40,.08) 60%,transparent 63%);transform:rotate(20deg)}
+
+/* ---------- IV. il caso ---------- */
+.caso{background:var(--bg)}
+.board{position:relative;height:640px;border-radius:6px;background:var(--board);box-shadow:inset 0 0 0 1px var(--line2),inset 0 0 120px rgba(0,0,0,.45),var(--shadow);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+html.m .board{box-shadow:inset 0 0 0 1px var(--line2),inset 0 0 80px rgba(10,30,60,.08),var(--shadow)}
+.yarn{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;overflow:visible}
+.yarn path{fill:none;stroke:#d3202a;stroke-width:2.2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+.ev{position:absolute;z-index:3;width:210px;padding:10px 10px 14px;background:#f5f5f2;color:#151515;box-shadow:0 18px 30px -12px rgba(0,0,0,.7);transform:rotate(var(--r));cursor:grab;transition:transform .25s,box-shadow .25s,outline-color .25s;outline:3px solid transparent;outline-offset:3px}
+.ev img{width:100%;height:132px;object-fit:cover;filter:grayscale(.35) contrast(1.12);pointer-events:none}
+.ev b{display:block;margin-top:9px;font:700 17px/1.05 var(--fh);letter-spacing:.02em;text-transform:uppercase}
+.ev small{display:block;margin-top:4px;font:italic 13px/1.3 var(--fn);color:#444}
+.ev:hover{transform:rotate(0) scale(1.03)}
+.ev.sel{outline-color:var(--acc);transform:rotate(0) scale(1.04)}
+.ev.lift{z-index:10;cursor:grabbing;transform:rotate(0) scale(1.07);box-shadow:0 40px 50px -20px rgba(0,0,0,.8)}
+.tack{position:absolute;left:50%;top:-9px;z-index:2;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#c3121b 60%,#6d0a0f);box-shadow:0 4px 5px rgba(0,0,0,.5)}
+.b-note{position:absolute;right:4%;bottom:7%;z-index:3;width:190px;padding:18px 16px;background:#fff;color:#c3121b;font:700 26px/1.05 var(--fh);text-transform:uppercase;transform:rotate(4deg);box-shadow:0 14px 24px -12px rgba(0,0,0,.6)}
+.b-note em{display:block;margin-top:8px;font:italic 400 15px/1 var(--fn);text-transform:none;color:#333}
+.b-stamp{position:absolute;left:50%;top:50%;z-index:12;padding:16px 30px;border:6px solid #d3202a;border-radius:8px;color:#d3202a;font:800 74px/1 var(--fh);letter-spacing:.06em;text-transform:uppercase;transform:translate(-50%,-50%) rotate(-12deg) scale(2);opacity:0;pointer-events:none;mix-blend-mode:normal;background:rgba(255,255,255,.04)}
+.board.solved .b-stamp{opacity:.92;transform:translate(-50%,-50%) rotate(-12deg) scale(1);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.board.solved .ev:not([data-e="e1"]):not([data-e="e2"]):not([data-e="e3"]){opacity:.35;filter:grayscale(1)}
+.board.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.b-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+.b-sel{font:600 14px/1 var(--fm);color:var(--ink2)}
+.b-msg{flex:1 1 100%;margin:4px 0 0;max-width:820px;font:italic 19px/1.45 var(--fn);color:var(--ink2)}
+.b-msg b{font-style:normal;font-family:var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.b-msg a{color:var(--acc);border-bottom:1px solid}
+
+/* ---------- V. i fascicoli ---------- */
+.lg-f{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.lg-f button{height:40px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;background:none;font:600 13px/1 var(--fh);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);transition:.25s}
+.lg-f button:hover{border-color:var(--acc)}
+.lg-f button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lg-g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hc{position:relative;display:block;aspect-ratio:3/4.1;border-radius:10px;overflow:hidden;background:#000;color:#fff;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out,box-shadow .35s,translate .4s;box-shadow:0 24px 40px -24px rgba(0,0,0,.8)}
+.hc.off{display:none}
+@keyframes cardin{from{opacity:0;transform:translateY(24px)}to{opacity:1}}
+.hc-ph{position:absolute;inset:-14px;background-size:cover;background-position:center;filter:grayscale(.45) contrast(1.1) brightness(.78);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .6s}
+.hc:hover .hc-ph{transform:scale(1.07);filter:grayscale(0) contrast(1.05) brightness(.9)}
+.hc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.94) 0,rgba(0,0,0,.45) 42%,rgba(0,0,0,.05) 72%,rgba(0,0,0,.35))}
+.hc-glare{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .3s}
+.hc:hover .hc-glare{opacity:1}
+.hc-fx{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s}
+.hc-file{position:absolute;left:14px;top:14px;z-index:3;font:500 11px/1 var(--fm);letter-spacing:.08em;opacity:.8}
+.hc-st{position:absolute;right:14px;top:12px;z-index:3;padding:5px 9px;border-radius:999px;font:700 10.5px/1 var(--fh);letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3)}
+.hc-st.libero{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.hc-b{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:18px 18px 20px}
+.hc-b small{font:600 11px/1.3 var(--fh);letter-spacing:.18em;text-transform:uppercase;opacity:.72}
+.hc-b h3{position:relative;margin:6px 0 4px;font:800 clamp(30px,2.7vw,42px)/.9 var(--fh);text-transform:uppercase;transition:color .3s,text-shadow .3s,transform .6s}
+.hc-r{margin:0;font:500 12px/1.2 var(--fm);letter-spacing:.06em;opacity:.65}
+.hc-l{max-height:0;margin:0;overflow:hidden;font:italic 15px/1.35 var(--fn);opacity:0;transition:max-height .5s,opacity .5s,margin .5s}
+.hc:hover .hc-l{max-height:90px;margin-top:10px;opacity:.92}
+/* poteri al passaggio */
+.fx-speed .hc-fx{background:repeating-linear-gradient(90deg,transparent 0 60px,rgba(255,214,120,.35) 60px 62px,transparent 62px 130px);mix-blend-mode:screen}
+.fx-speed:hover .hc-fx{opacity:1;animation:runl .35s linear infinite}
+@keyframes runl{to{background-position:130px 0}}
+.fx-speed:hover h3{text-shadow:-14px 0 0 rgba(229,57,59,.55),-28px 0 0 rgba(255,192,74,.35),-42px 0 0 rgba(255,192,74,.15)}
+.fx-fly:hover{translate:0 -10px}
+.fx-fly:hover .hc-ph{transform:scale(1.12) translateY(-22px)}
+.fx-fly .hc-fx{background:radial-gradient(circle at 50% 0,rgba(255,240,200,.45),transparent 60%)}
+.fx-fly:hover .hc-fx{opacity:1}
+.fx-green:hover{box-shadow:0 0 0 2px #3dff83,0 0 50px rgba(61,255,131,.45)}
+.fx-green:hover h3{color:#8dffb6;text-shadow:0 0 18px #3dff83}
+.fx-dark:hover .hc-ph{filter:grayscale(1) brightness(.35) contrast(1.3)}
+.fx-dark:hover h3{text-shadow:0 0 24px rgba(242,177,52,.6)}
+.fx-glitch:hover h3{animation:glitch .4s steps(2) infinite}
+@keyframes glitch{0%{text-shadow:2px 0 #ff2a5a,-2px 0 #2affea;transform:translateX(0)}25%{transform:translateX(-2px)}50%{text-shadow:-3px 0 #ff2a5a,3px 0 #2affea;transform:translateX(2px)}75%{transform:translateX(-1px)}}
+.fx-glitch .hc-fx{background:repeating-linear-gradient(0deg,rgba(120,255,200,.08) 0 2px,transparent 2px 5px)}
+.fx-glitch:hover .hc-fx{opacity:1}
+.fx-wave:hover .hc-ph{animation:wave 4s ease-in-out infinite}
+@keyframes wave{50%{transform:scale(1.1) translate(-10px,6px);filter:hue-rotate(-12deg) brightness(1)}}
+.fx-wave .hc-fx{background:repeating-radial-gradient(circle at 50% 120%,transparent 0 28px,rgba(160,230,255,.12) 28px 30px)}
+.fx-wave:hover .hc-fx{opacity:1}
+.fx-lasso:hover{box-shadow:0 0 0 2px #f6c453,0 0 50px rgba(246,196,83,.45)}
+.fx-lasso:hover h3{color:#ffe19a}
+.fx-joke:hover .hc-ph{filter:hue-rotate(70deg) saturate(1.8) contrast(1.25) brightness(.85)}
+.fx-joke:hover h3{color:#b6ff5a;transform:rotate(-3deg)}
+.fx-vine:hover{box-shadow:0 0 0 2px #3fbf6a,0 0 40px rgba(63,191,106,.4)}
+.fx-vine:hover .hc-ph{filter:saturate(1.6) contrast(1.1)}
+.fx-flip:hover h3{transform:rotateX(360deg)}
+.fx-lex:hover .hc-ph{filter:grayscale(1) contrast(1.4) brightness(.8)}
+.fx-lex:hover h3{letter-spacing:.04em}
+
+/* ---------- VI. in gioco ---------- */
+.gc{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px}
+.gc-l{display:grid;gap:12px}
+.sc{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:22px;padding:12px 20px 12px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.sc:hover{transform:translateX(6px);border-color:var(--line2);box-shadow:var(--shadow)}
+.sc.hot{box-shadow:inset 3px 0 0 var(--acc)}
+.sc-ph{height:96px;border-radius:7px;background-size:cover;background-position:center;filter:saturate(.85)}
+.sc-t small{display:inline-flex;align-items:center;gap:5px;font:600 12px/1 var(--fh);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.sc-t small em{font-style:normal;color:var(--hot)}
+.sc-t h3{margin:6px 0 4px;font:800 30px/.95 var(--fh);text-transform:uppercase}
+.sc-t p{margin:0;font-size:14px;color:var(--ink3)}
+.sc-t p b{color:var(--ink)}
+.sc-who{display:flex}
+.sc-who .face{margin-left:-8px;width:40px;height:40px}
+.gc-r{display:grid;gap:14px;align-content:start}
+.gc-box{padding:20px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.gc-box>b{display:block;margin-bottom:12px;font:700 13px/1 var(--fh);letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.gc-box.bad>b{color:var(--hot)}
+.na{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);transition:padding .2s}
+.na:first-of-type{border-top:0}
+.na:hover{padding-left:4px}
+.na .face{width:40px;height:40px}
+.na span b{display:block;font:700 18px/1.05 var(--fh);letter-spacing:.02em;text-transform:uppercase}
+.na span small{display:block;font-size:13px;color:var(--ink3)}
+.sq{flex:none;width:46px;height:46px;border-radius:6px;background-size:cover;background-position:center}
+.on-f{display:flex;flex-wrap:wrap;gap:6px}
+.on-n{margin:12px 0 0;font-size:13px;color:var(--ink3)}
+.gc-cta{text-align:center}
+.gc-cta small{display:block;font:600 12px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.gc-cta>b{font:800 72px/1 var(--fh)!important;color:var(--ink)!important;letter-spacing:0!important;margin:8px 0 12px!important}
+
+/* ---------- VII. archivio ---------- */
+.ar-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ar{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:250px;padding:22px;border-radius:10px;overflow:hidden;color:#fff;isolation:isolate}
+.ar-ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:grayscale(.5) brightness(.6);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.ar::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.15) 70%)}
+.ar:hover .ar-ph{transform:scale(1.07);filter:grayscale(0) brightness(.7)}
+.ar-n{position:absolute;left:22px;top:18px;font:500 12px/1 var(--fm);opacity:.7}
+.ar b{font:800 36px/.9 var(--fh);text-transform:uppercase}
+.ar small{max-height:0;overflow:hidden;font-size:14px;line-height:1.4;opacity:0;transition:max-height .5s,opacity .5s,margin .5s}
+.ar:hover small{max-height:70px;margin-top:8px;opacity:.85}
+.ar i{position:absolute;right:20px;top:18px;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.4);border-radius:50%;transition:.3s}
+.ar:hover i{background:var(--acc);border-color:var(--acc);color:var(--on);transform:rotate(-45deg)}
+
+/* piede */
+.ft{position:relative;padding:90px 0 60px;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
+.ft-w{margin:0 0 16px;font:800 clamp(80px,13vw,220px)/.8 var(--fh);letter-spacing:-.02em;text-transform:uppercase;color:var(--ink)}
+.ft-w b{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.ft p{max-width:720px}
+.ft-l{display:flex;flex-wrap:wrap;gap:22px;font:600 13px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.ft-l a:hover{color:var(--acc)}
+
+/* ---------- viste ---------- */
+.vh{position:relative;display:flex;align-items:flex-end;height:var(--vh);min-height:480px;color:#fff;overflow:hidden;isolation:isolate;background:#000}
+.vh-ph{position:absolute;inset:-20px;z-index:-2;background-size:cover;background-position:center;filter:saturate(.8) contrast(1.08) brightness(.72);animation:kb 24s ease-out both}
+html.m .vh-ph{filter:saturate(1) brightness(.85)}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.vh-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 0,rgba(0,0,0,.35) 38%,rgba(0,0,0,.25) 70%,rgba(0,0,0,.55)),linear-gradient(90deg,rgba(0,0,0,.6),transparent 60%)}
+html.m .vh-veil{background:linear-gradient(to top,var(--bg) 0,rgba(4,24,66,.35) 36%,rgba(4,24,66,.15) 70%,rgba(4,24,66,.45)),linear-gradient(90deg,rgba(4,24,66,.55),transparent 60%)}
+.vh-in{width:100%;padding-bottom:56px}
+html.m .vh-in{color:#fff}
+.v-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:8px 14px 8px 11px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:600 12px/1 var(--fh);letter-spacing:.18em;text-transform:uppercase;transition:.25s}
+.v-back:hover{background:#fff;color:#000}
+.vh h1{margin:12px 0 14px;font:800 clamp(68px,10vw,170px)/.82 var(--fh);letter-spacing:-.015em;text-transform:uppercase;animation:tin 1s cubic-bezier(.2,.8,.2,1) both}
+.vh .k{color:#fff;opacity:.85}
+.vh-l{max-width:720px;margin:0;font:italic 400 22px/1.4 var(--fn);opacity:.92}
+.vh-st{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25)}
+.vh-st small{display:block;font:600 11px/1 var(--fh);letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.vh-st b{display:block;margin-top:6px;font:500 20px/1 var(--fm)}
+.vh-st .thr{margin-top:10px}
+.vh-who{display:flex;align-items:center}
+.vh-who .face{margin-right:-8px;width:44px;height:44px;box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+.vh-who span{margin-left:22px;font:600 14px/1 var(--fh);letter-spacing:.14em;text-transform:uppercase}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:50px}
+.ct-q{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cq{padding:22px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.cq span{font:500 12px/1 var(--fm);color:var(--acc)}
+.cq b{display:block;margin:8px 0 6px;font:800 28px/.95 var(--fh);text-transform:uppercase}
+.cq p{margin:0;font:italic 16px/1.4 var(--fn);color:var(--ink2)}
+.ct-a{display:grid;gap:14px;align-content:start}
+.ct-more{padding-top:0}
+.cm-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cm{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:200px;padding:16px;border-radius:10px;overflow:hidden;color:#fff;isolation:isolate}
+.cm span{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:brightness(.6);transition:transform .7s}
+.cm::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.8),transparent 65%)}
+.cm:hover span{transform:scale(1.07)}
+.cm b{font:800 28px/.9 var(--fh);text-transform:uppercase}
+.cm small{font:italic 14px/1.2 var(--fn);opacity:.85}
+/* fascicolo */
+.dz{padding:110px 0 100px}
+.dz-g{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:60px;align-items:start}
+.dz-ph{position:sticky;top:90px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#000}
+.dz-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.45) contrast(1.15) brightness(.85);animation:kb 20s ease-out both}
+.dz-scan{position:absolute;left:0;right:0;height:90px;background:linear-gradient(transparent,rgba(130,210,255,.28),transparent);animation:scan 3.6s linear infinite;mix-blend-mode:screen}
+@keyframes scan{from{top:-90px}to{top:100%}}
+.dz-c{position:absolute;width:30px;height:30px;border:2px solid var(--acc)}
+.dz-c.tl{left:16px;top:16px;border-right:0;border-bottom:0}.dz-c.tr{right:16px;top:16px;border-left:0;border-bottom:0}.dz-c.bl{left:16px;bottom:16px;border-right:0;border-top:0}.dz-c.br{right:16px;bottom:16px;border-left:0;border-top:0}
+.dz-cap{position:absolute;left:16px;right:16px;bottom:56px;font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#cfe7ff;text-align:center}
+.dz-t .v-back{border-color:var(--line2)}
+.dz-t .v-back:hover{background:var(--ink);color:var(--bg)}
+.dz-t h1{margin:14px 0 18px;font:800 clamp(70px,8vw,140px)/.82 var(--fh);letter-spacing:-.015em;text-transform:uppercase}
+.dz-id{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:22px;padding:14px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2)}
+.dz-id>span{font:600 11px/1 var(--fh);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+.dz-id b{flex:1;font:500 20px/1 var(--fm);letter-spacing:.04em}
+.dz-id.open b{color:var(--acc)}
+.dz-id .btn{height:40px;padding:0 16px}
+.dz-line{margin:0 0 12px;font:italic 400 26px/1.3 var(--fn);color:var(--ink)}
+.dz-t>p{font-size:17px;color:var(--ink2)}
+.dz-st{display:grid;gap:12px;margin:28px 0}
+.dz-st div{display:grid;grid-template-columns:110px 1fr 24px;align-items:center;gap:14px}
+.dz-st span{font:600 12px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.dz-st i{position:relative;height:8px;background:var(--line);overflow:hidden;transform:skewX(-20deg)}
+.dz-st i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v);background:linear-gradient(90deg,var(--acc),var(--acc2));animation:bar 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bar{from{width:0}}
+.dz-st b{font:500 15px/1 var(--fm)}
+.dz-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:26px}
+.dz-cols b{display:block;margin:0 0 10px;font:700 12px/1 var(--fh);letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.dz-cols p{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.dz-w{list-style:none;margin:0;padding:0}
+.dz-w li{padding:8px 0;border-bottom:1px solid var(--line);font:600 18px/1.2 var(--fh);letter-spacing:.04em;text-transform:uppercase}
+.dz-w li span{filter:blur(6px);transition:filter .8s;user-select:none}
+.dz-w.open li span{filter:none}
+.dz-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;border-radius:10px;background:var(--bg2);border:1px solid var(--line2)}
+.dz-cta.libero{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.dz-cta small{display:block;font:600 11px/1 var(--fh);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+.dz-cta b{font:700 22px/1.2 var(--fh);letter-spacing:.02em;text-transform:uppercase}
+.dz-sc{margin-top:26px}
+.dz-sc>b{display:block;margin-bottom:6px;font:700 12px/1 var(--fh);letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+/* giocata */
+.posts{display:grid;gap:30px;max-width:1140px}
+.post,.reply{display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:start}
+.po-who{position:sticky;top:90px;text-align:center}
+.po-ph{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--bg3);box-shadow:var(--shadow)}
+.po-ph img{width:100%;height:100%;object-fit:cover}
+.po-who b{display:block;margin-top:12px;font:800 24px/.95 var(--fh);text-transform:uppercase}
+.po-who small{display:block;margin-top:4px;font-size:13px;color:var(--ink3)}
+.po-who em{display:block;margin-top:4px;font:500 12px/1 var(--fm);color:var(--acc);font-style:normal}
+.po-b{padding:24px 30px 26px;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.po-b header{display:flex;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);font:500 12px/1 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.po-b p{margin:0 0 14px;font:18px/1.75 Georgia,"Times New Roman",serif;color:var(--ink)}
+.post.npc .po-b{background:linear-gradient(135deg,rgba(242,177,52,.08),transparent 40%),var(--bg2);border-color:var(--acc)}
+.post.npc .po-ph{filter:grayscale(.6) brightness(.7)}
+.po-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--bg3);font:600 15px/1 var(--fh);letter-spacing:.06em;text-transform:uppercase}
+.po-act small{display:block;margin-bottom:4px;font-size:10.5px;letter-spacing:.22em;color:var(--ink3)}
+.dice{display:inline-flex;gap:5px}
+.dice i{display:grid;place-items:center;width:30px;height:30px;border-radius:5px;background:var(--bg);border:1px solid var(--line2);font:500 15px/1 var(--fm);font-style:normal}
+.dice i.mid{border-color:var(--acc);color:var(--acc)}
+.dice i.six{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.po-act>b,#rres{margin-left:auto;font:800 18px/1 var(--fh);letter-spacing:.1em;text-transform:uppercase}
+.r-ok{color:var(--ok)}.r-mid{color:var(--acc)}.r-ko{color:var(--hot)}
+.reply textarea{width:100%;min-height:140px;padding:14px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,serif;resize:vertical}
+.rl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.rl label{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--fh);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.rl select{height:40px;padding:0 10px;border:1px solid var(--line2);border-radius:4px;background:var(--bg);color:var(--ink);font:500 14px var(--fm)}
+.rl .btn.on{margin-left:auto}
+#rres{margin-left:0}
+/* pagine */
+.pg{max-width:780px}
+.pg p{font:19px/1.75 Georgia,serif;color:var(--ink2)}
+.pg-n{margin-top:30px;padding:16px 18px;border:1px dashed var(--line2);border-radius:8px;font:500 13px/1.4 var(--fm);color:var(--ink3)}
+.cv-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cv{display:block;padding-bottom:16px;border-radius:10px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.cv:hover{transform:translateY(-4px);border-color:var(--acc)}
+.cv-ph{display:block;height:130px;margin-bottom:12px;background-size:cover;background-position:center;filter:grayscale(.6) brightness(.7)}
+.cv small,.cv b,.cv p{display:block;padding:0 16px}
+.cv small{font:500 11px/1 var(--fm);color:var(--acc)}
+.cv b{margin:6px 0;font:800 26px/.95 var(--fh);text-transform:uppercase}
+.cv p{margin:0;font:italic 15px/1.4 var(--fn);color:var(--ink2)}
+
+/* teletrasporto Zeta */
+.zeta{position:fixed;inset:0;z-index:95;pointer-events:none;visibility:hidden}
+.zeta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 16px,rgba(190,232,255,.55) 16px 18px,transparent 18px 44px),radial-gradient(ellipse 22% 120% at var(--zx,50%) 50%,rgba(215,240,255,.98),rgba(150,210,255,.45) 45%,transparent 75%);transform:scaleY(0);transform-origin:50% 0}
+.zeta::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--zx,50%) 50%,#f2fbff,#bfe4ff 40%,#3a7bd5);opacity:0}
+.zeta.in,.zeta.out{visibility:visible}
+.zeta.in::before{transform:scaleY(1);transition:transform .42s cubic-bezier(.7,0,.3,1)}
+.zeta.in::after{opacity:1;transition:opacity .2s .32s}
+.zeta.out::before{transform:scaleY(1) scaleX(0);transform-origin:var(--zx,50%) 50%;transition:transform .6s cubic-bezier(.6,0,.3,1) .05s}
+.zeta.out::after{opacity:0;transition:opacity .55s}
+
+/* notifiche */
+.toast{position:fixed;left:24px;bottom:24px;z-index:96;display:grid;gap:10px;max-width:420px}
+.toast div{padding:14px 18px;background:var(--glass);color:var(--ink);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:6px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow);font-size:15px;line-height:1.45;animation:tin2 .45s cubic-bezier(.2,.8,.2,1)}
+.toast div b{font-family:var(--fh);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.toast div.out{opacity:0;transform:translateX(-20px);transition:.45s}
+@keyframes tin2{from{opacity:0;transform:translateY(14px)}}
+
+/* cambio città */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vtc .95s cubic-bezier(.6,0,.2,1)}
+@keyframes vtc{from{clip-path:circle(0 at var(--vx,90%) var(--vy,32px))}to{clip-path:circle(160vmax at var(--vx,90%) var(--vy,32px))}}
+
+@media (max-width:1240px){.tb-nav a{padding:10px 8px;letter-spacing:.12em}.tb-ic span{display:none}.lg-g{grid-template-columns:repeat(3,1fr)}.wt{grid-template-columns:1fr}.h-live{display:none}}
+@media (max-width:1060px){.tb-logo small{display:none}.gc,.ct,.dz-g{grid-template-columns:1fr}.dz-ph{position:relative;top:0;max-width:460px}.cm-g,.cv-g{grid-template-columns:repeat(2,1fr)}.pp-body{grid-template-columns:1fr}.pp-side{padding:0;border:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fx-arrow:hover h3{transform:translateX(10px)}
+.fx-arrow .hc-fx{background:linear-gradient(100deg,transparent 45%,rgba(120,255,140,.35) 50%,transparent 55%);background-size:300% 100%}
+.fx-arrow:hover .hc-fx{opacity:1;animation:arr .9s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes arr{from{background-position:100% 0}to{background-position:-50% 0}}
+.fx-sonic .hc-fx{background:repeating-radial-gradient(circle at 50% 60%,transparent 0 18px,rgba(160,220,255,.22) 18px 20px)}
+.fx-sonic:hover .hc-fx{opacity:1;animation:sonic 1.2s linear infinite}
+@keyframes sonic{from{background-size:100% 100%}to{background-size:140% 140%}}
+.fx-sonic:hover .hc-ph{animation:shake .5s infinite}
+.v-back{display:flex;width:max-content}
+.pg{max-width:1280px}
+.pg>*{max-width:780px}
+</style>
+</head>
+<body class="v-home">
+<div id="gate" class="gate" hidden></div>
+<header class="tb" id="tb"></header>
+<main id="main"><div id="home"></div><div id="other" hidden></div></main>
+<div class="zeta" id="zeta" aria-hidden="true"></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+<div class="det-hud" aria-hidden="true">Modalità detective · cerca i punti arancioni · D o Esc per uscire</div>
+<script>/* Earth Prime · dati del prototipo */
+window.EP = (function () {
+  var U = function (id, w, h, face) { return "https://images.unsplash.com/photo-" + id + "?w=" + (w || 1400) + (h ? "&h=" + h : "") + "&fit=crop" + (face ? "&crop=faces" : "") + "&q=62&auto=format"; };
+  var PH = {
+    got: "1772567680655-223774c20c84", got2: "1712111858775-eae10c87261f", got3: "1771799831796-4f29f430d531",
+    met: "1785492698538-c58d3d76c935", met2: "1632938716232-a634d442b763", met3: "1473777584131-937735dc793a",
+    earthN: "1769251971680-005dfa536f07", earthD: "1770723965117-cffbc9e307a2",
+    street: "1773547775137-113e29e71c41", alley: "1634461909815-fbfe910c162c", harbor: "1788088676848-443d157d14a7", docks: "1788088676914-ad7e40cd7037",
+    chem: "1768128834406-f5b1b962af9d", refinery: "1794097546231-2011af367c5c",
+    themy: "1745331383290-2fe806c74bd8", themy2: "1783443163226-c70b128ce740", atl: "1668110648714-1070e851f855",
+    storm: "1605727216801-e27ce1d0cc28", trails: "1506606401543-2e73709cebb4", aurora: "1507908708918-778587c9e563", coast: "1779862684045-4555e76293ed",
+    green: "1571651152312-58080abcb6c8", clouds: "1516907450399-41d50409e739", roof: "1546016036-897c7c6f41c5", bridge: "1518391846015-55a9cc003b25",
+    server: "1680992046617-e2e35451bcdb", server2: "1782094673136-5198a372980c", card: "1615229480528-6b8f0f663e33", ace: "1622014402888-e78d0fd790d0",
+    markers: "1742111281617-449e14354f27", magnify: "1773047747721-f75d546d7290", press: "1778867127754-ae0c71c561df", typer: "1593510987185-1ec2256148a3",
+    star: "1768458691779-fbab9752db01", clock: "1697984749986-1a689ea47be1", cathedral: "1772962646449-4b44faca80d8", times: "1515693516428-3c89b92d3220",
+    rainwin: "1638782779161-50f17e851787", papers: "1774535852012-0c634d8f2da0", board: "1781665790125-81ffedbdbecc"
+  };
+  var FACE = { vera: "1727341557146-4abab94d0812", teo: "1572937108730-1281d9e01a5f", june: "1666735547793-d12ddb9185b3", elias: "1513517178-1aca306e52a9", mina: "1601117830731-1a36c879f666", nico: "1515138692129-197a2c608cfd", lena: "1776781205743-33b4c1106adc", ruth: "1617690032703-f991ed0e0ee6" };
+
+  var CITIES = [
+    { id: "gotham", n: "Gotham City", t: "La città che non perdona", ph: "got", ph2: "alley", x: 59, y: 41, lv: 5, tz: -5, wx: "pioggia · 9°", pop: "8,1 milioni", prot: ["batman", "nightwing", "oracle"], min: ["joker", "ivy", "catwoman"], d: "Guglie gotiche sopra grattacieli di vetro, ponti di ferro sopra il fiume Gotham, e una polizia che conta più sui tetti che sulle volanti. A Gotham tutti hanno un prezzo, e quasi tutti l’hanno già pagato.", q: [["Crime Alley", "Dove tutto è cominciato. I lampioni non funzionano da anni."], ["Il Narrows", "Un’isola nel fiume e una legge tutta sua."], ["Diamond District", "Gala, aste, e ladre che arrivano dal lucernario."], ["Ace Chemicals", "Chiusa due volte. Riaperta due volte. Nessuno sa da chi."], ["Arkham Island", "Il manicomio guarda la città. La città evita di guardarlo."], ["La Torre dell’Orologio", "Le lancette sono ferme. Le radio no."]] },
+    { id: "metropolis", n: "Metropolis", t: "La città del domani", ph: "met", ph2: "met3", x: 65, y: 33, lv: 2, tz: -5, wx: "sereno · 14°", pop: "11,3 milioni", prot: ["superman", "cyborg"], min: ["luthor"], d: "Vetro, luce e la convinzione ostinata che domani andrà meglio. A Metropolis la gente guarda in alto per abitudine, i giornali vendono ancora e la LexCorp ha un piano per tutto, compreso il cielo.", q: [["Il Daily Planet", "Il globo sul tetto si vede da tutta la baia."], ["Centennial Park", "Il posto migliore per dire «l’ho visto anch’io»."], ["LexCorp Tower", "Novantaquattro piani. L’ultimo non è sulle mappe."], ["Suicide Slum", "Il quartiere che le cartoline non mostrano."], ["S.T.A.R. Labs Metropolis", "Ricerca, prototipi, e ogni tanto un’evacuazione."]] },
+    { id: "bludhaven", n: "Blüdhaven", t: "Il porto che Gotham butta via", ph: "bridge", ph2: "docks", x: 61, y: 48, lv: 4, tz: -5, wx: "nebbia · 8°", pop: "1,2 milioni", prot: ["nightwing"], min: [], d: "Una città portuale a sud di Gotham, costruita sul pesce, sul contrabbando e sulla polizia più corrotta della costa. C’è un solo agente onesto in servizio di notte, e non indossa la divisa.", q: [["Il molo 9", "Container senza bolla e gru che lavorano di notte."], ["Bludhaven Bridge", "L’unico punto da cui la città sembra bella."], ["Il casinò galleggiante", "La casa vince sempre. Finché non affonda."]] },
+    { id: "central", n: "Central City", t: "La città più veloce del mondo", ph: "storm", ph2: "trails", x: 43, y: 43, lv: 3, tz: -6, wx: "temporale · 16°", pop: "2,4 milioni", prot: ["flash"], min: [], d: "Nel cuore del Midwest, Central City vive di fulmini: quelli dei temporali estivi e quelli che, da qualche anno, attraversano le strade più in fretta delle telecamere. Gli S.T.A.R. Labs sono ancora lì, e ancora guasti.", q: [["S.T.A.R. Labs", "L’acceleratore è spento. Ufficialmente."], ["Central Avenue", "Il rettilineo dove le multe per eccesso di velocità non arrivano mai."], ["Il distretto di polizia", "Il laboratorio forense è al terzo piano. Il caffè è pessimo."]] },
+    { id: "star", n: "Star City", t: "La città degli smeraldi", ph: "star", ph2: "coast", x: 23, y: 37, lv: 3, tz: -8, wx: "vento · 12°", pop: "3,6 milioni", prot: ["arrow", "canary"], min: [], d: "Sulla costa pacifica, Star City ha i grattacieli dei ricchi a nord del porto e le Glades a sud. In mezzo, frecce che arrivano dal buio e un consiglio comunale che fa finta di non vederle.", q: [["Le Glades", "Il quartiere dimenticato, e chi non lo dimentica."], ["Queen Consolidated", "La famiglia più ricca della città, e la più assente."]] },
+    { id: "coast", n: "Coast City", t: "La città senza paura", ph: "coast", ph2: "aurora", x: 21, y: 52, lv: 2, tz: -8, wx: "sole · 21°", pop: "4,0 milioni", prot: ["lantern"], min: [], d: "Base aeronautica, spiagge e una luce verde che ogni tanto attraversa il cielo sopra le colline. Coast City è stata distrutta e ricostruita: per questo, dicono, non ha più paura di niente.", q: [["Ferris Air", "Collaudi segreti nel deserto, a un’ora di strada."], ["Il lungomare", "Surf all’alba e radar sempre accesi."]] },
+    { id: "themyscira", n: "Themyscira", t: "L’isola che non c’è sulle carte", ph: "themy", ph2: "themy2", x: 72, y: 66, lv: 1, tz: 2, wx: "sereno · 24°", pop: "riservato", prot: ["wonder"], min: [], d: "Un’isola nell’Egeo che nessun satellite riesce a fotografare due volte allo stesso modo. Le Amazzoni accolgono pochissimi visitatori. Gli uomini, in genere, non tornano a raccontarlo.", q: [["La spiaggia delle Amazzoni", "Dove il mare porta chi deve arrivare."], ["L’arena", "Allenamento all’alba, ogni giorno, da tremila anni."]] },
+    { id: "atlantis", n: "Atlantide", t: "Il regno sotto il mare", ph: "atl", ph2: "atl", x: 41, y: 70, lv: 3, tz: 0, wx: "corrente fredda", pop: "sconosciuta", prot: ["aquaman"], min: [], d: "Sette regni sul fondo dell’Atlantico, un trono conteso e una pazienza verso la superficie che si consuma un po’ ogni volta che un petrolio si rovescia. La pace con il mondo di sopra è una corrente: va e viene.", q: [["Poseidonis", "La capitale, dove la luce arriva solo per magia."], ["La Fossa", "Più in basso di così, il buio ha i denti."]] }
+  ];
+
+  var HEROES = [
+    { id: "superman", c: "Superman", r: "Clark Kent", team: "lega", city: "metropolis", ph: "clouds", fx: "fly", st: [5, 5, 3, 5], s: "libero", file: "JL-01", line: "Il cielo è sempre stato aperto. Lui l’ha solo ricordato a tutti.", p: "Ultimo figlio di un pianeta che non esiste più, cresciuto in una fattoria del Kansas. Lavora come cronista al Daily Planet e passa il resto del tempo a impedire che il mondo cada, a volte letteralmente.", w: ["Kryptonite", "Magia", "La gente che ama"], al: ["wonder", "batman", "cyborg"], en: ["luthor"] },
+    { id: "batman", c: "Batman", r: "Bruce Wayne", team: "bat", city: "gotham", ph: "roof", fx: "dark", st: [3, 3, 5, 5], s: "occupato", file: "JL-02", line: "Gotham non ha bisogno di un eroe. Ha bisogno di qualcuno che non si fermi.", p: "Miliardario, filantropo, presenza irregolare ai gala di beneficenza. Di notte, l’uomo più preparato della Lega: senza poteri, con un piano per ogni membro, alleati compresi.", w: ["Nessun potere", "Il bisogno di controllo", "Crime Alley"], al: ["nightwing", "oracle", "superman"], en: ["joker", "catwoman"] },
+    { id: "wonder", c: "Wonder Woman", r: "Diana di Themyscira", team: "lega", city: "themyscira", ph: "themy", fx: "lasso", st: [5, 4, 4, 5], s: "libero", file: "JL-03", line: "La verità non si chiede. Si offre, e si mantiene.", p: "Principessa delle Amazzoni, ambasciatrice di Themyscira presso il mondo degli uomini. Ha più anni di quanti ne dimostri, e più pazienza di quanta il mondo meriti.", w: ["Legami spezzati", "Gli dèi"], al: ["superman", "batman"], en: [] },
+    { id: "flash", c: "Flash", r: "Barry Allen", team: "lega", city: "central", ph: "trails", fx: "speed", st: [3, 5, 4, 4], s: "libero", file: "JL-04", line: "In ritardo su tutto, tranne che sull’essenziale.", p: "Tecnico forense della polizia di Central City, colpito da un fulmine e da una manciata di sostanze chimiche. Corre più veloce del suono, del pensiero, e a volte del tempo.", w: ["Attrito", "Il passato"], al: ["lantern", "cyborg"], en: [] },
+    { id: "aquaman", c: "Aquaman", r: "Arthur Curry", team: "lega", city: "atlantis", ph: "atl", fx: "wave", st: [4, 4, 3, 4], s: "libero", file: "JL-05", line: "Il mare non dimentica. Il suo re nemmeno.", p: "Figlio di un guardiano del faro e di una regina di Atlantide. Re di un popolo che diffida della superficie, eroe di una superficie che lo prende un po’ in giro.", w: ["Lontananza dall’acqua", "Il trono"], al: ["wonder"], en: [] },
+    { id: "lantern", c: "Lanterna Verde", r: "Hal Jordan", team: "lega", city: "coast", ph: "aurora", fx: "green", st: [3, 4, 3, 5], s: "libero", file: "JL-06", line: "Senza paura non vuol dire incosciente. Quasi.", p: "Pilota collaudatore di Coast City, scelto da un anello alieno per la sua capacità di vincere la paura. Il suo settore spaziale è enorme; il suo ego, a sentire Batman, anche.", w: ["Il colore giallo (un tempo)", "La paura stessa"], al: ["flash"], en: [] },
+    { id: "cyborg", c: "Cyborg", r: "Victor Stone", team: "lega", city: "metropolis", ph: "server", fx: "glitch", st: [4, 3, 5, 4], s: "libero", file: "JL-07", line: "Mezzo uomo, mezzo rete. Tutto connesso.", p: "Ex promessa del football universitario, ricostruito da suo padre con tecnologia che nessuno capisce del tutto. Parla con qualunque macchina, e quasi tutte gli rispondono.", w: ["Sovraccarico", "Ciò che resta umano"], al: ["superman", "flash"], en: [] },
+    { id: "nightwing", c: "Nightwing", r: "Dick Grayson", team: "bat", city: "bludhaven", ph: "bridge", fx: "flip", st: [3, 4, 4, 4], s: "libero", file: "BF-01", line: "Ha imparato a volare prima di imparare a cadere.", p: "Ex acrobata del circo, primo ragazzo prodigio di Gotham. Adesso fa il poliziotto a Blüdhaven di giorno e il vigilante di notte, con molto più umorismo del suo mentore.", w: ["Gotham", "Le persone che non riesce a salvare"], al: ["batman", "oracle"], en: [] },
+    { id: "oracle", c: "Oracle", r: "Barbara Gordon", team: "bat", city: "gotham", ph: "clock", fx: "glitch", st: [1, 2, 5, 5], s: "libero", file: "BF-02", line: "Vede tutta la città. La città non la vede mai.", p: "Figlia del commissario Gordon, ex vigilante, oggi la miglior hacker della costa est. Dalla Torre dell’Orologio coordina chi lavora sui tetti, e ascolta tutte le frequenze che contano.", w: ["Mobilità", "La fiducia"], al: ["batman", "nightwing"], en: [] },
+    { id: "joker", c: "Joker", r: "sconosciuto", team: "ricercati", city: "gotham", ph: "card", fx: "joke", st: [2, 3, 5, 3], s: "occupato", file: "AR-01", line: "Nessun nome, nessuna storia, nessun limite. Solo la battuta.", p: "Origine sconosciuta, cartella clinica di Arkham lunga quattrocento pagine. Lascia carte da gioco sulle scene del crimine e sorrisi su chi trova le carte.", w: ["Batman (ossessione)", "La noia"], al: [], en: ["batman"] },
+    { id: "ivy", c: "Poison Ivy", r: "Pamela Isley", team: "ricercati", city: "gotham", ph: "green", fx: "vine", st: [2, 2, 5, 4], s: "libero", file: "AR-02", line: "Le piante hanno pazienza. Lei un po’ meno.", p: "Botanica di talento, avvelenata da un mentore e trasformata in qualcosa che parla con il verde. Difende il pianeta con metodi che il pianeta probabilmente approverebbe e il codice penale no.", w: ["Il freddo", "Il fuoco", "Harley"], al: ["catwoman"], en: ["batman"] },
+    { id: "arrow", c: "Freccia Verde", r: "Oliver Queen", team: "lega", city: "star", ph: "star", fx: "arrow", st: [3, 3, 4, 4], s: "libero", file: "JL-08", line: "Ha perso tutto su un’isola. Ha trovato la mira.", p: "Erede di una fortuna che ha quasi buttato via, naufragato per cinque anni su un’isola del Pacifico. A Star City combatte per le Glades con un arco e un’opinione su tutto, soprattutto sui ricchi.", w: ["L’orgoglio", "La sua famiglia"], al: ["canary", "flash"], en: [] },
+    { id: "canary", c: "Black Canary", r: "Dinah Lance", team: "lega", city: "star", ph: "rainwin", fx: "sonic", st: [3, 3, 4, 5], s: "libero", file: "JL-09", line: "Quando canta, i vetri lo sanno prima di te.", p: "Cantante nei locali di Star City e combattente formidabile, con un grido capace di piegare l’acciaio. Figlia d’arte: sua madre portava la stessa maschera.", w: ["Le corde vocali", "Fidarsi troppo"], al: ["arrow", "oracle"], en: [] },
+    { id: "harley", c: "Harley Quinn", r: "Harleen Quinzel", team: "ricercati", city: "gotham", ph: "times", fx: "joke", st: [3, 4, 4, 2], s: "libero", file: "AR-04", line: "Psichiatra, acrobata, imprevedibile. In quest’ordine, quasi sempre.", p: "Ex psichiatra di Arkham che ha attraversato il vetro dalla parte sbagliata. Oggi lavora in proprio, cambia schieramento come cambia trucco e ha un debole per le piante di una certa amica.", w: ["Le cattive compagnie", "La noia"], al: ["ivy"], en: ["joker"] },
+    { id: "luthor", c: "Lex Luthor", r: "Alexander Luthor", team: "ricercati", city: "metropolis", ph: "met3", fx: "lex", st: [2, 1, 5, 5], s: "libero", file: "LX-00", line: "Non è un cattivo. È un uomo con un piano migliore del vostro.", p: "Fondatore della LexCorp, filantropo, candidato a qualunque cosa possa vincere. Non ha mai commesso un reato che si possa provare. Odia Superman con la pazienza di chi ha tutto il tempo del mondo.", w: ["L’orgoglio", "Superman"], al: [], en: ["superman"] },
+    { id: "catwoman", c: "Catwoman", r: "Selina Kyle", team: "ricercati", city: "gotham", ph: "street", fx: "dark", st: [3, 4, 4, 3], s: "libero", file: "AR-03", line: "Ruba solo a chi se lo può permettere. Più o meno.", p: "Ladra di gioielli, cresciuta nelle strade dell’East End. Non uccide, non lavora per nessuno e non restituisce quasi mai niente. Con Batman ha un accordo che nessuno dei due ammette.", w: ["I gatti randagi", "Le promesse"], al: ["ivy"], en: [] }
+  ];
+
+  var PCS = [
+    { id: "vera", n: "Vera Halloway", r: "Cronista · Daily Planet", city: "metropolis", f: "vera", u: "@ink" },
+    { id: "teo", n: "Teo Marchetti", r: "Detective · GCPD", city: "gotham", f: "teo", u: "@rain" },
+    { id: "june", n: "June Okafor", r: "Ricercatrice · S.T.A.R. Labs", city: "central", f: "june", u: "@volt" },
+    { id: "elias", n: "Elias Crowe", r: "Ex marine · Blüdhaven", city: "bludhaven", f: "elias", u: "@tide" },
+    { id: "mina", n: "Mina Sato", r: "Studentessa · Gotham U", city: "gotham", f: "mina", u: "@moth" },
+    { id: "nico", n: "Nico Varga", r: "Fotoreporter freelance", city: "metropolis", f: "nico", u: "@flash" },
+    { id: "lena", n: "Lena Ortiz", r: "Paramedica · Star City", city: "star", f: "lena", u: "@glade" },
+    { id: "ruth", n: "Ruth Ambrose", r: "Avvocata · Wayne Foundation", city: "gotham", f: "ruth", u: "@gavel" }
+  ];
+
+  var SCENES = [
+    { id: 1, t: "Pioggia su Crime Alley", city: "gotham", ph: "alley", who: ["teo", "mina", "batman"], last: "12 min fa", turn: "teo", hot: true },
+    { id: 2, t: "Il gala della LexCorp", city: "metropolis", ph: "met3", who: ["vera", "nico", "luthor"], last: "40 min fa", turn: "vera" },
+    { id: 3, t: "Bassa marea a Blüdhaven", city: "bludhaven", ph: "docks", who: ["elias", "nightwing"], last: "2 ore fa", turn: "nightwing" },
+    { id: 4, t: "Un lampo sulla Central Avenue", city: "central", ph: "storm", who: ["june", "flash"], last: "ieri", turn: "june" },
+    { id: 5, t: "Quello che il mare restituisce", city: "themyscira", ph: "themy2", who: ["lena", "wonder"], last: "ieri", turn: "wonder" }
+  ];
+
+  var NEWS = {
+    m: [
+      { k: "Metropolis · cronaca", h: "Il cielo sopra Metropolis", dk: "Avvistamento all’alba sopra il Centennial Park: decine di testimoni, nessuna foto a fuoco. Di nuovo.", ph: "clouds", by: "Lois Lane", c: ["Alle 6:12 di ieri, mentre il primo turno della metropolitana usciva dai tunnel, qualcosa ha attraversato il cielo sopra il parco abbastanza in basso da far scattare gli allarmi di mezza Fifth Avenue. Il municipio parla di un «fenomeno atmosferico». I bambini della scuola elementare di Hobb’s Bay parlano di un mantello.", "Il Planet ha raccolto quarantadue testimonianze. Coincidono su tre cose: il rumore, simile a un tuono senza temporale; la direzione, verso il porto, dove un traghetto aveva appena perso il timone; e il fatto che, dieci minuti dopo, il traghetto era attraccato, intatto, con tutti i passeggeri a bordo."] },
+      { k: "Economia · LexCorp", h: "La Torre Verde di Luthor", dk: "Novantaquattro piani, energia pulita, zero emissioni. E un piano che, sulle mappe catastali, non c’è.", ph: "met3", by: "Lois Lane", c: ["La LexCorp ha presentato ieri il progetto della nuova sede: una torre di vetro e acciaio che produrrà più energia di quanta ne consumi. Lex Luthor, in conferenza stampa, ha parlato di «un regalo alla città che non ha bisogno di essere salvata, ma solo aiutata».", "La frase non è passata inosservata. Né la planimetria depositata in comune, dove i piani sono novantatré. Alla domanda sul novantaquattresimo, l’ufficio stampa ha risposto che si tratta di «un refuso». Al Planet i refusi li conosciamo bene."] },
+      { k: "Central City · S.T.A.R. Labs", h: "Blackout a Central City", dk: "Tre isolati senza corrente per diciotto secondi. I contatori dicono una cosa, i testimoni un’altra.", ph: "storm", by: "Iris West", c: ["Diciotto secondi, alle 23:04, tre isolati intorno agli S.T.A.R. Labs: luci spente, semafori fermi, telefoni muti. Poi tutto è tornato come prima, tranne una cosa: la scia di vetri bruciati lungo la Central Avenue, dritta come una riga di matita.", "La polizia ha aperto un fascicolo. Il laboratorio forense, raggiunto al telefono, ha detto che il tecnico di turno era «già sul posto». Nessuno ha saputo spiegare come ci fosse arrivato prima della chiamata."] }
+    ],
+    g: [
+      { k: "Gotham · nera", h: "Crime Alley, la pioggia non lava niente", dk: "Quarto colpo in un mese nello stesso vicolo. Sulla scena, ancora una volta, una carta da gioco.", ph: "alley", by: "Vicki Vale", c: ["Il vicolo che i gothamiti chiamano ancora Crime Alley ha avuto un’altra notte lunga. Quattro bossoli, una vetrina spaccata, nessun ferito: chi ha sparato, a sentire i residenti, «voleva farsi notare». Ci è riuscito.", "Sul marciapiede, sotto la pensilina, il fante di picche. È la quarta carta in un mese. Il GCPD non commenta, ma il detective di turno è rimasto in strada fino all’alba, a guardare i tetti più che il vicolo."] },
+      { k: "Gotham · Ace Chemicals", h: "Incendio nella notte ad Ace Chemicals", dk: "Nessun ferito, dice il comunicato. Due dipendenti del turno di notte, intanto, non sono tornati a casa.", ph: "chem", by: "Vicki Vale", c: ["Le fiamme si vedevano dal ponte di Gotham. Alle tre del mattino i vigili del fuoco hanno circoscritto l’incendio al capannone 4, quello dei solventi, chiuso «per manutenzione» da sei mesi. Perché fosse acceso, nessuno lo sa.", "La società parla di cortocircuito. Le famiglie di due operai del turno di notte parlano d’altro: non li sentono da martedì. L’ultima chiamata di uno dei due è partita dal molo 9 di Blüdhaven."] },
+      { k: "Gotham · politica", h: "«Non abbiamo bisogno di vigilanti»", dk: "Il sindaco alla stampa. Dieci minuti dopo, il faro sul tetto del distretto si è acceso lo stesso.", ph: "clock", by: "Jack Ryder", c: ["Il sindaco lo ha ripetuto tre volte, come chi spera che a forza di dirlo diventi vero: Gotham ha una polizia, una procura e un tribunale, e non ha bisogno di uomini mascherati sui tetti.", "Il commissario Gordon, in piedi alle sue spalle, non ha detto niente. Quella sera, però, qualcuno ha visto un fascio di luce bucare le nuvole sopra il primo distretto. Il municipio parla di «una prova tecnica». Il faro, dicono, non è collegato a niente."] }
+    ]
+  };
+
+  var EVIDENCE = [
+    { id: "e1", ph: "card", t: "Il fante di picche", s: "Lasciato sulla scena · 4 volte in un mese", x: 6, y: 9, r: -4, ok: true },
+    { id: "e2", ph: "chem", t: "Ace Chemicals, capannone 4", s: "«Chiuso per manutenzione» da sei mesi", x: 36, y: 5, r: 3, ok: true },
+    { id: "e3", ph: "harbor", t: "Blüdhaven, molo 9", s: "Container senza bolla · ultima chiamata", x: 70, y: 10, r: -2, ok: true },
+    { id: "e4", ph: "green", t: "Polline sulla vetrina", s: "Una specie che a Gotham non cresce", x: 4, y: 55, r: 3, hint: "Il polline porta a Pamela Isley: colpevole di molto, ma non di questo. Lei odia le sostanze chimiche più di te." },
+    { id: "e5", ph: "markers", t: "Crime Alley, 4 bossoli", s: "Calibro 38 · sparati in aria", x: 30, y: 58, r: -3, hint: "I bossoli dicono come, non chi. Chi spara in aria vuole un pubblico, non una vittima." },
+    { id: "e6", ph: "clock", t: "La Torre dell’Orologio", s: "Qualcuno ascolta le frequenze del GCPD", x: 55, y: 54, r: 2, hint: "Chi ascolta dalla Torre è dalla nostra parte. Oracle ti ha appena mandato un messaggio: «Non sono io.»" },
+    { id: "e7", ph: "typer", t: "Biglietto battuto a macchina", s: "«La casa vince sempre»", x: 78, y: 56, r: -5, hint: "La frase è una firma, ma è una firma per distrarre: il casinò di Blüdhaven è chiuso da mesi." }
+  ];
+  var STRINGS = [["e1", "e5"], ["e1", "e7"], ["e2", "e3"], ["e4", "e6"], ["e3", "e7"], ["e5", "e2"]];
+
+  var LOG = [
+    ["gotham", "Arkham Island · allarme perimetrale, settore C. Rientrato."],
+    ["metropolis", "Picco gravitazionale sopra la baia. Classificato: amico."],
+    ["central", "Anomalia di velocità su Central Avenue · 0,4 secondi."],
+    ["atlantis", "Movimento sismico sul fondale · nessun allarme in superficie."],
+    ["bludhaven", "Molo 9 · container non registrato, firma termica: due persone."],
+    ["coast", "Luce verde su Ferris Air. Hal, il collaudo era domani."],
+    ["themyscira", "Il satellite perde il segnale sopra l’Egeo. Di nuovo."],
+    ["gotham", "Faro del primo distretto acceso alle 01:58."],
+    ["star", "Freccia conficcata nella porta del municipio. C’è un biglietto."],
+    ["metropolis", "LexCorp · consumo elettrico anomalo al piano 94."],
+    ["gotham", "Crime Alley · quarta carta da gioco. Fante di picche."],
+    ["central", "S.T.A.R. Labs · l’acceleratore risulta spento. Il contatore no."]
+  ];
+
+  var POSTS = [
+    { who: "teo", t: "02:14", txt: ["La pioggia di Gotham non cade: si appoggia. Si appoggia sulle spalle, sul cappello, sul nastro giallo che Teo ha tirato da un lampione all’altro mezz’ora fa e che adesso pende come una bandiera arresa.", "Quattro bossoli. Li ha contati due volte, perché la prima volta erano cinque e il quinto era un tappo di birra. Si accovaccia accanto alla carta, senza toccarla. Fante di picche, angolo sinistro bruciato, come le altre tre.", "«Chi spara in aria vuole un pubblico» dice, a nessuno. Poi alza gli occhi, perché a Gotham, quando dici una frase del genere ad alta voce, a volte qualcuno risponde dai tetti."], act: ["Indagare", "Rischiosa", "Standard", [4, 6], "Successo"] },
+    { who: "mina", t: "02:31", txt: ["Mina non dovrebbe essere lì. Lo sa lei, lo sa il cartello con scritto POLIZIA – NON OLTREPASSARE, e lo sa anche il detective, che l’ha appena vista e ha fatto quella faccia da adulto stanco che lei conosce bene.", "«Abito lì sopra» dice, indicando la finestra al terzo piano con la tenda viola. «Ho sentito i colpi. Ho anche visto una cosa.» Si stringe nel cappotto. «Sul tetto di fronte. Prima degli spari, non dopo.»"], act: ["Persuadere", "Controllata", "Limitato", [2, 3], "Parziale"] },
+    { who: "batman", t: "02:40", npc: true, txt: ["Il vicolo è vuoto, poi non lo è più. Nessun rumore di passi: solo l’acqua che smette di cadere in un punto preciso, come se qualcosa le avesse preso il posto.", "«Il tetto di fronte» dice la voce dall’ombra. «Ha ragione lei. Non sono spari di avvertimento, detective. Sono un segnale.» Una pausa. «E non era rivolto a voi.»"] }
+  ];
+
+  var PAGES = {
+    regolamento: { t: "Regolamento", k: "Archivio · 01", ph: "papers", p: ["Earth Prime è un GDR play-by-forum ambientato nell’universo DC, oggi, con un tono fotorealistico: niente fumetto, niente cartone. Le città sono vere quanto Chicago o Baltimora, i poteri hanno un costo e la gente comune ha un ruolo.", "Si giocano personaggi canon liberi e personaggi originali. Ogni giocatore può avere fino a tre personaggi, di cui al massimo un canon. Le schede vengono approvate dallo staff entro 72 ore."] },
+    ambientazione: { t: "Ambientazione", k: "Archivio · 02", ph: "got3", p: ["La Lega della Giustizia esiste da sei anni. Il mondo sa dei metaumani, li teme un po’, li ama un po’ di più. Gotham ha ancora il suo vigilante, Metropolis il suo uomo d’acciaio, e in mezzo ci sono otto miliardi di persone che vivono la loro vita.", "La timeline è originale: gli eventi canon sono ispirazione, non storia ufficiale."] },
+    poteri: { t: "Poteri e sistema", k: "Archivio · 03", ph: "storm", p: ["Il sistema è una versione semplificata di Forged in the Dark: si tira un pugno di d6, si tiene il più alto. 6 è un successo pieno, 4-5 un successo con un prezzo, 1-3 un problema. Due 6 sono un critico.", "Ogni personaggio ha tre attributi (Corpo, Ingegno, Cuore) e dodici azioni. I poteri sono «talenti» con un livello e un costo: lo Stress."] },
+    prestavolti: { t: "Prestavolti", k: "Archivio · 04", ph: "street", p: ["Nel GDR i prestavolti sono attori e modelli reali, ma in questo prototipo non usiamo foto di persone famose: i canon hanno un’immagine evocativa, gli originali un volto di repertorio."] },
+    richieste: { t: "Richieste e ricerche", k: "Archivio · 05", ph: "typer", p: ["Cerchi una sorella, un nemico, un compagno di pattuglia? Qui si pubblicano le ricerche di personaggi e le richieste allo staff."] },
+    staff: { t: "Staff e contatti", k: "Archivio · 06", ph: "server2", p: ["Lo staff risponde in privato e in bacheca. Per segnalazioni urgenti, accendete il faro. O scrivete un messaggio: è più rapido."] }
+  };
+
+  return { U: U, PH: PH, FACE: FACE, CITIES: CITIES, HEROES: HEROES, PCS: PCS, SCENES: SCENES, NEWS: NEWS, EVIDENCE: EVIDENCE, STRINGS: STRINGS, LOG: LOG, POSTS: POSTS, PAGES: PAGES };
+})();
+</script>
+<script>/* Earth Prime · prototipo */
+(function () {
+  "use strict";
+  var E = window.EP, d = document, H = d.documentElement;
+  var MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function q(s, r) { return (r || d).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function store(k, v) { try { if (v === undefined) { var x = localStorage.getItem("ep:" + k); return x ? JSON.parse(x) : null; } localStorage.setItem("ep:" + k, JSON.stringify(v)); } catch (e) { return null; } }
+  function sstore(k, v) { try { if (v === undefined) return sessionStorage.getItem("ep:" + k); sessionStorage.setItem("ep:" + k, v); } catch (e) { return null; } }
+  function P(key, w, h, face) { return E.U(E.PH[key] || E.FACE[key] || key, w, h, face); }
+  function bg(key, w, h) { return "background-image:url('" + P(key, w, h) + "')"; }
+  var HX = {}; E.HEROES.forEach(function (h) { HX[h.id] = h; });
+  var CX = {}; E.CITIES.forEach(function (c) { CX[c.id] = c; });
+  var PX = {}; E.PCS.forEach(function (p) { PX[p.id] = p; });
+  function who(id) { if (PX[id]) return { n: PX[id].n, img: E.U(E.FACE[PX[id].f], 160, 160, true), r: PX[id].r, href: "#giocate" }; var h = HX[id]; return h ? { n: h.c, img: P(h.ph, 160, 160), r: h.c, href: "#dossier/" + h.id, canon: true } : { n: id, img: "", r: "" }; }
+  function face(id, cls) { var w = who(id); return '<span class="face' + (w.canon ? " canon" : "") + (cls ? " " + cls : "") + '" title="' + esc(w.n) + '"><img src="' + w.img + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'; }
+  function img(key, w, h, cls, face2) { return '<img class="' + (cls || "") + '" src="' + P(key, w, h, face2) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'; }
+  var NOW = new Date();
+  var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  var DATE = NOW.getDate() + " " + MESI[NOW.getMonth()] + " " + NOW.getFullYear();
+  function cityTime(tz) { var u = new Date(Date.now() + NOW.getTimezoneOffset() * 60000 + tz * 3600000); return ("0" + u.getHours()).slice(-2) + ":" + ("0" + u.getMinutes()).slice(-2); }
+  function city() { return H.classList.contains("m") ? "m" : "g"; }
+
+  var ICO = {
+    eye: '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>',
+    moon: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    back: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>',
+    dice: '<svg viewBox="0 0 24 24" width="16" height="16"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
+    cave: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 20c0-8 4-14 9-14s9 6 9 14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 20c0-4 2-7 4-7s4 3 4 7" fill="currentColor"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg>'
+  };
+
+  /* ---------- notifiche ---------- */
+  function toast(t, ms) {
+    var box = q("#toast"), e = d.createElement("div");
+    e.innerHTML = t; box.appendChild(e);
+    qa("div", box).slice(0, -3).forEach(function (x) { x.remove(); });
+    setTimeout(function () { e.classList.add("out"); setTimeout(function () { e.remove(); }, 500); }, ms || 4800);
+  }
+
+  /* ---------- Metropolis / Gotham ---------- */
+  var VT = false;
+  function setCity(c, ev, quiet) {
+    if (city() === c && !quiet) return;
+    var apply = function () { H.classList.toggle("m", c === "m"); H.classList.toggle("g", c !== "m"); store("city", c); syncCity(); };
+    if (ev && d.startViewTransition && MOTION && !VT) {
+      VT = true; setTimeout(function () { VT = false; }, 1100);
+      H.style.setProperty("--vx", (ev.clientX || innerWidth - 120) + "px"); H.style.setProperty("--vy", (ev.clientY || 32) + "px");
+      d.startViewTransition(apply);
+    } else apply();
+    if (!quiet) toast(c === "m" ? "<b>Metropolis.</b> Il sole sorge sopra la baia: la città guarda in alto." : "<b>Gotham.</b> Cala la notte. Comincia a piovere.");
+  }
+  function syncCity() {
+    var b = q("#cityBtn"); if (b) b.innerHTML = '<i class="cb-k">' + (city() === "m" ? ICO.sun : ICO.moon) + "</i><span>" + (city() === "m" ? "Metropolis" : "Gotham") + "</span>";
+    if (RAIN) RAIN.sync();
+  }
+
+  /* ---------- la barra ---------- */
+  function topbar() {
+    var me = PX.teo;
+    q("#tb").innerHTML = '<a class="tb-logo" href="#"><b>Earth</b><span>Prime</span><small>GDR · DC · fotorealistico</small></a>' +
+      '<nav class="tb-nav">' + [["torre", "La Torre"], ["giornale", "Notizie"], ["caso", "Il caso"], ["lega", "Fascicoli"], ["giocate", "In gioco"], ["archivio", "Archivio"]].map(function (x) { return '<a href="#' + x[0] + '" data-n="' + x[0] + '">' + x[1] + "</a>"; }).join("") + "</nav>" +
+      '<div class="tb-r"><a class="tb-cave" id="caveBtn" href="#caverna" title="La Caverna" hidden>' + ICO.cave + '</a><span class="tb-clues" id="clueN" hidden></span><button class="tb-ic" id="detBtn" title="Modalità detective (tasto D)">' + ICO.eye + '<span>Detective</span></button>' +
+      '<button class="tb-city" id="cityBtn" title="Cambia città"></button><a class="tb-me" href="#dossier/batman" title="Il tuo personaggio"><img src="' + E.U(E.FACE[me.f], 90, 90, true) + '" alt="" referrerpolicy="no-referrer"></a></div>';
+    syncCity(); clueCount();
+  }
+  function navOn(v) { qa(".tb-nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-n") === v); }); }
+
+  /* ---------- la soglia: scegli la città ---------- */
+  function gate(force) {
+    var g = q("#gate");
+    if (!force && sstore("in")) { g.hidden = true; return; }
+    g.hidden = false; g.className = "gate";
+    g.innerHTML = '<a class="gt-side gt-m" data-c="m" href="#"><div class="gt-ph" style="' + bg("met", 1600) + '"></div><div class="gt-t"><small>' + ICO.sun + ' Luce · giorno</small><h2>Metropolis</h2><p>La città del domani. Qui si guarda in alto.</p><span class="gt-k">premi M</span></div></a>' +
+      '<div class="gt-seam"><div class="gt-mid"><b>Earth <i>Prime</i></b><small>Due città. Scegline una.</small></div></div>' +
+      '<a class="gt-side gt-g" data-c="g" href="#"><div class="gt-ph" style="' + bg("got", 1600) + '"></div><div class="gt-t"><small>' + ICO.moon + ' Luce · notte</small><h2>Gotham</h2><p>La città che non perdona. Qui ci si guarda alle spalle.</p><span class="gt-k">premi G</span></div></a>';
+    function pick(c, ev) {
+      if (g.classList.contains("done")) return;
+      g.classList.add("done", "pick-" + c);
+      setCity(c, null, true);
+      setTimeout(function () { g.classList.add("out"); }, 900);
+      setTimeout(function () { g.hidden = true; g.innerHTML = ""; sstore("in", "1"); toast(c === "m" ? "<b>Benvenuta a Metropolis.</b> Puoi cambiare città quando vuoi, in alto a destra." : "<b>Benvenuta a Gotham.</b> Premi <b>D</b> per la modalità detective: la città nasconde indizi."); }, 1700);
+    }
+    g.addEventListener("click", function (e) { var s = e.target.closest(".gt-side"); if (!s) return; e.preventDefault(); pick(s.getAttribute("data-c"), e); });
+    var key = function (e) { if (g.hidden) { d.removeEventListener("keydown", key); return; } var k = e.key.toLowerCase(); if (k === "m" || k === "g") pick(k); };
+    d.addEventListener("keydown", key);
+  }
+
+  /* ---------- I. la città, adesso ---------- */
+  var TICK = ["Gotham · quarta carta da gioco a Crime Alley", "Metropolis · avvistamento all’alba sopra il Centennial Park", "Central City · diciotto secondi di blackout intorno agli S.T.A.R. Labs", "Blüdhaven · container senza bolla al molo 9", "Coast City · luce verde sopra Ferris Air", "Themyscira · il satellite perde di nuovo il segnale", "LexCorp · consumi anomali al piano 94", "Star City · una freccia nella porta del municipio"];
+  function heroSec() {
+    var tk = TICK.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
+    var clocks = [["gotham", "Gotham"], ["metropolis", "Metropolis"], ["central", "Central City"], ["coast", "Coast City"]].map(function (x) { var c = CX[x[0]]; return '<a href="#citta/' + c.id + '"><small>' + x[1] + "</small><b data-tz=\"" + c.tz + '">' + cityTime(c.tz) + "</b><em>" + esc(c.wx) + "</em></a>"; }).join("");
+    return '<section class="hero" id="s-home">' +
+      '<div class="h-ph h-g" style="' + bg("got", 2200) + '"></div><div class="h-ph h-m" style="' + bg("met", 2200) + '"></div>' +
+      '<div class="h-beam g-only"><div class="b-rot"><i class="b-cone"></i><button class="b-disc" id="disc" aria-label="Il faro"></button></div></div>' +
+      '<canvas class="h-rain" id="rain" aria-hidden="true"></canvas><div class="h-flare m-only" aria-hidden="true"></div>' +
+      '<button class="h-streak m-only" id="streak" aria-label="Qualcosa nel cielo"><i></i></button><div class="h-flash" id="flash"></div><div class="h-veil"></div>' +
+      '<div class="h-in wrap"><p class="h-k"><i class="live"></i><span class="g-only">Gotham City</span><span class="m-only">Metropolis</span> · ' + DATE + "</p>" +
+      '<h1 class="h-t"><span>Earth</span><b>Prime</b></h1>' +
+      '<p class="h-sub"><span class="g-only">Gotham non dorme. Aspetta.</span><span class="m-only">Metropolis guarda in alto. Ogni giorno.</span></p>' +
+      '<p class="h-lede">Il GDR fotorealistico nell’universo DC, oggi. Eroi, criminali e gente comune nelle città che conosci: niente fumetto, solo la notte, la pioggia e chi ci vola dentro.</p>' +
+      '<div class="h-acts"><a class="btn on" href="#torre">' + ICO.arrow + 'Sali sulla Torre</a><a class="btn" href="#lega">I fascicoli</a><a class="btn ghost" href="#caso">Il caso aperto</a></div></div>' +
+      '<aside class="h-live"><p class="hl-h">Orologi della Lega</p><div class="hl-c">' + clocks + '</div><p class="hl-h">In città stanotte</p><div class="hl-f">' + ["teo", "vera", "mina", "june", "elias", "nico"].map(function (x) { return face(x); }).join("") + "<b>+14</b></div></aside>" +
+      '<button class="clue" data-c="c1" style="right:31%;top:28%" aria-label="Indizio"><i></i></button>' +
+      '<div class="ticker"><b>' + ICO.bolt + "Ultim’ora</b><div class=\"tk\"><div class=\"tk-in\">" + tk + tk + "</div></div></div></section>";
+  }
+  var RAIN = null;
+  function heroLive(s) {
+    var phs = qa(".h-ph", s);
+    s.addEventListener("pointermove", function (e) { var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; phs.forEach(function (p) { p.style.transform = "scale(1.08) translate(" + (-x * 16).toFixed(1) + "px," + (-y * 10).toFixed(1) + "px)"; }); s.style.setProperty("--fx", (e.clientX / innerWidth * 100).toFixed(1) + "%"); });
+    q("#disc", s).addEventListener("click", function () { toast("<b>Il faro è acceso.</b> Sopra le nuvole, qualcuno l’ha visto. Nessuno lo ammetterà."); s.classList.remove("ping"); void s.offsetWidth; s.classList.add("ping"); });
+    var st = q("#streak", s);
+    st.addEventListener("click", function () { toast("Un uccello? Un aereo? Era già passato da un pezzo: il Planet ha la foto, sfocata come sempre."); });
+    if (MOTION) setInterval(function () { if (city() !== "m" || q("#home").hidden) return; st.classList.remove("go"); void st.offsetWidth; st.classList.add("go"); }, 13000);
+    setTimeout(function () { if (city() === "m") st.classList.add("go"); }, 2500);
+    // pioggia e fulmini
+    var cv = q("#rain", s), ctx = cv.getContext("2d"), drops = [], raf = 0, W = 0, Hh = 0;
+    function size() { W = cv.width = Math.round(s.clientWidth / 1.5); Hh = cv.height = Math.round(s.clientHeight / 1.5); drops = []; for (var i = 0; i < 260; i++) drops.push({ x: Math.random() * W, y: Math.random() * Hh, l: 8 + Math.random() * 16, v: 6 + Math.random() * 7, a: .08 + Math.random() * .22 }); }
+    function frame() {
+      raf = requestAnimationFrame(frame);
+      ctx.clearRect(0, 0, W, Hh); ctx.lineWidth = 1;
+      for (var i = 0; i < drops.length; i++) { var p = drops[i]; ctx.strokeStyle = "rgba(200,215,235," + p.a + ")"; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.l * .22, p.y + p.l); ctx.stroke(); p.y += p.v; p.x -= p.v * .22; if (p.y > Hh) { p.y = -20; p.x = Math.random() * (W + 60); } }
+    }
+    var vis = true;
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; RAIN.sync(); }).observe(s);
+    RAIN = { sync: function () { var on = MOTION && vis && city() === "g" && !q("#home").hidden; cancelAnimationFrame(raf); if (on) { if (!W) size(); raf = requestAnimationFrame(frame); } else ctx.clearRect(0, 0, W, Hh); } };
+    addEventListener("resize", function () { W = 0; RAIN.sync(); });
+    RAIN.sync();
+    if (MOTION) (function bolt() { setTimeout(function () { if (city() === "g" && vis && !q("#home").hidden) { var f = q("#flash", s); f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); } bolt(); }, 7000 + Math.random() * 9000); })();
+    setInterval(function () { qa("[data-tz]").forEach(function (b) { b.textContent = cityTime(+b.getAttribute("data-tz")); }); }, 30000);
+  }
+
+  /* ---------- II. la Torre di Guardia ---------- */
+  function torreSec() {
+    var pins = E.CITIES.map(function (c) { return '<button class="wt-pin lv' + c.lv + '" data-c="' + c.id + '" style="left:' + c.x + "%;top:" + c.y + '%"><i></i><span>' + esc(c.n) + "</span></button>"; }).join("");
+    return '<section class="sec torre" id="s-torre"><div class="stars" aria-hidden="true"></div><div class="wrap">' +
+      '<header class="sh rv"><span class="k">02 · In orbita geostazionaria, 35.786 km sopra di te</span><h2>La Torre di <em>Guardia</em></h2><p>Da quassù la Lega vede tutto quello che succede: le città, i fronti, le cose che non dovrebbero succedere. Tocca una città per aprire il suo fascicolo. Trascina il globo per farlo girare.</p></header>' +
+      '<div class="wt rv"><div class="wt-globe" id="globe"><div class="wt-earth e-g" style="' + bg("earthN", 1800) + '"></div><div class="wt-earth e-m" style="' + bg("earthD", 1800) + '"></div><i class="wt-shade"></i><i class="wt-grid"></i><i class="wt-sweep"></i>' + pins +
+      '<button class="clue" data-c="c3" style="left:54%;top:45%" aria-label="Indizio"><i></i></button><span class="wt-ring r1"></span><span class="wt-ring r2"></span></div>' +
+      '<aside class="wt-card" id="wtCard"></aside></div>' +
+      '<div class="wt-log rv"><div class="wt-lh"><b><i class="live"></i>Registro della Torre</b><span>canale cifrato · JL-NET 7</span></div><ol id="logL"></ol></div></div></section>';
+  }
+  function threat(lv) { var s = ""; for (var i = 1; i <= 5; i++) s += '<i class="' + (i <= lv ? "on" : "") + '"></i>'; return '<span class="thr t' + lv + '">' + s + "</span>"; }
+  var THR = ["", "Quiete", "Bassa", "Moderata", "Alta", "Critica"];
+  function torreLive(s) {
+    var gl = q("#globe", s), card = q("#wtCard", s), ears = qa(".wt-earth", s), pan = 0, drag = null;
+    function fill(id) {
+      var c = CX[id], sc = E.SCENES.filter(function (x) { return x.city === id; });
+      qa(".wt-pin", gl).forEach(function (p) { p.classList.toggle("sel", p.getAttribute("data-c") === id); });
+      gl.classList.add("focus");
+      card.innerHTML = '<div class="wc-ph" style="' + bg(c.ph, 900, 420) + '"><span class="wc-tag">' + ICO.pin + "Fascicolo città</span></div>" +
+        '<div class="wc-in"><small>' + esc(c.t) + "</small><h3>" + esc(c.n) + "</h3>" +
+        '<div class="wc-thr"><span>Minaccia</span>' + threat(c.lv) + "<b>" + THR[c.lv] + "</b></div>" +
+        '<dl><div><dt>Ora locale</dt><dd>' + cityTime(c.tz) + "</dd></div><div><dt>Meteo</dt><dd>" + esc(c.wx) + "</dd></div><div><dt>Popolazione</dt><dd>" + esc(c.pop) + "</dd></div><div><dt>Scene attive</dt><dd>" + sc.length + "</dd></div></dl>" +
+        (c.prot.length ? '<p class="wc-l"><span>Protetta da</span>' + c.prot.map(function (h) { return '<a href="#dossier/' + h + '">' + esc(HX[h].c) + "</a>"; }).join("") + "</p>" : "") +
+        (c.min.length ? '<p class="wc-l bad"><span>Minacciata da</span>' + c.min.map(function (h) { return '<a href="#dossier/' + h + '">' + esc(HX[h].c) + "</a>"; }).join("") + "</p>" : "") +
+        '<a class="btn on zeta-go" href="#citta/' + c.id + '">' + ICO.bolt + "Teletrasporto Zeta</a></div>";
+      card.classList.remove("in"); void card.offsetWidth; card.classList.add("in");
+    }
+    gl.addEventListener("click", function (e) { var p = e.target.closest(".wt-pin"); if (p && !drag) fill(p.getAttribute("data-c")); });
+    gl.addEventListener("pointerdown", function (e) { if (e.target.closest(".wt-pin,.clue")) return; drag = { x: e.clientX, p: pan, moved: false }; gl.classList.add("grab"); });
+    addEventListener("pointermove", function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 3) drag.moved = true; pan = drag.p + dx; ears.forEach(function (x) { x.style.backgroundPositionX = "calc(50% + " + pan + "px)"; }); });
+    addEventListener("pointerup", function () { if (!drag) return; setTimeout(function () { drag = null; }, 0); gl.classList.remove("grab"); });
+    fill("gotham");
+    var L = q("#logL", s), k = 0;
+    function line() {
+      var x = E.LOG[k++ % E.LOG.length], c = CX[x[0]], li = d.createElement("li");
+      li.innerHTML = "<time>" + cityTime(0) + " UTC</time><b>" + esc(c.n) + "</b><span></span>";
+      L.insertBefore(li, L.firstChild);
+      qa("li", L).slice(6).forEach(function (o) { o.remove(); });
+      var sp = q("span", li), t = x[1], i = 0;
+      if (!MOTION) { sp.textContent = t; return; }
+      var it = setInterval(function () { sp.textContent = t.slice(0, ++i); if (i >= t.length) clearInterval(it); }, 18);
+      var pin = q('.wt-pin[data-c="' + x[0] + '"]', gl); if (pin) { pin.classList.remove("blip"); void pin.offsetWidth; pin.classList.add("blip"); }
+    }
+    for (var i = 0; i < 4; i++) line();
+    setInterval(function () { if (!q("#home").hidden) line(); }, 4200);
+  }
+
+  /* ---------- III. la prima pagina ---------- */
+  function paper(c) {
+    var N = E.NEWS[c];
+    return '<article class="paper p-' + c + (c === "m" ? " m-only" : " g-only") + '" data-p="' + c + '" data-i="0">' +
+      '<header class="pp-mast"><div class="pp-ear"><small>Edizione</small><b>della notte</b></div><h3>' + (c === "m" ? "Daily Planet" : "Gotham Gazette") + '</h3><div class="pp-ear r"><small>' + (c === "m" ? "Metropolis" : "Gotham City") + "</small><b>$ 1,50</b></div></header>" +
+      '<div class="pp-line"><span>' + DATE + "</span><span>" + (c === "m" ? "Il quotidiano che guarda in alto" : "Fondata nel 1856 · ancora qui") + '</span><span class="pp-n">N. 1</span></div><div class="pp-body"></div></article>';
+  }
+  function paperFill(pp, i) {
+    var c = pp.getAttribute("data-p"), N = E.NEWS[c], n = N[i];
+    pp.setAttribute("data-i", i); q(".pp-n", pp).textContent = "Ed. " + (i + 1) + "/" + N.length;
+    q(".pp-body", pp).innerHTML = '<div class="pp-main"><span class="pp-k">' + esc(n.k) + "</span><h4>" + esc(n.h) + '</h4><p class="pp-dk">' + esc(n.dk) + "</p>" +
+      '<figure class="pp-fig">' + img(n.ph, 1100, 620) + "<figcaption>Foto: archivio " + (c === "m" ? "del Planet" : "della Gazette") + "</figcaption></figure>" +
+      '<div class="pp-cols"><p class="pp-by">di ' + esc(n.by) + "</p>" + n.c.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</div></div>" +
+      '<aside class="pp-side"><b>Nelle altre pagine</b>' + N.map(function (o, k) { return k === i ? "" : '<button data-k="' + k + '"><small>' + esc(o.k) + "</small>" + esc(o.h) + "</button>"; }).join("") +
+      '<div class="pp-ad"><small>Annuncio</small>' + (c === "m" ? "LexCorp assume. Il futuro ha bisogno di te." : "Wayne Enterprises: borse di studio per i ragazzi del Narrows.") + "</div></aside>";
+  }
+  function giornaleSec() {
+    return '<section class="sec giornale" id="s-giornale"><div class="wrap"><header class="sh rv"><span class="k">03 · La prima pagina</span><h2>Le notizie <em>della notte</em></h2><p>Metropolis legge il Daily Planet, Gotham la Gazette. Cambia città e cambia il giornale. Sfoglia le edizioni: ogni notizia è l’inizio di una giocata.</p></header>' +
+      '<div class="desk rv">' + paper("m") + paper("g") +
+      '<div class="desk-ctl"><button class="dk-b" data-d="-1">' + ICO.back + '</button><span id="dkN">Edizione 1</span><button class="dk-b" data-d="1">' + ICO.arrow + "</button></div>" +
+      '<button class="clue" data-c="c2" style="right:6%;bottom:16%" aria-label="Indizio"><i></i></button><i class="cup" aria-hidden="true"></i></div></div></section>';
+  }
+  function giornaleLive(s) {
+    qa(".paper", s).forEach(function (pp) { paperFill(pp, 0); });
+    function go(dir, to) {
+      qa(".paper", s).forEach(function (pp) {
+        var n = E.NEWS[pp.getAttribute("data-p")].length, i = to != null ? to : (+pp.getAttribute("data-i") + dir + n) % n;
+        if (!MOTION) { paperFill(pp, i); return; }
+        pp.classList.add("turn"); setTimeout(function () { paperFill(pp, i); pp.classList.remove("turn"); pp.classList.add("turn2"); setTimeout(function () { pp.classList.remove("turn2"); }, 420); }, 380);
+      });
+      setTimeout(function () { var pp = q(".paper." + (city() === "m" ? "p-m" : "p-g"), s); q("#dkN", s).textContent = "Edizione " + (+pp.getAttribute("data-i") + 1); }, 420);
+    }
+    s.addEventListener("click", function (e) { var b = e.target.closest(".dk-b"); if (b) go(+b.getAttribute("data-d")); var a = e.target.closest(".pp-side button"); if (a) go(0, +a.getAttribute("data-k")); });
+  }
+
+  /* ---------- IV. il caso aperto ---------- */
+  function casoSec() {
+    var pins = E.EVIDENCE.map(function (v) { return '<div class="ev" data-e="' + v.id + '" style="left:' + v.x + "%;top:" + v.y + "%;--r:" + v.r + 'deg"><i class="tack"></i>' + img(v.ph, 420, 300) + "<b>" + esc(v.t) + "</b><small>" + esc(v.s) + "</small></div>"; }).join("");
+    return '<section class="sec caso" id="s-caso"><div class="wrap"><header class="sh rv"><span class="k">04 · Il caso aperto · GCPD, fascicolo 27-114</span><h2>Il Re <em>di Picche</em></h2><p>Quattro carte da gioco in un mese, due operai spariti, un incendio che nessuno ha appiccato. Trascina le prove, scegli le tre che portano al colpevole e premi «Deduci».</p></header>' +
+      '<div class="board rv" id="board"><svg class="yarn" id="yarn" aria-hidden="true"></svg>' + pins + '<div class="b-note">Chi ci guadagna?<br><em>— T.M.</em></div><div class="b-stamp" id="bStamp">Caso risolto</div></div>' +
+      '<div class="b-ctl rv"><span class="b-sel" id="bSel">0 / 3 prove</span><button class="btn on" id="deduce">' + ICO.eye + 'Deduci</button><button class="btn ghost" id="bReset">Ricomincia</button><p class="b-msg" id="bMsg">Seleziona una prova con un clic. Trascinala per spostarla sulla bacheca.</p></div></div></section>';
+  }
+  function casoLive(s) {
+    var B = q("#board", s), Y = q("#yarn", s), sel = [], msg = q("#bMsg", s), drag = null;
+    function ctr(id) { var e = q('.ev[data-e="' + id + '"]', B), br = B.getBoundingClientRect(), r = q(".tack", e).getBoundingClientRect(); return [r.left - br.left + r.width / 2, r.top - br.top + r.height / 2]; }
+    function yarn() {
+      Y.setAttribute("viewBox", "0 0 " + B.clientWidth + " " + B.clientHeight);
+      Y.innerHTML = E.STRINGS.map(function (st) { var a = ctr(st[0]), b = ctr(st[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 + Math.min(70, Math.abs(a[0] - b[0]) * .12 + 18); return '<path d="M' + a[0].toFixed(1) + " " + a[1].toFixed(1) + "Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + b[0].toFixed(1) + " " + b[1].toFixed(1) + '"/>'; }).join("");
+    }
+    function upd() { q("#bSel", s).textContent = sel.length + " / 3 prove"; qa(".ev", B).forEach(function (e) { e.classList.toggle("sel", sel.indexOf(e.getAttribute("data-e")) > -1); }); }
+    B.addEventListener("pointerdown", function (e) {
+      var ev = e.target.closest(".ev"); if (!ev || B.classList.contains("solved")) return;
+      var br = B.getBoundingClientRect(), r = ev.getBoundingClientRect();
+      drag = { ev: ev, ox: e.clientX - r.left, oy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, moved: false, br: br };
+      ev.classList.add("lift"); try { B.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    B.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 5) drag.moved = true;
+      if (!drag.moved) return;
+      var x = Math.max(0, Math.min(drag.br.width - drag.ev.offsetWidth, e.clientX - drag.br.left - drag.ox)), y = Math.max(0, Math.min(drag.br.height - drag.ev.offsetHeight, e.clientY - drag.br.top - drag.oy));
+      drag.ev.style.left = (x / drag.br.width * 100).toFixed(2) + "%"; drag.ev.style.top = (y / drag.br.height * 100).toFixed(2) + "%";
+      yarn();
+    });
+    B.addEventListener("pointerup", function () {
+      if (!drag) return; var g = drag; drag = null; g.ev.classList.remove("lift");
+      if (g.moved) return;
+      var id = g.ev.getAttribute("data-e"), i = sel.indexOf(id);
+      if (i > -1) sel.splice(i, 1); else { if (sel.length >= 3) sel.shift(); sel.push(id); }
+      upd();
+    });
+    q("#deduce", s).addEventListener("click", function () {
+      if (B.classList.contains("solved")) return;
+      if (sel.length < 3) { msg.innerHTML = "Servono tre prove. Ne hai scelte " + sel.length + "."; return; }
+      var wrong = sel.map(function (id) { return E.EVIDENCE.filter(function (v) { return v.id === id; })[0]; }).filter(function (v) { return !v.ok; });
+      if (!wrong.length) {
+        B.classList.add("solved"); store("solved", true);
+        msg.innerHTML = "<b>Caso risolto.</b> Le carte, i solventi, il molo: qualcuno sta portando via da Ace Chemicals abbastanza sostanze da riempire un porto, e vuole che Gotham guardi i tetti invece del mare. Il Re di Picche ha un nome, e sorride sempre. <a href=\"#dossier/joker\">Apri il fascicolo AR-01</a>";
+        toast("<b>Caso risolto.</b> Il commissario ti deve un caffè.");
+      } else { msg.innerHTML = "<b>Non torna.</b> " + esc(wrong[0].hint); B.classList.remove("shake"); void B.offsetWidth; B.classList.add("shake"); }
+    });
+    q("#bReset", s).addEventListener("click", function () { sel = []; B.classList.remove("solved"); E.EVIDENCE.forEach(function (v) { var e = q('.ev[data-e="' + v.id + '"]', B); e.style.left = v.x + "%"; e.style.top = v.y + "%"; }); upd(); yarn(); msg.textContent = "Seleziona una prova con un clic. Trascinala per spostarla sulla bacheca."; });
+    if (store("solved")) B.classList.add("solved");
+    requestAnimationFrame(yarn); addEventListener("resize", yarn);
+    qa("img", B).forEach(function (im) { im.addEventListener("load", yarn); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { if (en[0].isIntersecting) yarn(); }).observe(B);
+  }
+
+  /* ---------- V. i fascicoli ---------- */
+  var TEAM = { lega: "Lega della Giustizia", bat: "Famiglia Bat", ricercati: "Ricercati" };
+  function heroCard(h) {
+    return '<a class="hc fx-' + h.fx + '" href="#dossier/' + h.id + '" data-team="' + h.team + '"><div class="hc-ph" style="' + bg(h.ph, 700, 940) + '"></div><i class="hc-fx"></i><i class="hc-glare"></i>' +
+      '<span class="hc-file">' + h.file + '</span><span class="hc-st ' + h.s + '">' + (h.s === "libero" ? "Libero" : "In gioco") + "</span>" +
+      '<div class="hc-b"><small>' + esc(TEAM[h.team]) + " · " + esc(CX[h.city] ? CX[h.city].n : "") + '</small><h3 data-t="' + esc(h.c) + '">' + esc(h.c) + '</h3><p class="hc-r"><span class="redact">' + esc(h.r.replace(/\S/g, "█")) + '</span></p><p class="hc-l">' + esc(h.line) + "</p></div>" +
+      (h.id === "joker" ? '<button class="clue" data-c="c4" style="right:14px;top:46px" aria-label="Indizio"><i></i></button>' : "") + "</a>";
+  }
+  function legaSec() {
+    return '<section class="sec lega" id="s-lega"><div class="wrap"><header class="sh rv"><span class="k">05 · Archivio della Torre · accesso livello 4</span><h2>Eroi, alleati <em>e ricercati</em></h2><p>I canon si possono giocare: quelli segnati «Libero» aspettano qualcuno. Passa sopra un fascicolo, poi aprilo: le identità civili restano coperte finché non le decripti.</p></header>' +
+      '<div class="lg-f rv" id="lgF">' + [["all", "Tutti"], ["lega", "Lega della Giustizia"], ["bat", "Famiglia Bat"], ["ricercati", "Ricercati"]].map(function (x, i) { return '<button data-f="' + x[0] + '"' + (i ? "" : ' class="on"') + ">" + x[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="lg-g" id="lgG">' + E.HEROES.map(heroCard).join("") + "</div></div></section>";
+  }
+  function legaLive(s) {
+    var G = q("#lgG", s);
+    q("#lgF", s).addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      qa("button", b.parentNode).forEach(function (x) { x.classList.toggle("on", x === b); });
+      var f = b.getAttribute("data-f");
+      qa(".hc", G).forEach(function (c, i) { var on = f === "all" || c.getAttribute("data-team") === f; c.classList.toggle("off", !on); if (on && MOTION) { c.style.animation = "none"; void c.offsetWidth; c.style.animation = "cardin .6s cubic-bezier(.2,.8,.2,1) " + (i * .03) + "s both"; } });
+    });
+    tilt(G, ".hc");
+  }
+  function tilt(root, sel) {
+    root.addEventListener("pointermove", function (e) {
+      var c = e.target.closest(sel); if (!c) return;
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--rx", ((.5 - y) * 10).toFixed(2) + "deg"); c.style.setProperty("--ry", ((x - .5) * 12).toFixed(2) + "deg");
+      c.style.setProperty("--gx", (x * 100).toFixed(1) + "%"); c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+    });
+    root.addEventListener("pointerout", function (e) { var c = e.target.closest(sel); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); } });
+  }
+
+  /* ---------- VI. in gioco ---------- */
+  function sceneRow(sc) {
+    var c = CX[sc.city];
+    return '<a class="sc' + (sc.hot ? " hot" : "") + '" href="#giocata/' + sc.id + '"><span class="sc-ph" style="' + bg(sc.ph, 400, 300) + '"></span><div class="sc-t"><small>' + ICO.pin + esc(c.n) + (sc.hot ? ' · <em>in corso</em>' : "") + "</small><h3>" + esc(sc.t) + "</h3><p>tocca a <b>" + esc(who(sc.turn).n) + "</b> · " + esc(sc.last) + '</p></div><div class="sc-who">' + sc.who.map(function (w) { return face(w); }).join("") + "</div></a>";
+  }
+  function giocateSec() {
+    return '<section class="sec giocate" id="s-giocate"><div class="wrap"><header class="sh rv"><span class="k">06 · In gioco adesso</span><h2>Le scene <em>di stanotte</em></h2><p>Chi scrive, dove e con chi. Le scene «in corso» hanno un turno che aspetta.</p></header>' +
+      '<div class="gc rv"><div class="gc-l">' + E.SCENES.map(sceneRow).join("") + '</div><aside class="gc-r"><div class="gc-box"><b>Nuovi arrivi</b>' + E.PCS.slice(0, 5).map(function (p) { return '<a class="na" href="#giocate">' + face(p.id) + "<span><b>" + esc(p.n) + "</b><small>" + esc(p.r) + "</small></span></a>"; }).join("") + "</div>" +
+      '<div class="gc-box"><b>Online ora</b><div class="on-f">' + E.PCS.map(function (p) { return face(p.id); }).join("") + face("oracle") + '</div><p class="on-n">23 utenti · 8 personaggi in scena</p></div>' +
+      '<div class="gc-box gc-cta"><small>Personaggi canon liberi</small><b>' + E.HEROES.filter(function (h) { return h.s === "libero"; }).length + '</b><a class="btn on" href="#lega">Scegline uno</a></div></aside></div></div></section>';
+  }
+
+  /* ---------- VII. archivio ---------- */
+  function archivioSec() {
+    return '<section class="sec archivio" id="s-archivio"><div class="wrap"><header class="sh rv"><span class="k">07 · Fuori dal gioco</span><h2>L’<em>archivio</em></h2><p>Regole, ambientazione, sistema e tutto quello che serve prima della prima scena.</p></header>' +
+      '<div class="ar-g rv">' + Object.keys(E.PAGES).map(function (k, i) { var p = E.PAGES[k]; return '<a class="ar" href="#pagina/' + k + '"><span class="ar-ph" style="' + bg(p.ph, 700, 500) + '"></span><span class="ar-n">0' + (i + 1) + "</span><b>" + esc(p.t) + "</b><small>" + esc(p.p[0].slice(0, 90)) + "…</small><i>" + ICO.arrow + "</i></a>"; }).join("") + "</div></div></section>";
+  }
+  function footer() {
+    return '<footer class="ft"><div class="wrap"><p class="ft-w">Earth <b>Prime</b></p><p>Earth Prime è un prototipo di GDR play-by-forum amatoriale, senza scopo di lucro. DC Comics e i suoi personaggi appartengono ai rispettivi proprietari. Foto: Unsplash. Nessun prestavolto reale in questo prototipo.</p>' +
+      '<p class="ft-l"><a href="#torre">La Torre</a><a href="#caso">Il caso</a><a href="#lega">Fascicoli</a><a href="#archivio">Archivio</a><a href="#soglia">Cambia città</a></p><button class="clue" data-c="c5" style="right:8%;top:40px" aria-label="Indizio"><i></i></button></div></footer>';
+  }
+
+  /* ---------- la home ---------- */
+  var HOME_BUILT = false;
+  function buildHome() {
+    var h = q("#home");
+    h.innerHTML = heroSec() + torreSec() + giornaleSec() + casoSec() + legaSec() + giocateSec() + archivioSec() + footer();
+    heroLive(q("#s-home", h)); torreLive(q("#s-torre", h)); giornaleLive(q("#s-giornale", h)); casoLive(q("#s-caso", h)); legaLive(q("#s-lega", h));
+    reveal(h); HOME_BUILT = true;
+  }
+  function reveal(root) {
+    var els = qa(".rv", root);
+    if (!window.IntersectionObserver || !MOTION) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- viste ---------- */
+  function back(href, t) { return '<a class="v-back" href="' + (href || "#") + '">' + ICO.back + esc(t || "Torna alla Torre") + "</a>"; }
+  function vCitta(id) {
+    var c = CX[id]; if (!c) return null;
+    var sc = E.SCENES.filter(function (x) { return x.city === id; });
+    return '<section class="vh" style="--vh:72vh"><div class="vh-ph" style="' + bg(c.ph, 2200) + '"></div><div class="vh-veil"></div><div class="wrap vh-in">' + back("#torre", "Torna in orbita") + '<small class="k">' + ICO.pin + "Fascicolo città · " + esc(c.t) + "</small><h1>" + esc(c.n) + '</h1><p class="vh-l">' + esc(c.d) + "</p>" +
+      '<div class="vh-st"><div><small>Ora locale</small><b>' + cityTime(c.tz) + "</b></div><div><small>Meteo</small><b>" + esc(c.wx) + "</b></div><div><small>Popolazione</small><b>" + esc(c.pop) + "</b></div><div><small>Minaccia</small>" + threat(c.lv) + "</div></div></div></section>" +
+      '<section class="sec"><div class="wrap ct"><div><h2 class="h2s">I <em>quartieri</em></h2><div class="ct-q">' + c.q.map(function (x, i) { return '<div class="cq rv"><span>' + ("0" + (i + 1)).slice(-2) + "</span><b>" + esc(x[0]) + "</b><p>" + esc(x[1]) + "</p></div>"; }).join("") + "</div></div>" +
+      '<aside class="ct-a"><div class="gc-box"><b>Chi la protegge</b>' + (c.prot.length ? c.prot.map(function (h) { return '<a class="na" href="#dossier/' + h + '">' + face(h) + "<span><b>" + esc(HX[h].c) + "</b><small>" + esc(HX[h].file) + "</small></span></a>"; }).join("") : '<p class="muted">Nessuno, per ora. Il posto è libero.</p>') + "</div>" +
+      (c.min.length ? '<div class="gc-box bad"><b>Chi la minaccia</b>' + c.min.map(function (h) { return '<a class="na" href="#dossier/' + h + '">' + face(h) + "<span><b>" + esc(HX[h].c) + "</b><small>" + esc(HX[h].file) + "</small></span></a>"; }).join("") + "</div>" : "") +
+      '<div class="gc-box"><b>Scene in corso</b>' + (sc.length ? sc.map(function (x) { return '<a class="na" href="#giocata/' + x.id + '"><span class="sq" style="' + bg(x.ph, 120, 120) + '"></span><span><b>' + esc(x.t) + "</b><small>" + esc(x.last) + "</small></span></a>"; }).join("") : '<p class="muted">Silenzio. Apri tu la prima scena.</p>') + "</div></aside></div></section>" +
+      '<section class="sec ct-more"><div class="wrap"><h2 class="h2s">Altre <em>città</em></h2><div class="cm-g">' + E.CITIES.filter(function (x) { return x.id !== id; }).map(function (x) { return '<a class="cm" href="#citta/' + x.id + '"><span style="' + bg(x.ph, 500, 340) + '"></span><b>' + esc(x.n) + "</b><small>" + esc(x.t) + "</small></a>"; }).join("") + "</div></div></section>";
+  }
+  function vDossier(id) {
+    var h = HX[id]; if (!h) return null;
+    var lab = ["Forza", "Velocità", "Intelletto", "Volontà"], open = (store("dec") || []).indexOf(id) > -1;
+    var scenes = E.SCENES.filter(function (x) { return x.who.indexOf(id) > -1; });
+    return '<section class="dz"><div class="wrap dz-g"><div class="dz-ph"><div class="dz-img" style="' + bg(h.ph, 1100, 1400) + '"></div><i class="dz-scan"></i><i class="dz-c tl"></i><i class="dz-c tr"></i><i class="dz-c bl"></i><i class="dz-c br"></i><span class="dz-cap">Immagine di sorveglianza · ' + esc(CX[h.city] ? CX[h.city].n : "") + "</span></div>" +
+      '<div class="dz-t">' + back("#lega", "Tutti i fascicoli") + '<small class="k">Archivio della Torre · fascicolo ' + h.file + " · " + esc(TEAM[h.team]) + "</small><h1>" + esc(h.c) + "</h1>" +
+      '<div class="dz-id' + (open ? " open" : "") + '" id="dzId"><span>Identità civile</span><b data-r="' + esc(h.r) + '">' + (open ? esc(h.r) : esc(h.r.replace(/\S/g, "█"))) + '</b><button class="btn" id="decBtn">' + ICO.eye + (open ? "Decriptata" : "Decripta") + "</button></div>" +
+      '<p class="dz-line">' + esc(h.line) + "</p><p>" + esc(h.p) + "</p>" +
+      '<div class="dz-st">' + h.st.map(function (v, i) { return '<div><span>' + lab[i] + '</span><i style="--v:' + v * 20 + '%"></i><b>' + v + "</b></div>"; }).join("") + "</div>" +
+      '<div class="dz-cols"><div><b>Punti deboli</b><ul class="dz-w' + (open ? " open" : "") + '">' + h.w.map(function (x) { return "<li><span>" + esc(x) + "</span></li>"; }).join("") + "</ul></div>" +
+      "<div><b>Alleati</b><p>" + (h.al.length ? h.al.map(function (x) { return '<a class="chip" href="#dossier/' + x + '">' + esc(HX[x].c) + "</a>"; }).join("") : '<span class="muted">Nessuno che lo ammetta.</span>') + "</p><b>Nemici</b><p>" + (h.en.length ? h.en.map(function (x) { return '<a class="chip bad" href="#dossier/' + x + '">' + esc(HX[x].c) + "</a>"; }).join("") : '<span class="muted">Non dichiarati.</span>') + "</p></div></div>" +
+      '<div class="dz-cta ' + h.s + '"><div><small>Stato nel GDR</small><b>' + (h.s === "libero" ? "Libero: aspetta un giocatore" : "In gioco: interpretato da @rain") + "</b></div>" + (h.s === "libero" ? '<a class="btn on" href="#pagina/regolamento">Prenotalo</a>' : '<a class="btn" href="#giocate">Vedi le sue scene</a>') + "</div>" +
+      (scenes.length ? '<div class="dz-sc"><b>Ultime apparizioni</b>' + scenes.map(function (x) { return '<a class="na" href="#giocata/' + x.id + '"><span class="sq" style="' + bg(x.ph, 120, 120) + '"></span><span><b>' + esc(x.t) + "</b><small>" + esc(CX[x.city].n) + " · " + esc(x.last) + "</small></span></a>"; }).join("") + "</div>" : "") +
+      "</div></div></section>";
+  }
+  function dossierLive(o, id) {
+    var b = q("#decBtn", o); if (!b) return;
+    b.addEventListener("click", function () {
+      var box = q("#dzId", o); if (box.classList.contains("open")) return;
+      var el = q("b", box), real = el.getAttribute("data-r"), CH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&", t0 = performance.now();
+      b.disabled = true;
+      (function sc(now) { var k = Math.min(1, (now - t0) / 1300), n = Math.floor(real.length * k), out = ""; for (var i = 0; i < real.length; i++) out += i < n || real[i] === " " ? real[i] : CH[Math.floor(Math.random() * CH.length)]; el.textContent = out; if (k < 1) requestAnimationFrame(sc); else { box.classList.add("open"); q(".dz-w", o).classList.add("open"); b.innerHTML = ICO.eye + "Decriptata"; var dc = store("dec") || []; if (dc.indexOf(id) < 0) { dc.push(id); store("dec", dc); } toast("Identità decriptata. <b>Questo fascicolo non è mai stato aperto.</b>"); } })(t0);
+    });
+  }
+  function vGiocata(id) {
+    var sc = E.SCENES.filter(function (x) { return String(x.id) === String(id); })[0] || E.SCENES[0], c = CX[sc.city];
+    var posts = E.POSTS.map(function (p, i) {
+      var w = who(p.who), pc = PX[p.who], h = HX[p.who];
+      return '<article class="post rv' + (p.npc ? " npc" : "") + '"><div class="po-who"><span class="po-ph"><img src="' + (pc ? E.U(E.FACE[pc.f], 420, 540, true) : P(h.ph, 420, 540)) + '" alt="" referrerpolicy="no-referrer"></span><b>' + esc(w.n) + "</b><small>" + esc(pc ? pc.r : TEAM[h.team]) + "</small>" + (pc ? '<em>' + esc(pc.u) + "</em>" : '<em>PNG · staff</em>') + "</div>" +
+        '<div class="po-b"><header><span>' + esc(c.n) + " · " + DATE + " · " + p.t + "</span><span>#" + (i + 1) + "</span></header>" + p.txt.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+        (p.act ? '<div class="po-act"><span><small>Azione</small>' + p.act[0] + "</span><span><small>Posizione</small>" + p.act[1] + "</span><span><small>Effetto</small>" + p.act[2] + '</span><span class="dice">' + p.act[3].map(function (v) { return '<i class="' + (v === 6 ? "six" : v >= 4 ? "mid" : "") + '">' + v + "</i>"; }).join("") + "</span><b class=\"r-" + (p.act[4] === "Successo" ? "ok" : "mid") + '">' + p.act[4] + "</b></div>" : "") + "</div></article>";
+    }).join("");
+    return '<section class="vh" style="--vh:58vh"><div class="vh-ph" style="' + bg(sc.ph, 2200) + '"></div><div class="vh-veil"></div><div class="wrap vh-in">' + back("#giocate", "Tutte le scene") + '<small class="k">' + ICO.pin + esc(c.n) + " · giocata n. " + sc.id + (sc.hot ? " · in corso" : "") + "</small><h1>" + esc(sc.t) + '</h1><div class="vh-who">' + sc.who.map(function (w) { return face(w); }).join("") + "<span>tocca a <b>" + esc(who(sc.turn).n) + "</b></span></div></div></section>" +
+      '<section class="sec"><div class="wrap posts">' + posts +
+      '<div class="reply rv"><div class="po-who"><span class="po-ph"><img src="' + E.U(E.FACE.teo, 420, 540, true) + '" alt="" referrerpolicy="no-referrer"></span><b>Teo Marchetti</b><small>Detective · GCPD</small></div><div class="po-b"><header><span>Rispondi come Teo</span><span>il tuo turno</span></header><textarea placeholder="La pioggia, il vicolo, il tetto di fronte…"></textarea>' +
+      '<div class="rl"><label>Dadi <select id="nd"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><button class="btn" id="roll">' + ICO.dice + 'Tira i dadi</button><span class="dice" id="dice"></span><b id="rres"></b><button class="btn on" id="send">Pubblica</button></div></div></div></div></section>';
+  }
+  function giocataLive(o) {
+    var r = q("#roll", o); if (!r) return;
+    r.addEventListener("click", function () {
+      var n = +q("#nd", o).value, box = q("#dice", o), res = q("#rres", o), k = 0;
+      res.textContent = ""; r.disabled = true;
+      var it = setInterval(function () {
+        var v = []; for (var i = 0; i < n; i++) v.push(1 + Math.floor(Math.random() * 6));
+        box.innerHTML = v.map(function (x) { return '<i class="' + (x === 6 ? "six" : x >= 4 ? "mid" : "") + '">' + x + "</i>"; }).join("");
+        if (++k > 9) { clearInterval(it); r.disabled = false; var hi = Math.max.apply(null, v), six = v.filter(function (x) { return x === 6; }).length; res.className = hi === 6 ? "r-ok" : hi >= 4 ? "r-mid" : "r-ko"; res.textContent = six > 1 ? "Critico!" : hi === 6 ? "Successo" : hi >= 4 ? "Successo con un prezzo" : "Problemi"; }
+      }, 70);
+    });
+    q("#send", o).addEventListener("click", function () { toast("Prototipo: il post resta qui. Nel GDR vero, Mina riceverebbe una notifica."); });
+  }
+  function vPagina(id) {
+    var p = E.PAGES[id]; if (!p) return null;
+    return '<section class="vh" style="--vh:52vh"><div class="vh-ph" style="' + bg(p.ph, 2000) + '"></div><div class="vh-veil"></div><div class="wrap vh-in">' + back("#archivio", "L’archivio") + '<small class="k">' + esc(p.k) + "</small><h1>" + esc(p.t) + "</h1></div></section>" +
+      '<section class="sec"><div class="wrap pg">' + p.p.map(function (x) { return '<p class="rv">' + esc(x) + "</p>"; }).join("") + '<div class="pg-n rv">Prototipo: qui andrebbe la pagina completa del manuale.</div></div></section>';
+  }
+  var CONT = { superman: "Kryptonite sintetica in tre depositi, uno solo noto a Wayne.", wonder: "Separarla dal lazo e dalla verità: non basta mai.", flash: "Un campo d’attrito che lo rallenta a velocità umana per 90 secondi.", aquaman: "Isolarlo dall’acqua e dal trono: il secondo lo ferisce di più.", lantern: "Una paura più grande della sua volontà. Esiste, ed è un nome.", cyborg: "Un virus a due stadi, scritto da Oracle, mai attivato.", batman: "Questo fascicolo non esiste. Se lo state leggendo, Alfred ha lasciato la porta aperta." };
+  function vCaverna() {
+    if (!store("cave")) return null;
+    return '<section class="vh cave" style="--vh:60vh"><div class="vh-ph" style="' + bg("cathedral", 2000) + '"></div><div class="vh-veil"></div><div class="wrap vh-in">' + back("#", "Esci dalla Caverna") + '<small class="k">' + ICO.cave + " Accesso non autorizzato · livello 7</small><h1>La <em>Caverna</em></h1><p class=\"vh-l\">Cinque indizi, una porta che non dovrebbe aprirsi. Benvenuta. Non dirlo a nessuno, soprattutto a lui.</p></div></section>" +
+      '<section class="sec"><div class="wrap"><h2 class="h2s">Protocollo <em>Contingenza</em></h2><div class="cv-g">' + Object.keys(CONT).map(function (k) { var h = HX[k]; return '<a class="cv rv" href="#dossier/' + k + '"><span class="cv-ph" style="' + bg(h.ph, 500, 340) + '"></span><small>' + h.file + "</small><b>" + esc(h.c) + "</b><p>" + esc(CONT[k]) + "</p></a>"; }).join("") + "</div></div></section>";
+  }
+  function v404() { return '<section class="vh" style="--vh:80vh"><div class="vh-ph" style="' + bg("got3", 2000) + '"></div><div class="vh-veil"></div><div class="wrap vh-in"><small class="k">Errore 404 · segnale perso</small><h1>Nebbia</h1><p class="vh-l">La pagina che cerchi si è persa nella nebbia sopra il fiume. Succede, a Gotham.</p>' + back("#", "Torna in città") + "</div></section>"; }
+
+  /* ---------- indizi e modalità detective ---------- */
+  var CLUES = { c1: "Sul cornicione, una carta: il fante di picche, bruciato in un angolo. Uguale a quelle di Crime Alley.", c2: "Un anello di caffè sul giornale e, scritto a matita a margine: «M9». Il molo 9?", c3: "Un segnale che la Torre non dovrebbe ricevere: parte da Arkham Island, su una frequenza del GCPD.", c4: "Dietro il fascicolo AR-01, una ricevuta: quaranta fusti di solvente, Ace Chemicals, consegna al molo 9.", c5: "Nei crediti, una riga in inchiostro invisibile: «La casa vince sempre. Ma chi è la casa?»" };
+  function clues() { return store("clues") || []; }
+  function clueCount() {
+    var n = clues().length, el = q("#clueN"); if (!el) return;
+    el.hidden = !(n || H.classList.contains("det")); el.textContent = "Indizi " + n + "/5";
+    var cb = q("#caveBtn"); if (cb) cb.hidden = !store("cave");
+    qa(".clue").forEach(function (c) { c.classList.toggle("got", clues().indexOf(c.getAttribute("data-c")) > -1); });
+  }
+  function det(on) {
+    if (on == null) on = !H.classList.contains("det");
+    H.classList.toggle("det", on);
+    var b = q("#detBtn"); if (b) b.classList.toggle("on", on);
+    clueCount();
+    if (on) toast("<b>Modalità detective.</b> Il mondo diventa blu e freddo: cerca i punti che brillano. Premi <b>D</b> per uscire.", 3800);
+  }
+  d.addEventListener("click", function (e) {
+    var c = e.target.closest(".clue"); if (!c) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!H.classList.contains("det")) return;
+    var id = c.getAttribute("data-c"), list = clues();
+    if (list.indexOf(id) < 0) { list.push(id); store("clues", list); }
+    toast("<b>Indizio " + list.length + "/5.</b> " + CLUES[id], 6500);
+    clueCount();
+    if (list.length >= 5 && !store("cave")) { store("cave", true); clueCount(); setTimeout(function () { toast("<b>Cinque indizi.</b> Da qualche parte, sotto una villa fuori città, una porta si apre. Icona in alto: la Caverna.", 7000); }, 900); }
+  }, true);
+
+  /* ---------- router con il teletrasporto Zeta ---------- */
+  var SEC = { torre: "s-torre", giornale: "s-giornale", caso: "s-caso", lega: "s-lega", giocate: "s-giocate", archivio: "s-archivio" };
+  var curView = null, first = true, pt = { x: innerWidth / 2, y: innerHeight / 2 };
+  d.addEventListener("pointerdown", function (e) { pt = { x: e.clientX, y: e.clientY }; }, true);
+  function scrollToSec(id, instant) { var el = q("#" + id); if (!el) return; scrollTo({ top: el.getBoundingClientRect().top + scrollY - 56, behavior: instant ? "auto" : "smooth" }); }
+  function render() {
+    var h = decodeURIComponent(location.hash.slice(1)), parts = h.split("/"), v = parts[0];
+    var home = q("#home"), other = q("#other");
+    if (v === "soglia") { gate(true); v = ""; }
+    if (v === "" || SEC[v]) {
+      if (!HOME_BUILT) buildHome();
+      var was = curView;
+      other.hidden = true; other.innerHTML = ""; home.hidden = false;
+      d.body.className = "v-home"; curView = "home"; navOn(v);
+      if (SEC[v]) setTimeout(function () { scrollToSec(SEC[v], was !== "home"); }, was === "home" ? 0 : 30);
+      else if (was && was !== "home") scrollTo(0, 0);
+      if (RAIN) RAIN.sync();
+      return;
+    }
+    var html = null, after = null;
+    if (v === "citta") html = vCitta(parts[1]);
+    else if (v === "dossier") { html = vDossier(parts[1]); after = function (o) { dossierLive(o, parts[1]); }; }
+    else if (v === "giocata") { html = vGiocata(parts[1]); after = giocataLive; }
+    else if (v === "pagina") html = vPagina(parts[1]);
+    else if (v === "caverna") html = vCaverna();
+    if (!html) { html = v404(); v = "404"; }
+    home.hidden = true; other.hidden = false; other.innerHTML = html;
+    d.body.className = "v-" + v; curView = v;
+    navOn(v === "dossier" ? "lega" : v === "giocata" ? "giocate" : v === "pagina" ? "archivio" : v === "citta" ? "torre" : "");
+    scrollTo(0, 0);
+    if (after) after(other);
+    reveal(other);
+    if (RAIN) RAIN.sync();
+  }
+  function go() {
+    var v = decodeURIComponent(location.hash.slice(1)).split("/")[0];
+    if (first || !MOTION) { render(); first = false; return; }
+    if (curView === "home" && (v === "" || SEC[v])) { render(); return; }
+    var z = q("#zeta");
+    z.style.setProperty("--zx", pt.x + "px");
+    z.className = "zeta in";
+    setTimeout(function () { render(); z.className = "zeta out"; }, 520);
+    setTimeout(function () { z.className = "zeta"; }, 1300);
+  }
+
+  /* ---------- avvio ---------- */
+  function boot() {
+    var c0 = store("city"); H.classList.toggle("m", c0 === "m"); H.classList.toggle("g", c0 !== "m");
+    topbar();
+    d.addEventListener("click", function (e) {
+      if (e.target.closest("#cityBtn")) { setCity(city() === "m" ? "g" : "m", e); return; }
+      if (e.target.closest("#detBtn")) { det(); return; }
+    });
+    d.addEventListener("keydown", function (e) {
+      if (/input|textarea|select/i.test((e.target.tagName || "")) || !q("#gate").hidden) return;
+      if (e.key === "d" || e.key === "D") det();
+      if (e.key === "Escape" && H.classList.contains("det")) det(false);
+    });
+    addEventListener("scroll", function () { q("#tb").classList.toggle("solid", scrollY > 40 || curView !== "home"); }, { passive: true });
+    addEventListener("hashchange", go);
+    render(); first = false;
+    q("#tb").classList.toggle("solid", curView !== "home");
+    gate(false);
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
