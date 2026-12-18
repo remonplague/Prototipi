@@ -1214,8 +1214,8 @@ function testoPost(p) {
 
 /* ============================ la scena: Belladonna sotto l'eclissi ============================ */
 const ECL = [1060, 300];
-const SEGNI_V = [['torre', 472, 200], ['campana', 1150, 360], ['chiave', 612, 560], ['porta', 760, 650], ['stella', 1380, 150], ['falena', 230, 300],
-  ['candela', 120, 540], ['goccia', 1060, 800], ['specchio', 880, 470], ['noce', 1240, 520], ['belladonna', 70, 760], ['onda', 1460, 720]].filter(r => RUNE[r[0]]);
+const SEGNI_V = [['torre', 472, 200], ['campana', 1150, 360], ['chiave', 612, 560], ['porta', 760, 650], ['stella', 1380, 236], ['falena', 230, 300],
+  ['candela', 250, 548], ['goccia', 1060, 800], ['specchio', 880, 470], ['noce', 1240, 520], ['belladonna', 1336, 636], ['onda', 1384, 748]].filter(r => RUNE[r[0]]);
 const MARK = {
   studio: [430, 452, -1], borgo: [1150, 470, 1], mercato: [1262, 560, 1], lungolago: [1230, 692, 1], bosco: [1470, 470, 1],
   colle: [140, 580, 1], oltre: [760, 708, 1], cripte: [598, 600, -1]
@@ -1341,8 +1341,8 @@ function scenaSVG() {
     ${studio}${colle}${borgo}${bosco}
     <g class="magia"><path d="M590 612 v-14 a8 8 0 0 1 16 0 v14z" class="porta-c"/><ellipse cx="598" cy="605" rx="30" ry="20" fill="url(#v-isola)" class="pulsa"/></g>
     <ellipse class="nebbia n3" cx="900" cy="700" rx="760" ry="22" filter="url(#v-blur)"/>
-    <g class="segni magia" mask="url(#v-mirino)">${segni}</g>
     ${marchi}
+    <g class="segni magia" mask="url(#v-mirino)">${segni}</g>
   </g>
   <g class="lay" data-d="22">${pianta}<ellipse class="nebbia n4" cx="700" cy="880" rx="900" ry="40" filter="url(#v-blur)"/></g>
 </svg>`;
