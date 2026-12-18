@@ -1443,7 +1443,7 @@ window.MB = (function () {
       bio: "La notte della Cascata aveva sei anni e guardava il cielo dal tetto. Da allora il cielo guarda lei. Aurora l’ha presa nel Paragon «in prova»: sono passati due anni e la prova non è finita." },
     { id: "wire", n: "Nico Ferraro", cn: "Wire", o: "alterati", f: "liberi", side: "sud", z: "loop", u: "@volt", lv: 1, reg: false, age: 19, job: "Matricola di Fisica, fotografo per la Gazzetta", base: "Casa della zia, The Loop, terzo piano senza ascensore",
       r: T + "711d7b8e0fe782ba48e74b0387e4d02b/e52a42579a0e7a42-9d/s1280x1920/06676516be9943bd8290cb308fedfc2228b7d489.png",
-      gal: ["1779885129513-c4df2e8f503e", "1602503326529-555e4e93cf2e", "1784550806181-92a104a66ac1", "1761793803603-fe7f74fdcfd4", "1609194243294-41e8564646c2", "1508619209906-bfca41e2286e"],
+      gal: ["1779885129513-c4df2e8f503e", "1602503326529-555e4e93cf2e", "1784550806181-92a104a66ac1", "1761793803603-fe7f74fdcfd4", "1506606401543-2e73709cebb4", "1638782779161-50f17e851787"],
       q: "Le foto migliori le faccio appeso a testa in giù.", pw: ["Agilità aracnide", "Senso del pericolo", "Fili d’acciaio"], st: [3, 4, 3], stress: 6, esp: 3, fama: 2,
       bio: "Un incidente al laboratorio di NovaLab, una gita scolastica, un barattolo rotto. Adesso Nico sale sui muri, vende alla Gazzetta le foto di Wire e giura alla zia che sta studiando." },
     { id: "magpie", n: "Vera Lux", cn: "Magpie", o: "tecnici", f: "liberi", side: "sud", z: "docks", u: "@gazza", lv: 1, reg: false, age: 27, job: "Ladra. Ufficialmente: restauratrice di gioielli", base: "Un container al molo 9, con il lampadario di cristallo",
@@ -2232,7 +2232,7 @@ window.MB = (function () {
     if (!html) { html = v404(); v = "404"; }
     home.hidden = true; other.hidden = false; other.innerHTML = html;
     d.body.className = "v-" + v; curView = v;
-    navOn(v === "zona" ? "isola" : v === "scheda" || v === "icona" ? "cast" : v === "pagina" ? "pagina/regolamento" : "");
+    navOn(v === "zona" || v === "giocata" ? "isola" : v === "scheda" || v === "icona" ? "cast" : v === "pagina" ? "pagina/regolamento" : "");
     scrollTo(0, 0); if (after) after(other); reveal(other);
   }
   function go() {
