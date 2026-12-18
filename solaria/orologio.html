@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<title>Solaria · L'orologio del cielo</title>
+<meta name="description" content="Prototipo di Solaria, GDR play by forum ispirato a Zodiac Academy: tutto il sito è un orologio astronomico. Sposta il Sole e il sito passa dalla notte al giorno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Space+Mono:wght@400;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
+<style>
+/* ================= SOLARIA · L'OROLOGIO DEL CIELO ================= */
+:root{
+  --bg:#0a0a0a;--pan:#121212;--pan2:#171717;--pan3:#1e1e1e;
+  --tx:#cfcac1;--tx2:#a9a399;--hd:#f4f0e8;--mu:#8c877f;
+  --acc:#e8b04a;--acc-rgb:232,176,74;--on-acc:#0b0b0b;
+  --ln:rgba(255,255,255,.07);--ln2:rgba(255,255,255,.12);--ln3:rgba(255,255,255,.22);
+  --sky1:#0b0b10;--sky2:#0a0a0a;--glow:0;--stars:1;--m:0;
+  --f-ti:"Playfair Display",Georgia,serif;--f-tx:"Source Serif 4",Georgia,serif;--f-ui:"Space Mono",ui-monospace,monospace;
+  --f-sym:"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",serif;
+  --top:58px;--wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:transparent;color:var(--tx);font:400 16px/1.62 var(--f-tx);overflow-x:hidden;transition:background-color .5s,color .5s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--acc);color:var(--on-acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(var(--wrap),calc(100% - 48px));margin:0 auto}
+.sym{font-family:var(--f-sym);font-style:normal;font-variant-emoji:text}
+.k{font:700 10.5px/1.2 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.mono{font-family:var(--f-ui)}
+.t-big{font:900 clamp(44px,6.4vw,96px)/.9 var(--f-ti);text-transform:uppercase;color:var(--hd);text-shadow:4px 4px 0 rgba(var(--acc-rgb),.55);margin:0;letter-spacing:-.01em}
+.t-mid{font:900 clamp(30px,3.4vw,44px)/.98 var(--f-ti);text-transform:uppercase;color:var(--hd);text-shadow:3px 3px 0 rgba(var(--acc-rgb),.45);margin:0}
+.t-sm{font:900 22px/1.05 var(--f-ti);text-transform:uppercase;color:var(--hd);margin:0}
+.lead{font:italic 400 19px/1.5 var(--f-tx);color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border:1px solid var(--ln3);background:transparent;color:var(--hd);font:700 10.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;transition:border-color .2s,background .2s,color .2s,transform .2s}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.btn-g{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn-g:hover,.btn-g:focus-visible{background:var(--hd);border-color:var(--hd);color:var(--bg)}
+.btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid var(--ln2);font:700 9.5px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.chip.on{border-color:var(--acc);color:var(--acc)}
+.pips{display:inline-flex;gap:3px}
+.pips i{width:9px;height:9px;border:1px solid var(--acc);border-radius:50%}
+.pips i.on{background:var(--acc)}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- il cielo dietro a tutto ---------- */
+#cielo{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%);transition:background .5s}
+#stelle{position:fixed;inset:0;z-index:-1;opacity:var(--stars);pointer-events:none;transition:opacity .6s}
+#sole-alone{position:fixed;z-index:-1;width:120vmax;height:120vmax;left:50%;top:-60vmax;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,214,140,calc(var(--glow)*.55)),rgba(255,190,110,calc(var(--glow)*.18)) 38%,transparent 62%);pointer-events:none}
+
+/* ---------- la barra in alto ---------- */
+#top{position:fixed;inset:0 0 auto;z-index:50;height:var(--top);display:flex;align-items:center;gap:18px;padding:0 18px;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln2)}
+.logo{display:flex;align-items:center;gap:11px;font:900 21px/1 var(--f-ti);text-transform:uppercase;color:var(--hd);text-shadow:2px 2px 0 rgba(var(--acc-rgb),.5)}
+.logo-m{width:30px;height:30px}
+.logo-m circle,.logo-m path{fill:none;stroke:var(--acc);stroke-width:1.4}
+.ora{display:flex;align-items:center;gap:12px;margin:0 auto;font:700 10.5px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.ora b{color:var(--hd);font-size:13px;letter-spacing:.06em}
+.ora .sym{font-size:15px;color:var(--acc)}
+.ora i{width:4px;height:4px;border-radius:50%;background:var(--acc);opacity:.6}
+.tb{display:flex;align-items:center;gap:2px}
+.tb button,.tb a{position:relative;display:grid;place-items:center;width:38px;height:38px;color:var(--tx2);transition:color .2s}
+.tb button:hover,.tb a:hover,.tb button.on{color:var(--acc)}
+.tb .sep{width:1px;height:22px;background:var(--ln2);margin:0 6px}
+.tb .bd{position:absolute;top:6px;right:5px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--acc);color:var(--on-acc);font:700 9px/15px var(--f-ui);text-align:center}
+.me{width:32px;height:32px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--pc,var(--acc))}
+.me img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#view{padding-top:var(--top);min-height:100vh;transition:opacity .25s}
+#view.out{opacity:0}
+
+/* ---------- finestre (pop) e suggerimenti ---------- */
+.tip{position:fixed;z-index:200;padding:7px 10px 6px;background:var(--hd);color:var(--bg);font:700 10px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;opacity:0;transform:translateY(-3px);transition:opacity .14s,transform .14s;white-space:nowrap}
+.tip.on{opacity:1;transform:none}
+.pop{position:fixed;z-index:120;top:calc(var(--top) + 8px);right:14px;width:min(380px,calc(100vw - 28px));max-height:calc(100vh - var(--top) - 30px);overflow:auto;overscroll-behavior:contain;background:var(--pan);border:1px solid var(--ln3);box-shadow:0 26px 60px rgba(0,0,0,.45);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .18s,transform .18s}
+.pop.on{opacity:1;transform:none;pointer-events:auto}
+.pop-rod{height:3px;background:linear-gradient(90deg,transparent,var(--acc) 15%,var(--acc) 85%,transparent)}
+.pop-h{display:flex;align-items:center;gap:12px;padding:16px 18px 12px;border-bottom:1px solid var(--ln2)}
+.pop-seal{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(var(--acc-rgb),.55);background:linear-gradient(160deg,rgba(var(--acc-rgb),.25),var(--pan3));font:22px/1 var(--f-sym);color:var(--hd)}
+.pop-h small{display:block}
+.pop-h b{display:block;margin-top:5px;font:900 21px/1 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.pop-b{padding:10px 12px 14px}
+.pop-i{display:flex;align-items:center;gap:12px;padding:9px 10px;border:1px solid transparent;color:var(--tx);font-size:14.5px;transition:border-color .15s,background .15s}
+.pop-i:hover{border-color:var(--ln2);background:var(--pan2);color:var(--hd)}
+.pop-i i{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid var(--ln3);color:var(--acc);font-style:normal}
+.pop-i img{width:30px;height:30px;object-fit:cover;object-position:top;flex:none}
+.pop-i small{display:block;color:var(--mu);font:400 10px/1.3 var(--f-ui);letter-spacing:.04em;text-transform:uppercase}
+.pop-i.nuovo{box-shadow:inset 3px 0 0 var(--acc)}
+.toast{position:fixed;left:50%;bottom:26px;z-index:300;transform:translate(-50%,18px);opacity:0;padding:12px 18px;border:1px solid var(--acc);background:#0d0d0d;color:#f4f0e8;font:400 11px/1.3 var(--f-ui);letter-spacing:.04em;text-transform:uppercase;transition:opacity .3s,transform .3s;pointer-events:none;max-width:calc(100vw - 30px)}
+.toast b{color:var(--acc)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- la polvere di stelle (il viaggio tra le pagine) ---------- */
+#polvere{position:fixed;inset:0;z-index:400;pointer-events:none}
+
+/* ================= L'INGRESSO: CARICA L'OROLOGIO ================= */
+#ingresso{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:#050505;color:#f4f0e8;overflow:hidden;transition:opacity .9s .2s,visibility 0s 1.2s}
+#ingresso.via{opacity:0;visibility:hidden}
+.ing-ante{position:absolute;top:0;bottom:0;width:50.2%;overflow:hidden;background:radial-gradient(120% 90% at 100% 50%,#1a1408,#070604 70%);border-color:rgba(232,176,74,.35);transition:transform 1.4s cubic-bezier(.7,0,.25,1)}
+.ing-ante.s{left:0;border-right:1px solid rgba(232,176,74,.4)}
+.ing-ante.d{right:0;border-left:1px solid rgba(232,176,74,.4);background:radial-gradient(120% 90% at 0 50%,#1a1408,#070604 70%)}
+#ingresso.apre .ing-ante.s{transform:translateX(-101%)}
+#ingresso.apre .ing-ante.d{transform:translateX(101%)}
+.ing-ante svg{position:absolute;top:50%;width:min(84vw,780px);height:auto;opacity:.45}
+.ing-ante.s svg{right:0;transform:translate(50%,-50%)}
+.ing-ante.d svg{left:0;transform:translate(-50%,-50%)}
+.ing-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px;transition:opacity .5s}
+#ingresso.apre .ing-c{opacity:0}
+.ing-c .k{color:#e8b04a}
+.ing-c h1{margin:14px 0 8px;font:900 clamp(40px,7vw,86px)/.9 var(--f-ti);text-transform:uppercase;color:#f4f0e8;text-shadow:4px 4px 0 rgba(232,176,74,.5)}
+.ing-c p{max-width:520px;margin:0 0 6px;font:italic 400 18px/1.5 var(--f-tx);color:#cfcac1}
+.mecc{position:relative;width:min(300px,64vw);aspect-ratio:1;margin:18px 0 10px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mecc:active{cursor:grabbing}
+.mecc svg{width:100%;height:100%;overflow:visible}
+.mecc .g1,.mecc .g2,.mecc .g3{transform-box:fill-box;transform-origin:center}
+.mecc .carica{fill:none;stroke:#e8b04a;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .1s}
+.mecc .chiave{transform-origin:150px 150px}
+.ing-perc{font:700 11px/1 var(--f-ui);letter-spacing:.14em;color:#e8b04a;text-transform:uppercase}
+.ing-alt{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ing-alt .btn{color:#f4f0e8;border-color:rgba(255,255,255,.22)}
+.ing-alt .btn:hover{color:#e8b04a;border-color:#e8b04a}
+.ing-bat{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;font:900 clamp(60px,14vw,180px)/1 var(--f-ti);color:transparent;-webkit-text-stroke:1.5px rgba(232,176,74,.8);opacity:0}
+.ing-bat.on{animation:batte 1s ease-out}
+@keyframes batte{0%{opacity:0;transform:scale(.8)}20%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+
+/* ================= LA PRIMA PAGINA: L'OROLOGIO ================= */
+.hero{position:relative;min-height:calc(100vh - var(--top));display:grid;grid-template-columns:minmax(300px,.9fr) 1.1fr;align-items:center;gap:20px;padding:30px max(24px,calc((100vw - var(--wrap))/2)) 40px;overflow:hidden}
+.hero-ph{position:absolute;inset:0;z-index:-1;opacity:calc(.16 + var(--m)*.1);mix-blend-mode:luminosity}
+.hero-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,transparent 55%,var(--bg)),linear-gradient(180deg,transparent 60%,var(--bg))}
+.hero-t{position:relative;z-index:2}
+.hero-t .t-big{margin:16px 0 18px;font-size:clamp(56px,6.6vw,108px)}
+.hero-t .lead{max-width:470px;margin:0 0 10px}
+.hero-ora{display:inline-flex;align-items:center;gap:10px;margin:6px 0 22px;padding:10px 14px;border:1px solid var(--ln2);background:color-mix(in srgb,var(--pan) 70%,transparent);font:700 11px/1.35 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.hero-ora .sym{font-size:24px;color:var(--acc);line-height:1}
+.hero-ora b{color:var(--hd)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-c{position:relative;display:flex;flex-direction:column;align-items:center}
+.quad-w{position:relative;width:min(640px,72vh,100%);aspect-ratio:1;margin-top:34px}
+#quadrante{width:100%;height:100%;overflow:visible;user-select:none;-webkit-user-select:none;touch-action:none}
+#quadrante .lancetta{cursor:grab}
+#quadrante .lancetta:active{cursor:grabbing}
+#quadrante .lancetta:focus{outline:none}
+#quadrante .lancetta:focus-visible path{stroke:#fff3d0;stroke-width:2}
+#quadrante .pl-m{cursor:pointer;outline:none}
+#quadrante .pl-m circle:not(.pl-halo){transition:fill .25s,stroke-width .25s}
+#quadrante .pl-m text{transition:fill .25s}
+#quadrante .pl-m:hover circle:not(.pl-halo),#quadrante .pl-m.on circle:not(.pl-halo),#quadrante .pl-m:focus-visible circle:not(.pl-halo){fill:#e8b04a}
+#quadrante .pl-m:hover text,#quadrante .pl-m.on text,#quadrante .pl-m:focus-visible text{fill:#0b0907}
+#quadrante .pl-m.ora circle:not(.pl-halo){stroke-width:3}
+#quadrante .pl-halo{fill:none;stroke:#e8b04a;stroke-width:1;opacity:.7;animation:halo 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes halo{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+#quadrante .zod{cursor:grab}
+#quadrante .zod:active{cursor:grabbing}
+.quad-hint{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px;font:400 10.5px/1.4 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.quad-hint b{color:var(--acc);font-weight:700}
+.scorri{display:flex;align-items:center;gap:12px;width:min(520px,100%);margin-top:12px}
+.scorri input{flex:1;accent-color:var(--acc)}
+.scorri button{font:700 10px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);padding:8px 10px;border:1px solid var(--ln3)}
+.scorri button:hover{border-color:var(--acc)}
+/* il corteo: due finestrelle sopra l'orologio */
+.corteo{position:absolute;left:50%;top:-8px;transform:translateX(-50%);display:flex;gap:10px;z-index:3}
+.fin{position:relative;width:74px;height:46px;overflow:hidden;border:1px solid var(--acc);background:var(--pan);box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
+.fin::before,.fin::after{content:"";position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#2a2010,#4a3818);z-index:2;transition:transform .8s cubic-bezier(.6,0,.3,1)}
+html.giorno .fin::before,html.giorno .fin::after{background:linear-gradient(90deg,#c9a86a,#e9d4a4)}
+.fin::before{left:0;border-right:1px solid rgba(var(--acc-rgb),.6)}
+.fin::after{right:0;border-left:1px solid rgba(var(--acc-rgb),.6)}
+.corteo.apre .fin::before{transform:translateX(-100%)}
+.corteo.apre .fin::after{transform:translateX(100%)}
+.fin span{position:absolute;top:50%;left:100%;transform:translateY(-50%);font:22px/1 var(--f-sym);color:var(--acc);white-space:nowrap;letter-spacing:22px}
+.corteo.apre .fin span{animation:sfila 5.2s linear .6s}
+.fin:nth-child(2) span{animation-delay:1.6s!important}
+@keyframes sfila{from{left:100%}to{left:-640px}}
+
+/* ---------- la striscia sotto l'orologio ---------- */
+.dash{border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2);background:color-mix(in srgb,var(--pan) 82%,transparent)}
+.dash-in{display:grid;grid-template-columns:repeat(6,1fr)}
+.dash-c{padding:20px 20px 22px;border-left:1px solid var(--ln)}
+.dash-c:first-child{border-left:0}
+.dash-c .k{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dash-c .k::before{content:"";width:6px;height:6px;background:var(--acc)}
+.big{font:900 28px/1 var(--f-ti);text-transform:uppercase;color:var(--hd);display:flex;align-items:center;gap:10px}
+.big .sym{font-size:30px;color:var(--acc);font-weight:400}
+.sub{font:400 10.5px/1.45 var(--f-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--mu);margin-top:8px}
+.dash-c p{margin:10px 0 0;font-size:14px;line-height:1.5}
+.oro-sel{width:100%;margin:0 0 10px;padding:7px 8px;background:var(--bg);color:var(--hd);border:1px solid var(--ln3);font:700 10.5px var(--f-ui);text-transform:uppercase;color-scheme:dark}
+html.giorno .oro-sel{color-scheme:light}
+.oro-t{font:italic 400 15px/1.45 var(--f-tx);color:var(--hd)}
+.oro-m{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font:400 9.5px/1 var(--f-ui);text-transform:uppercase;color:var(--mu)}
+.oro-m span{display:flex;align-items:center;gap:6px}
+.ult a{display:block;padding:7px 0;border-bottom:1px solid var(--ln)}
+.ult a:last-child{border-bottom:0}
+.ult b{display:block;font:800 15px/1.15 var(--f-ti);color:var(--hd)}
+.ult small{font:400 9.5px/1.3 var(--f-ui);text-transform:uppercase;color:var(--mu)}
+.ult a:hover b{color:var(--acc)}
+.chi{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chi a{width:34px;height:34px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--pc,var(--acc))}
+.chi a img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+
+/* ---------- i sette cieli (capitoli) ---------- */
+.capi{padding:70px 0 30px}
+.capi-h{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.capi-h p{max-width:520px;margin:10px 0 0}
+.pianeti{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:24px}
+.pianeta{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px 14px;border:1px solid var(--ln2);background:var(--pan);text-align:center;transition:border-color .2s,background .2s,transform .2s}
+.pianeta:hover{transform:translateY(-3px);border-color:var(--ln3)}
+.pianeta.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--pan))}
+.pianeta .sym{font-size:38px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--acc)}
+.pianeta.on .sym{color:var(--acc);-webkit-text-stroke:0}
+.pianeta b{font:900 14px/1.05 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.pianeta small{font:400 9px/1.2 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.pianeta .ora-b{position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:3px 7px;background:var(--acc);color:var(--on-acc);font:700 8.5px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.capo{border:1px solid var(--ln2);background:var(--pan);padding:26px 26px 28px;animation:entra .5s ease}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.capo-h{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.capo-g{flex:none;width:92px;height:92px;display:grid;place-items:center;font:400 84px/1 var(--f-sym);color:transparent;-webkit-text-stroke:1.2px var(--acc)}
+.capo-h p{margin:8px 0 0;font-size:15px;color:var(--tx2)}
+.capo-ora{margin-left:auto;max-width:280px;padding:12px 14px;border:1px solid var(--ln2);font:400 10.5px/1.5 var(--f-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--tx2)}
+.capo-ora b{color:var(--acc)}
+.luoghi{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:12px}
+.lg{position:relative;grid-column:span 4;overflow:hidden;border:1px solid var(--ln2);background:#111;color:#f4f0e8;isolation:isolate}
+.lg.w6{grid-column:span 6}.lg.w3{grid-column:span 3}.lg.w12{grid-column:span 12}.lg.h2{grid-row:span 2}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) brightness(.5) contrast(1.05);transform:scale(1.04);transition:filter .6s,transform .8s}
+.lg::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,6,6,.15),rgba(6,6,6,.86) 82%)}
+.lg:hover img,.lg:focus-visible img{filter:grayscale(.1) brightness(.72);transform:scale(1)}
+.lg-b{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 16px}
+.lg-n{position:absolute;top:12px;left:12px;display:flex;gap:6px}
+.lg-n span{padding:4px 7px;background:#e8b04a;color:#0b0b0b;font:700 10px/1 var(--f-ui)}
+.lg-n em{padding:4px 7px;border:1px solid rgba(255,255,255,.3);background:rgba(8,8,8,.55);font:700 9.5px/1 var(--f-ui);font-style:normal;text-transform:uppercase;color:#f4f0e8}
+.lg-n em.bonus{border-color:#e8b04a;color:#e8b04a}
+.lg b{display:block;font:900 26px/.98 var(--f-ti);text-transform:uppercase;text-shadow:3px 3px 0 rgba(232,176,74,.45);color:#f4f0e8}
+.lg.h2 b{font-size:clamp(36px,4vw,58px)}
+.lg .k{display:block;margin:7px 0 4px;color:#e8b04a;font-size:9.5px}
+.lg p{margin:0;font:italic 400 14.5px/1.4 var(--f-tx);color:#e6e1d8}
+.lg-f{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.15);font:400 9.5px/1 var(--f-ui);text-transform:uppercase;color:#bdb6aa}
+.tutti{margin-top:18px;text-align:center}
+
+/* ---------- la frase che cambia col giorno ---------- */
+.dn-g,.dn-n{transition:opacity .4s}
+html.giorno .dn-n{display:none}
+html:not(.giorno) .dn-g{display:none}
+
+/* ---------- il registro in fondo alla prima pagina ---------- */
+.reg-h{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end;padding:40px 0 22px}
+.volti{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.volto{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--ln2);background:#151515}
+.volto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .6s}
+.volto:hover img{filter:none;transform:scale(1.03)}
+.volto-b{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(180deg,transparent,rgba(5,5,5,.92));color:#f4f0e8}
+.volto-b b{display:block;font:900 17px/1 var(--f-ti);text-transform:uppercase}
+.volto-b small{display:block;margin-top:5px;font:400 9.5px/1.3 var(--f-ui);text-transform:uppercase;color:#e8b04a}
+.volto-s{position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(8,8,8,.65);border:1px solid var(--pc,#e8b04a);font:16px/1 var(--f-sym);color:#f4f0e8}
+
+/* ---------- i crediti ---------- */
+.cred{margin-top:90px;border-top:1px solid var(--ln2);padding:40px 0 34px;overflow:hidden}
+.cred-big{font:900 calc((100vw - 40px)/6.4)/.8 var(--f-ti);text-transform:uppercase;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(var(--acc-rgb),.7);letter-spacing:-.02em;user-select:none}
+.cred-r{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-top:24px;font:400 10px/1.6 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.cred-r b{font:900 20px/1 var(--f-ti);color:var(--hd);letter-spacing:0}
+.cred-r em{color:var(--acc);font-style:normal}
+.cred-r > :last-child{text-align:right}
+
+/* ================= IL LUOGO ================= */
+.lh{position:relative;min-height:min(70vh,640px);display:flex;align-items:flex-end;overflow:hidden;color:#f4f0e8;isolation:isolate}
+.lh > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(.9) brightness(.55);transition:filter 1.2s}
+html.giorno .lh > img{filter:grayscale(.25) brightness(.68) saturate(.9)}
+.lh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,6,6,.85),rgba(6,6,6,.2) 70%),linear-gradient(180deg,transparent 40%,var(--bg))}
+.lh-t{padding:0 0 46px}
+.lh-t .t-big{color:#f4f0e8;margin:12px 0 14px}
+.lh-t .lead{max-width:560px;color:#e9e3d8}
+.briciole{display:flex;gap:8px;flex-wrap:wrap;font:700 10px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:#bdb6aa}
+.briciole a:hover{color:#e8b04a}
+.lh-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.lh-bar .chip{color:#e9e3d8;border-color:rgba(255,255,255,.25);background:rgba(8,8,8,.45)}
+.lh-bar .chip.on{color:#e8b04a;border-color:#e8b04a}
+.lgrid{display:grid;grid-template-columns:1fr 330px;gap:26px;padding:30px 0}
+.box{border:1px solid var(--ln2);background:var(--pan);padding:20px 22px}
+.box + .box{margin-top:14px}
+.box h3{margin:0 0 12px}
+.topic{display:grid;grid-template-columns:46px 1fr auto auto;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--ln2);background:var(--pan2);margin-bottom:10px;transition:border-color .2s,transform .2s}
+.topic:hover{border-color:var(--acc);transform:translateX(3px)}
+.topic .tg{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--ln3);font:22px/1 var(--f-sym);color:var(--acc)}
+.topic b{display:block;font:800 19px/1.15 var(--f-ti);color:var(--hd)}
+.topic em{display:block;font-size:14px;color:var(--tx2)}
+.topic .cnt{text-align:center;font:700 16px/1 var(--f-ti);color:var(--hd)}
+.topic .cnt small{display:block;margin-top:4px;font:400 9px/1 var(--f-ui);text-transform:uppercase;color:var(--mu)}
+.topic .ult-p{display:flex;align-items:center;gap:8px;font:400 10px/1.3 var(--f-ui);text-transform:uppercase;color:var(--mu)}
+.topic .ult-p img{width:34px;height:34px;object-fit:cover;object-position:top;border-radius:50%}
+.topic.chiusa{opacity:.6}
+.oraluogo{display:flex;gap:14px;align-items:center}
+.oraluogo .sym{font-size:46px;color:var(--acc);line-height:1}
+.oraluogo b{display:block;font:900 20px/1.05 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.barra{height:6px;background:var(--ln2);margin-top:12px;position:relative}
+.barra i{position:absolute;inset:0 auto 0 0;background:var(--acc)}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:14.5px}
+.dl dt{font:700 9.5px/1.9 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.dl dd{margin:0;color:var(--hd)}
+.vicini{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ================= LA GIOCATA ================= */
+.gh{padding:50px 0 26px;border-bottom:1px solid var(--ln2)}
+.gh .t-big{font-size:clamp(40px,5.4vw,78px);margin:14px 0 12px}
+.gh-m{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.post{display:grid;grid-template-columns:250px 1fr;gap:0;margin:24px 0;border:1px solid var(--ln2);background:var(--pan)}
+.post-pg{position:relative;padding:18px;border-right:1px solid var(--ln2);background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 14%,var(--pan2)),var(--pan2) 60%)}
+.post-pg .fr{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--pc)}
+.post-pg .fr img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.post-pg .fr .sym{position:absolute;bottom:8px;right:8px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(8,8,8,.7);border:1px solid var(--pc);font-size:19px;color:#f4f0e8}
+.post-pg b{display:block;margin-top:12px;font:900 21px/1 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.post-pg .rl{display:block;margin-top:6px;font:400 9.5px/1.4 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--pc)}
+.post-st{margin-top:12px;display:grid;gap:6px}
+.post-st div{display:flex;justify-content:space-between;align-items:center;font:400 9.5px/1 var(--f-ui);text-transform:uppercase;color:var(--mu)}
+.el-p{display:inline-flex;gap:3px}
+.el-p i{width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--c);}
+.el-p i.on{background:var(--c)}
+.esa{display:flex;gap:2px}
+.esa i{width:9px;height:12px;border:1px solid var(--ln3)}
+.esa i.on{background:#c45a4a;border-color:#c45a4a}
+.post-b{padding:22px 28px 20px;display:flex;flex-direction:column}
+.post-m{display:flex;justify-content:space-between;gap:10px;font:400 10px/1 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--mu);padding-bottom:12px;border-bottom:1px solid var(--ln)}
+.post-m .sym{color:var(--acc);font-size:13px}
+.post-t{padding:16px 0 6px;font-size:16.5px;line-height:1.75;color:var(--tx)}
+.post-t p{margin:0 0 14px}
+.post-t p:first-child::first-letter{float:left;margin:6px 10px 0 0;font:900 52px/.8 var(--f-ti);color:var(--pc)}
+.post-t em{color:var(--hd)}
+.post-t q{font-style:italic;color:var(--hd);quotes:"«" "»"}
+.post-a{display:flex;gap:6px;justify-content:flex-end;margin-top:auto;padding-top:12px;border-top:1px solid var(--ln)}
+.post-a button{padding:7px 10px;border:1px solid var(--ln2);font:700 9.5px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.post-a button:hover{border-color:var(--acc);color:var(--acc)}
+.lancio{margin:6px 0 14px;padding:14px 16px;border:1px solid rgba(var(--acc-rgb),.45);background:color-mix(in srgb,var(--acc) 6%,var(--pan2));display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.lancio .dadi{display:flex;gap:6px}
+.dado{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--ln3);background:var(--bg);font:900 18px/1 var(--f-ti);color:var(--hd)}
+.dado.alto{border-color:var(--acc);color:var(--acc)}
+.dado.sei{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.dado.rot{animation:rot .5s ease}
+@keyframes rot{0%{transform:rotate(0) scale(.7)}100%{transform:rotate(360deg) scale(1)}}
+.lancio b{display:block;font:900 17px/1.1 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.lancio small{display:block;margin-top:4px;font:400 10px/1.4 var(--f-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.rispondi{display:grid;grid-template-columns:1fr 330px;gap:18px;margin:34px auto 20px}
+.rispondi textarea{width:100%;min-height:180px;padding:16px;border:1px solid var(--ln3);background:var(--bg);color:var(--hd);font:16px/1.6 var(--f-tx);resize:vertical}
+.rispondi textarea:focus{outline:none;border-color:var(--acc)}
+.chi-scrive{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chi-scrive button{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:1px solid var(--ln2);font:700 10px/1 var(--f-ui);text-transform:uppercase;color:var(--tx2)}
+.chi-scrive button img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:top}
+.chi-scrive button.on{border-color:var(--pc);color:var(--hd)}
+.tavolo h4{margin:0 0 10px}
+.tavolo label{display:block;margin:10px 0 6px;font:700 9.5px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.seg.tre{grid-template-columns:repeat(3,1fr)}
+.seg button{padding:9px 4px;border:1px solid var(--ln2);font:700 9.5px/1.2 var(--f-ui);text-transform:uppercase;color:var(--tx2)}
+.seg button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--hd)}
+.seg button .sym{display:block;font-size:17px;margin-bottom:4px}
+.extra{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.extra label{display:flex;align-items:center;gap:8px;margin:0;font:400 12.5px/1.35 var(--f-tx);letter-spacing:0;text-transform:none;color:var(--tx)}
+.extra input{accent-color:var(--acc)}
+.esito{margin-top:12px;padding:12px;border:1px dashed var(--ln3);min-height:62px}
+
+/* ================= LA CARTA NATALE (SCHEDA) ================= */
+.ch-top{padding:44px 0 26px}
+.ch-g{display:grid;grid-template-columns:320px 1fr 1fr;gap:26px;align-items:start}
+.ch-ri{position:relative;border:1px solid var(--pc);padding:10px;background:var(--pan)}
+.ch-ri img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%}
+.ch-ri::before,.ch-ri::after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--pc)}
+.ch-ri::before{top:-6px;left:-6px;border-right:0;border-bottom:0}
+.ch-ri::after{bottom:-6px;right:-6px;border-left:0;border-top:0}
+.ch-n .t-big{font-size:clamp(42px,4.8vw,70px);margin:12px 0 10px}
+.ch-cit{margin:16px 0 18px;padding-left:16px;border-left:2px solid var(--pc);font:italic 400 19px/1.45 var(--f-tx);color:var(--hd)}
+.ch-n .dl{margin-top:6px}
+.ruota{position:relative}
+.ruota svg{width:100%;height:auto;overflow:visible}
+.ruota .rz{font:400 15px var(--f-sym);fill:var(--hd)}
+.ruota .rp{font:400 14px var(--f-sym);fill:var(--acc)}
+.ruota .rn{font:400 8px var(--f-ui);fill:var(--mu)}
+.ruota-l{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.ruota-l > span{font:400 9.5px/1 var(--f-ui);text-transform:uppercase;color:var(--mu);padding:4px 6px;border:1px solid var(--ln2)}
+.ruota-l > span .sym{color:var(--acc);font-size:12px;margin-right:3px}
+.ch-b{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px auto 0}
+.elem{display:grid;gap:10px}
+.elem div{display:grid;grid-template-columns:80px 1fr 20px;align-items:center;gap:10px;font:700 10px/1 var(--f-ui);text-transform:uppercase;color:var(--tx2)}
+.elem .barra{margin:0;height:8px}
+.elem .barra i{background:var(--c)}
+.tracce{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.tracce button{width:22px;height:26px;border:1px solid var(--ln3)}
+.tracce button.on{background:#c45a4a;border-color:#c45a4a}
+.legami{display:grid;gap:8px}
+.legami a{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--ln2)}
+.legami a:hover{border-color:var(--acc)}
+.legami img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top}
+.legami b{display:block;font:800 15px/1.1 var(--f-ti);color:var(--hd)}
+.legami small{font:400 9.5px/1.3 var(--f-ui);text-transform:uppercase;color:var(--mu)}
+
+/* ================= IL REGISTRO ================= */
+.filtri{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 22px}
+.filtri button{padding:8px 11px;border:1px solid var(--ln2);font:700 10px/1 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--tx2)}
+.filtri button.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.filtri .sep{width:1px;background:var(--ln2);margin:0 6px}
+.reg-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.reg-g .volto.no{display:none}
+.vuoto{grid-column:1/-1;padding:40px;text-align:center;border:1px dashed var(--ln3);font:italic 17px var(--f-tx);color:var(--mu)}
+
+/* ================= IL FIRMAMENTO ================= */
+.fi-g{display:grid;grid-template-columns:460px 1fr;gap:36px;align-items:center;padding:40px 0}
+.ruota-z{position:relative;width:100%;aspect-ratio:1;touch-action:none}
+.ruota-z svg{width:100%;height:100%;overflow:visible;cursor:grab}
+.ruota-z .zs{cursor:pointer}
+.ruota-z .zs path{fill:var(--pan);stroke:var(--ln3);transition:fill .2s}
+.ruota-z .zs:hover path{fill:var(--pan3)}
+.ruota-z .zs.on path{fill:color-mix(in srgb,var(--acc) 22%,var(--pan))}
+.ruota-z .zs text{font:400 24px var(--f-sym);fill:var(--hd);pointer-events:none}
+.ruota-z .zs.on text{fill:var(--acc)}
+.segno-d .big{font-size:44px}
+.segno-d .big .sym{font-size:52px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.trio .box{padding:14px 16px;margin:0}
+.trio .box p{margin:6px 0 0;font-size:14.5px}
+.affi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.affi div{padding:14px 16px;border:1px solid var(--ln2);background:var(--pan)}
+.affi b{display:block;font:900 19px/1 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.affi em{display:block;margin:6px 0;font:700 9.5px/1 var(--f-ui);font-style:normal;text-transform:uppercase;color:var(--acc)}
+.affi p{margin:0;font-size:14px;font-style:italic}
+.affi .ombra{grid-column:1/-1;background:radial-gradient(120% 160% at 0 0,rgba(120,110,170,.18),transparent 60%),#070707;border-color:rgba(150,140,200,.3)}
+.affi .ombra b{color:#d4cdf0;text-shadow:0 0 14px rgba(150,140,200,.5)}
+.affi .ombra em{color:#9f98c2}
+.affi .ombra p{color:#cfc9e6}
+.lune{display:grid;grid-template-columns:repeat(15,1fr);gap:6px}
+.luna{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border:1px solid var(--ln);font:400 9px/1 var(--f-ui);color:var(--mu);text-transform:uppercase}
+.luna.oggi{border-color:var(--acc);color:var(--acc)}
+.luna svg{width:24px;height:24px}
+.tuo{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:start}
+.tuo-f{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.tuo-f label{display:flex;flex-direction:column;gap:6px;font:700 9.5px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.tuo-f input,.tuo-f select{padding:9px 10px;border:1px solid var(--ln3);background:var(--bg);color:var(--hd);font:15px var(--f-tx);color-scheme:dark}
+html.giorno .tuo-f input,html.giorno .tuo-f select{color-scheme:light}
+.tuo-r{min-height:190px}
+
+/* ================= IL MANUALE ================= */
+.man{display:grid;grid-template-columns:250px 1fr;gap:34px;padding:40px 0}
+.man-n{position:sticky;top:calc(var(--top) + 20px);align-self:start;display:grid;gap:4px}
+.man-n a{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border:1px solid transparent;color:var(--tx2);font:800 15px/1.2 var(--f-ti)}
+.man-n a span{font:400 10px var(--f-ui);color:var(--mu)}
+.man-n a:hover{color:var(--hd)}
+.man-n a.on{border-color:var(--acc);color:var(--hd);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.man-t{max-width:760px}
+.man-t h2{margin:6px 0 18px}
+.man-t h3{margin:30px 0 10px;font:900 22px/1.1 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.man-t p{margin:0 0 14px}
+.man-t .nota{padding:14px 16px;border-left:3px solid var(--acc);background:var(--pan);font-size:15px}
+.tab{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14.5px}
+.tab th{text-align:left;font:700 9.5px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);padding:10px;border-bottom:1px solid var(--ln3)}
+.tab td{padding:10px;border-bottom:1px solid var(--ln);vertical-align:top}
+.tab td b{color:var(--hd)}
+.ordini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ordini div{padding:12px 14px;border:1px solid var(--ln2);background:var(--pan)}
+.ordini b{display:block;font:900 16px/1.1 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.ordini small{display:block;margin-top:4px;font:400 9.5px/1.3 var(--f-ui);text-transform:uppercase;color:var(--acc)}
+.ordini p{margin:6px 0 0;font-size:13.5px}
+
+/* ================= L'ATLAS (SOLO I SUSSURRI) ================= */
+#atlas{position:fixed;left:18px;bottom:18px;z-index:140;width:330px;height:min(640px,calc(100vh - var(--top) - 36px));display:flex;flex-direction:column;border-radius:34px;padding:12px;background:linear-gradient(160deg,#2a2a2e,#111);box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.12);opacity:0;transform:translateY(20px) scale(.97);pointer-events:none;transition:opacity .25s,transform .25s}
+#atlas.on{opacity:1;transform:none;pointer-events:auto}
+.at-s{flex:1;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0,#2a1f0c,#0b0b0c 60%);color:#f4f0e8}
+.at-b{display:flex;justify-content:space-between;padding:10px 18px 6px;font:700 10px/1 var(--f-ui);color:#cfcac1}
+.at-h{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.at-h b{display:block;font:900 20px/1 var(--f-ti);text-transform:uppercase}
+.at-h small{font:400 9.5px/1 var(--f-ui);text-transform:uppercase;color:#e8b04a}
+.at-h button{margin-left:auto;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:#cfcac1}
+.at-l{flex:1;overflow:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+.msg{max-width:82%;align-self:flex-start;padding:8px 12px 9px;border-radius:16px 16px 16px 4px;background:#1d1d20;border:1px solid rgba(255,255,255,.08);font:400 14px/1.4 var(--f-tx)}
+.msg small{display:block;margin-bottom:2px;font:700 9px/1 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:#e8b04a}
+.msg.mio{align-self:flex-end;border-radius:16px 16px 4px 16px;background:#e8b04a;color:#140f05;border-color:#e8b04a}
+.msg.mio small{color:#5a3f0d}
+.msg time{display:block;margin-top:3px;font:400 8.5px/1 var(--f-ui);opacity:.6}
+.at-f{display:flex;gap:6px;padding:10px;border-top:1px solid rgba(255,255,255,.1)}
+.at-f input{flex:1;min-width:0;padding:10px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:#0a0a0a;color:#f4f0e8;font:14px var(--f-tx)}
+.at-f button{flex:none;padding:0 14px;border-radius:20px;background:#e8b04a;color:#140f05;font:700 10px/1 var(--f-ui);text-transform:uppercase}
+
+/* ================= LA PAGINA D'ERRORE ================= */
+.perso{min-height:calc(100vh - var(--top));display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:40px max(24px,calc((100vw - var(--wrap))/2))}
+.costel{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center}
+.costel svg{width:100%;height:100%;overflow:visible}
+.costel .st{cursor:pointer}
+.costel .st circle{fill:var(--hd);transition:fill .2s}
+.costel .st circle.hit{fill:transparent}
+.costel .st.fatto circle:not(.hit){fill:var(--acc)}
+.costel .st.prossimo circle:not(.hit){fill:var(--acc);animation:pul 1.2s ease-in-out infinite}
+@keyframes pul{50%{opacity:.35}}
+.costel line{stroke:var(--acc);stroke-width:1.4;stroke-dasharray:4 4}
+
+/* ================= PAGINE DEL PROTOTIPO ================= */
+#proto{position:fixed;right:18px;bottom:18px;z-index:130;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--acc);background:var(--bg);color:var(--acc);font:700 10px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#proto-p{position:fixed;right:18px;bottom:62px;z-index:131;width:340px;max-height:calc(100vh - 140px);overflow:auto;padding:14px;border:1px solid var(--ln3);background:var(--pan);box-shadow:0 26px 60px rgba(0,0,0,.45);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+#proto-p.on{opacity:1;transform:none;pointer-events:auto}
+#proto-p h5{margin:0 0 10px;font:700 10px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+#proto-p a,#proto-p button{display:grid;grid-template-columns:24px 1fr;gap:10px;width:100%;padding:8px 6px;text-align:left;border-bottom:1px solid var(--ln)}
+#proto-p a:hover,#proto-p button:hover{background:var(--pan2)}
+#proto-p span{font:700 11px/1.4 var(--f-ui);color:var(--acc)}
+#proto-p b{display:block;font:800 15px/1.2 var(--f-ti);color:var(--hd)}
+#proto-p small{display:block;font:400 11.5px/1.35 var(--f-tx);color:var(--mu)}
+
+/* ================= TELEFONO ================= */
+@media (max-width:1100px){
+  .dash-in{grid-template-columns:repeat(3,1fr)}
+  .dash-c:nth-child(4){border-left:0}
+  .dash-c:nth-child(n+4){border-top:1px solid var(--ln)}
+  .ch-g{grid-template-columns:280px 1fr}
+  .ch-g .ruota{grid-column:1/-1;max-width:520px;margin:0 auto;width:100%}
+  .fi-g{grid-template-columns:1fr}
+  .ruota-z{max-width:460px;margin:0 auto}
+}
+@media (max-width:860px){
+  :root{--top:54px}
+  .ora{display:none}
+  #top{gap:8px;padding:0 10px}
+  .tb{margin-left:auto}
+  .hero{grid-template-columns:1fr;padding-top:24px;text-align:left}
+  .hero-c{order:-1}
+  .hero-t .t-big{font-size:clamp(52px,16vw,90px)}
+  .pianeti{grid-template-columns:repeat(4,1fr)}
+  .luoghi{grid-template-columns:1fr 1fr;grid-auto-rows:190px}
+  .lg,.lg.w6,.lg.w3{grid-column:span 1}
+  .lg.w12,.lg.h2{grid-column:1/-1}
+  .lg.h2{grid-row:span 1}
+  .capo{padding:18px 14px}
+  .capo-h{flex-wrap:wrap}
+  .capo-g{width:64px;height:64px;font-size:58px}
+  .capo-ora{margin-left:0;max-width:none}
+  .reg-h{grid-template-columns:1fr}
+  .volti{grid-template-columns:repeat(2,1fr)}
+  .lgrid,.rispondi{grid-template-columns:1fr}
+  .topic{grid-template-columns:40px 1fr auto}
+  .topic .ult-p{display:none}
+  .post{grid-template-columns:1fr}
+  .post-pg{display:grid;grid-template-columns:90px 1fr;gap:12px;border-right:0;border-bottom:1px solid var(--ln2)}
+  .post-pg b{margin-top:0}
+  .post-b{padding:16px 16px}
+  .ch-g{grid-template-columns:1fr}
+  .ch-ri{max-width:320px}
+  .ch-b,.trio,.affi,.ordini{grid-template-columns:1fr}
+  .lune{grid-template-columns:repeat(5,1fr)}
+  .tuo{grid-template-columns:1fr}
+  .man{grid-template-columns:1fr}
+  .man-n{position:static;grid-template-columns:1fr 1fr}
+  .perso{grid-template-columns:1fr}
+  .cred-r{grid-template-columns:1fr;text-align:center}
+  .cred-r > :last-child{text-align:center}
+  #atlas{left:10px;right:10px;width:auto;bottom:10px}
+  #proto-p{left:10px;right:10px;width:auto}
+  #proto{right:10px;bottom:10px;padding:9px 10px;font-size:0;gap:0}
+  #proto .sym{font-size:16px}
+}
+@media (max-width:560px){
+  .dash-in{grid-template-columns:1fr 1fr}
+  .dash-c:nth-child(odd){border-left:0}
+  .dash-c:nth-child(n+3){border-top:1px solid var(--ln)}
+  .luoghi{grid-template-columns:1fr}
+  .tb .solo-l{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.ch-b > .box,.trio > .box{margin-top:0}
+
+</style>
+</head>
+<body>
+<div id="cielo"></div><div id="sole-alone"></div><canvas id="stelle" aria-hidden="true"></canvas>
+<header id="top"></header>
+<main id="view"></main>
+<div id="pop" class="pop" role="dialog" aria-label="Finestra"></div>
+<aside id="atlas" aria-label="Atlas: i Sussurri"></aside>
+<div id="tip" class="tip" role="tooltip"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="polvere" aria-hidden="true"></canvas>
+<div id="ingresso" style="display:none"></div>
+<button id="proto" type="button" aria-label="Pagine del prototipo"><span class="sym">☉︎</span>Pagine del prototipo</button>
+<div id="proto-p"></div>
+<script>
+/* ================= I DATI DEL PROTOTIPO ================= */
+function U(id, w, h, extra) {
+  return "https://images.unsplash.com/photo-" + id + "?w=" + w + (h ? "&h=" + h : "") + "&fit=crop&q=72&auto=format" + (extra || "");
+}
+var FOTO = {
+  orologio: "1619551847939-bc263f0ab0aa", apollo: "1574359587026-daf1bfd26baa",
+  orbe: "1765106893132-f57d311b2e3a", venere: "1663729222408-13f44951492c", osservatorio: "1727034393564-dc7b0275686d",
+  jupiter: "1736066330610-c102cab4e942", marte: "1583607264434-2d8e199b3a17", urano: "1704499260423-d70621d960fd",
+  lunar: "1776763255370-544f0a293bc7", pitball: "1679391029864-d46f366a456b", bosco: "1544039161-b0c20826c6f6",
+  aer: "1601807274234-9c51315a4513", ignis: "1668595146039-919f2f288f80", terra: "1761487580515-b96a17452f03",
+  aqua: "1766048513907-e16c40902a4d", tucana: "1723469862318-5685c49559ae", palazzo: "1505567959736-13553ce10cb4",
+  alestria: "1615828055135-18004ed15196", terre: "1764867265761-7f3bb48d1acd", mortale: "1571366657764-16ca342d3284",
+  ninfe: "1564750575890-a7f5c5e690a9", bacheca: "1642069526127-75907e007187", presentazioni: "1784568804809-e2165dc8583c",
+  alleanze: "1532980210220-1d5b19dec081", tomo: "1685478237940-b6c36fe15b3b", approvate: "1787181236114-a31ca64cc2c2",
+  revisione: "1643377525032-0fb68a40f237", prestavolti: "1703621297687-e9a6c1c7426d", legami: "1725023813699-139ab1260cef",
+  chiacchiere: "1605472878388-32446ae9a869", giochi: "1694144167581-8bc49479f6b7", concluse: "1613324766451-2d03b2ea8190",
+  registro: "1787181237109-070ea1c57ef0",
+  fuoco: "1618325508550-951512a1e82d", acqua: "1474267119072-677dd7959e96", aria: "1690762733108-cb8a0ed72880", terraEl: "1565121374183-30d0bceae7eb"
+};
+
+/* ---------- i sette corpi del cielo (e i tre che reggono il Firmamento) ---------- */
+var PIANETI = {
+  sole: { g: "\u2609", n: "Sole", nn: "del Sole" },
+  luna: { g: "\u263D", n: "Luna", nn: "della Luna" },
+  marte: { g: "\u2642", n: "Marte", nn: "di Marte" },
+  mercurio: { g: "\u263F", n: "Mercurio", nn: "di Mercurio" },
+  giove: { g: "\u2643", n: "Giove", nn: "di Giove" },
+  venere: { g: "\u2640", n: "Venere", nn: "di Venere" },
+  saturno: { g: "\u2644", n: "Saturno", nn: "di Saturno" },
+  terra: { g: "\u2641", n: "Terra", nn: "della Terra" },
+  urano: { g: "\u2645", n: "Urano", nn: "di Urano" },
+  nettuno: { g: "\u2646", n: "Nettuno", nn: "di Nettuno" }
+};
+/* l'ordine caldeo delle ore planetarie e chi regge ogni giorno della settimana (domenica = Sole) */
+var CALDEO = ["saturno", "giove", "marte", "sole", "venere", "mercurio", "luna"];
+var GIORNO_RE = ["sole", "luna", "marte", "mercurio", "giove", "venere", "saturno"];
+
+/* ---------- i capitoli del forum: ognuno ha il suo pianeta ---------- */
+var CAPI = [
+  { k: "soglia", p: "sole", n: "Il Cancello", sub: "per chi arriva", d: "Gli annunci, chi si presenta, i cieli amici. Il Sole apre il cancello a tutti, ogni mattina.", ids: ["bacheca", "presentazioni", "alleanze"] },
+  { k: "schedario", p: "luna", n: "Le Effemeridi", sub: "il libro, le schede, i volti e i legami", d: "Dove si scrive chi sei. La Luna ricorda tutto, anche quello che vorresti dimenticare.", ids: ["tomo", "approvate", "revisione", "prestavolti", "legami"] },
+  { k: "accademia", p: "giove", n: "Zodiac Academy", sub: "lezioni, Pitball, coprifuoco", d: "Il campus sopra Tucana. Giove governa le aule e le ambizioni: qui si impara a non chiedere perché.", ids: ["orbe", "jupiter", "venere", "osservatorio", "marte", "urano", "lunar", "pitball", "bosco"] },
+  { k: "case", p: "saturno", n: "Le Quattro Case", sub: "aria, fuoco, terra, acqua", d: "Quattro torri, quattro Elementi, una Coppa. Saturno tiene i conti dei punti e non perdona.", ids: ["aer", "ignis", "terra", "aqua"] },
+  { k: "regno", p: "venere", n: "Il Regno di Solaria", sub: "la Corona, i clan, le terre del sole", d: "Città, corte e strade fuori dalle regole del campus. Venere guarda chi si innamora di chi.", ids: ["tucana", "palazzo", "alestria", "terre"] },
+  { k: "mondo", p: "terra", n: "Oltre il Regno", sub: "i mortali e le terre delle Ninfe", d: "La Terra non ha ore: là fuori il cielo non conta, e la magia si fa sottile.", ids: ["mortale", "ninfe"] },
+  { k: "fuori", p: "mercurio", n: "Fuori dal Cielo", sub: "fuori dal personaggio", d: "Chiacchiere, giochi e storie finite. Mercurio porta i messaggi e anche i pettegolezzi.", ids: ["chiacchiere", "giochi", "concluse"] }
+];
+var CAPO = {};
+CAPI.forEach(function (c, i) { c.i = i; CAPO[c.k] = c; });
+
+/* ---------- le sezioni: la frase del giorno e quella della notte ---------- */
+var SEZ = [
+  { id: "bacheca", c: "soglia", n: "Bacheca delle Stelle", q: "Annunci, eventi e assenze. Le stelle parlano piano: qui lo staff le mette per iscritto.", g: "gli annunci del mattino, appesi con la cera.", nt: "a mezzanotte qualcuno aggiunge un foglio che lo staff non ha scritto.", t: 6, p: 14, ty: "bacheca" },
+  { id: "presentazioni", c: "soglia", n: "Presentazioni", q: "Ogni Fae ha un primo giorno. Il tuo comincia con un nome.", g: "un cancello aperto e un cortile di matricole.", nt: "il cancello resta socchiuso per chi arriva tardi.", t: 9, p: 31, ty: "bacheca" },
+  { id: "alleanze", c: "soglia", n: "Costellazioni amiche", q: "Affiliazioni e forum alleati: altri cieli, la stessa notte.", g: "lettere da altri regni.", nt: "altri cieli, la stessa notte.", t: 4, p: 11, ty: "bacheca" },
+  { id: "tomo", c: "schedario", n: "Il Libro delle Stelle", q: "Regolamento, ambientazione, magia, Ordini e sistema di gioco. Si legge prima del Risveglio.", g: "il manuale, con le pagine piegate dove serve.", nt: "di notte le note a margine si riscrivono da sole.", t: 8, p: 8, go: "#manuale/risveglio", ty: "libro" },
+  { id: "approvate", c: "schedario", n: "Schede approvate", q: "Il segno è stato letto: da qui in poi, la tua stella brilla.", g: "il Registro, in ordine di nascita.", nt: "ogni carta natale ha una stella che si accende.", t: 5, p: 12, go: "#registro", ty: "libro" },
+  { id: "revisione", c: "schedario", n: "Schede in revisione", q: "Le carte natali da leggere e approvare. Lo staff ha l'astrolabio in mano.", g: "carte natali sul tavolo dello staff.", nt: "l'inchiostro è ancora fresco.", t: 2, p: 4, go: "#registro", ty: "libro" },
+  { id: "prestavolti", c: "schedario", n: "Prestavolti", q: "Un volto per ogni stella. Prenota il tuo prima che qualcun altro lo reclami.", g: "ritratti appesi in fila.", nt: "i ritratti si girano quando passi.", t: 1, p: 22, go: "#registro", ty: "libro" },
+  { id: "legami", c: "schedario", n: "Legami e richieste", q: "Rivali, amanti, alleati, Legami Stellari. Le stelle intrecciano i fili: tu cercali.", g: "fili rossi tra i nomi.", nt: "due stelle si sfiorano e qualcuno arrossisce.", t: 6, p: 27, go: "#registro", ty: "libro" },
+  { id: "orbe", c: "accademia", n: "L'Orbe", q: "La cupola d'oro al centro del campus: colazioni, cene, annunci e il divano rosso che nessuno osa toccare.", g: "la mensa. Con un divano rosso.", nt: "il trono degli Eredi: chi si siede dove, qui, è politica.", t: 4, p: 23, ty: "gioco", pl: "sole", go: "#giocata" },
+  { id: "jupiter", c: "accademia", n: "Jupiter Hall", q: "Aule di pietra bianca, lavagne che si cancellano da sole e professori puntuali come le maree.", g: "aule di pietra bianca e professori puntuali.", nt: "dopo mezzanotte, dicono, le scale cambiano piano.", t: 3, p: 15, ty: "gioco", pl: "giove" },
+  { id: "venere", c: "accademia", n: "Biblioteca di Venere", q: "Sette piani di libri, un globo celeste al centro e un bibliotecario che sente i sussurri.", g: "una biblioteca. Silenzio, prego.", nt: "il globo cambia colore quando qualcuno mente.", t: 2, p: 9, ty: "gioco", pl: "venere" },
+  { id: "osservatorio", c: "accademia", n: "L'Osservatorio", q: "La cupola sopra la scogliera, dove si leggono gli oroscopi e si fanno le lezioni di Cosmologia.", g: "telescopi e mappe del cielo.", nt: "la macchina degli oroscopi non sbaglia mai. Quasi.", t: 2, p: 11, ty: "gioco", pl: "nettuno" },
+  { id: "marte", c: "accademia", n: "Laboratori di Marte", q: "Pozioni, cristalli, calderoni e grembiuli bruciacchiati.", g: "pozioni, calderoni, grembiuli.", nt: "qualcosa fuma sugli scaffali alti, e non è un esperimento.", t: 1, p: 6, ty: "gioco", pl: "marte" },
+  { id: "urano", c: "accademia", n: "Infermeria di Urano", q: "Letti bianchi, tende tirate, una guaritrice che non fa domande.", g: "l'infermeria, con le tende tirate.", nt: "i ritratti dorati sussurrano il nome dei pazienti.", t: 1, p: 4, ty: "gioco", pl: "urano" },
+  { id: "lunar", c: "accademia", n: "Lunar Leisure", q: "Palestra, piscina e spogliatoi: si suda, si nuota, si litiga.", g: "palestra, piscina e un allenatore che urla.", nt: "la piscina riflette una luna che in cielo non c'è.", t: 2, p: 8, ty: "gioco", pl: "luna" },
+  { id: "pitball", c: "accademia", n: "Lo Stadio di Pitball", q: "Quattro squadre, un pozzo al centro e gli spalti pieni ogni sabato.", g: "uno stadio e gli spalti pieni.", nt: "il pozzo al centro non ha fondo. Lo giurano i giocatori.", t: 2, p: 13, ty: "gioco", pl: "marte" },
+  { id: "bosco", c: "accademia", n: "Il Bosco dei Lamenti", q: "Il bosco oltre il campus. Vietato dopo il coprifuoco, quindi pieno dopo il coprifuoco.", g: "un bosco. Non entrateci.", nt: "la Radura degli Ululati, quando la luna è piena.", t: 3, p: 10, ty: "gioco", pl: "luna" },
+  { id: "aer", c: "case", n: "Casa Aer", q: "La torre sulla scogliera: stanze in alto, finestre sempre aperte, nessuna porta chiusa a chiave.", g: "una torre sulla scogliera.", nt: "la turbina gira anche quando il vento tace.", t: 2, p: 7, ty: "gioco", el: "aria" },
+  { id: "ignis", c: "case", n: "Casa Ignis", q: "La fortezza di pietra lavica, calda d'inverno, insopportabile d'estate.", g: "una fortezza di pietra lavica.", nt: "il braciere al centro non si è mai spento.", t: 3, p: 12, ty: "gioco", el: "fuoco" },
+  { id: "terra", c: "case", n: "Casa Terra", q: "Stanze scavate nella collina, radici nei muri e un giardino sul tetto.", g: "stanze nella collina, radici nei muri.", nt: "la porta riconosce chi è dei suoi. E chi no.", t: 2, p: 6, ty: "gioco", el: "terra" },
+  { id: "aqua", c: "case", n: "Casa Aqua", q: "Cupole di vetro sul lago: si dorme col rumore dell'acqua sopra la testa.", g: "cupole di vetro sul lago.", nt: "di notte i pesci passano sopra i letti.", t: 2, p: 9, ty: "gioco", el: "acqua" },
+  { id: "tucana", c: "regno", n: "Tucana", q: "La città ai piedi dell'Accademia: caffè, locali, vicoli e un mercato che non chiude mai.", g: "caffè, locali, vicoli.", nt: "i weekend lontani dalle regole cominciano qui.", t: 3, p: 16, ty: "gioco" },
+  { id: "palazzo", c: "regno", n: "Il Palazzo delle Anime", q: "La corte, i giardini e il Consiglio Celeste. Si entra solo su invito. O di nascosto.", g: "la corona, la corte, i giardini.", nt: "il Consiglio Celeste decide mentre la corte dorme.", t: 1, p: 5, ty: "gioco" },
+  { id: "alestria", c: "regno", n: "Alestria", q: "Neon, sabbia e due clan che non si salutano. La città dove la luna ha i denti.", g: "neon e sabbia sulla costa.", nt: "due clan e una luna con i denti.", t: 1, p: 4, ty: "gioco" },
+  { id: "terre", c: "regno", n: "Le Terre di Solaria", q: "Dalla Capitale Polare alla Baia di Skybour: tutto il resto del regno, strade comprese.", g: "dalla Capitale Polare alla Baia di Skybour.", nt: "nel deserto si vedono stelle che non hanno nome.", t: 1, p: 3, ty: "gioco" },
+  { id: "mortale", c: "mondo", n: "Il Regno Mortale", q: "Il mondo specchio, senza magia. I Fae ci passano in incognito, e qualcuno ci nasce senza saperlo.", g: "il mondo specchio, senza magia.", nt: "qualcuno qui è nato Fae e non lo sa ancora.", t: 1, p: 2, ty: "gioco" },
+  { id: "ninfe", c: "mondo", n: "Le Terre delle Ninfe", q: "Foreste grigie oltre i confini, dove la magia si spegne e diventa Ombra.", g: "foreste grigie oltre i confini.", nt: "qualcosa respira tra gli alberi, e non è il vento.", t: 0, p: 0, ty: "lore" },
+  { id: "chiacchiere", c: "fuori", n: "Chiacchiere sotto le stelle", q: "Fuori gioco: libri, serie, playlist, teorie e meme celesti.", g: "un caffè e due chiacchiere.", nt: "le teorie migliori arrivano dopo l'una.", t: 12, p: 140, ty: "fuori" },
+  { id: "giochi", c: "fuori", n: "Giochi e contest", q: "Sfide, oroscopi impossibili e premi tra una giocata e l'altra.", g: "tarocchi e dadi sul tavolo.", nt: "la carta che esce stanotte vale doppio.", t: 5, p: 61, ty: "fuori" },
+  { id: "concluse", c: "fuori", n: "Giocate concluse", q: "Storie finite, rilegate e consegnate alle stelle.", g: "volumi rilegati in fila.", nt: "ogni tanto un finale cambia. Nessuno sa chi è stato.", t: 7, p: 52, ty: "fuori" }
+];
+var SEC = {};
+SEZ.forEach(function (s, i) { s.i = i; s.img = FOTO[s.id]; SEC[s.id] = s; });
+/* forma delle tessere per ogni capitolo (12 colonne) */
+var FORME = {
+  soglia: ["w6 h2", "w6", "w6"],
+  schedario: ["w6 h2", "w3", "w3", "w3", "w3"],
+  accademia: ["w6 h2", "w3", "w3", "w3", "w3", "w4", "w4", "w4", "w12"],
+  case: ["w3 h2", "w3 h2", "w3 h2", "w3 h2"],
+  regno: ["w6 h2", "w6", "w6", "w12"],
+  mondo: ["w6 h2", "w6 h2"],
+  fuori: ["w4", "w4", "w4"]
+};
+
+/* ---------- i dodici segni ---------- */
+var SEGNI = [
+  { k: "ariete", n: "Ariete", g: "\u2648", el: "fuoco", r: "marte", da: [3, 21], a: [4, 19], kw: "coraggio, fretta, inizio", luce: "Parte per primo e trascina gli altri.", ombra: "Si annoia prima di finire.", aca: "Gli Ariete si riconoscono in Jupiter Hall: sono quelli che alzano la mano prima della domanda." },
+  { k: "toro", n: "Toro", g: "\u2649", el: "terra", r: "venere", da: [4, 20], a: [5, 20], kw: "pazienza, piacere, tenacia", luce: "Costruisce cose che durano.", ombra: "Non cambia idea nemmeno sotto tortura.", aca: "Al tavolo dell'Orbe il Toro ha sempre il posto migliore, e nessuno sa come." },
+  { k: "gemelli", n: "Gemelli", g: "\u264A", el: "aria", r: "mercurio", da: [5, 21], a: [6, 20], kw: "curiosità, parole, doppio", luce: "Sa tutto di tutti entro sera.", ombra: "Promette in due direzioni.", aca: "I Gemelli dell'Accademia gestiscono metà dei pettegolezzi dell'Atlas. L'altra metà la inventano." },
+  { k: "cancro", n: "Cancro", g: "\u264B", el: "acqua", r: "luna", da: [6, 21], a: [7, 22], kw: "casa, memoria, protezione", luce: "Ti adotta e non ti lascia più.", ombra: "Ricorda ogni torto, con la data.", aca: "Il Cancro trasforma qualsiasi stanza di Casa Aqua in un rifugio, coperte comprese." },
+  { k: "leone", n: "Leone", g: "\u264C", el: "fuoco", r: "sole", da: [7, 23], a: [8, 22], kw: "luce, orgoglio, corona", luce: "Illumina la stanza appena entra.", ombra: "Pretende che la stanza lo ringrazi.", aca: "Il Leone è il segno degli Eredi. Lo dicono le stelle, e lo ripetono i Leoni." },
+  { k: "vergine", n: "Vergine", g: "\u264D", el: "terra", r: "mercurio", da: [8, 23], a: [9, 22], kw: "precisione, cura, metodo", luce: "Aggiusta quello che gli altri rompono.", ombra: "Ti corregge anche mentre ti salva.", aca: "In biblioteca la Vergine ha già prenotato il tavolo, la sedia e la lampada." },
+  { k: "bilancia", n: "Bilancia", g: "\u264E", el: "aria", r: "venere", da: [9, 23], a: [10, 22], kw: "equilibrio, bellezza, patti", luce: "Mette pace dove c'era guerra.", ombra: "Non sceglie finché qualcuno non sceglie per lei.", aca: "Ai balli del Palazzo la Bilancia conosce tutti, e tutti pensano di essere il suo preferito." },
+  { k: "scorpione", n: "Scorpione", g: "\u264F", el: "acqua", r: "marte", da: [10, 23], a: [11, 21], kw: "segreti, intensità, rinascita", luce: "Vede quello che nascondi.", ombra: "Lo usa, se lo tradisci.", aca: "Lo Scorpione al Bosco dei Lamenti ci va di proposito. Di notte." },
+  { k: "sagittario", n: "Sagittario", g: "\u2650", el: "fuoco", r: "giove", da: [11, 22], a: [12, 21], kw: "viaggio, verità, fortuna", luce: "Trova la strada dove non c'è.", ombra: "Dice la verità anche quando non serve.", aca: "Il Sagittario parte per le Terre di Solaria il venerdì e torna il lunedì con una storia." },
+  { k: "capricorno", n: "Capricorno", g: "\u2651", el: "terra", r: "saturno", da: [12, 22], a: [1, 19], kw: "ambizione, disciplina, scalata", luce: "Arriva in cima, sempre.", ombra: "Si dimentica di godersi il panorama.", aca: "Il Capricorno conosce la classifica della Coppa delle Case a memoria, decimali compresi." },
+  { k: "acquario", n: "Acquario", g: "\u2652", el: "aria", r: "saturno", da: [1, 20], a: [2, 18], kw: "libertà, idee, distanza", luce: "Immagina il futuro prima degli altri.", ombra: "Sparisce quando ci si avvicina troppo.", aca: "L'Acquario ha già hackerato l'Atlas di qualcuno. Per scienza." },
+  { k: "pesci", n: "Pesci", g: "\u2653", el: "acqua", r: "giove", da: [2, 19], a: [3, 20], kw: "sogno, empatia, confini", luce: "Sente il dolore degli altri prima che parlino.", ombra: "Ci affoga dentro.", aca: "I Pesci di Casa Aqua dormono con le tende aperte per guardare i pesci passare sul soffitto." }
+];
+var SEG = {};
+SEGNI.forEach(function (s, i) { s.i = i; SEG[s.k] = s; });
+
+/* ---------- gli Elementi e le loro unioni ---------- */
+var EL = {
+  fuoco: { n: "Fuoco", c: "#ff7a3d", g: "\u25B3", casa: "ignis", img: FOTO.fuoco, d: "Calore, luce e distruzione. Il Fuoco forgia, scalda, illumina e consuma: è l'Elemento della volontà e del desiderio.", ric: "al sole, vicino a una fiamma, dopo una vittoria" },
+  acqua: { n: "Acqua", c: "#5aa9ff", g: "\u25BD", casa: "aqua", img: FOTO.acqua, d: "Marea, ghiaccio e guarigione. L'Acqua si piega e non si spezza: è l'Elemento delle emozioni e della memoria.", ric: "immerso nell'acqua, sotto la pioggia, al chiaro di luna" },
+  aria: { n: "Aria", c: "#cfe2ff", g: "\u25B3", casa: "aer", img: FOTO.aria, d: "Vento, volo, voce e illusione. L'Aria porta lontano e non si lascia stringere: è l'Elemento del pensiero e della libertà.", ric: "in alto, all'aperto, nel vento" },
+  terra: { n: "Terra", c: "#8cc070", g: "\u25BD", casa: "terra", img: FOTO.terraEl, d: "Pietra, radici, metallo e vita. La Terra regge, nutre e ricorda: è l'Elemento della pazienza e della forza.", ric: "a piedi nudi sulla terra, tra le piante, sottoterra" }
+};
+var EL_ORD = ["fuoco", "acqua", "aria", "terra"];
+var AFFI = [
+  ["Ghiaccio", "acqua", "aria", "L'acqua che il vento ferma. Lame, ponti e prigioni di gelo."],
+  ["Fulmine", "aria", "fuoco", "Il cielo che si spacca. Velocissimo, impossibile da trattenere."],
+  ["Magma", "fuoco", "terra", "La roccia che ricorda di essere stata fuoco."],
+  ["Linfa", "terra", "acqua", "Ciò che cresce: piante, guarigione, il respiro delle cose vive."],
+  ["Luce", "fuoco", "acqua", "Il fuoco che l'acqua riflette e moltiplica: bagliori che accecano, guariscono, rivelano."],
+  ["Metalli", "terra", "aria", "La terra che il vento tempra: ferro, argento, lame e catene che obbediscono."]
+];
+var OMBRA = ["Ombra", "nessun Elemento · la magia delle Ninfe", "Non si unisce, si ruba. Le Ninfe la portano dentro; un Fae che la tocca ne resta segnato per sempre."];
+
+/* ---------- gli Ordini ---------- */
+var ORDINI = [
+  ["Drago", "fuoco · rarissimo", "Ali, scaglie e un'aura che piega gli altri Ordini. Si ricarica con l'oro e con la paura altrui."],
+  ["Vampiro", "notte", "Velocità e forza. Beve magia, non sangue: chi gli porge il collo gli porge il potere."],
+  ["Lupo Mannaro", "luna", "Il branco prima di tutto. Alla luna piena il richiamo è più forte della volontà."],
+  ["Sirena", "acqua · emozioni", "Sente e piega le emozioni. Si nutre di quelle degli altri, a piccoli sorsi."],
+  ["Pegaso", "aria · branco", "Ali, corna e polvere arcobaleno. Più è felice il branco, più è forte."],
+  ["Arpia", "aria · velocità", "Artigli, ali e una vista che non sbaglia un bersaglio."],
+  ["Medusa", "terra · sguardo", "Lo sguardo che paralizza e svela i ricordi. Meglio non fissarla."],
+  ["Cerbero", "fuoco · guardia", "Tre teste, un solo istinto: difendere chi è suo."],
+  ["Minotauro", "terra · forza", "Forza e corna. Va avanti a testa bassa, letteralmente."],
+  ["Manticora", "veleno", "Coda velenosa e un fiuto per le bugie."],
+  ["Leone di Nemea", "pelle d'oro", "Una pelle che nessuna lama taglia. Orgoglioso come il segno che lo porta."],
+  ["Sfinge", "enigmi", "Sa le risposte e ama le domande. Si ricarica imparando."],
+  ["Fenice", "fuoco · leggenda", "Si credeva estinto. Brucia anche l'Ombra. Chi lo porta non torna mai indietro."]
+];
+
+/* ---------- i personaggi ---------- */
+var PG = {
+  regulus: {
+    n: "Regulus Vega", img: "1450133064473-71024230f91b", nato: "2008-08-01", ora: 6.2, el: { fuoco: 4, acqua: 2, aria: 2, terra: 2 },
+    ord: "Fenice", casa: "ignis", anno: "Primo anno", ruolo: "Erede della Corona", pot: 5, esa: 0, crepe: [],
+    sop: "l'Erede, per chi non lo conosce. Rey, per chi lo conosceva prima",
+    cit: "Mi hanno nascosto per diciott'anni. Adesso guardatemi.",
+    doni: ["Fuoco della Fenice", "Lo scudo di fiamma"], prov: "Skybour Bay, sotto falso nome",
+    fam: "i Vega, la Corona di Solaria. Gli ultimi sono morti quando lui aveva un anno.",
+    player: "Skylark", mio: true, legami: [["lyra", "Rivale, per ora"], ["tobias", "Compagno di Casa"], ["cassia", "Sa un segreto su di lui"]]
+  },
+  cassia: {
+    n: "Cassia Deneb", img: "1529946179074-87642f6204d7", nato: "2007-11-12", ora: 23.5, el: { fuoco: 0, acqua: 1, aria: 0, terra: 3 },
+    ord: "Medusa", casa: "terra", anno: "Terzo anno", ruolo: "Club di erbologia", pot: 3, esa: 2, crepe: ["Il ricordo di qualcun altro"],
+    sop: "Cass", cit: "Guardami negli occhi. No, meglio di no.",
+    doni: ["Lo sguardo che svela", "Radici che legano"], prov: "le colline di Tucana",
+    fam: "una famiglia di erboristi che non fa domande.", player: "Skylark", mio: true,
+    legami: [["regulus", "Conosce il suo vero nome"], ["selene", "Coinquilina di Torre, per sbaglio"]]
+  },
+  lyra: {
+    n: "Lyra Mirach", img: "1636936291087-2972edf08f14", nato: "2007-10-09", ora: 21.4, el: { fuoco: 0, acqua: 4, aria: 1, terra: 0 },
+    ord: "Sirena", casa: "aqua", anno: "Terzo anno", ruolo: "Prefetta di Casa Aqua", pot: 4, esa: 1, crepe: [],
+    sop: "la Prefetta", cit: "Dimmi la verità. Tanto la sento lo stesso.",
+    doni: ["Il canto che ammansisce", "La marea"], prov: "Capitale Polare",
+    fam: "i Mirach, consiglieri di corte da quattro generazioni.", player: "Selva",
+    legami: [["regulus", "Rivale, per ora"], ["tobias", "Ex. Non se ne parla"]]
+  },
+  tobias: {
+    n: "Tobias Sabik", img: "1659093728055-45f8275166d9", nato: "2008-01-03", ora: 14.0, el: { fuoco: 3, acqua: 0, aria: 0, terra: 1 },
+    ord: "Minotauro", casa: "ignis", anno: "Secondo anno", ruolo: "Attaccante di Pitball", pot: 3, esa: 3, crepe: ["Ginocchio sinistro"],
+    sop: "Tobi, Sabik sul campo", cit: "Se il pozzo non ha fondo, salto meglio.",
+    doni: ["La carica", "Pelle di bronzo"], prov: "Alestria, quartiere del porto",
+    fam: "sei fratelli, tutti più grossi di lui. Quasi.", player: "Orsa",
+    legami: [["regulus", "Compagno di Casa"], ["lyra", "Ex. Non se ne parla"]]
+  },
+  selene: {
+    n: "Selene Ankaa", img: "1531123897727-8f129e1688ce", nato: "2008-06-02", ora: 3.1, el: { fuoco: 0, acqua: 0, aria: 4, terra: 1 },
+    ord: "Pegaso", casa: "aer", anno: "Primo anno", ruolo: "Assistente all'Osservatorio", pot: 3, esa: 0, crepe: [],
+    sop: "Lene", cit: "Le stelle parlano. Io prendo appunti.",
+    doni: ["Polvere d'arcobaleno", "Il volo"], prov: "Baia di Skybour",
+    fam: "una nonna astrologa e un padre che non crede agli oroscopi.", player: "Nebbia",
+    legami: [["cassia", "Coinquilina di Torre, per sbaglio"]]
+  },
+  astor: {
+    n: "Astor Merak", img: "1658797508731-cf8961a3b414", nato: "1981-12-05", ora: 0.5, el: { fuoco: 2, acqua: 0, aria: 3, terra: 0 },
+    ord: "Sfinge", casa: "aer", anno: "Docente", ruolo: "Professore di Cosmologia", pot: 5, esa: 0, crepe: [],
+    sop: "il Professore", cit: "Le stelle non obbligano. Inclinano. Il resto è compito vostro.",
+    doni: ["La domanda giusta", "Memoria del cielo"], prov: "nessuno lo sa con certezza",
+    fam: "non ne parla.", player: "Staff", png: true,
+    legami: [["selene", "La sua assistente"]]
+  }
+};
+var PGK = Object.keys(PG);
+var MIEI = PGK.filter(function (k) { return PG[k].mio; });
+
+/* ---------- la giocata d'esempio ---------- */
+var GIOCATA = {
+  n: "Il divano rosso", sec: "orbe", sub: "Colazione del primo giorno. C'è un solo divano rosso, e due persone che vogliono sedersi.",
+  posts: [
+    {
+      pg: "lyra", quando: "ieri · 08:12", ora: "giove", tiro: null, body: [
+        "L'Orbe al mattino ha un odore preciso: pane caldo, caffè troppo forte e la cera delle candele che nessuno ha spento dalla sera prima. <em>Lyra</em> lo conosce a memoria. Tre anni di colazioni, sempre allo stesso posto: il divano rosso sotto la cupola, quello che le matricole guardano come si guarda un altare.",
+        "Stamattina qualcuno ci si è seduto sopra.",
+        "<q>È occupato</q>, dice, senza alzare la voce. Non serve. La voce di una Sirena arriva dove vuole lei, e in quel momento vuole arrivare dritta alla nuca del ragazzo con i capelli scuri e la tazza in mano."
+      ]
+    },
+    {
+      pg: "regulus", quando: "ieri · 09:40", ora: "giove", tiro: { el: "fuoco", d: [6, 3, 2], pos: "rischiosa", es: "Successo pieno", note: "Fuoco 3 · +1 ora di Giove · Rischiosa" }, body: [
+        "Regulus non si gira subito. Finisce il caffè, appoggia la tazza sul bracciolo e solo allora alza gli occhi verso la cupola, dove il sole del mattino passa attraverso il vetro dorato e si spezza in mille pezzi sul pavimento.",
+        "<q>Non vedo il tuo nome</q>, risponde. Il calore gli sale lungo le braccia, piano, come quando era bambino e non sapeva ancora cosa fosse. Le candele più vicine si piegano verso di lui, tutte insieme.",
+        "Mezza sala smette di masticare."
+      ]
+    },
+    {
+      pg: "tobias", quando: "oggi · 07:55", ora: "saturno", tiro: null, body: [
+        "Tobias entra nell'Orbe con il borsone di Pitball su una spalla e mezzo croissant in bocca, e capisce tutto in un secondo: le candele piegate, Lyra immobile, l'Erede sul divano rosso come se ci fosse nato sopra.",
+        "<q>Ah</q>, dice. <q>Colazione con spettacolo.</q>",
+        "Si siede sul bracciolo libero, perché qualcuno deve pur farlo, e allunga una mano verso la tazza di Regulus. <q>Se litigate, lo fate dopo l'allenamento. Ho bisogno di tutti e due interi, sabato.</q>"
+      ]
+    }
+  ]
+};
+var ARGOMENTI = [
+  { n: "Il divano rosso", e: "Colazione del primo giorno", pg: ["lyra", "regulus", "tobias"], r: 3, v: 41, ult: "tobias", q: "oggi, 07:55", go: "#giocata" },
+  { n: "Annuncio: il Risveglio", e: "La cerimonia di tutte le matricole", pg: ["astor"], r: 0, v: 88, ult: "astor", q: "2 giorni fa", chiusa: true, go: "#giocata" },
+  { n: "Chi ha spostato la statua?", e: "Il mistero della cupola", pg: ["selene", "cassia"], r: 6, v: 29, ult: "cassia", q: "ieri, 23:41", go: "#giocata" },
+  { n: "Tavolo dei Capricorno", e: "Prenotato fino al diploma", pg: ["tobias"], r: 2, v: 17, ult: "tobias", q: "3 giorni fa", go: "#giocata" }
+];
+
+/* ---------- i Sussurri (l'Atlas tiene solo questi) ---------- */
+var SUSSURRI = [
+  ["selene", "Qualcuno ha visto la cupola dell'Osservatorio aperta stanotte? Non c'era lezione.", "23:12"],
+  ["tobias", "Allenamento spostato alle sette. Chi arriva tardi pulisce il pozzo.", "23:40"],
+  ["cassia", "Il pozzo non ha fondo, Sabik. Come lo pulisci?", "23:41"],
+  ["lyra", "Il divano rosso resta mio. Lo scrivo qui così rimane agli atti.", "00:05"],
+  ["astor", "Coprifuoco. Anche per le stelle.", "00:30"]
+];
+var NOTIFICHE = [
+  ["tobias", "ha risposto alla giocata <b>Il divano rosso</b>", "oggi, 07:55", true],
+  ["lyra", "ti ha nominato in <b>Legami e richieste</b>", "ieri, 22:10", true],
+  ["astor", "ha approvato la carta natale di <b>Regulus Vega</b>", "2 giorni fa", false],
+  ["selene", "ha risposto a <b>Chi ha spostato la statua?</b>", "3 giorni fa", false]
+];
+
+/* ---------- l'oroscopo: frasi che si combinano ogni giorno ---------- */
+var ORO_A = [
+  "{p} ti guarda da vicino, oggi:", "Con {p} in buona posizione,", "Le stelle sono stanche, ma {p} no:", "Oggi il cielo è dalla tua parte, e {p} lo sa:",
+  "{p} ti lascia un consiglio sul cuscino:", "Mentre {p} attraversa il tuo cielo,", "{p} ha un debole per te, stamattina:", "Attento: {p} è di cattivo umore, e",
+  "La Luna ti dà ragione, {p} un po' meno:", "{p} ti chiede pazienza, poi"
+];
+var ORO_B = [
+  "una porta che credevi chiusa è solo accostata.", "qualcuno ti deve una spiegazione, e oggi te la darà.", "l'Elemento che usi meno è quello che ti serve.",
+  "un litigio all'Orbe finisce meglio di come comincia.", "non prestare il tuo Atlas a nessuno.", "il Bosco dei Lamenti ti chiama: non rispondere prima del tramonto.",
+  "un professore si ricorderà il tuo nome. Per il motivo sbagliato.", "la persona che eviti ha la risposta che cerchi.", "oggi si vince a Pitball, ma si perde qualcos'altro.",
+  "la biblioteca ha un libro che parla di te. Non è un complimento.", "la notte porta un messaggio, non leggerlo subito.", "un patto fatto oggi dura più del previsto."
+];
+var ORO_C = [
+  "Colore: oro antico.", "Colore: blu notte.", "Colore: rosso divano.", "Colore: verde radice.", "Colore: grigio vento.", "Colore: argento lunare."
+];
+var LUNE = ["Luna nuova", "Falce crescente", "Primo quarto", "Gibbosa crescente", "Luna piena", "Gibbosa calante", "Ultimo quarto", "Falce calante"];
+var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+var GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+
+/* ================= L'OROLOGIO DEL CIELO · IL MOTORE ================= */
+(function () {
+  "use strict";
+  var d = document, W = window, H = d.documentElement;
+  function q(s, r) { return (r || d).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem("solor:" + k)); localStorage.setItem("solor:" + k, JSON.stringify(v)); } catch (e) { return null; } }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function hhmm(h) { h = ((h % 24) + 24) % 24; var m = Math.round(h * 60); return pad(Math.floor(m / 60) % 24) + ":" + pad(m % 60); }
+  function sym(g, cls) { return '<span class="sym' + (cls ? " " + cls : "") + '">' + g + "\uFE0E</span>"; }
+  var RAD = Math.PI / 180;
+  var REDUCE = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= IL CIELO VERO: sole, luna, ore dei pianeti ================= */
+  function oggi() { return new Date(); }
+  function doy(dt) { var s = new Date(dt.getFullYear(), 0, 0); return Math.floor((dt - s) / 864e5); }
+  /* Tucana sta piu' o meno alla latitudine di Roma: alba e tramonto seguono le stagioni */
+  function giornata(dt) {
+    var len = 12 + 3.3 * Math.sin(2 * Math.PI * (doy(dt) - 80) / 365.24), noon = 12.4;
+    return { alba: noon - len / 2, tramonto: noon + len / 2, len: len };
+  }
+  function giorniJ2000(dt) { return (dt.getTime() - Date.UTC(2000, 0, 1, 12)) / 864e5; }
+  function norm360(x) { return ((x % 360) + 360) % 360; }
+  function lonSole(dt) { var n = giorniJ2000(dt), L = 280.46 + 0.9856474 * n, g = (357.528 + 0.9856003 * n) * RAD; return norm360(L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)); }
+  function lonLuna(dt) { var n = giorniJ2000(dt), L = 218.316 + 13.176396 * n, M = (134.963 + 13.064993 * n) * RAD; return norm360(L + 6.289 * Math.sin(M)); }
+  function etaLuna(dt) { return norm360(lonLuna(dt) - lonSole(dt)) / 360 * 29.530589; }
+  function faseLuna(dt) { var a = etaLuna(dt); return { eta: a, i: Math.floor(((a / 29.530589) * 8) + 0.5) % 8, f: a / 29.530589 }; }
+  function prossimaFase(dt, target) {
+    var a = etaLuna(dt), t = target * 29.530589, diff = t - a; if (diff <= 0.3) diff += 29.530589;
+    return new Date(dt.getTime() + diff * 864e5);
+  }
+  function segnoDa(lon) { return SEGNI[Math.floor(norm360(lon) / 30)]; }
+  function segnoSole(dt) { return segnoDa(lonSole(dt)); }
+  /* l'ora planetaria: dodici ore di giorno e dodici di notte, in ordine caldeo */
+  function oraPianeta(dt, h) {
+    var g = giornata(dt), base = new Date(dt), giornoSett = dt.getDay(), idx, start, len;
+    if (h >= g.alba && h < g.tramonto) { len = g.len / 12; idx = Math.floor((h - g.alba) / len); start = g.alba + idx * len; }
+    else {
+      var nl = (24 - g.len) / 12, dop = h >= g.tramonto ? h - g.tramonto : h + 24 - g.tramonto;
+      if (h < g.alba) giornoSett = (giornoSett + 6) % 7;
+      len = nl; var ni = Math.floor(dop / nl); idx = 12 + ni; start = g.tramonto + ni * nl;
+    }
+    var primo = CALDEO.indexOf(GIORNO_RE[giornoSett]), pl = CALDEO[(primo + idx) % 7];
+    var nx = CALDEO[(primo + idx + 1) % 7];
+    return { pl: pl, start: start, end: start + len, next: nx, idx: idx, re: GIORNO_RE[giornoSett] };
+  }
+  function oreDi(pl, dt) { /* le prossime ore di un pianeta (per i luoghi) */
+    var out = [], h0 = ST.h;
+    for (var s = 0; s < 48 && out.length < 2; s += 0.25) { var h = h0 + s, o = oraPianeta(dt, ((h % 24) + 24) % 24); if (o.pl === pl && (!out.length || Math.abs(out[out.length - 1].start - o.start) > 0.2)) out.push({ start: o.start, end: o.end, tra: s }); }
+    return out;
+  }
+  function etaAnni(nato) { var n = new Date(nato), o = oggi(), a = o.getFullYear() - n.getFullYear(); if (o.getMonth() < n.getMonth() || (o.getMonth() === n.getMonth() && o.getDate() < n.getDate())) a--; return a; }
+  function dataIt(dt) { return dt.getDate() + " " + MESI[dt.getMonth()]; }
+
+  /* ---------- l'oroscopo del giorno ---------- */
+  function oroscopo(k, dt) {
+    var s = SEG[k], key = dt.getFullYear() + "-" + dt.getMonth() + "-" + dt.getDate(), r = rng(hash(k + key));
+    var p = PIANETI[s.r].n, a = ORO_A[Math.floor(r() * ORO_A.length)].replace("{p}", p), b = ORO_B[Math.floor(r() * ORO_B.length)];
+    var giochi = SEZ.filter(function (x) { return x.ty === "gioco"; });
+    return { t: a + " " + b, c: ORO_C[Math.floor(r() * ORO_C.length)], f: 1 + Math.floor(r() * 5), am: 1 + Math.floor(r() * 5), po: 1 + Math.floor(r() * 5), luogo: giochi[Math.floor(r() * giochi.length)] };
+  }
+  function pips(n, tot) { var s = ""; for (var i = 0; i < (tot || 5); i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return '<span class="pips">' + s + "</span>"; }
+
+  /* ================= LO STATO ================= */
+  var adesso = oggi();
+  var ST = {
+    live: true, h: adesso.getHours() + adesso.getMinutes() / 60,
+    segno: store("segno") || segnoSole(adesso).k, pg: store("pg") || "regulus",
+    audio: !!store("audio"), capo: null, zoff: 0, ringRot: 0
+  };
+  if (!PG[ST.pg]) ST.pg = "regulus";
+  function oraAdesso() { var o = oggi(); return o.getHours() + o.getMinutes() / 60 + o.getSeconds() / 3600; }
+
+  /* ================= IL TEMA: dalla notte al giorno ================= */
+  var NOTTE = { bg: [10, 10, 10], pan: [18, 18, 18], pan2: [23, 23, 23], pan3: [30, 30, 30], tx: [207, 202, 193], tx2: [169, 163, 153], hd: [244, 240, 232], mu: [140, 135, 127], acc: [232, 176, 74], on: [11, 11, 11], sky1: [8, 8, 12], sky2: [10, 10, 10] };
+  var GIORNO = { bg: [242, 235, 223], pan: [250, 246, 238], pan2: [239, 231, 216], pan3: [230, 220, 202], tx: [58, 49, 40], tx2: [95, 84, 70], hd: [23, 18, 12], mu: [130, 117, 99], acc: [171, 110, 22], on: [255, 250, 240], sky1: [236, 222, 196], sky2: [242, 235, 223] };
+  function mix(a, b, t) { return [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))]; }
+  function rgb(c) { return "rgb(" + c.join(",") + ")"; }
+  function altezza(h) { /* da -1 (mezzanotte) a 1 (mezzogiorno), 0 all'alba e al tramonto */
+    var g = giornata(adesso);
+    if (h >= g.alba && h <= g.tramonto) return Math.sin(Math.PI * (h - g.alba) / g.len);
+    var dop = h > g.tramonto ? h - g.tramonto : h + 24 - g.tramonto; return -Math.sin(Math.PI * dop / (24 - g.len));
+  }
+  var M = -1;
+  function tema(h) {
+    var al = altezza(h), m = smooth(-0.1, 0.22, al), tw = Math.max(0, 1 - Math.abs(al) / 0.2);
+    if (Math.abs(m - M) < 0.004 && M >= 0) return; M = m;
+    var S = H.style, k;
+    for (k in NOTTE) {
+      var c = mix(NOTTE[k], GIORNO[k], m);
+      if (k === "sky1") c = mix(c, m < 0.5 ? [58, 30, 22] : [233, 168, 104], tw * 0.75);
+      S.setProperty("--" + (k === "on" ? "on-acc" : k), rgb(c));
+    }
+    var a = mix(NOTTE.acc, GIORNO.acc, m); S.setProperty("--acc-rgb", a.join(","));
+    var lc = mix([255, 255, 255], [40, 28, 10], m);
+    S.setProperty("--ln", "rgba(" + lc + "," + lerp(0.07, 0.1, m).toFixed(3) + ")");
+    S.setProperty("--ln2", "rgba(" + lc + "," + lerp(0.12, 0.16, m).toFixed(3) + ")");
+    S.setProperty("--ln3", "rgba(" + lc + "," + lerp(0.22, 0.28, m).toFixed(3) + ")");
+    S.setProperty("--stars", (1 - m).toFixed(3)); S.setProperty("--glow", m.toFixed(3)); S.setProperty("--m", m.toFixed(3));
+    H.classList.toggle("giorno", m > 0.5);
+    var mc = q('meta[name="theme-color"]'); if (mc) mc.setAttribute("content", rgb(mix(NOTTE.bg, GIORNO.bg, m)));
+  }
+
+  /* ================= LE STELLE (canvas) ================= */
+  var CV = q("#stelle"), CX = CV.getContext("2d"), STELLE = [], CADENTE = null, lastF = 0;
+  function stelleInit() {
+    CV.width = innerWidth; CV.height = innerHeight; STELLE = [];
+    var r = rng(77), n = Math.round(innerWidth * innerHeight / 5200);
+    for (var i = 0; i < n; i++) STELLE.push({ x: r() * CV.width, y: r() * CV.height, s: r() < 0.08 ? 1.6 : r() * 1.1 + 0.3, p: r() * 6.28, v: 0.4 + r() * 1.2 });
+  }
+  function stelleDraw(t) {
+    requestAnimationFrame(stelleDraw);
+    if (t - lastF < 40 || d.hidden) return; lastF = t;
+    var o = 1 - (M < 0 ? 0 : M); if (o < 0.02) { CX.clearRect(0, 0, CV.width, CV.height); return; }
+    CX.clearRect(0, 0, CV.width, CV.height);
+    for (var i = 0; i < STELLE.length; i++) {
+      var s = STELLE[i], a = REDUCE ? 0.7 : 0.45 + 0.55 * Math.abs(Math.sin(s.p + t / 1000 * s.v));
+      CX.globalAlpha = a; CX.fillStyle = s.s > 1.5 ? "#ffe2a8" : "#f4f0e8"; CX.fillRect(s.x, s.y, s.s, s.s);
+    }
+    if (!REDUCE) {
+      if (!CADENTE && Math.random() < 0.004) CADENTE = { x: Math.random() * CV.width, y: Math.random() * CV.height * 0.4, l: 0 };
+      if (CADENTE) {
+        CADENTE.l += 0.035; var c = CADENTE, x2 = c.x + c.l * 260, y2 = c.y + c.l * 110;
+        var gr = CX.createLinearGradient(c.x + c.l * 160, c.y + c.l * 68, x2, y2); gr.addColorStop(0, "rgba(255,226,168,0)"); gr.addColorStop(1, "rgba(255,226,168," + (1 - c.l) + ")");
+        CX.globalAlpha = 1; CX.strokeStyle = gr; CX.lineWidth = 1.4; CX.beginPath(); CX.moveTo(c.x + c.l * 160, c.y + c.l * 68); CX.lineTo(x2, y2); CX.stroke();
+        if (c.l >= 1) CADENTE = null;
+      }
+    }
+    CX.globalAlpha = 1;
+  }
+
+  /* ================= IL SUONO (spento finché non lo accendi) ================= */
+  var AC = null;
+  function audio() { if (!AC) { try { AC = new (W.AudioContext || W.webkitAudioContext)(); } catch (e) { AC = null; } } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+  function campana(f, quando, vol) {
+    if (!ST.audio) return; var a = audio(); if (!a) return;
+    var t0 = a.currentTime + (quando || 0), out = a.createGain(); out.gain.value = vol || 0.18; out.connect(a.destination);
+    [[1, 1, 3.2], [2.01, 0.45, 2.2], [2.76, 0.3, 1.6], [5.4, 0.12, 0.9], [0.5, 0.25, 4]].forEach(function (p) {
+      var o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(p[1], t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0008, t0 + p[2]);
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + p[2] + 0.1);
+    });
+  }
+  function ticchio() { if (!ST.audio) return; var a = audio(); if (!a) return; var t0 = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = "square"; o.frequency.value = 1900; g.gain.setValueAtTime(0.035, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.04); o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + 0.05); }
+
+  /* ================= LA POLVERE DI STELLE (il viaggio da una pagina all'altra) ================= */
+  var PV = q("#polvere"), PX = PV.getContext("2d"), PART = [], pvOn = false;
+  function polvere(x, y) {
+    if (REDUCE) return; PV.width = innerWidth; PV.height = innerHeight;
+    for (var i = 0; i < 140; i++) { var a = Math.random() * 6.283, v = 2 + Math.random() * 9; PART.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, l: 1, s: 1 + Math.random() * 2.6, c: Math.random() < 0.7 ? "255,214,140" : "244,240,232" }); }
+    if (!pvOn) { pvOn = true; requestAnimationFrame(pvDraw); }
+  }
+  function pvDraw() {
+    PX.clearRect(0, 0, PV.width, PV.height);
+    PART = PART.filter(function (p) { return p.l > 0; });
+    PART.forEach(function (p) { p.x += p.vx; p.y += p.vy; p.vx *= 0.95; p.vy = p.vy * 0.95 + 0.06; p.l -= 0.018; PX.fillStyle = "rgba(" + p.c + "," + Math.max(0, p.l) + ")"; PX.beginPath(); PX.arc(p.x, p.y, p.s * p.l + 0.3, 0, 6.283); PX.fill(); });
+    if (PART.length) requestAnimationFrame(pvDraw); else { pvOn = false; PX.clearRect(0, 0, PV.width, PV.height); }
+  }
+
+  /* ================= L'OROLOGIO (SVG) ================= */
+  var R = { cx: 0, cy: 0 };
+  function ang(h) { return (h / 24) * 360 + 90; } /* mezzogiorno in alto, mezzanotte in basso, l'alba a sinistra */
+  function pt(r, a) { return [r * Math.cos(a * RAD), r * Math.sin(a * RAD)]; }
+  function arco(r1, r2, a1, a2) {
+    var large = norm360(a2 - a1) > 180 ? 1 : 0, p1 = pt(r2, a1), p2 = pt(r2, a2), p3 = pt(r1, a2), p4 = pt(r1, a1);
+    return "M" + p1 + "A" + r2 + "," + r2 + " 0 " + large + " 1 " + p2 + "L" + p3 + "A" + r1 + "," + r1 + " 0 " + large + " 0 " + p4 + "Z";
+  }
+  var ROM = ["XII", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
+  function lunaSvg(f, r) { /* f da 0 a 1: la fase */
+    var k = Math.cos(2 * Math.PI * f), w = Math.abs(k) * r, cresc = f < 0.5;
+    var lit = "#f4e6c4", buio = "#14110c";
+    var dpath = "M0," + (-r) + "A" + r + "," + r + " 0 0 " + (cresc ? 1 : 0) + " 0," + r + "A" + w + "," + r + " 0 0 " + ((k > 0) === cresc ? 0 : 1) + " 0," + (-r) + "Z";
+    return '<circle r="' + r + '" fill="' + buio + '" stroke="#e8b04a" stroke-width=".8"/><path d="' + dpath + '" fill="' + lit + '"/>';
+  }
+  function quadrante() {
+    var g = giornata(adesso), s = '<svg id="quadrante" viewBox="-300 -300 600 600" role="img" aria-label="L\'orologio del cielo: trascina il Sole per cambiare l\'ora, gira lo zodiaco per leggere un segno, tocca un pianeta per aprire il suo capitolo">';
+    s += '<defs><radialGradient id="gSmalto" r=".75"><stop offset="0" stop-color="#16130e"/><stop offset="1" stop-color="#060505"/></radialGradient>' +
+      '<linearGradient id="gGiorno" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b2a14"/><stop offset=".55" stop-color="#6d4c1f"/><stop offset="1" stop-color="#b8873a"/></linearGradient>' +
+      '<radialGradient id="gSole"><stop offset="0" stop-color="#fff1c9"/><stop offset=".6" stop-color="#f0bd57"/><stop offset="1" stop-color="#b07a1c"/></radialGradient>' +
+      '<filter id="fAlone" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="6"/></filter></defs>';
+    /* cornice */
+    s += '<circle r="296" fill="#0b0907" stroke="#e8b04a" stroke-width="1.5"/><circle r="288" fill="none" stroke="#e8b04a" stroke-width=".6" opacity=".6"/>';
+    /* il disco del cielo: giorno, crepuscolo e notte */
+    var aA = ang(g.alba), aT = ang(g.tramonto);
+    s += '<circle r="262" fill="url(#gSmalto)"/>';
+    s += '<path d="' + arco(150, 262, aA - 15, aA) + '" fill="#2a1a0c" opacity=".9"/><path d="' + arco(150, 262, aT, aT + 15) + '" fill="#2a1a0c" opacity=".9"/>';
+    s += '<path d="' + arco(150, 262, aA, aT) + '" fill="url(#gGiorno)" opacity=".55"/>';
+    s += '<g font-family="Space Mono, monospace" font-size="8.5" letter-spacing="2" fill="#e8b04a" opacity=".8">' +
+      '<text transform="rotate(' + (aA - 6 + 90) + ') translate(0,-236)" text-anchor="middle">ALBA</text>' +
+      '<text transform="rotate(' + (aT + 6 + 90) + ') translate(0,-236)" text-anchor="middle">TRAMONTO</text>' +
+      '<text transform="rotate(0) translate(0,-224)" text-anchor="middle" opacity=".7">MERIDIES</text><text transform="rotate(180) translate(0,-224)" text-anchor="middle" opacity=".7">MEDIA NOX</text></g>';
+    /* le tacche e le ore */
+    for (var m = 0; m < 96; m++) {
+      var a = ang(m / 4), big = m % 4 === 0, p1 = pt(big ? 262 : 266, a), p2 = pt(272, a);
+      s += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="' + (big ? "#e8b04a" : "#7c6a4a") + '" stroke-width="' + (big ? 1.4 : 0.7) + '"/>';
+    }
+    for (var h = 1; h <= 24; h++) {
+      var p = pt(281, ang(h));
+      s += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="' + (h % 6 === 0 ? 14 : 11.5) + '" fill="#e8b04a">' + ROM[h % 12] + "</text>";
+    }
+    /* lo zodiaco, eccentrico come negli orologi veri */
+    s += '<g id="zod" class="zod" transform="translate(0,-34)"><g id="zodR">';
+    s += '<circle r="198" fill="none" stroke="#e8b04a" stroke-width="1.4"/><circle r="160" fill="none" stroke="#e8b04a" stroke-width="1"/><circle r="198" fill="none" stroke="transparent" stroke-width="40"/>';
+    for (var i = 0; i < 12; i++) {
+      var a1 = i * 30, pa = pt(160, a1), pb = pt(198, a1), pg = pt(179, a1 + 15);
+      s += '<line x1="' + pa[0].toFixed(1) + '" y1="' + pa[1].toFixed(1) + '" x2="' + pb[0].toFixed(1) + '" y2="' + pb[1].toFixed(1) + '" stroke="#e8b04a" stroke-width=".8" opacity=".7"/>';
+      s += '<text class="zgl" data-z="' + i + '" x="' + pg[0].toFixed(1) + '" y="' + pg[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central" transform="rotate(' + (a1 + 15 + 90) + ' ' + pg[0].toFixed(1) + " " + pg[1].toFixed(1) + ')" font-family="Noto Sans Symbols, Segoe UI Symbol, serif" font-size="21" fill="#f4f0e8">' + SEGNI[i].g + "\uFE0E</text>";
+    }
+    s += '</g><path d="M0,-206 l-7,-12 h14z" fill="#e8b04a"/></g>';
+    /* l'anello dei sette pianeti (i capitoli) */
+    s += '<g id="anello"><circle r="112" fill="none" stroke="#e8b04a" stroke-width=".7" opacity=".45" stroke-dasharray="2 5"/>';
+    CAPI.forEach(function (c, i) {
+      s += '<g class="pl-m" data-capo="' + c.k + '" tabindex="0" role="button" aria-label="' + esc(c.n) + ", " + PIANETI[c.p].n + '"><circle class="pl-halo" r="19" style="display:none"/><circle r="19" fill="#0b0907" stroke="#e8b04a" stroke-width="1.2"/><text text-anchor="middle" dominant-baseline="central" font-family="Noto Sans Symbols, Segoe UI Symbol, serif" font-size="20" fill="#f4f0e8">' + PIANETI[c.p].g + "\uFE0E</text></g>";
+    });
+    s += "</g>";
+    /* le lancette: la Luna e il Sole */
+    s += '<g id="lLuna" class="lancetta" tabindex="-1"><line x1="0" y1="0" x2="0" y2="-236" stroke="#cfc6b0" stroke-width="1.6"/><g id="lunaPalla" transform="translate(0,-150)"></g></g>';
+    s += '<g id="lSole" class="lancetta" tabindex="0" role="slider" aria-label="Il Sole: l\'ora del giorno" aria-valuemin="0" aria-valuemax="24">' +
+      '<path d="M-3,0 L0,-250 L3,0 Z" fill="#e8b04a"/><path d="M0,-262 l-9,16 h18z" fill="#e8b04a"/><circle r="30" cy="-195" fill="transparent"/>' +
+      '<g transform="translate(0,-195)"><circle r="24" fill="#f0bd57" opacity=".35" filter="url(#fAlone)"/>' + raggi() + '<circle r="13" fill="url(#gSole)" stroke="#fff3d0" stroke-width=".8"/></g></g>';
+    /* il centro: l'ora del pianeta */
+    s += '<circle r="64" fill="#0b0907" stroke="#e8b04a" stroke-width="1.2"/><circle r="56" fill="none" stroke="#e8b04a" stroke-width=".5" opacity=".6"/>' + rosa() +
+      '<text id="cGl" y="-2" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans Symbols, Segoe UI Symbol, serif" font-size="40" fill="#f4e6c4"></text>' +
+      '<text id="cTx" y="34" text-anchor="middle" font-family="Space Mono, monospace" font-size="7.5" letter-spacing="2" fill="#e8b04a"></text>';
+    s += "</svg>";
+    return s;
+  }
+  function raggi() { var s = ""; for (var i = 0; i < 16; i++) { var a = i * 22.5, p1 = pt(15, a), p2 = pt(i % 2 ? 21 : 26, a); s += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="#f0bd57" stroke-width="1.4"/>'; } return s; }
+  function rosa() { var s = ""; for (var i = 0; i < 8; i++) { var a = i * 45 + 22.5, p = pt(56, a), p2 = pt(56, a + 45); s += '<path d="M0,0 L' + p[0].toFixed(1) + "," + p[1].toFixed(1) + " L" + p2[0].toFixed(1) + "," + p2[1].toFixed(1) + 'Z" fill="none" stroke="#e8b04a" stroke-width=".4" opacity=".35"/>'; } return s; }
+
+  var QZ = null;
+  function quadInit() {
+    QZ = q("#quadrante"); if (!QZ) return;
+    var sole = q("#lSole", QZ), zod = q("#zod", QZ);
+    function angDa(e, cy) { var b = QZ.getBoundingClientRect(), sc = 600 / b.width, x = (e.clientX - b.left) * sc - 300, y = (e.clientY - b.top) * sc - 300 - (cy || 0); return norm360(Math.atan2(y, x) / RAD); }
+    var drag = null, last = 0;
+    function giu(e, tipo) { ST.dragZ = tipo === "z"; drag = { t: tipo, a0: angDa(e, tipo === "z" ? -34 : 0), z0: ST.zoff }; e.preventDefault(); try { e.target.setPointerCapture(e.pointerId); } catch (er) {} }
+    sole.addEventListener("pointerdown", function (e) { giu(e, "s"); });
+    zod.addEventListener("pointerdown", function (e) { if (e.target.closest(".pl-m")) return; giu(e, "z"); });
+    QZ.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      if (drag.t === "s") { var a = angDa(e), h = norm360(a - 90) / 360 * 24; ST.live = false; setOra(h); if (Math.abs(h - last) > 0.25) { ticchio(); last = h; } }
+      else { var a2 = angDa(e, -34), dz = a2 - drag.a0; ST.zoff = drag.z0 + dz; setOra(ST.h, true); var sg = segnoInAlto(); if (sg !== ST._sg) { ST._sg = sg; ticchio(); } }
+    });
+    function su() { if (drag && drag.t === "z") { ST.segno = segnoInAlto(); store("segno", ST.segno); ST.dragZ = false; setOra(ST.h, true); paintOroscopo(); toast("Lo zodiaco si ferma su <b>" + SEG[ST.segno].n + "</b>: ecco il suo oroscopo."); } ST.dragZ = false; drag = null; }
+    QZ.addEventListener("pointerup", su); QZ.addEventListener("pointercancel", su);
+    sole.addEventListener("keydown", function (e) {
+      var st = e.shiftKey ? 1 : 0.25;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); ST.live = false; setOra(ST.h + st); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); ST.live = false; setOra(ST.h - st); }
+      if (e.key === "Home") { ST.live = true; setOra(oraAdesso()); }
+    });
+    sole.addEventListener("dblclick", function () { ST.live = true; setOra(oraAdesso()); toast("Il Sole torna all'ora vera."); });
+    qa(".pl-m", QZ).forEach(function (m) {
+      m.addEventListener("click", function () { apriCapo(m.getAttribute("data-capo"), true); });
+      m.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apriCapo(m.getAttribute("data-capo"), true); } });
+    });
+    q("#lunaPalla", QZ).innerHTML = lunaSvg(faseLuna(adesso).f, 13);
+    posAnello(false);
+  }
+  function zodBase() { return norm360(ang(ST.h) - 90 - lonSole(adesso) + 90); }
+  function segnoInAlto() {
+    /* lo zodiaco ruota di (base + zoff): il segno sotto la freccia (in alto, -90 gradi) */
+    var rot = zodBase() + ST.zoff, a = norm360(-90 - rot);
+    return SEGNI[Math.floor(a / 30)].k;
+  }
+  function posAnello(anim) {
+    var g = q("#anello", QZ); if (!g) return;
+    qa(".pl-m", g).forEach(function (m, i) {
+      var a = -90 + i * (360 / 7) + ST.ringRot, p = pt(112, a);
+      m.setAttribute("transform", "translate(" + p[0].toFixed(1) + "," + p[1].toFixed(1) + ")");
+      m.style.transition = anim ? "transform .9s cubic-bezier(.4,0,.2,1)" : "";
+    });
+  }
+
+  /* ---------- muovere il tempo ---------- */
+  var oraCorrente = null;
+  function setOra(h, soloZod) {
+    h = ((h % 24) + 24) % 24; ST.h = h;
+    var QZ2 = q("#quadrante");
+    if (QZ2) {
+      var a = ang(h);
+      q("#lSole", QZ2).setAttribute("transform", "rotate(" + (a + 90).toFixed(2) + ")");
+      q("#lSole", QZ2).setAttribute("aria-valuenow", h.toFixed(2)); q("#lSole", QZ2).setAttribute("aria-valuetext", hhmm(h));
+      var el = norm360(lonLuna(adesso) - lonSole(adesso));
+      q("#lLuna", QZ2).setAttribute("transform", "rotate(" + (a + 90 + el).toFixed(2) + ")");
+      q("#zodR", QZ2).setAttribute("transform", "rotate(" + (zodBase() + ST.zoff).toFixed(2) + ")");
+      var top = ST.dragZ ? segnoInAlto() : ST.segno; qa(".zgl", QZ2).forEach(function (t) { var on = SEGNI[+t.getAttribute("data-z")].k === top; t.setAttribute("fill", on ? "#e8b04a" : "#f4f0e8"); });
+      var sl = q("#scorriOra"); if (sl && document.activeElement !== sl) sl.value = Math.round(h * 60);
+    }
+    if (soloZod) return;
+    tema(h);
+    var op = oraPianeta(adesso, h), cambia = !oraCorrente || oraCorrente.pl !== op.pl; oraCorrente = op;
+    paintOra(op);
+    if (cambia) { qa("[data-capo-pl]").forEach(function (x) { x.classList.toggle("ora", x.getAttribute("data-capo-pl") === op.pl); }); bonusLuoghi(); }
+  }
+  function capoDiPianeta(pl) { for (var i = 0; i < CAPI.length; i++) if (CAPI[i].p === pl) return CAPI[i]; return null; }
+  function paintOra(op) {
+    var P = PIANETI[op.pl], c = capoDiPianeta(op.pl);
+    var t1 = q("#tOra"); if (t1) t1.innerHTML = sym(P.g) + "<span>Tucana</span><i></i><b>" + hhmm(ST.h) + "</b><i></i><span>Ora " + P.nn + "</span>" + (ST.live ? "" : '<i></i><span style="color:var(--acc)">ora spostata</span>');
+    var cg = q("#cGl"); if (cg) { cg.textContent = P.g + "\uFE0E"; q("#cTx").textContent = "ORA " + P.nn.toUpperCase(); }
+    var ho = q("#heroOra"); if (ho) ho.innerHTML = sym(P.g) + "<span>Adesso è l'ora " + P.nn + ", dalle " + hhmm(op.start) + " alle " + hhmm(op.end) + "<br><b>" + (c ? c.n + " è sotto il suo cielo: +1 dado a chi ci gioca" : op.pl === "marte" ? "lo Stadio e i Laboratori sono sotto Marte: +1 dado" : "") + "</b></span>";
+    QZ && qa(".pl-m", QZ).forEach(function (m) { var on = CAPO[m.getAttribute("data-capo")].p === op.pl; m.classList.toggle("ora", on); q(".pl-halo", m).style.display = on ? "" : "none"; });
+    var dO = q("#dOra"); if (dO) dO.innerHTML = '<div class="big">' + sym(P.g) + P.n + '</div><div class="sub">dalle ' + hhmm(op.start) + " alle " + hhmm(op.end) + "<br>poi l'ora " + PIANETI[op.next].nn + "</div><p>" + (c ? "<b>" + esc(c.n) + "</b> è sotto il suo cielo: chi ci gioca adesso tira un dado in più." : op.pl === "marte" ? "Marte regge lo <b>Stadio di Pitball</b> e i <b>Laboratori</b>: lì, un dado in più." : "") + "</p>";
+    qa(".pianeta").forEach(function (b) { var on = CAPO[b.getAttribute("data-capo")].p === op.pl; var bd = q(".ora-b", b); if (on && !bd) b.insertAdjacentHTML("afterbegin", '<span class="ora-b">è la sua ora</span>'); if (!on && bd) bd.remove(); });
+    var sv = q("#oraLuogo"); if (sv) paintOraLuogo();
+    d.title = (ROUTE === "home" ? "Solaria · " + hhmm(ST.h) + " · ora " + P.nn : d.title);
+  }
+  function pianetaLuogo(s) { return s.pl || CAPO[s.c].p; }
+  function bonus(s) { var op = oraCorrente; if (!op) return false; return pianetaLuogo(s) === op.pl || CAPO[s.c].p === op.pl; }
+  function bonusLuoghi() { qa("[data-lg]").forEach(function (x) { var s = SEC[x.getAttribute("data-lg")], b = q(".bonus", x); if (s && b) b.style.display = bonus(s) && s.ty === "gioco" ? "" : "none"; }); }
+
+  /* ---------- il corteo e le campane ---------- */
+  var corteoT = null;
+  function corteo() {
+    var c = q(".corteo"); if (!c) return;
+    c.classList.remove("apre"); void c.offsetWidth; c.classList.add("apre");
+    var n = Math.floor(ST.h) % 12 || 12;
+    for (var i = 0; i < n; i++) campana(i % 2 ? 392 : 523.25, 0.4 + i * 0.55, 0.16);
+    clearTimeout(corteoT); corteoT = setTimeout(function () { c.classList.remove("apre"); }, 7600);
+  }
+
+  /* ================= LE PAGINE ================= */
+  var P = {}, INIT = {}, ROUTE = "", FIRST = true;
+  var ICO = {
+    atlas: '<svg class="ic" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg>',
+    campana: '<svg class="ic" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>',
+    posta: '<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>',
+    cerca: '<svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+    suono: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+    muto: '<svg class="ic" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 10l4 4M21 10l-4 4"/></svg>',
+    freccia: '<svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    stella: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 6.2 6.4.5-4.9 4.2 1.5 6.3L12 16.9 6.4 20.2l1.5-6.3L3 9.7l6.4-.5z"/></svg>'
+  };
+  function topbar() {
+    var p = PG[ST.pg];
+    return '<a class="logo" href="#home" aria-label="Solaria, prima pagina"><svg class="logo-m" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/><circle cx="15" cy="15" r="5"/><path d="M15 2v6M15 22v6M2 15h6M22 15h6"/></svg>Solaria</a>' +
+      '<div class="ora" id="tOra"></div>' +
+      '<div class="tb"><button data-pop="cerca" data-tip="Cerca (Ctrl K)" aria-label="Cerca">' + ICO.cerca + '</button>' +
+      '<button data-atlas data-tip="Atlas: i Sussurri" aria-label="Atlas">' + ICO.atlas + '<span class="bd">' + SUSSURRI.length + "</span></button>" +
+      '<button data-pop="notifiche" data-tip="Notifiche" aria-label="Notifiche">' + ICO.campana + '<span class="bd">2</span></button>' +
+      '<button class="solo-l" data-pop="posta" data-tip="Messenger" aria-label="Messenger">' + ICO.posta + "</button>" +
+      '<button class="solo-l" data-suono data-tip="Suono" aria-label="Suono">' + (ST.audio ? ICO.suono : ICO.muto) + '</button><span class="sep"></span>' +
+      '<button data-pop="account" data-tip="Gioca come ' + esc(p.n) + '" aria-label="Il mio account"><span class="me" style="--pc:' + EL[elDom(p)].c + '"><img src="' + U(p.img, 80, 80, "&crop=faces") + '" alt=""></span></button></div>';
+  }
+  function elDom(p) { var b = "fuoco", v = -1; EL_ORD.forEach(function (k) { if (p.el[k] > v) { v = p.el[k]; b = k; } }); return b; }
+  function cred() {
+    return '<footer class="cred"><div class="cred-big" aria-hidden="true">Solaria</div><div class="wrap cred-r"><span>Skin e prototipo di <b>Skylark</b> per <em>Solaria</em></span><span>Zodiac Academy · Tucana · GDR play by forum dal 2026</span><span>Foto Unsplash · ispirato a <i>Zodiac Academy</i><br>di C. Peckham e S. Valenti</span></div></footer>';
+  }
+
+  /* ---------- la prima pagina ---------- */
+  P.home = function () {
+    var s = segnoSole(adesso), fl = faseLuna(adesso), piena = prossimaFase(adesso, 0.5), nuova = prossimaFase(adesso, 0);
+    var h = '<section class="hero"><div class="hero-ph"><img src="' + U(FOTO.orologio, 1800, 1100) + '" alt=""></div>' +
+      '<div class="hero-t"><span class="k">Zodiac Academy · Tucana, Regno di Solaria</span><h1 class="t-big">Solaria</h1>' +
+      '<p class="lead"><span class="dn-n">Sopra il campus il cielo gira come un orologio, e ogni ora ha il suo pianeta. Stanotte le stelle sono sveglie: anche tu.</span><span class="dn-g">Sopra il campus il cielo gira come un orologio, e ogni ora ha il suo pianeta. Il Sole è alto: le lezioni sono cominciate.</span></p>' +
+      '<div class="hero-ora" id="heroOra"></div>' +
+      '<div class="hero-cta"><a class="btn btn-g" href="#firmamento">Leggi le stelle ' + ICO.freccia + '</a><a class="btn" href="#manuale/risveglio">Il Libro delle Stelle</a><button class="btn" data-corteo>Fai suonare l\'ora</button></div></div>' +
+      '<div class="hero-c"><div class="corteo" aria-hidden="true"><div class="fin"><span>' + SEGNI.slice(0, 6).map(function (x) { return x.g + "\uFE0E"; }).join("") + '</span></div><div class="fin"><span>' + SEGNI.slice(6).map(function (x) { return x.g + "\uFE0E"; }).join("") + "</span></div></div>" +
+      '<div class="quad-w">' + quadrante() + "</div>" +
+      '<div class="scorri"><input type="range" id="scorriOra" min="0" max="1439" step="5" aria-label="Sposta l\'ora del giorno"><button data-adesso>Adesso</button></div>' +
+      '<div class="quad-hint"><span><b>Trascina il Sole</b> per cambiare l\'ora</span><span><b>Gira lo zodiaco</b> per un oroscopo</span><span><b>Tocca un pianeta</b> per il suo capitolo</span></div></div></section>';
+    h += '<section class="dash"><div class="wrap dash-in">' +
+      '<div class="dash-c"><span class="k">Il Sole</span><div class="big">' + sym(s.g) + esc(s.n) + '</div><div class="sub">' + dataIt(adesso) + " · " + GIORNI[adesso.getDay()] + "<br>alba " + hhmm(giornata(adesso).alba) + " · tramonto " + hhmm(giornata(adesso).tramonto) + "</div></div>" +
+      '<div class="dash-c"><span class="k">La Luna</span><div class="big"><svg viewBox="-16 -16 32 32" width="34" height="34">' + lunaSvg(fl.f, 14) + "</svg>" + esc(["Nuova", "Falce", "Quarto", "Gibbosa", "Piena", "Gibbosa", "Quarto", "Falce"][fl.i]) + '</div><div class="sub">' + esc(LUNE[fl.i]) + "<br>piena il " + dataIt(piena) + " · nuova il " + dataIt(nuova) + "</div></div>" +
+      '<div class="dash-c"><span class="k">L\'ora del pianeta</span><div id="dOra"></div></div>' +
+      '<div class="dash-c"><span class="k">L\'oroscopo</span><select class="oro-sel" id="oroSel" aria-label="Il tuo segno">' + SEGNI.map(function (x) { return '<option value="' + x.k + '">' + x.g + "\uFE0E " + x.n + "</option>"; }).join("") + '</select><div id="oroT"></div></div>' +
+      '<div class="dash-c"><span class="k">Ultime dal cielo</span><div class="ult">' + ARGOMENTI.slice(0, 3).map(function (a) { return '<a href="' + a.go + '"><b>' + esc(a.n) + "</b><small>" + esc(PG[a.ult].n) + " · " + esc(a.q) + "</small></a>"; }).join("") + "</div></div>" +
+      '<div class="dash-c"><span class="k">Sotto il cielo adesso</span><div class="big" style="font-size:22px">5 Fae</div><div class="chi">' + PGK.slice(0, 5).map(function (k) { var p = PG[k]; return '<a href="#carta/' + k + '" data-tip="' + esc(p.n) + '" style="--pc:' + EL[elDom(p)].c + '"><img src="' + U(p.img, 80, 80, "&crop=faces") + '" alt="' + esc(p.n) + '"></a>'; }).join("") + '</div><div class="sub">e 3 ospiti senza stella</div></div>' +
+      "</div></section>";
+    h += '<section class="capi wrap" id="capitoli"><div class="capi-h"><div><span class="k">Sette pianeti, sette capitoli</span><h2 class="t-mid" style="margin-top:12px">I sette cieli</h2><p>Ogni capitolo del forum ha il suo pianeta. Nella sua ora planetaria chi gioca lì tira un dado in più: le stelle non obbligano, ma aiutano.</p></div><button class="btn" data-tutti>Mostra tutti i luoghi</button></div>' +
+      '<div class="pianeti" role="tablist">' + CAPI.map(function (c) { return '<button class="pianeta" role="tab" data-capo="' + c.k + '" data-capo-pl="' + c.p + '">' + sym(PIANETI[c.p].g) + "<b>" + esc(c.n) + "</b><small>" + esc(PIANETI[c.p].n) + "</small></button>"; }).join("") + "</div>" +
+      '<div id="capo"></div></section>';
+    h += '<section class="wrap"><div class="reg-h"><div><span class="k">Il Registro</span><h2 class="t-mid" style="margin-top:12px">Chi brilla a Solaria</h2></div><p style="margin:0">Cinque carte natali approvate, una stella per ognuna. Ogni scheda è una carta del cielo calcolata dal giorno e dall\'ora di nascita. <a class="k" href="#registro">Apri il Registro →</a></p></div>' +
+      '<div class="volti">' + PGK.filter(function (k) { return !PG[k].png; }).map(volto).join("") + "</div></section>";
+    return h + cred();
+  };
+  function volto(k) {
+    var p = PG[k], s = segnoSole(new Date(p.nato)), e = elDom(p);
+    return '<a class="volto" href="#carta/' + k + '" style="--pc:' + EL[e].c + '" data-el="' + e + '" data-casa="' + p.casa + '" data-segno="' + s.k + '"><img src="' + U(p.img, 420, 560, "&crop=faces") + '" alt="" loading="lazy"><span class="volto-s">' + s.g + "\uFE0E</span>" +
+      '<span class="volto-b"><b>' + esc(p.n) + "</b><small>" + esc(s.n) + " · " + esc(p.ord) + " · " + esc(EL[e].n) + "</small></span></a>";
+  }
+  INIT.home = function () {
+    quadInit();
+    var sel = q("#oroSel"); sel.value = ST.segno;
+    sel.addEventListener("change", function () { ST.segno = sel.value; store("segno", ST.segno); ST.zoff = 0; allineaZod(); paintOroscopo(); });
+    var sc = q("#scorriOra"); sc.addEventListener("input", function () { ST.live = false; setOra(+sc.value / 60); });
+    allineaZod();
+    oraCorrente = null; setOra(ST.h);
+    var c0 = ST.capo || (capoDiPianeta(oraCorrente.pl) || CAPO.accademia).k; apriCapo(c0, false, true);
+    paintOroscopo();
+  };
+  function allineaZod() { /* porta il segno scelto sotto la freccia */
+    var base = zodBase(), i = SEG[ST.segno].i, want = norm360(-90 - (i * 30 + 15)); ST.zoff = norm360(want - base); if (ST.zoff > 180) ST.zoff -= 360;
+    setOra(ST.h, true);
+  }
+  function paintOroscopo() {
+    var o = oroscopo(ST.segno, adesso), s = SEG[ST.segno], t = q("#oroT"), sel = q("#oroSel");
+    if (sel) sel.value = ST.segno;
+    if (t) t.innerHTML = '<div class="oro-t">' + esc(o.t) + '</div><div class="oro-m"><span>Fortuna ' + pips(o.f) + "</span><span>Amore " + pips(o.am) + '</span></div><div class="sub">' + esc(o.c) + ' · luogo: <a href="#luogo/' + o.luogo.id + '" style="color:var(--acc)">' + esc(o.luogo.n) + "</a></div>";
+  }
+  function apriCapo(k, gira, quiet) {
+    var c = CAPO[k]; if (!c) return; ST.capo = k;
+    if (gira && QZ) { var i = c.i, want = -i * (360 / 7), diff = norm360(want - ST.ringRot); if (diff > 180) diff -= 360; ST.ringRot += diff; posAnello(true); ticchio(); }
+    qa(".pianeta").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-capo") === k); b.setAttribute("aria-selected", b.getAttribute("data-capo") === k); });
+    QZ && qa(".pl-m", QZ).forEach(function (m) { m.classList.toggle("on", m.getAttribute("data-capo") === k); });
+    var box = q("#capo"); if (!box) return;
+    box.innerHTML = capoHtml(c);
+    bonusLuoghi();
+    if (gira && !quiet) { var cp = q("#capitoli"); if (cp && cp.getBoundingClientRect().top > innerHeight * 0.6) setTimeout(function () { cp.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); }, 450); }
+  }
+  function capoHtml(c) {
+    var forme = FORME[c.k], pl = PIANETI[c.p], ore = c.p === "terra" ? null : oreDi(c.p, adesso);
+    var oraTx = c.p === "terra" ? "La Terra non ha ore planetarie: <b>là fuori il cielo non aiuta nessuno</b>." :
+      (ore[0] && ore[0].tra < 0.01 ? "<b>È la sua ora adesso</b>, fino alle " + hhmm(ore[0].end) + ": +1 dado." : "La prossima ora " + pl.nn + ": <b>alle " + hhmm(ore[0] ? ore[0].start : 0) + "</b>. In quell'ora, +1 dado.");
+    return '<div class="capo"><div class="capo-h"><span class="capo-g sym">' + pl.g + "\uFE0E</span><div><span class=\"k\">Sotto il segno " + esc(pl.nn) + " · " + esc(c.sub) + '</span><h3 class="t-mid" style="margin-top:8px">' + esc(c.n) + "</h3><p>" + esc(c.d) + '</p></div><div class="capo-ora">' + oraTx + "</div></div>" +
+      '<div class="luoghi">' + c.ids.map(function (id, i) { return tessera(SEC[id], forme[i] || "w4", i); }).join("") + "</div></div>";
+  }
+  function tessera(s, f, i) {
+    var href = s.go || "#luogo/" + s.id, plg = s.pl ? PIANETI[s.pl].g : "";
+    return '<a class="lg ' + f + '" href="' + href + '" data-lg="' + s.id + '"><img src="' + U(s.img, f.indexOf("h2") > -1 || f.indexOf("w12") > -1 ? 1100 : 700, f.indexOf("h2") > -1 ? 860 : 440) + '" alt="" loading="lazy">' +
+      '<span class="lg-n"><span>' + pad(SEZ.indexOf(s) + 1) + "</span>" + (s.ty === "gioco" ? "<em>" + s.t + " giocate</em>" : s.ty === "lore" ? "<em>non si gioca</em>" : "<em>" + s.t + " discussioni</em>") + (plg ? "<em>" + plg + "\uFE0E</em>" : "") + '<em class="bonus" style="display:none">+1 dado</em></span>' +
+      '<span class="lg-b"><b>' + esc(s.n) + '</b><span class="k"><span class="dn-g">Alla luce del sole</span><span class="dn-n">Sotto le stelle</span></span><p><span class="dn-g">' + esc(s.g) + '</span><span class="dn-n">' + esc(s.nt) + '</span></p><span class="lg-f"><span>' + (s.p ? s.p + " risposte" : "nessuna voce") + "</span>" + ICO.freccia + "</span></span></a>";
+  }
+
+  /* ---------- un luogo ---------- */
+  P.luogo = function (id) {
+    var s = SEC[id] || SEC.orbe, c = CAPO[s.c], pl = PIANETI[pianetaLuogo(s)];
+    var h = '<section class="lh"><img src="' + U(s.img, 1900, 1100) + '" alt=""><div class="wrap lh-t"><div class="briciole"><a href="#home">Solaria</a><span>›</span><a href="#home" data-vai-capo="' + c.k + '">' + esc(c.n) + "</a><span>›</span><span style=\"color:#e8b04a\">" + esc(s.n) + "</span></div>" +
+      '<h1 class="t-big">' + esc(s.n) + '</h1><p class="lead">' + esc(s.q) + '</p><div class="lh-bar"><span class="chip on">' + sym(pl.g) + " sotto il segno " + esc(pl.nn) + '</span><span class="chip"><span class="dn-g">Di giorno: ' + esc(s.g) + '</span><span class="dn-n">Di notte: ' + esc(s.nt) + "</span></span>" + (s.el ? '<span class="chip" style="color:' + EL[s.el].c + '">' + EL[s.el].n + "</span>" : "") + "</div></div></section>";
+    h += '<section class="wrap lgrid"><div>';
+    if (s.ty === "lore") {
+      h += '<div class="box"><span class="k">Qui non si gioca</span><h3 class="t-sm" style="margin-top:8px">Se ne parla nel Libro delle Stelle</h3><p>' + esc(OMBRA[2]) + ' Le Terre delle Ninfe restano fuori dalle mappe: chi ci va non torna a raccontarlo, e chi torna non lo racconta.</p><a class="btn" href="#manuale/elementi">L\'Ombra nel manuale</a></div>';
+    } else {
+      var lista = s.id === "orbe" ? ARGOMENTI : finti(s);
+      h += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="k">' + (s.ty === "gioco" ? "Le giocate" : "Le discussioni") + " · " + lista.length + '</span><button class="btn btn-g" data-toast="Nel prototipo la giocata non parte davvero: sul forum si apre il modulo di ForumFree.">' + (s.ty === "gioco" ? "Apri una giocata" : "Nuova discussione") + "</button></div>";
+      h += lista.map(function (a) {
+        return '<a class="topic' + (a.chiusa ? " chiusa" : "") + '" href="' + (a.go || "#giocata") + '"><span class="tg">' + (a.chiusa ? "\u2605" : pl.g + "\uFE0E") + "</span><span><b>" + esc(a.n) + "</b><em>" + esc(a.e) + '</em></span><span class="cnt">' + a.r + "<small>risposte</small></span>" +
+          '<span class="ult-p"><img src="' + U(PG[a.ult].img, 70, 70, "&crop=faces") + '" alt=""><span>' + esc(a.q) + "<br>" + esc(PG[a.ult].n) + "</span></span></a>";
+      }).join("");
+    }
+    h += '</div><aside><div class="box" id="oraLuogo"></div><div class="box"><h3 class="k">Il luogo</h3><dl class="dl"><dt>Capitolo</dt><dd>' + esc(c.n) + "</dd><dt>Pianeta</dt><dd>" + pl.g + "\uFE0E " + esc(pl.n) + "</dd>" + (s.el ? "<dt>Elemento</dt><dd>" + EL[s.el].n + "</dd>" : "") + "<dt>Giocate</dt><dd>" + s.t + "</dd><dt>Risposte</dt><dd>" + s.p + "</dd></dl></div>" +
+      '<div class="box"><h3 class="k">Chi c\'è stato</h3><div class="chi">' + PGK.slice(0, 4).map(function (k) { return '<a href="#carta/' + k + '" style="--pc:' + EL[elDom(PG[k])].c + '" data-tip="' + esc(PG[k].n) + '"><img src="' + U(PG[k].img, 80, 80, "&crop=faces") + '" alt=""></a>'; }).join("") + "</div></div>" +
+      '<div class="box"><h3 class="k">Nello stesso cielo</h3><div class="vicini">' + c.ids.filter(function (x) { return x !== s.id; }).map(function (x) { return '<a class="chip" href="' + (SEC[x].go || "#luogo/" + x) + '">' + esc(SEC[x].n) + "</a>"; }).join("") + "</div></div></aside></section>";
+    return h + cred();
+  };
+  P.luogo.titolo = function (id) { return (SEC[id] || SEC.orbe).n; };
+  function finti(s) {
+    var r = rng(hash(s.id)), tit = s.ty === "gioco" ? ["Dopo il coprifuoco", "La scommessa", "Chi c'era quella notte", "Una lezione da recuperare", "Il patto", "Fuori dal sentiero"] : s.c === "soglia" ? ["Benvenuti al primo anno", "Assenze di dicembre", "Calendario della Coppa", "Nuovi arrivi: presentatevi"] : ["Playlist per il Risveglio", "Teorie sul Consiglio", "Contest: il vostro Ordine", "Il meme della settimana"];
+    var n = Math.min(tit.length, Math.max(2, s.t)), out = [];
+    for (var i = 0; i < n; i++) { var k = PGK[Math.floor(r() * 5)]; out.push({ n: tit[i], e: s.ty === "gioco" ? "Giocata a " + (1 + Math.floor(r() * 4)) + " personaggi" : "Aperta da " + PG[k].n, r: Math.floor(r() * 14), ult: k, q: ["oggi, 09:12", "ieri, 22:40", "2 giorni fa", "la settimana scorsa"][i % 4], go: s.ty === "gioco" ? "#giocata" : "#luogo/" + s.id }); }
+    return out;
+  }
+  INIT.luogo = function (id) { ST.luogo = SEC[id] ? id : "orbe"; paintOraLuogo(); };
+  function paintOraLuogo() {
+    var box = q("#oraLuogo"); if (!box) return;
+    var s = SEC[ST.luogo || "orbe"], plk = pianetaLuogo(s), pl = PIANETI[plk], ore = plk === "terra" ? [] : oreDi(plk, adesso), op = oraCorrente;
+    var on = bonus(s) && s.ty === "gioco", prog = op ? (ST.h - op.start) / (op.end - op.start) : 0;
+    box.innerHTML = '<h3 class="k">L\'ora di questo luogo</h3><div class="oraluogo">' + sym(pl.g) + "<div><b>" + (plk === "terra" ? "Nessuna ora" : on ? "È la sua ora" : "Ora " + esc(PIANETI[op.pl].nn)) + '</b><span class="sub">' + (plk === "terra" ? "La Terra non ha ore planetarie" : on ? "fino alle " + hhmm(op.end) + " · +1 dado a chi gioca qui" : "la prossima ora " + pl.nn + " è alle " + (ore[0] ? hhmm(ore[0].start) : "--")) + '</span></div></div><div class="barra"><i style="width:' + Math.round(clamp(prog, 0, 1) * 100) + '%"></i></div><p class="sub">Sposta il Sole dalla prima pagina per vedere come cambia.</p>';
+  }
+
+  /* ---------- la giocata ---------- */
+  var DADI = { el: null, pos: "rischiosa", ext: { ora: false, stella: false, spingi: false }, last: null, scrive: null };
+  P.giocata = function () {
+    var s = SEC[GIOCATA.sec], c = CAPO[s.c];
+    var h = '<section class="wrap gh"><div class="briciole" style="color:var(--mu)"><a href="#home">Solaria</a><span>›</span><span>' + esc(c.n) + '</span><span>›</span><a href="#luogo/' + s.id + '" style="color:var(--acc)">' + esc(s.n) + '</a></div><h1 class="t-big">' + esc(GIOCATA.n) + '</h1><p class="lead">' + esc(GIOCATA.sub) + '</p><div class="gh-m"><span class="chip">' + GIOCATA.posts.length + ' post</span><span class="chip">3 personaggi</span><span class="chip on" id="ghOra"></span></div></section><section class="wrap" id="posts">';
+    GIOCATA.posts.forEach(function (po, i) { h += postHtml(po, i); });
+    h += '</section><section class="wrap rispondi" id="rispondi"><div><div class="chi-scrive" id="chiScrive"></div><textarea id="testo" placeholder="Scrivi il tuo post. Il lancio dei dadi lo aggiungi dal tavolo qui accanto."></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn" data-toast="Anteprima: il post appare come gli altri, con la tua carta a sinistra.">Anteprima</button><button class="btn btn-g" data-pubblica>Pubblica</button></div></div>' +
+      '<div class="box tavolo"><h4 class="k">Il lancio delle stelle</h4><label>Elemento</label><div class="seg" id="sElem"></div><label>Posizione</label><div class="seg tre" id="sPos">' +
+      [["controllata", "Controllata"], ["rischiosa", "Rischiosa"], ["disperata", "Disperata"]].map(function (x) { return '<button data-pos="' + x[0] + '">' + x[1] + "</button>"; }).join("") + '</div><label>Il cielo</label><div class="extra">' +
+      '<label><input type="checkbox" data-ext="ora"> <span id="extOra">+1 dado: è l\'ora del pianeta di questo luogo</span></label><label><input type="checkbox" data-ext="stella"> +1 dado: la stella favorevole dell\'oroscopo (una volta al giorno)</label><label><input type="checkbox" data-ext="spingi"> +1 dado: spingi la magia (Esaurimento +2)</label></div>' +
+      '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-g" data-tira style="flex:1;justify-content:center">Tira i dadi</button><button class="btn" data-metti>Nel post</button></div><div class="esito" id="esito"><span class="sub">Scegli l\'Elemento e tira: il dado più alto decide.</span></div></div></section>';
+    return h + cred();
+  };
+  function postHtml(po, i) {
+    var p = PG[po.pg], s = segnoSole(new Date(p.nato)), e = elDom(p);
+    var el = EL_ORD.map(function (k) { if (!p.el[k]) return ""; var dots = ""; for (var j = 0; j < 4; j++) dots += '<i class="' + (j < p.el[k] ? "on" : "") + '"></i>'; return "<div><span>" + EL[k].n + '</span><span class="el-p" style="--c:' + EL[k].c + '">' + dots + "</span></div>"; }).join("");
+    var esa = ""; for (var j = 0; j < 8; j++) esa += '<i class="' + (j < p.esa ? "on" : "") + '"></i>';
+    return '<article class="post" style="--pc:' + EL[e].c + '" id="p' + i + '"><div class="post-pg"><a class="fr" href="#carta/' + po.pg + '"><img src="' + U(p.img, 500, 660, "&crop=faces") + '" alt="' + esc(p.n) + '"><span class="sym">' + s.g + "\uFE0E</span></a><div><b>" + esc(p.n) + '</b><span class="rl">' + esc(p.ord) + " · Casa " + esc(cap(p.casa)) + " · " + esc(s.n) + '</span><div class="post-st">' + el + '<div><span>Esaurimento</span><span class="esa">' + esa + "</span></div></div></div></div>" +
+      '<div class="post-b"><div class="post-m"><span>' + esc(po.quando) + " · " + sym(PIANETI[po.ora].g) + " ora " + esc(PIANETI[po.ora].nn) + "</span><span>#" + (i + 1) + "</span></div>" +
+      (po.tiro ? lancioHtml(po.tiro) : "") + '<div class="post-t">' + po.body.map(function (b) { return "<p>" + b + "</p>"; }).join("") + '</div><div class="post-a"><button data-cita="' + i + '">Cita</button><button data-toast="Nel prototipo il post non si modifica.">Modifica</button></div></div></article>';
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function lancioHtml(t) {
+    var mx = Math.max.apply(null, t.d);
+    return '<div class="lancio"><div class="dadi">' + t.d.map(function (v) { return '<span class="dado' + (v === 6 ? " sei" : v === mx ? " alto" : "") + '">' + v + "</span>"; }).join("") + "</div><div><b>" + esc(t.es) + "</b><small>" + esc(t.note) + "</small></div></div>";
+  }
+  INIT.giocata = function () {
+    DADI.scrive = DADI.scrive && PG[DADI.scrive] ? DADI.scrive : ST.pg;
+    paintChiScrive(); paintElem();
+    qa("#sPos button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-pos") === DADI.pos); });
+    var op = oraCorrente, s = SEC[GIOCATA.sec], on = bonus(s);
+    q("#ghOra").innerHTML = sym(PIANETI[op.pl].g) + " adesso: ora " + PIANETI[op.pl].nn + (on ? " · +1 dado qui" : "");
+    var cb = q('[data-ext="ora"]'); cb.checked = on; DADI.ext.ora = on; cb.disabled = !on;
+    q("#extOra").textContent = on ? "+1 dado: è l'ora " + PIANETI[op.pl].nn + ", e L'Orbe è sotto il Sole e Giove" : "+1 dado nell'ora del Sole o di Giove (adesso è l'ora " + PIANETI[op.pl].nn + ")";
+    var bz = store("bozza"); if (bz) q("#testo").value = bz;
+  };
+  function paintChiScrive() {
+    var b = q("#chiScrive"); if (!b) return;
+    b.innerHTML = '<span class="k" style="align-self:center;margin-right:4px">Scrivi come</span>' + MIEI.map(function (k) { var p = PG[k]; return '<button data-scrive="' + k + '" class="' + (k === DADI.scrive ? "on" : "") + '" style="--pc:' + EL[elDom(p)].c + '"><img src="' + U(p.img, 60, 60, "&crop=faces") + '" alt="">' + esc(p.n.split(" ")[0]) + "</button>"; }).join("");
+  }
+  function paintElem() {
+    var p = PG[DADI.scrive], b = q("#sElem"); if (!b) return;
+    if (!DADI.el || !p.el[DADI.el]) DADI.el = elDom(p);
+    b.innerHTML = EL_ORD.map(function (k) { return '<button data-el="' + k + '" class="' + (k === DADI.el ? "on" : "") + '" style="color:' + (p.el[k] ? EL[k].c : "var(--mu)") + '"><span class="sym">' + (k === "fuoco" || k === "aria" ? "\u25B3" : "\u25BD") + "</span>" + EL[k].n + " " + p.el[k] + "</button>"; }).join("");
+  }
+  function tira() {
+    var p = PG[DADI.scrive], n = p.el[DADI.el] || 0, extra = 0, note = [EL[DADI.el].n + " " + n];
+    if (DADI.ext.ora) { extra++; note.push("+1 ora del pianeta"); }
+    if (DADI.ext.stella) { extra++; note.push("+1 stella favorevole"); }
+    if (DADI.ext.spingi) { extra++; note.push("+1 Esaurimento +2"); }
+    var tot = n + extra, zero = tot === 0, dd = [];
+    for (var i = 0; i < (zero ? 2 : tot); i++) dd.push(1 + Math.floor(Math.random() * 6));
+    var best = zero ? Math.min.apply(null, dd) : Math.max.apply(null, dd), sei = dd.filter(function (x) { return x === 6; }).length;
+    var pos = DADI.pos, es, cons;
+    if (!zero && sei >= 2) { es = "Allineamento"; cons = "Critico: le stelle si mettono in fila. Effetto aumentato, nessun prezzo."; }
+    else if (best === 6) { es = "Successo pieno"; cons = "Ci riesci, senza conseguenze."; }
+    else if (best >= 4) { es = "Successo parziale"; cons = { controllata: "Ci riesci, con un piccolo prezzo.", rischiosa: "Ci riesci, ma qualcosa va storto: una complicazione o un'Esaurimento.", disperata: "Ci riesci, e lo paghi caro: una Crepa o una complicazione seria." }[pos]; }
+    else { es = "Fallimento"; cons = { controllata: "Non ci riesci: puoi riprovare in un altro modo.", rischiosa: "Non ci riesci e la situazione peggiora.", disperata: "Non ci riesci, e il prezzo arriva subito." }[pos]; }
+    note.push(cap(pos));
+    DADI.last = { el: DADI.el, d: dd, pos: pos, es: es, note: note.join(" · ") + (zero ? " · zero dadi: il più basso di due" : "") };
+    var e = q("#esito");
+    e.innerHTML = '<div class="dadi" style="display:flex;gap:6px;margin-bottom:10px">' + dd.map(function (v) { return '<span class="dado rot' + (v === 6 ? " sei" : v === best ? " alto" : "") + '">' + v + "</span>"; }).join("") + "</div><b class=\"t-sm\" style=\"font-size:18px\">" + esc(es) + '</b><div class="sub" style="text-transform:none;font-family:var(--f-tx);font-size:14px;letter-spacing:0">' + esc(cons) + '</div><div class="sub">' + esc(DADI.last.note) + "</div>";
+    dd.forEach(function (v, i) { campana(v === 6 ? 784 : 440 + v * 30, i * 0.06, 0.05); });
+  }
+  function pubblica() {
+    var ta = q("#testo"), v = ta.value.trim(); if (!v) { toast("Scrivi qualcosa, prima: anche le stelle aspettano."); return; }
+    var po = { pg: DADI.scrive, quando: "adesso", ora: oraCorrente.pl, tiro: DADI.last && DADI.last.inPost ? DADI.last : null, body: v.split(/\n{2,}/).map(function (x) { return esc(x).replace(/\n/g, "<br>"); }) };
+    GIOCATA.posts.push(po);
+    q("#posts").insertAdjacentHTML("beforeend", postHtml(po, GIOCATA.posts.length - 1));
+    ta.value = ""; store("bozza", ""); DADI.last = null;
+    var nuovo = q("#p" + (GIOCATA.posts.length - 1)); nuovo.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "center" });
+    var r = nuovo.getBoundingClientRect(); setTimeout(function () { polvere(r.left + 120, r.top + 120); }, 400);
+    toast("Pubblicato come <b>" + esc(PG[po.pg].n) + "</b>.");
+  }
+
+  /* ---------- la carta natale (la scheda) ---------- */
+  function cartaCalc(p) {
+    var nato = new Date(p.nato + "T00:00:00"); nato = new Date(nato.getTime() + p.ora * 3600e3);
+    var n = giorniJ2000(nato), sl = lonSole(nato), g = giornata(nato);
+    var pl = {
+      sole: sl, luna: lonLuna(nato), mercurio: norm360(sl + 22 * Math.sin(2 * Math.PI * n / 115.88)), venere: norm360(sl + 45 * Math.sin(2 * Math.PI * n / 583.92 + 1)),
+      marte: norm360(355.43 + 0.52402 * n), giove: norm360(34.35 + 0.08309 * n), saturno: norm360(50.08 + 0.03346 * n)
+    };
+    var asc = norm360(sl + (p.ora - g.alba) * 15), opNato = oraPianeta(nato, p.ora);
+    return { pl: pl, asc: asc, sole: segnoDa(sl), luna: segnoDa(pl.luna), ascS: segnoDa(asc), ora: opNato };
+  }
+  function ruotaSvg(cc) {
+    function A(lon) { return 180 + (lon - cc.asc); }
+    function P2(r, lon) { var a = A(lon) * RAD; return [r * Math.cos(a), -r * Math.sin(a)]; }
+    var s = '<svg viewBox="-215 -215 430 430" role="img" aria-label="Carta del cielo">';
+    s += '<circle r="205" style="fill:var(--pan);stroke:var(--acc)" stroke-width="1.2"/><circle r="172" fill="none" style="stroke:var(--acc)" stroke-width=".8"/><circle r="112" fill="none" style="stroke:var(--ln3)"/><circle r="58" fill="none" style="stroke:var(--ln3)"/>';
+    for (var i = 0; i < 12; i++) {
+      var a = P2(172, i * 30), b = P2(205, i * 30), gl = P2(188, i * 30 + 15);
+      s += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" style="stroke:var(--acc)" stroke-width=".7"/>';
+      s += '<text class="rz" x="' + gl[0].toFixed(1) + '" y="' + gl[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central" style="fill:' + EL[SEGNI[i].el].c + '">' + SEGNI[i].g + "\uFE0E</text>";
+      var h1 = P2(58, cc.asc + i * 30), h2 = P2(172, cc.asc + i * 30), hn = P2(68, cc.asc + i * 30 + 15);
+      s += '<line x1="' + h1[0].toFixed(1) + '" y1="' + h1[1].toFixed(1) + '" x2="' + h2[0].toFixed(1) + '" y2="' + h2[1].toFixed(1) + '" style="stroke:var(--ln3)" stroke-width="' + (i % 3 === 0 ? 1.4 : 0.6) + '"/>';
+      s += '<text class="rn" x="' + hn[0].toFixed(1) + '" y="' + hn[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central">' + (i + 1) + "</text>";
+    }
+    var ks = Object.keys(cc.pl), pos = {}, placed = [];
+    ks.forEach(function (k) { var lon = cc.pl[k], r = 146; placed.forEach(function (x) { var df = Math.abs(norm360(lon - x.lon + 180) - 180); if (df < 9 && Math.abs(x.r - r) < 14) r -= 20; }); placed.push({ lon: lon, r: r }); pos[k] = { lon: lon, r: r }; });
+    var ASP = [[180, "#d36b5c"], [90, "#d36b5c"], [120, "#8cc070"], [60, "#5aa9ff"]];
+    for (var x = 0; x < ks.length; x++) for (var y = x + 1; y < ks.length; y++) {
+      var df = Math.abs(norm360(cc.pl[ks[x]] - cc.pl[ks[y]] + 180) - 180);
+      ASP.forEach(function (as) { if (Math.abs(df - as[0]) < 6) { var p1 = P2(108, cc.pl[ks[x]]), p2 = P2(108, cc.pl[ks[y]]); s += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="' + as[1] + '" stroke-width="1" opacity=".75"/>'; } });
+    }
+    ks.forEach(function (k) { var o = pos[k], pp = P2(o.r, o.lon), t = P2(172, o.lon), t2 = P2(o.r + 10, o.lon); s += '<line x1="' + t[0].toFixed(1) + '" y1="' + t[1].toFixed(1) + '" x2="' + t2[0].toFixed(1) + '" y2="' + t2[1].toFixed(1) + '" style="stroke:var(--acc)" stroke-width=".6"/><text class="rp" x="' + pp[0].toFixed(1) + '" y="' + pp[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central">' + PIANETI[k].g + "\uFE0E</text>"; });
+    var ac = P2(214, cc.asc);
+    s += '<line x1="-215" y1="0" x2="-172" y2="0" style="stroke:var(--acc)" stroke-width="2"/><text x="-206" y="-8" font-family="Space Mono, monospace" font-size="9" style="fill:var(--acc)">AC</text>';
+    s += '<text text-anchor="middle" y="-6" font-family="Playfair Display, serif" font-weight="900" font-size="15" style="fill:var(--hd)">' + cc.sole.g + "\uFE0E " + esc(cc.sole.n.toUpperCase()) + '</text><text text-anchor="middle" y="12" font-family="Space Mono, monospace" font-size="7.5" style="fill:var(--mu)">LUNA ' + esc(cc.luna.n.toUpperCase()) + " · ASC " + esc(cc.ascS.n.toUpperCase()) + "</text>";
+    return s + "</svg>";
+  }
+  P.carta = function (k) {
+    var p = PG[k] || PG.regulus; k = PG[k] ? k : "regulus";
+    var cc = cartaCalc(p), e = elDom(p), o = oroscopo(cc.sole.k, adesso);
+    var info = "<dt>Nato</dt><dd>" + dataIt(new Date(p.nato)) + " " + p.nato.slice(0, 4) + ", alle " + hhmm(p.ora) + "</dd><dt>Età</dt><dd>" + etaAnni(p.nato) + " anni</dd><dt>Ordine</dt><dd>" + esc(p.ord) + "</dd><dt>Casa</dt><dd>" + esc(cap(p.casa)) + "</dd><dt>Ruolo</dt><dd>" + esc(p.ruolo) + " · " + esc(p.anno) + "</dd><dt>Soprannome</dt><dd>" + esc(p.sop) + "</dd><dt>Provenienza</dt><dd>" + esc(p.prov) + "</dd><dt>Famiglia</dt><dd>" + esc(p.fam) + "</dd><dt>Giocato da</dt><dd>" + esc(p.player) + "</dd>";
+    var h = '<section class="wrap ch-top" style="--pc:' + EL[e].c + '"><div class="briciole" style="color:var(--mu);margin-bottom:18px"><a href="#home">Solaria</a><span>›</span><a href="#registro">Il Registro</a><span>›</span><span style="color:var(--acc)">' + esc(p.n) + "</span></div>" +
+      '<div class="ch-g"><div class="ch-ri"><img src="' + U(p.img, 640, 860, "&crop=faces") + '" alt="' + esc(p.n) + '"></div>' +
+      '<div class="ch-n"><span class="k">Carta natale · ' + (p.png ? "personaggio dello staff" : "approvata") + '</span><h1 class="t-big">' + esc(p.n) + '</h1><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip on">' + sym(cc.sole.g) + " Sole in " + esc(cc.sole.n) + '</span><span class="chip">' + sym(cc.luna.g) + " Luna in " + esc(cc.luna.n) + '</span><span class="chip">AC ' + esc(cc.ascS.n) + '</span></div><blockquote class="ch-cit">' + esc(p.cit) + '</blockquote><dl class="dl">' + info + "</dl></div>" +
+      '<div class="ruota">' + ruotaSvg(cc) + '<div class="ruota-l">' + Object.keys(cc.pl).map(function (pk) { return "<span>" + sym(PIANETI[pk].g) + esc(PIANETI[pk].n) + " in " + esc(segnoDa(cc.pl[pk]).n) + "</span>"; }).join("") + "</div></div></div></section>";
+    var el = EL_ORD.map(function (x) { return '<div><span style="color:' + EL[x].c + '">' + EL[x].n + '</span><span class="barra" style="--c:' + EL[x].c + '"><i style="width:' + p.el[x] * 25 + "%;background:" + EL[x].c + '"></i></span><span>' + p.el[x] + "</span></div>"; }).join("");
+    var tr = ""; for (var i = 0; i < 8; i++) tr += '<button data-esa="' + i + '" class="' + (i < p.esa ? "on" : "") + '" aria-label="Esaurimento ' + (i + 1) + '"></button>';
+    h += '<section class="wrap ch-b">' +
+      '<div class="box"><h3 class="k">Gli Elementi</h3><div class="elem">' + el + '</div><p class="sub" style="margin-top:14px">Potenza ' + p.pot + " su 5 · nato nell'ora " + esc(PIANETI[cc.ora.pl].nn) + "</p></div>" +
+      '<div class="box"><h3 class="k">Esaurimento</h3><div class="tracce" id="tracce">' + tr + '</div><p class="sub" style="margin-top:10px">Si riempie spingendo la magia. A 8 la magia si spegne fino alla ricarica: ' + esc(EL[e].ric) + '.</p><h3 class="k" style="margin-top:16px">Crepe</h3><p style="margin:6px 0 0">' + (p.crepe.length ? p.crepe.map(esc).join(", ") : "Nessuna, per ora.") + "</p></div>" +
+      '<div class="box"><h3 class="k">I Doni</h3><p style="margin:6px 0 0">' + p.doni.map(function (x) { return "<b style=\"color:var(--hd)\">" + esc(x) + "</b>"; }).join("<br>") + "</p><p class=\"sub\" style=\"margin-top:12px\">Ordine: " + esc(p.ord) + "</p></div>" +
+      '<div class="box"><h3 class="k">I Legami</h3><div class="legami">' + p.legami.map(function (l) { var x = PG[l[0]]; return '<a href="#carta/' + l[0] + '"><img src="' + U(x.img, 80, 80, "&crop=faces") + '" alt=""><span><b>' + esc(x.n) + "</b><small>" + esc(l[1]) + "</small></span></a>"; }).join("") + "</div></div>" +
+      '<div class="box"><h3 class="k">L\'oroscopo di oggi · ' + esc(cc.sole.n) + '</h3><p class="oro-t" style="margin:8px 0 0">' + esc(o.t) + '</p><div class="oro-m"><span>Fortuna ' + pips(o.f) + "</span><span>Potere " + pips(o.po) + "</span></div></div>" +
+      '<div class="box"><h3 class="k">Le sue giocate</h3><div class="ult">' + ARGOMENTI.filter(function (a) { return a.pg.indexOf(k) > -1; }).map(function (a) { return '<a href="' + a.go + '"><b>' + esc(a.n) + "</b><small>" + esc(a.e) + "</small></a>"; }).join("") + "</div>" + (p.mio ? '<button class="btn" style="margin-top:12px" data-setpg="' + k + '">Gioca come ' + esc(p.n.split(" ")[0]) + "</button>" : "") + "</div></section>";
+    return h + cred();
+  };
+  P.carta.titolo = function (k) { return (PG[k] || PG.regulus).n; };
+
+  /* ---------- il Registro ---------- */
+  var FIL = { el: "", casa: "" };
+  P.registro = function () {
+    var h = '<section class="lh" style="min-height:min(52vh,460px)"><img src="' + U(FOTO.registro, 1900, 900) + '" alt=""><div class="wrap lh-t"><div class="briciole"><a href="#home">Solaria</a><span>›</span><span style="color:#e8b04a">Le Effemeridi</span></div><h1 class="t-big">Il Registro</h1><p class="lead">Tutte le carte natali approvate. Ogni stella ha un nome: filtra per Elemento o per Casa.</p></div></section>';
+    h += '<section class="wrap"><div class="filtri" id="filtri"><button data-fil="" class="on">Tutti</button><span class="sep"></span>' + EL_ORD.map(function (k) { return '<button data-fil="el:' + k + '" style="color:' + EL[k].c + '">' + EL[k].n + "</button>"; }).join("") + '<span class="sep"></span>' + ["aer", "ignis", "terra", "aqua"].map(function (k) { return '<button data-fil="casa:' + k + '">Casa ' + cap(k) + "</button>"; }).join("") + '</div><div class="reg-g" id="regG">' + PGK.map(volto).join("") + '<div class="vuoto" id="regVuoto" style="display:none">Nessuna stella con questo filtro. Per ora.</div></div>' +
+      '<div class="box" style="margin-top:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><span class="k">Schede in revisione · 2</span><p style="margin:6px 0 0">Lo staff ha l\'astrolabio in mano. Prenota il tuo volto prima di scrivere la carta.</p></div><a class="btn btn-g" href="#manuale/risveglio">Come si scrive una carta natale</a></div></section>';
+    return h + cred();
+  };
+  function filtra() {
+    var n = 0; qa("#regG .volto").forEach(function (v) { var ok = (!FIL.el || v.getAttribute("data-el") === FIL.el) && (!FIL.casa || v.getAttribute("data-casa") === FIL.casa); v.classList.toggle("no", !ok); if (ok) n++; });
+    q("#regVuoto").style.display = n ? "none" : "";
+  }
+
+  /* ---------- il Firmamento ---------- */
+  var FIR = { sel: null, rot: 0 };
+  P.firmamento = function () {
+    FIR.sel = FIR.sel || segnoSole(adesso).k;
+    var h = '<section class="wrap" style="padding:46px 0 0"><span class="k">Le Effemeridi · gli oroscopi dell\'Osservatorio</span><h1 class="t-big" style="margin-top:12px">Il Firmamento</h1><p class="lead" style="max-width:620px">Gira la ruota: il segno sotto la freccia d\'oro si apre. Urano regge i segni, Marte gli Elementi, Nettuno gli strumenti dell\'Osservatorio.</p></section><section class="wrap fi-g"><div class="ruota-z" id="ruotaZ">' + ruotaZod() + '</div><div class="segno-d" id="segnoD"></div></section>';
+    h += '<section class="wrap" style="padding:20px 0 50px"><div class="capi-h"><div><span class="k">Il tuo cielo</span><h2 class="t-mid" style="margin-top:12px">Sotto quale stella sei nato?</h2></div></div><div class="tuo"><form class="tuo-f box" id="tuoF"><label>Giorno<input type="number" min="1" max="31" value="1" id="tG"></label><label>Mese<select id="tM">' + MESI.map(function (m, i) { return '<option value="' + i + '"' + (i === 7 ? " selected" : "") + ">" + m + "</option>"; }).join("") + '</select></label><label>Anno<input type="number" min="1950" max="2026" value="2008" id="tA"></label><label>Ora<input type="time" value="06:10" id="tO"></label><button class="btn btn-g" type="submit">Leggi il cielo</button></form><div class="box tuo-r" id="tuoR"></div></div></section>';
+    h += '<section class="wrap" style="padding:10px 0 40px"><div class="capi-h"><div><span class="k">Quattro Elementi, sei unioni e un\'eccezione</span><h2 class="t-mid" style="margin-top:12px">Le Affinità</h2></div></div><div class="affi">' + AFFI.map(function (a) { return "<div><b>" + a[0] + '</b><em><span style="color:' + EL[a[1]].c + '">' + EL[a[1]].n + '</span> + <span style="color:' + EL[a[2]].c + '">' + EL[a[2]].n + "</span></em><p>" + a[3] + "</p></div>"; }).join("") + '<div class="ombra"><b>' + OMBRA[0] + "</b><em>" + OMBRA[1] + "</em><p>" + OMBRA[2] + "</p></div></div></section>";
+    var lune = "", dd = new Date(adesso); for (var i = 0; i < 30; i++) { var x = new Date(dd.getTime() + i * 864e5), f = faseLuna(x); lune += '<div class="luna' + (i === 0 ? " oggi" : "") + '"><svg viewBox="-13 -13 26 26">' + lunaSvg(f.f, 11) + "</svg>" + x.getDate() + "</div>"; }
+    h += '<section class="wrap" style="padding:10px 0 20px"><div class="capi-h"><div><span class="k">La Luna regge le Effemeridi</span><h2 class="t-mid" style="margin-top:12px">I prossimi trenta giorni</h2></div><p style="max-width:420px;margin:0">Luna piena: i Lupi Mannari giocano con un dado in più. Luna nuova: l\'Ombra si fa sentire, e il Bosco dei Lamenti è più buio.</p></div><div class="lune">' + lune + "</div></section>";
+    return h + cred();
+  };
+  function ruotaZod() {
+    var s = '<svg viewBox="-230 -230 460 460" id="rzSvg"><g id="rzG">';
+    SEGNI.forEach(function (z, i) {
+      var a1 = -90 + i * 30 - 15, a2 = a1 + 30, p = pt(175, a1 + 15);
+      s += '<g class="zs" data-zs="' + z.k + '" tabindex="0" role="button" aria-label="' + z.n + '"><path d="' + arco(95, 220, a1, a2) + '"/><text x="' + p[0].toFixed(1) + '" y="' + p[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central">' + z.g + "\uFE0E</text></g>";
+    });
+    s += '</g><circle r="92" style="fill:var(--bg);stroke:var(--acc)" stroke-width="1.2"/><g id="rzC"></g><path d="M0,-224 l-8,-14 h16z" style="fill:var(--acc)"/></svg>';
+    return s;
+  }
+  function paintSegno() {
+    var z = SEG[FIR.sel], o = oroscopo(z.k, adesso), b = q("#segnoD"); if (!b) return;
+    qa(".zs").forEach(function (g) { g.classList.toggle("on", g.getAttribute("data-zs") === z.k); });
+    var pg = PGK.filter(function (k) { return segnoSole(new Date(PG[k].nato)).k === z.k; });
+    q("#rzC").innerHTML = '<text text-anchor="middle" y="-4" font-family="Noto Sans Symbols, serif" font-size="58" style="fill:var(--acc)" dominant-baseline="central">' + z.g + '\uFE0E</text><text text-anchor="middle" y="46" font-family="Space Mono, monospace" font-size="9" letter-spacing="2" style="fill:var(--mu)">' + z.n.toUpperCase() + "</text>";
+    b.innerHTML = '<span class="k">Il Firmamento · ' + (FIR.sel === segnoSole(adesso).k ? "il Sole è qui adesso" : "gira la ruota") + '</span><div class="big" style="margin:12px 0 6px">' + sym(z.g) + esc(z.n) + '</div><div class="sub">dal ' + z.da[1] + " " + MESI[z.da[0] - 1] + " al " + z.a[1] + " " + MESI[z.a[0] - 1] + ' · <span style="color:' + EL[z.el].c + '">' + EL[z.el].n + "</span> · governato " + esc(PIANETI[z.r].nn) + " " + PIANETI[z.r].g + "\uFE0E</div>" +
+      '<p class="lead" style="margin:16px 0 0">' + esc(cap(z.kw)) + ".</p>" +
+      '<div class="trio"><div class="box"><span class="k">La luce</span><p>' + esc(z.luce) + '</p></div><div class="box"><span class="k">L\'ombra</span><p>' + esc(z.ombra) + '</p></div><div class="box"><span class="k">All\'Accademia</span><p>' + esc(z.aca) + "</p></div></div>" +
+      '<div class="box" style="margin-top:12px"><span class="k">Oggi, per ' + esc(z.n) + '</span><p class="oro-t" style="margin:8px 0 0">' + esc(o.t) + '</p><div class="oro-m"><span>Fortuna ' + pips(o.f) + "</span><span>Amore " + pips(o.am) + "</span><span>Potere " + pips(o.po) + "</span></div>" +
+      (pg.length ? '<p class="sub" style="margin-top:12px">Nel Registro: ' + pg.map(function (k) { return '<a href="#carta/' + k + '" style="color:var(--acc)">' + esc(PG[k].n) + "</a>"; }).join(", ") + "</p>" : "") + "</div>";
+  }
+  INIT.firmamento = function () {
+    paintSegno(); tuoCielo();
+    var svg = q("#rzSvg"), g = q("#rzG"), drag = null;
+    function ang2(e) { var b = svg.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2; return Math.atan2(y, x) / RAD; }
+    function setRot() { g.setAttribute("transform", "rotate(" + FIR.rot.toFixed(2) + ")"); qa("text", g).forEach(function (t) { t.setAttribute("transform", "rotate(" + (-FIR.rot).toFixed(2) + " " + t.getAttribute("x") + " " + t.getAttribute("y") + ")"); }); }
+    function alto() { var a = norm360(-FIR.rot), i = Math.round(a / 30) % 12; return SEGNI[i].k; }
+    function snap() { var i = SEG[FIR.sel].i; FIR.rot = -i * 30; g.style.transition = "transform .6s cubic-bezier(.4,0,.2,1)"; setRot(); setTimeout(function () { g.style.transition = ""; }, 650); }
+    snap();
+    svg.addEventListener("pointerdown", function (e) { drag = { a: ang2(e), r: FIR.rot, moved: false }; try { svg.setPointerCapture(e.pointerId); } catch (er) {} });
+    svg.addEventListener("pointermove", function (e) { if (!drag) return; var da = ang2(e) - drag.a; if (Math.abs(da) > 2) drag.moved = true; FIR.rot = drag.r + da; setRot(); var a = alto(); if (a !== FIR.sel) { FIR.sel = a; paintSegno(); ticchio(); } });
+    svg.addEventListener("pointerup", function (e) { if (drag && !drag.moved) { var zs = d.elementFromPoint(e.clientX, e.clientY); zs = zs && zs.closest(".zs"); if (zs) { FIR.sel = zs.getAttribute("data-zs"); paintSegno(); } } drag = null; snap(); });
+    qa(".zs").forEach(function (z) { z.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); FIR.sel = z.getAttribute("data-zs"); paintSegno(); snap(); } }); });
+    q("#tuoF").addEventListener("submit", function (e) { e.preventDefault(); tuoCielo(true); });
+  };
+  function tuoCielo(anim) {
+    var g = +q("#tG").value || 1, m = +q("#tM").value, a = +q("#tA").value || 2008, o = (q("#tO").value || "12:00").split(":");
+    var p = { nato: a + "-" + pad(m + 1) + "-" + pad(g), ora: (+o[0]) + (+o[1]) / 60, el: {} };
+    var cc = cartaCalc(p), el = EL[cc.sole.el], casa = EL[cc.sole.el].casa;
+    q("#tuoR").innerHTML = '<span class="k">Il cielo del ' + g + " " + MESI[m] + " " + a + ", ore " + hhmm(p.ora) + '</span><div class="big" style="margin:12px 0">' + sym(cc.sole.g) + esc(cc.sole.n) + '</div><dl class="dl"><dt>Luna</dt><dd>' + cc.luna.g + "\uFE0E " + esc(cc.luna.n) + "</dd><dt>Ascendente</dt><dd>" + cc.ascS.g + "\uFE0E " + esc(cc.ascS.n) + '</dd><dt>Elemento</dt><dd style="color:' + el.c + '">' + el.n + "</dd><dt>La tua Casa</dt><dd>Casa " + cap(casa) + "</dd><dt>Ti governa</dt><dd>" + PIANETI[cc.sole.r].g + "\uFE0E " + esc(PIANETI[cc.sole.r].n) + "</dd><dt>Sei nato</dt><dd>nell'ora " + esc(PIANETI[cc.ora.pl].nn) + "</dd></dl><p class=\"sub\" style=\"margin-top:12px\">Il Risveglio decide il resto. Le stelle, come sempre, inclinano.</p>";
+    if (anim) { var r = q("#tuoR").getBoundingClientRect(); polvere(r.left + r.width / 2, r.top + 40); }
+  }
+
+  /* ---------- il Libro delle Stelle (manuale) ---------- */
+  var MAN = [
+    ["risveglio", "Il Risveglio", function () {
+      return '<p class="lead">Ogni Fae nasce con la magia addormentata. A diciotto anni, la notte del Risveglio, l\'Accademia la sveglia sotto il cielo aperto, e le stelle dicono quale Elemento si è acceso.</p>' +
+        "<h3>Come si scrive una carta natale</h3><p>La scheda di Solaria si chiama <b>carta natale</b>. Si scrive in <b>Schede in revisione</b> e contiene: nome, giorno e ora di nascita, Ordine, Elementi, Doni, famiglia e un ritratto prenotato in <b>Prestavolti</b>. Dal giorno e dall'ora il forum calcola da solo Sole, Luna, Ascendente e l'ora planetaria di nascita.</p>" +
+        '<table class="tab"><tr><th>Cosa scegli</th><th>Quanto</th><th>Note</th></tr><tr><td><b>Elementi</b></td><td>5 punti tra Fuoco, Acqua, Aria e Terra (massimo 4 in uno)</td><td>Quasi tutti ne hanno uno solo forte. Due Elementi sono rari. Quattro: una volta per generazione.</td></tr><tr><td><b>Ordine</b></td><td>uno</td><td>Si scopre alla Trasformazione, di solito prima dei diciott\'anni.</td></tr><tr><td><b>Doni</b></td><td>due</td><td>Un dono dell\'Elemento e uno dell\'Ordine.</td></tr><tr><td><b>Potenza</b></td><td>da 1 a 5</td><td>Quanto pesa la tua magia. Lo staff la conferma all\'approvazione.</td></tr></table>' +
+        '<p class="nota">Le Case dell\'Accademia seguono l\'Elemento del segno solare: Fuoco va in Ignis, Acqua in Aqua, Aria in Aer, Terra in Terra. Le eccezioni si chiedono allo staff, con una buona storia.</p>';
+    }],
+    ["elementi", "Elementi e Affinità", function () {
+      return "<p>Gli Elementi sono quattro. Ognuno si ricarica in modo diverso, e unendosi a un altro fa nascere un'Affinità.</p>" +
+        '<table class="tab"><tr><th>Elemento</th><th>Cosa fa</th><th>Si ricarica</th></tr>' + EL_ORD.map(function (k) { return '<tr><td><b style="color:' + EL[k].c + '">' + EL[k].n + "</b></td><td>" + esc(EL[k].d) + "</td><td>" + esc(EL[k].ric) + "</td></tr>"; }).join("") + "</table><h3>Le Affinità</h3><p>Chi ha due Elementi può unirli. Le unioni sono sei.</p>" +
+        '<div class="affi">' + AFFI.map(function (a) { return "<div><b>" + a[0] + "</b><em>" + EL[a[1]].n + " + " + EL[a[2]].n + "</em><p>" + a[3] + "</p></div>"; }).join("") + '<div class="ombra"><b>' + OMBRA[0] + "</b><em>" + OMBRA[1] + "</em><p>" + OMBRA[2] + "</p></div></div>";
+    }],
+    ["ordini", "Gli Ordini", function () {
+      return "<p>L'Ordine è la seconda natura di un Fae: la forma che prende, l'istinto che segue, il modo in cui si ricarica. Si gioca come un secondo dado di pelle.</p>" +
+        '<div class="ordini">' + ORDINI.map(function (o) { return "<div><b>" + o[0] + "</b><small>" + o[1] + "</small><p>" + o[2] + "</p></div>"; }).join("") + "</div>";
+    }],
+    ["sistema", "Il lancio delle stelle", function () {
+      return "<p>Quando l'esito è incerto, si tirano dadi a sei facce: tanti quanti i punti nell'Elemento che usi. Conta solo il dado più alto.</p>" +
+        '<table class="tab"><tr><th>Dado più alto</th><th>Esito</th></tr><tr><td><b>6 e 6</b></td><td>Allineamento: critico, effetto aumentato.</td></tr><tr><td><b>6</b></td><td>Successo pieno.</td></tr><tr><td><b>4 o 5</b></td><td>Successo parziale: ci riesci, con un prezzo.</td></tr><tr><td><b>1, 2 o 3</b></td><td>Fallimento: la situazione peggiora.</td></tr></table>' +
+        "<h3>Posizione</h3><p><b>Controllata</b>, <b>Rischiosa</b> o <b>Disperata</b>: la decide chi gestisce la scena e dice quanto costa sbagliare. Più è disperata, più il prezzo pesa.</p>" +
+        "<h3>Esaurimento e Crepe</h3><p>Puoi <b>spingere la magia</b> per un dado in più: l'Esaurimento sale di 2. A 8 la magia si spegne finché non ti ricarichi con il tuo Elemento. Le ferite che restano si chiamano <b>Crepe</b>: segnano la scheda e cambiano il personaggio.</p>" +
+        '<p><a class="btn btn-g" href="#giocata">Prova il lancio in una giocata</a></p>';
+    }],
+    ["cielo", "Il cielo che gioca", function () {
+      return '<p class="lead">A Solaria il cielo non è uno sfondo: entra nelle regole.</p>' +
+        "<h3>Le ore dei pianeti</h3><p>Ogni capitolo del forum ha il suo pianeta: il Sole per il Cancello, la Luna per le Effemeridi, Giove per l'Accademia, Saturno per le Case, Venere per il Regno, Mercurio per il Fuori Gioco. La Terra regge <b>Oltre il Regno</b>, e non ha ore: là fuori il cielo non aiuta nessuno.</p><p>Il giorno e la notte sono divisi in dodici ore ciascuno, e ogni ora appartiene a un pianeta, nell'ordine antico: Saturno, Giove, Marte, Sole, Venere, Mercurio, Luna. Chi pubblica in un capitolo durante l'ora del suo pianeta tira <b>un dado in più</b>. Marte regge lo Stadio di Pitball e i Laboratori.</p>" +
+        "<h3>L'oroscopo</h3><p>Ogni mattina l'Atlas manda l'oroscopo del giorno. La sua <b>stella favorevole</b> vale un dado in più, una volta al giorno, a chi è nato sotto quel segno.</p>" +
+        "<h3>La Luna</h3><p>Con la luna piena i Lupi Mannari giocano con un dado in più. Con la luna nuova l'Ombra si fa sentire: chi va nel Bosco dei Lamenti tira in posizione Disperata.</p>";
+    }]
+  ];
+  var MANK = {}; MAN.forEach(function (m, i) { MANK[m[0]] = i; });
+  P.manuale = function (k) {
+    var i = MANK[k] != null ? MANK[k] : 0, m = MAN[i];
+    var h = '<section class="lh" style="min-height:min(46vh,420px)"><img src="' + U(FOTO.tomo, 1900, 900) + '" alt=""><div class="wrap lh-t"><div class="briciole"><a href="#home">Solaria</a><span>›</span><span>Le Effemeridi</span><span>›</span><span style="color:#e8b04a">Il Libro delle Stelle</span></div><h1 class="t-big">Il Libro delle Stelle</h1><p class="lead">Si legge prima del Risveglio. Le pagine piegate sono quelle importanti.</p></div></section>';
+    h += '<section class="wrap man"><nav class="man-n">' + MAN.map(function (x, j) { return '<a href="#manuale/' + x[0] + '" class="' + (j === i ? "on" : "") + '"><span>' + ["I", "II", "III", "IV", "V"][j] + "</span>" + x[1] + "</a>"; }).join("") + '</nav><article class="man-t"><span class="k">Capitolo ' + ["I", "II", "III", "IV", "V"][i] + '</span><h2 class="t-mid">' + m[1] + "</h2>" + m[2]() + '<div style="display:flex;justify-content:space-between;margin-top:30px;gap:10px">' + (i > 0 ? '<a class="btn" href="#manuale/' + MAN[i - 1][0] + '">← ' + MAN[i - 1][1] + "</a>" : "<span></span>") + (i < MAN.length - 1 ? '<a class="btn btn-g" href="#manuale/' + MAN[i + 1][0] + '">' + MAN[i + 1][1] + " →</a>" : "") + "</div></article></section>";
+    return h + cred();
+  };
+  P.manuale.titolo = function (k) { var i = MANK[k] != null ? MANK[k] : 0; return MAN[i][1] + " · Il Libro delle Stelle"; };
+
+  /* ---------- la pagina d'errore ---------- */
+  var PERSO = [[120, 330], [190, 250], [260, 300], [330, 210], [300, 120], [390, 150], [440, 80]];
+  var persoI = 0;
+  P.perso = function () {
+    persoI = 0;
+    var h = '<section class="perso"><div><span class="k">Errore 404 · stella non trovata</span><h1 class="t-big" style="margin:14px 0">Ti sei perso nel cielo</h1><p class="lead">Questa pagina non è in nessuna costellazione. Unisci le stelle nell\'ordine giusto e la Freccia ti riporta all\'Accademia.</p><p class="sub" id="persoS">Tocca la stella che pulsa.</p><a class="btn" href="#home" style="margin-top:14px">O torna subito all\'orologio</a></div><div class="costel"><svg viewBox="0 0 520 420" id="costel"><g id="costelL"></g>' +
+      PERSO.map(function (p, i) { return '<g class="st' + (i === 0 ? " prossimo" : "") + '" data-st="' + i + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i === PERSO.length - 1 ? 9 : 6) + '"/><circle class="hit" cx="' + p[0] + '" cy="' + p[1] + '" r="22"/></g>'; }).join("") + "</svg></div></section>";
+    return h;
+  };
+  function persoClick(i) {
+    if (i !== persoI) { toast("Non quella: segui la stella che pulsa."); return; }
+    var g = q('[data-st="' + i + '"]'); g.classList.remove("prossimo"); g.classList.add("fatto");
+    if (i > 0) { var a = PERSO[i - 1], b = PERSO[i]; q("#costelL").insertAdjacentHTML("beforeend", '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>'); }
+    campana(392 + i * 60, 0, 0.08);
+    persoI++;
+    if (persoI < PERSO.length) { q('[data-st="' + persoI + '"]').classList.add("prossimo"); q("#persoS").textContent = (PERSO.length - persoI) + " stelle alla Freccia."; }
+    else { q("#persoS").textContent = "La Freccia è accesa: si torna a casa."; var r = g.getBoundingClientRect(); polvere(r.left, r.top); setTimeout(function () { location.hash = "#home"; }, 1300); }
+  }
+
+  /* ================= LE FINESTRE DELLA BARRA ================= */
+  var POP = q("#pop"), popK = null;
+  function openPop(k, btn) {
+    if (popK === k) { closePop(); return; }
+    popK = k; qa(".tb [data-pop]").forEach(function (b) { b.classList.toggle("on", b === btn); });
+    var h = "";
+    if (k === "notifiche") h = popHead("\u263D", "Le stelle ti cercano", "Notifiche") + '<div class="pop-b">' + NOTIFICHE.map(function (n) { var p = PG[n[0]]; return '<a class="pop-i' + (n[3] ? " nuovo" : "") + '" href="#giocata"><img src="' + U(p.img, 60, 60, "&crop=faces") + '" alt=""><span><b style="color:var(--hd)">' + esc(p.n) + "</b> " + n[1] + "<small>" + esc(n[2]) + "</small></span></a>"; }).join("") + "</div>";
+    if (k === "posta") h = popHead("\u263F", "Mercurio porta la posta", "Messenger") + '<div class="pop-b">' + [["lyra", "Il divano resta mio. Ci vediamo a lezione."], ["astor", "Passi all'Osservatorio dopo cena."], ["tobias", "Allenamento alle sette, non dimenticarlo"]].map(function (m) { var p = PG[m[0]]; return '<a class="pop-i" href="#carta/' + m[0] + '"><img src="' + U(p.img, 60, 60, "&crop=faces") + '" alt=""><span><b style="color:var(--hd)">' + esc(p.n) + "</b><small>" + esc(m[1]) + "</small></span></a>"; }).join("") + '<button class="pop-i" style="width:100%" data-toast="Sul forum si apre il Messenger di ForumFree."><i>+</i>Scrivi un messaggio</button></div>';
+    if (k === "account") h = popHead("\u2609", "Il mio account · Skylark", "Con chi entri?") + '<div class="pop-b">' + MIEI.map(function (x) { var p = PG[x]; return '<button class="pop-i" style="width:100%;text-align:left" data-setpg="' + x + '"><img src="' + U(p.img, 60, 60, "&crop=faces") + '" alt=""><span><b style="color:var(--hd)">' + esc(p.n) + "</b>" + (x === ST.pg ? " · in gioco" : "") + "<small>" + esc(p.ord) + " · Casa " + cap(p.casa) + "</small></span></button>"; }).join("") + '<a class="pop-i" href="#carta/' + ST.pg + '"><i>' + ICO.stella + '</i>La mia carta natale</a><a class="pop-i" href="#registro"><i>\u263D</i>Il Registro</a><button class="pop-i" style="width:100%" data-toast="Sul forum: il pannello di ForumFree."><i>\u2699</i>Impostazioni</button></div>';
+    if (k === "cerca") h = popHead("\u2726", "Cerca nel cielo", "Cerca") + '<div class="pop-b"><input id="cercaI" placeholder="Un luogo, un personaggio, una pagina…" style="width:100%;padding:10px 12px;border:1px solid var(--ln3);background:var(--bg);color:var(--hd);font:15px var(--f-tx)"><div id="cercaR" style="margin-top:8px"></div></div>';
+    POP.innerHTML = '<div class="pop-rod"></div>' + h; POP.classList.add("on");
+    if (k === "cerca") { var i = q("#cercaI"); paintCerca(""); setTimeout(function () { i.focus(); }, 50); }
+  }
+  function popHead(g, k, t) { return '<div class="pop-h"><span class="pop-seal">' + g + '\uFE0E</span><div><small class="k">Solaria · ' + esc(k) + "</small><b>" + esc(t) + "</b></div></div>"; }
+  function closePop() { popK = null; POP.classList.remove("on"); qa(".tb [data-pop]").forEach(function (b) { b.classList.remove("on"); }); }
+  function paintCerca(v) {
+    v = (v || "").toLowerCase().trim();
+    var tutto = SEZ.map(function (s) { return [s.go || "#luogo/" + s.id, s.n, CAPO[s.c].n]; }).concat(PGK.map(function (k) { return ["#carta/" + k, PG[k].n, "carta natale"]; })).concat([["#firmamento", "Il Firmamento", "pagina"], ["#registro", "Il Registro", "pagina"], ["#manuale/sistema", "Il lancio delle stelle", "manuale"], ["#giocata", "Il divano rosso", "giocata"]]);
+    var r = tutto.filter(function (x) { return !v || x[1].toLowerCase().indexOf(v) > -1 || x[2].toLowerCase().indexOf(v) > -1; }).slice(0, 8);
+    q("#cercaR").innerHTML = r.length ? r.map(function (x) { return '<a class="pop-i" href="' + x[0] + '"><i>' + ICO.freccia + "</i><span>" + esc(x[1]) + "<small>" + esc(x[2]) + "</small></span></a>"; }).join("") : '<p class="sub">Nessuna stella con quel nome.</p>';
+  }
+
+  /* ---------- l'Atlas: solo i Sussurri ---------- */
+  var ATL = q("#atlas");
+  function apriAtlas() {
+    ATL.innerHTML = '<div class="at-s"><div class="at-b"><span>' + hhmm(oraAdesso()) + "</span><span>" + PIANETI[oraCorrente.pl].g + '\uFE0E ATLAS</span></div><div class="at-h"><span class="sym" style="font-size:24px;color:#e8b04a">\u263D</span><div><b>Sussurri</b><small>la chat di tutto il forum</small></div><button data-atx aria-label="Chiudi">×</button></div><div class="at-l" id="atL">' +
+      SUSSURRI.map(function (m) { return msgHtml(m[0], m[1], m[2]); }).join("") + '</div><form class="at-f" id="atF"><input placeholder="Sussurra qualcosa…" aria-label="Messaggio" maxlength="240"><button type="submit">Invia</button></form></div>';
+    ATL.classList.add("on"); var l = q("#atL"); l.scrollTop = l.scrollHeight;
+  }
+  function msgHtml(k, t, o) { var p = PG[k], mio = k === ST.pg; return '<div class="msg' + (mio ? " mio" : "") + '"><small>' + esc(p.n.split(" ")[0]) + "</small>" + esc(t) + "<time>" + esc(o) + "</time></div>"; }
+  function sussurra(t) {
+    SUSSURRI.push([ST.pg, t, hhmm(oraAdesso())]);
+    var l = q("#atL"); l.insertAdjacentHTML("beforeend", msgHtml(ST.pg, t, hhmm(oraAdesso()))); l.scrollTop = l.scrollHeight;
+    if (/\?$/.test(t)) setTimeout(function () { var r = ["Le stelle dicono di sì. Io direi di no.", "Chiedilo all'Osservatorio, dopo cena.", "Coprifuoco. Anche per le domande."], m = r[Math.floor(Math.random() * r.length)]; SUSSURRI.push(["astor", m, hhmm(oraAdesso())]); l.insertAdjacentHTML("beforeend", msgHtml("astor", m, hhmm(oraAdesso()))); l.scrollTop = l.scrollHeight; campana(660, 0, 0.05); }, 1600);
+  }
+
+  /* ---------- i suggerimenti e i messaggi ---------- */
+  var TIP = q("#tip"), TOAST = q("#toast"), toastT = null;
+  function toast(h) { TOAST.innerHTML = h; TOAST.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { TOAST.classList.remove("on"); }, 2800); }
+  d.addEventListener("mouseover", function (e) {
+    var t = e.target.closest && e.target.closest("[data-tip]"); if (!t) { TIP.classList.remove("on"); return; }
+    TIP.textContent = t.getAttribute("data-tip"); TIP.classList.add("on");
+    var r = t.getBoundingClientRect(), w = TIP.offsetWidth; TIP.style.left = Math.round(clamp(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8)) + "px"; TIP.style.top = Math.round(r.bottom + 8) + "px";
+  });
+
+  /* ================= L'INGRESSO: CARICA L'OROLOGIO ================= */
+  var ING = q("#ingresso"), ingA = 0, ingOn = false;
+  function ingresso() {
+    ingOn = true; ingA = 0; ING.classList.remove("via", "apre"); ING.style.display = "";
+    ING.innerHTML = '<div class="ing-ante s">' + anta() + '</div><div class="ing-ante d">' + anta() + '</div><div class="ing-c"><span class="k">Zodiac Academy · la notte del Risveglio</span><h1>Carica l\'orologio</h1><p>Il cancello dell\'Accademia si apre allo scoccare dell\'ora. Gira la chiave tre volte, in senso orario.</p>' +
+      '<div class="mecc" id="mecc" tabindex="0" role="slider" aria-label="Carica l\'orologio: trascina in cerchio, oppure tieni premuto Invio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' + meccanismo() + '</div><div class="ing-perc" id="ingP">0 su 3 giri</div><div class="ing-alt"><button class="btn" data-ing-suono>' + (ST.audio ? "Suono acceso" : "Accendi il suono") + '</button><button class="btn" data-ing-salta>Entra senza caricare</button></div></div><div class="ing-bat" id="ingB">XII</div>';
+    var mc = q("#mecc"), drag = null;
+    function a2(e) { var b = mc.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) / RAD; }
+    mc.addEventListener("pointerdown", function (e) { drag = a2(e); try { mc.setPointerCapture(e.pointerId); } catch (er) {} audio(); });
+    mc.addEventListener("pointermove", function (e) { if (drag == null) return; var a = a2(e), da = a - drag; if (da > 180) da -= 360; if (da < -180) da += 360; drag = a; if (da > 0) carica(da); });
+    mc.addEventListener("pointerup", function () { drag = null; });
+    var tieni = null;
+    mc.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && !tieni) { e.preventDefault(); tieni = setInterval(function () { carica(9); }, 30); } });
+    mc.addEventListener("keyup", function () { clearInterval(tieni); tieni = null; });
+  }
+  function anta() {
+    var s = '<svg viewBox="-260 -260 520 520"><circle r="250" fill="none" stroke="#e8b04a" stroke-width="1.2"/><circle r="200" fill="none" stroke="#e8b04a" stroke-width=".7"/><circle r="120" fill="none" stroke="#e8b04a" stroke-width=".7"/>';
+    SEGNI.forEach(function (z, i) { var p = pt(225, i * 30 - 75); s += '<text x="' + p[0].toFixed(1) + '" y="' + p[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central" fill="#e8b04a" font-size="24" font-family="Noto Sans Symbols, serif">' + z.g + "\uFE0E</text>"; var a = pt(120, i * 30), b = pt(200, i * 30); s += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" stroke="#e8b04a" stroke-width=".5"/>'; });
+    return s + "</svg>";
+  }
+  function ingranaggio(r, n, cls) {
+    var s = "", dt = 360 / n;
+    for (var i = 0; i < n; i++) { var a = i * dt, p1 = pt(r, a - dt * 0.28), p2 = pt(r + 9, a - dt * 0.18), p3 = pt(r + 9, a + dt * 0.18), p4 = pt(r, a + dt * 0.28); s += (i ? "L" : "M") + p1 + "L" + p2 + "L" + p3 + "L" + p4; }
+    return '<path class="' + cls + '" d="' + s + 'Z" fill="#14100a" stroke="#e8b04a" stroke-width="1.1"/>';
+  }
+  function meccanismo() {
+    var c = 2 * Math.PI * 138;
+    return '<svg viewBox="0 0 300 300"><g transform="translate(70,70)"><g class="g2" id="g2">' + ingranaggio(42, 12, "") + '<circle r="10" fill="none" stroke="#e8b04a"/></g></g><g transform="translate(236,92)"><g class="g3" id="g3">' + ingranaggio(30, 9, "") + '<circle r="7" fill="none" stroke="#e8b04a"/></g></g>' +
+      '<g transform="translate(150,150)"><g class="g1" id="g1">' + ingranaggio(78, 20, "") + '<circle r="56" fill="none" stroke="#e8b04a" stroke-width=".6"/></g><circle r="138" fill="none" stroke="rgba(232,176,74,.18)" stroke-width="5"/><circle class="carica" id="ingC" r="138" transform="rotate(-90)" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + c.toFixed(1) + '"/></g>' +
+      '<g class="chiave" id="chiave"><circle cx="150" cy="150" r="20" fill="#e8b04a"/><rect x="146" y="70" width="8" height="80" rx="3" fill="#e8b04a"/><circle cx="150" cy="62" r="14" fill="none" stroke="#e8b04a" stroke-width="5"/><text x="150" y="155" text-anchor="middle" font-family="Noto Sans Symbols, serif" font-size="18" fill="#0b0907">\u2609\uFE0E</text></g></svg>';
+  }
+  function carica(da) {
+    if (!ingOn) return; ingA += da; var f = clamp(ingA / 1080, 0, 1), c = 2 * Math.PI * 138;
+    q("#ingC").setAttribute("stroke-dashoffset", (c * (1 - f)).toFixed(1));
+    q("#chiave").setAttribute("transform", "rotate(" + (ingA % 360).toFixed(1) + " 150 150)");
+    q("#g1").setAttribute("transform", "rotate(" + (ingA * 0.5).toFixed(1) + ")"); q("#g2").setAttribute("transform", "rotate(" + (-ingA * 0.95).toFixed(1) + ")"); q("#g3").setAttribute("transform", "rotate(" + (ingA * 1.3).toFixed(1) + ")");
+    q("#mecc").setAttribute("aria-valuenow", Math.round(f * 100));
+    var giri = Math.floor(ingA / 360); q("#ingP").textContent = Math.min(3, giri) + " su 3 giri";
+    if (Math.floor((ingA - da) / 45) !== Math.floor(ingA / 45)) ticchio();
+    if (f >= 1) apri();
+  }
+  function apri() {
+    if (!ingOn) return; ingOn = false; store("entrato", 1);
+    var b = q("#ingB"); b.classList.add("on");
+    for (var i = 0; i < 3; i++) campana(i % 2 ? 392 : 523.25, 0.15 + i * 0.5, 0.2);
+    setTimeout(function () { ING.classList.add("apre"); }, 650);
+    setTimeout(function () { ING.classList.add("via"); corteo(); }, 1700);
+    setTimeout(function () { ING.style.display = "none"; ING.innerHTML = ""; }, 3000);
+    if (location.hash === "#ingresso") location.hash = "#home";
+  }
+
+  /* ================= IL ROUTER ================= */
+  function render(r, arg) {
+    var V = q("#view");
+    V.innerHTML = P[r](arg); W.scrollTo(0, 0);
+    ROUTE = r;
+    if (INIT[r]) INIT[r](arg);
+    paintOra(oraCorrente || oraPianeta(adesso, ST.h));
+    d.title = r === "home" ? "Solaria · L'orologio del cielo" : (P[r].titolo ? P[r].titolo(arg) : ({ giocata: GIOCATA.n, registro: "Il Registro", firmamento: "Il Firmamento", perso: "Stella non trovata" })[r]) + " · Solaria";
+  }
+  function route() {
+    var h = location.hash.replace(/^#\/?/, ""), parts = h.split("/"), r = parts[0], arg = decodeURIComponent(parts[1] || "");
+    closePop(); TIP.classList.remove("on");
+    if (r === "ingresso") { ingresso(); if (ROUTE !== "home") render("home"); return; }
+    if (!r) r = "home";
+    if (!P[r]) r = "perso";
+    if (FIRST) { FIRST = false; render(r, arg); return; }
+    var V = q("#view"); V.classList.add("out");
+    setTimeout(function () { render(r, arg); V.classList.remove("out"); }, REDUCE ? 0 : 230);
+  }
+
+  /* ================= GLI EVENTI ================= */
+  /* htmlpreview aggiunge un <base>: i link "#..." si gestiscono a mano */
+  d.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^='#']"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); var hh = a.getAttribute("href");
+    var vc = a.getAttribute("data-vai-capo"); if (vc) ST.capo = vc;
+    if (hh !== location.hash && hh !== "#" + ROUTE) polvere(e.clientX, e.clientY);
+    if (location.hash === hh) route(); else location.hash = hh;
+  }, true);
+  d.addEventListener("click", function (e) {
+    var t = e.target, b;
+    if ((b = t.closest("[data-pop]"))) { e.stopPropagation(); openPop(b.getAttribute("data-pop"), b); return; }
+    if (t.closest("[data-atlas]")) { if (ATL.classList.contains("on")) ATL.classList.remove("on"); else apriAtlas(); return; }
+    if (t.closest("[data-atx]")) { ATL.classList.remove("on"); return; }
+    if (t.closest("[data-suono]")) { ST.audio = !ST.audio; store("audio", ST.audio); if (ST.audio) { audio(); campana(523.25, 0, 0.12); } q("[data-suono]").innerHTML = ST.audio ? ICO.suono : ICO.muto; toast(ST.audio ? "Suono acceso: campane e ingranaggi." : "Suono spento."); return; }
+    if ((b = t.closest("[data-setpg]"))) { ST.pg = b.getAttribute("data-setpg"); store("pg", ST.pg); DADI.scrive = ST.pg; q("#top").innerHTML = topbar(); paintOra(oraCorrente); closePop(); if (ROUTE === "giocata") { paintChiScrive(); paintElem(); } toast("Ora giochi come <b>" + esc(PG[ST.pg].n) + "</b>."); return; }
+    if ((b = t.closest("[data-capo]")) && !b.closest("#quadrante")) { apriCapo(b.getAttribute("data-capo"), true); return; }
+    if (t.closest("[data-tutti]")) { var box = q("#capo"); box.innerHTML = CAPI.map(capoHtml).join('<div style="height:18px"></div>'); bonusLuoghi(); qa(".pianeta").forEach(function (x) { x.classList.remove("on"); }); return; }
+    if (t.closest("[data-corteo]")) { corteo(); if (!ST.audio) toast("Il corteo dei dodici segni. Con il suono acceso, suonano anche le campane."); return; }
+    if (t.closest("[data-adesso]")) { ST.live = true; setOra(oraAdesso()); toast("Il Sole torna all'ora vera: " + hhmm(ST.h) + "."); return; }
+    if ((b = t.closest("[data-scrive]"))) { DADI.scrive = b.getAttribute("data-scrive"); DADI.el = null; paintChiScrive(); paintElem(); return; }
+    if ((b = t.closest("[data-el]")) && b.closest("#sElem")) { DADI.el = b.getAttribute("data-el"); paintElem(); return; }
+    if ((b = t.closest("[data-pos]"))) { DADI.pos = b.getAttribute("data-pos"); qa("#sPos button").forEach(function (x) { x.classList.toggle("on", x === b); }); return; }
+    if (t.closest("[data-tira]")) { tira(); return; }
+    if (t.closest("[data-metti]")) { if (!DADI.last) { toast("Prima tira i dadi."); return; } DADI.last.inPost = true; toast("Il lancio va nel post: <b>" + esc(DADI.last.es) + "</b>."); return; }
+    if (t.closest("[data-pubblica]")) { pubblica(); return; }
+    if ((b = t.closest("[data-cita]"))) { var po = GIOCATA.posts[+b.getAttribute("data-cita")], ta = q("#testo"); ta.value += (ta.value ? "\n\n" : "") + "«" + po.body[po.body.length - 1].replace(/<[^>]+>/g, "") + "» — " + PG[po.pg].n + "\n\n"; ta.focus(); q("#rispondi").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if ((b = t.closest("[data-fil]"))) { var v = b.getAttribute("data-fil").split(":"); FIL = { el: "", casa: "" }; if (v[0] === "el") FIL.el = v[1]; if (v[0] === "casa") FIL.casa = v[1]; qa("#filtri button").forEach(function (x) { x.classList.toggle("on", x === b); }); filtra(); return; }
+    if ((b = t.closest("[data-esa]"))) { var i = +b.getAttribute("data-esa"), tr = qa("#tracce button"), on = b.classList.contains("on") && (i === tr.length - 1 || !tr[i + 1].classList.contains("on")); tr.forEach(function (x, j) { x.classList.toggle("on", on ? j < i : j <= i); }); return; }
+    if ((b = t.closest("[data-st]"))) { persoClick(+b.getAttribute("data-st")); return; }
+    if (t.closest("[data-ing-salta]")) { apri(); return; }
+    if (t.closest("[data-ing-suono]")) { ST.audio = !ST.audio; store("audio", ST.audio); if (ST.audio) { audio(); campana(523.25, 0, 0.12); } t.closest("button").textContent = ST.audio ? "Suono acceso" : "Accendi il suono"; var sb = q("[data-suono]"); if (sb) sb.innerHTML = ST.audio ? ICO.suono : ICO.muto; return; }
+    if ((b = t.closest("#proto"))) { q("#proto-p").classList.toggle("on"); return; }
+    if ((b = t.closest("[data-pproto]"))) { var vv = b.getAttribute("data-pproto"); q("#proto-p").classList.remove("on"); if (vv === "ingresso") { if (location.hash === "#ingresso") ingresso(); else location.hash = "#ingresso"; } if (vv === "atlas") apriAtlas(); if (vv === "notte") { ST.live = false; setOra(23); toast("Mezzanotte passata: il sito si fa notte."); } if (vv === "giorno") { ST.live = false; setOra(12.4); toast("Mezzogiorno: la pelle del sole."); } return; }
+    if ((b = t.closest("[data-toast]"))) { toast(b.getAttribute("data-toast")); }
+    if (popK && !t.closest("#pop")) closePop();
+    if (!t.closest("#proto-p")) q("#proto-p").classList.remove("on");
+  });
+  d.addEventListener("input", function (e) {
+    if (e.target.id === "cercaI") paintCerca(e.target.value);
+    if (e.target.id === "testo") store("bozza", e.target.value);
+    if (e.target.matches("[data-ext]")) DADI.ext[e.target.getAttribute("data-ext")] = e.target.checked;
+  });
+  d.addEventListener("change", function (e) { if (e.target.matches("[data-ext]")) DADI.ext[e.target.getAttribute("data-ext")] = e.target.checked; });
+  d.addEventListener("submit", function (e) {
+    if (e.target.id === "atF") { e.preventDefault(); var i = q("input", e.target), v = i.value.trim(); if (v) { sussurra(v); i.value = ""; } }
+  });
+  d.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPop("cerca", q('[data-pop="cerca"]')); return; }
+    if (e.key === "Escape") { closePop(); ATL.classList.remove("on"); q("#proto-p").classList.remove("on"); }
+    if (e.key === "Enter" && e.target.id === "cercaI") { var a = q("#cercaR a"); if (a) { location.hash = a.getAttribute("href"); closePop(); } }
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".pl-m")) e.preventDefault();
+  });
+  W.addEventListener("hashchange", route);
+  W.addEventListener("resize", function () { stelleInit(); });
+
+  /* ---------- la lista delle pagine del prototipo ---------- */
+  q("#proto-p").innerHTML = "<h5>Pagine del prototipo</h5>" + [
+    ["ingresso", "1", "Carica l'orologio", "l'ingresso: gira la chiave tre volte", "b"],
+    ["#home", "2", "L'orologio del cielo", "la prima pagina: Sole, zodiaco, pianeti"],
+    ["#luogo/orbe", "3", "Un luogo: L'Orbe", "con l'ora del suo pianeta"],
+    ["#giocata", "4", "La giocata", "post, lancio delle stelle, risposta"],
+    ["#carta/regulus", "5", "Carta natale: Regulus", "la scheda come carta del cielo"],
+    ["#registro", "6", "Il Registro", "tutte le carte natali"],
+    ["#firmamento", "7", "Il Firmamento", "la ruota dei segni e il tuo cielo"],
+    ["#manuale/cielo", "8", "Il Libro delle Stelle", "il manuale, con le regole del cielo"],
+    ["atlas", "9", "L'Atlas", "solo i Sussurri", "b"],
+    ["#nessuna-stella", "10", "Pagina d'errore", "unisci la costellazione"],
+    ["notte", "☾", "Fai notte", "il sito di notte", "b"],
+    ["giorno", "☉", "Fai giorno", "la pelle del sole", "b"]
+  ].map(function (x) { return x[4] ? '<button data-pproto="' + x[0] + '"><span>' + x[1] + "</span><span><b>" + x[2] + "</b><small>" + x[3] + "</small></span></button>" : '<a href="' + x[0] + '"><span>' + x[1] + "</span><span><b>" + x[2] + "</b><small>" + x[3] + "</small></span></a>"; }).join("");
+
+  /* ================= SI PARTE ================= */
+  q("#top").innerHTML = topbar();
+  stelleInit(); requestAnimationFrame(stelleDraw);
+  oraCorrente = oraPianeta(adesso, ST.h); tema(ST.h);
+  route();
+  if (location.hash === "" || location.hash === "#home" || location.hash === "#") { if (!store("entrato")) ingresso(); }
+  /* il tempo vero: ogni 20 secondi, se il Sole non l'hai spostato tu */
+  setInterval(function () {
+    adesso = oggi();
+    if (ST.live) { var prima = Math.floor(ST.h), h = oraAdesso(); setOra(h); if (Math.floor(h) !== prima && ROUTE === "home") corteo(); }
+  }, 20000);
+})();
+
+</script>
+</body>
+</html>
