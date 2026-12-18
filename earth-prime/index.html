@@ -180,7 +180,7 @@ html.m .torre{--acc:#5d95ff;--on:#fff}
 html.g .e-m,html.m .e-g{opacity:0}
 .wt-shade{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 36% 32%,transparent 38%,rgba(0,0,0,.55) 72%,rgba(0,0,0,.92) 100%);box-shadow:inset 0 0 40px rgba(120,180,255,.35)}
 .wt-grid{position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:.35;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 59px,rgba(140,200,255,.3) 59px 60px),repeating-conic-gradient(from 0deg,transparent 0 14deg,rgba(140,200,255,.25) 14deg 14.3deg)}
-.wt-sweep{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgba(130,200,255,.32),transparent 22%);animation:inc-spin 6s linear infinite;mix-blend-mode:screen}
+.wt-sweep{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgba(130,200,255,0) 0deg,rgba(130,200,255,.3) 3deg,rgba(130,200,255,.08) 40deg,rgba(130,200,255,0) 80deg);animation:inc-spin 6s linear infinite;mix-blend-mode:screen;-webkit-mask:radial-gradient(circle,transparent 8%,#000 30%);mask:radial-gradient(circle,transparent 8%,#000 30%)}
 @keyframes inc-spin{to{transform:rotate(360deg)}}
 .wt-ring{position:absolute;left:50%;top:50%;border:1px solid rgba(150,200,255,.2);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotateX(72deg) rotate(0deg)}
 .wt-ring.r1{width:122%;height:122%;animation:orb 30s linear infinite}
@@ -288,7 +288,7 @@ html.m .board{box-shadow:inset 0 0 0 1px var(--line2),inset 0 0 80px rgba(10,30,
 .ev.sel{outline-color:var(--acc);transform:rotate(0) scale(1.04)}
 .ev.lift{z-index:10;cursor:grabbing;transform:rotate(0) scale(1.07);box-shadow:0 40px 50px -20px rgba(0,0,0,.8)}
 .tack{position:absolute;left:50%;top:-9px;z-index:2;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#c3121b 60%,#6d0a0f);box-shadow:0 4px 5px rgba(0,0,0,.5)}
-.b-note{position:absolute;right:4%;bottom:7%;z-index:3;width:190px;padding:18px 16px;background:#fff;color:#c3121b;font:700 26px/1.05 var(--fh);text-transform:uppercase;transform:rotate(4deg);box-shadow:0 14px 24px -12px rgba(0,0,0,.6)}
+.b-note{position:absolute;right:2.5%;top:5%;z-index:3;width:190px;padding:18px 16px;background:#fff;color:#c3121b;font:700 26px/1.05 var(--fh);text-transform:uppercase;transform:rotate(4deg);box-shadow:0 14px 24px -12px rgba(0,0,0,.6)}
 .b-note em{display:block;margin-top:8px;font:italic 400 15px/1 var(--fn);text-transform:none;color:#333}
 .b-stamp{position:absolute;left:50%;top:50%;z-index:12;padding:16px 30px;border:6px solid #d3202a;border-radius:8px;color:#d3202a;font:800 74px/1 var(--fh);letter-spacing:.06em;text-transform:uppercase;transform:translate(-50%,-50%) rotate(-12deg) scale(2);opacity:0;pointer-events:none;mix-blend-mode:normal;background:rgba(255,255,255,.04)}
 .board.solved .b-stamp{opacity:.92;transform:translate(-50%,-50%) rotate(-12deg) scale(1);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
@@ -587,7 +587,7 @@ window.EP = (function () {
     star: "1768458691779-fbab9752db01", clock: "1697984749986-1a689ea47be1", cathedral: "1772962646449-4b44faca80d8", times: "1515693516428-3c89b92d3220",
     rainwin: "1638782779161-50f17e851787", papers: "1774535852012-0c634d8f2da0", board: "1781665790125-81ffedbdbecc"
   };
-  var FACE = { vera: "1727341557146-4abab94d0812", teo: "1572937108730-1281d9e01a5f", june: "1666735547793-d12ddb9185b3", elias: "1513517178-1aca306e52a9", mina: "1601117830731-1a36c879f666", nico: "1515138692129-197a2c608cfd", lena: "1776781205743-33b4c1106adc", ruth: "1617690032703-f991ed0e0ee6" };
+  var FACE = { vera: "1727341557146-4abab94d0812", teo: "1574874920378-7c8112ba41fa", june: "1666735547793-d12ddb9185b3", elias: "1513517178-1aca306e52a9", mina: "1601117830731-1a36c879f666", nico: "1515138692129-197a2c608cfd", lena: "1776781205743-33b4c1106adc", ruth: "1617690032703-f991ed0e0ee6" };
 
   var CITIES = [
     { id: "gotham", n: "Gotham City", t: "La città che non perdona", ph: "got", ph2: "alley", x: 59, y: 41, lv: 5, tz: -5, wx: "pioggia · 9°", pop: "8,1 milioni", prot: ["batman", "nightwing", "oracle"], min: ["joker", "ivy", "catwoman"], d: "Guglie gotiche sopra grattacieli di vetro, ponti di ferro sopra il fiume Gotham, e una polizia che conta più sui tetti che sulle volanti. A Gotham tutti hanno un prezzo, e quasi tutti l’hanno già pagato.", q: [["Crime Alley", "Dove tutto è cominciato. I lampioni non funzionano da anni."], ["Il Narrows", "Un’isola nel fiume e una legge tutta sua."], ["Diamond District", "Gala, aste, e ladre che arrivano dal lucernario."], ["Ace Chemicals", "Chiusa due volte. Riaperta due volte. Nessuno sa da chi."], ["Arkham Island", "Il manicomio guarda la città. La città evita di guardarlo."], ["La Torre dell’Orologio", "Le lancette sono ferme. Le radio no."]] },
@@ -654,7 +654,7 @@ window.EP = (function () {
   var EVIDENCE = [
     { id: "e1", ph: "card", t: "Il fante di picche", s: "Lasciato sulla scena · 4 volte in un mese", x: 6, y: 9, r: -4, ok: true },
     { id: "e2", ph: "chem", t: "Ace Chemicals, capannone 4", s: "«Chiuso per manutenzione» da sei mesi", x: 36, y: 5, r: 3, ok: true },
-    { id: "e3", ph: "harbor", t: "Blüdhaven, molo 9", s: "Container senza bolla · ultima chiamata", x: 70, y: 10, r: -2, ok: true },
+    { id: "e3", ph: "harbor", t: "Blüdhaven, molo 9", s: "Container senza bolla · ultima chiamata", x: 62, y: 9, r: -2, ok: true },
     { id: "e4", ph: "green", t: "Polline sulla vetrina", s: "Una specie che a Gotham non cresce", x: 4, y: 55, r: 3, hint: "Il polline porta a Pamela Isley: colpevole di molto, ma non di questo. Lei odia le sostanze chimiche più di te." },
     { id: "e5", ph: "markers", t: "Crime Alley, 4 bossoli", s: "Calibro 38 · sparati in aria", x: 30, y: 58, r: -3, hint: "I bossoli dicono come, non chi. Chi spara in aria vuole un pubblico, non una vittima." },
     { id: "e6", ph: "clock", t: "La Torre dell’Orologio", s: "Qualcuno ascolta le frequenze del GCPD", x: 55, y: 54, r: 2, hint: "Chi ascolta dalla Torre è dalla nostra parte. Oracle ti ha appena mandato un messaggio: «Non sono io.»" },
