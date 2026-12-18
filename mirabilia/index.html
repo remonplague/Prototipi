@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="it" class="s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirabilia · GDR di supereroi originale</title>
+<script>try{var s=JSON.parse(localStorage.getItem("mb:side")||"null");if(s==="n")document.documentElement.className="n";var o=JSON.parse(localStorage.getItem("mb:origin")||"null"),C={nati:"#ff3d6e",alterati:"#2fe3a0",tecnici:"#38a8ff",mistici:"#a875ff",cosmici:"#ffbe3b",leggende:"#ff6a3d"};if(o&&C[o])document.documentElement.style.setProperty("--acc",C[o]);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* ============ Mirabilia · GDR di supereroi originale ============ */
+html{overflow-y:scroll;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{--acc:#ffbe3b;--fh:"Unbounded","Archivo Black",Arial,sans-serif;--fb:"Manrope","Helvetica Neue",Arial,sans-serif;--fs:"Instrument Serif",Georgia,serif;--fm:"DM Mono",ui-monospace,Menlo,monospace;--tb:66px;--r:16px}
+html.s{--bg:#06070c;--bg2:#0d0f17;--bg3:#151824;--ink:#eff1f7;--ink2:#c3c8d6;--ink3:#8a90a3;--ink4:#585e70;--line:rgba(190,200,230,.1);--line2:rgba(190,200,230,.22);--glass:rgba(9,10,16,.74);--shadow:0 30px 70px -30px #000;--land:#0c0f17;--landg:rgba(160,180,230,.07);--wat:#081626;--nfill:rgba(80,150,255,.13);--sfill:rgba(255,150,70,.12);--ifill:rgba(255,61,110,.16)}
+html.n{--bg:#f3f5fa;--bg2:#fff;--bg3:#e7ebf3;--ink:#0b0f1a;--ink2:#2a3248;--ink3:#5d6680;--ink4:#929ab0;--line:rgba(11,15,26,.09);--line2:rgba(11,15,26,.2);--glass:rgba(255,255,255,.82);--shadow:0 30px 60px -30px rgba(20,30,60,.35);--land:#eef1f7;--landg:rgba(20,30,60,.07);--wat:#cfe0f5;--nfill:rgba(40,110,255,.12);--sfill:rgba(230,110,40,.12);--ifill:rgba(255,61,110,.15)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;transition:background .6s,color .6s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+::selection{background:var(--acc);color:#0b0b10}
+.muted{color:var(--ink3);font-size:14px}
+.live{display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:#ff3d4e;animation:live 1.8s infinite;vertical-align:1px}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(255,61,78,.6)}70%{box-shadow:0 0 0 9px rgba(255,61,78,0)}100%{box-shadow:0 0 0 0 rgba(255,61,78,0)}}
+.spin .sun-r{transform-origin:50px 50px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 24px;border:1.5px solid var(--line2);border-radius:999px;background:transparent;font:600 13px/1 var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);overflow:hidden;transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s}
+.btn:hover{border-color:var(--acc);transform:translateY(-2px)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#0b0b10;box-shadow:0 10px 30px -10px var(--acc)}
+.btn.on:hover{box-shadow:0 14px 36px -8px var(--acc)}
+.btn.ghost{border-color:transparent}
+.btn.danger{border-color:#ff3d4e;color:#ff5d6b}
+.btn.danger:hover{background:#ff3d4e;color:#fff}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.k{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1.3 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.sec{position:relative;padding:130px 0}
+.sh{max-width:860px;margin-bottom:54px}
+.sh h2,.h2s{margin:16px 0 18px;font:800 clamp(40px,5.4vw,86px)/.92 var(--fh);letter-spacing:-.03em;text-transform:uppercase}
+.sh h2 em,.h2s em,.vh h1 em,.reg h3 em,.hs h1 em{font:italic 400 1.08em/1 var(--fs);text-transform:none;letter-spacing:-.01em;color:var(--acc)}
+.h2s{font-size:clamp(32px,3.8vw,56px);margin-bottom:30px}
+.sh p{margin:0;max-width:660px;font-size:18px;color:var(--ink2)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* barra */
+.tb{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;align-items:center;gap:22px;height:var(--tb);padding:0 24px;color:#fff;background:linear-gradient(rgba(0,0,0,.5),transparent);transition:background .35s,color .35s,box-shadow .35s}
+.tb.solid,body:not(.v-home) .tb{background:var(--glass);color:var(--ink);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.tb-logo{display:flex;align-items:center;gap:10px;flex:none}
+.tb-logo .sun{color:var(--acc)}
+.tb-logo b{font:800 19px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase}
+.tb-logo small{font:500 10px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.tb-nav{display:flex;gap:2px;margin:0 auto}
+.tb-nav a{position:relative;padding:9px 13px;border-radius:999px;font:600 13.5px/1 var(--fb);opacity:.78;transition:.2s}
+.tb-nav a:hover{opacity:1;background:rgba(127,127,160,.14)}
+.tb-nav a.on{opacity:1;background:var(--acc);color:#0b0b10}
+.tb-r{display:flex;align-items:center;gap:10px;flex:none}
+.tb-ic{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid rgba(127,135,160,.35);border-radius:50%}
+.tb-ic i{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3d4e;color:#fff;font:600 10.5px/18px var(--fm);font-style:normal;text-align:center}
+.tb-side{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border:1.5px solid rgba(127,135,160,.35);border-radius:999px;background:transparent;font:600 12.5px/1 var(--fb)}
+.tb-side .sb-k{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#0b0b10}
+.tb-me{display:flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 8px;border-radius:999px;background:rgba(127,135,160,.14);line-height:1.05}
+.tb-me small{display:block;font:500 9.5px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.tb-me b{display:block;font:700 13px/1.1 var(--fb)}
+.tb-me .emb,.tb-me .sun{flex:none}
+
+/* ---------- la soglia: valutazione Helios ---------- */
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#05060a;color:#eef1f7;transition:opacity .9s,filter .9s}
+.gate.out{opacity:0;filter:blur(10px);pointer-events:none}
+.hs-bg{position:absolute;inset:0;background:radial-gradient(50% 60% at 30% 55%,color-mix(in srgb,var(--acc) calc(var(--k,0) * 30%),transparent),transparent 70%),repeating-linear-gradient(0deg,rgba(120,140,200,.05) 0 1px,transparent 1px 4px),radial-gradient(circle at 50% 50%,#0c0f1a,#05060a 70%)}
+.hs{position:relative;width:min(1080px,92vw)}
+.hs-h{display:flex;align-items:center;gap:16px;margin-bottom:40px;color:#ffbe3b}
+.hs-h b{display:block;font:800 26px/1 var(--fh);letter-spacing:.06em;color:#eef1f7}
+.hs-h small{font:500 12px/1.4 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#8a90a3}
+.hs-main{display:grid;grid-template-columns:340px 1fr;gap:70px;align-items:center}
+.hs-pad{position:relative;display:grid;place-items:center;width:340px;height:340px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06),rgba(255,255,255,.01) 65%);color:#cfd6ea;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .3s}
+.gate.hold .hs-pad{transform:scale(.97)}
+.hs-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hs-ring circle{fill:none;stroke:rgba(200,210,240,.15);stroke-width:3}
+.hs-ring .hs-prog{stroke:var(--acc);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 10px var(--acc))}
+.hs-hand{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;border:1.5px dashed rgba(200,210,240,.35);animation:breathe 2.6s ease-in-out infinite}
+.hs-hand svg{width:76px;height:76px}
+.gate.hold .hs-hand{animation:none;border-color:var(--acc);color:var(--acc);box-shadow:0 0 40px -6px var(--acc)}
+@keyframes breathe{50%{transform:scale(1.05);border-color:rgba(200,210,240,.6)}}
+.hs-scan{position:absolute;left:18%;right:18%;height:2px;top:50%;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0;box-shadow:0 0 14px var(--acc)}
+.gate.hold .hs-scan{opacity:1;animation:hscan 1s ease-in-out infinite alternate}
+@keyframes hscan{from{transform:translateY(-110px)}to{transform:translateY(110px)}}
+.gate.got .hs-pad{opacity:.35}
+.hs-side h1{margin:0 0 14px;font:800 clamp(40px,4.6vw,68px)/.95 var(--fh);letter-spacing:-.03em;text-transform:uppercase}
+.hs-side>p{margin:0 0 20px;max-width:480px;font-size:17px;color:#c3c8d6}
+.hs-log{list-style:none;margin:0 0 20px;padding:0;min-height:20px;font:500 13px/1.8 var(--fm);color:#8fd3ff}
+.hs-log li{animation:cin .3s both}
+.hs-log li::before{content:"› ";color:var(--acc)}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hs-res{animation:cin .6s both}
+.hs-res:empty{display:none}
+.hr-c{display:flex;align-items:center;gap:22px;padding:22px 24px;border:1.5px solid var(--oc);border-radius:var(--r);background:color-mix(in srgb,var(--oc) 12%,transparent);box-shadow:0 0 60px -20px var(--oc)}
+.hr-c small{font:500 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:#8a90a3}
+.hr-c b{display:block;margin:6px 0 4px;font:800 38px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase;color:var(--oc)}
+.hr-c p{margin:0;font:italic 20px/1.25 var(--fs);color:#eef1f7}
+.hs-res dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.hs-res dt{font:500 10.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:#8a90a3}
+.hs-res dd{margin:6px 0 0;font:700 16px/1.2 var(--fb)}
+.hs-res dd.warn{color:#ff5d6b}
+.hr-a{display:flex;gap:10px}
+.hs .btn{color:#eef1f7}
+.hs .btn.on{color:#0b0b10}
+.g-skip{position:absolute;right:0;bottom:-70px;padding:8px 14px;border:1px solid rgba(200,210,240,.25);border-radius:999px;background:none;font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#8a90a3}
+.g-skip:hover{color:#eef1f7;border-color:#eef1f7}
+
+/* ---------- I. hero ---------- */
+.hero{position:relative;height:100vh;min-height:720px;overflow:hidden;color:#fff;background:#000;isolation:isolate;cursor:crosshair}
+.h-ph{position:absolute;inset:-24px;z-index:-3;background-size:cover;background-position:center 40%;transform:scale(1.08);transition:opacity 1.2s,transform .5s ease-out}
+.h-s{filter:saturate(.75) contrast(1.1) brightness(.62)}
+.h-n{filter:saturate(1.05) brightness(.92)}
+html.s .h-n,html.n .h-s{opacity:0}
+.h-veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(60% 70% at 20% 80%,rgba(4,5,10,.85),transparent 70%),linear-gradient(to top,var(--bg) 0,transparent 30%),linear-gradient(rgba(0,0,0,.5),transparent 20%)}
+html.n .h-veil{background:radial-gradient(60% 70% at 20% 80%,rgba(6,20,60,.72),transparent 70%),linear-gradient(to top,var(--bg) 0,transparent 26%),linear-gradient(rgba(0,20,60,.35),transparent 20%)}
+.hud{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hud-ret{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .3s}
+.hero.aim .hud-ret{opacity:1}
+.hud-ret i{position:absolute;left:-46px;top:-46px;width:92px;height:92px;border:1.5px solid var(--acc);border-radius:50%;box-shadow:0 0 20px -4px var(--acc);animation:spin 8s linear infinite;border-top-color:transparent;border-bottom-color:transparent}
+.hud-ret::before,.hud-ret::after{content:"";position:absolute;background:var(--acc)}
+.hud-ret::before{left:-70px;width:140px;height:1px;opacity:.6}
+.hud-ret::after{top:-70px;height:140px;width:1px;opacity:.6}
+.hud-c,.hud-s{position:absolute;left:56px;white-space:nowrap;font:500 11px/1 var(--fm);letter-spacing:.04em;text-transform:uppercase;text-shadow:0 1px 4px #000}
+.hud-c{top:-20px;color:#fff}
+.hud-s{top:-4px;color:var(--acc)}
+.h-pings{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ping{position:absolute;display:flex;align-items:center;gap:8px;animation:pingin 3.6s both}
+.ping i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:pingr 1.2s 3}
+.ping b{padding:4px 8px;background:rgba(0,0,0,.6);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);border-radius:4px;font:500 10.5px/1 var(--fm);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+@keyframes pingin{0%{opacity:0;transform:translateY(6px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes pingr{to{box-shadow:0 0 0 16px transparent}}
+.h-streak{position:absolute;left:-14%;top:16%;z-index:0;width:200px;height:16px;padding:0;border:0;background:none;opacity:0;pointer-events:none}
+.h-streak i{display:block;height:3px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 70%,#fff) 80%,#fff);box-shadow:0 0 16px var(--acc)}
+.h-streak.go{animation:streak 2.4s cubic-bezier(.45,0,.55,1) forwards;pointer-events:auto}
+@keyframes streak{0%{transform:translate(0,70px) rotate(-7deg);opacity:0}8%,92%{opacity:1}100%{transform:translate(130vw,-30px) rotate(-7deg);opacity:0}}
+.h-in{position:absolute;left:0;right:0;bottom:170px;z-index:2}
+.h-k{display:flex;align-items:center;margin:0 0 16px;font:500 12.5px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.h-k b{margin-left:5px;color:#ff9f3b}
+.h-t{display:flex;margin:0;font:900 clamp(60px,10.4vw,178px)/.86 var(--fh);letter-spacing:-.045em;text-transform:uppercase}
+.h-t span{display:inline-block;animation:tin 1s calc(var(--i) * 55ms) cubic-bezier(.2,.8,.2,1) both;transition:color .3s,transform .3s,text-shadow .3s}
+.h-t span:hover{color:var(--c);transform:translateY(-10px);text-shadow:0 0 40px var(--c)}
+@keyframes tin{from{opacity:0;transform:translateY(60px) rotate(6deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.h-sub{margin:18px 0 10px;font:italic 400 clamp(26px,2.6vw,40px)/1.1 var(--fs)}
+.h-lede{max-width:600px;margin:0 0 30px;font-size:17px;line-height:1.6;opacity:.88}
+.h-acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn{color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .btn.on{color:#0b0b10;border-color:var(--acc)}
+.h-stats{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.18);background:rgba(4,6,12,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.n .h-stats{background:rgba(255,255,255,.82);color:var(--ink);border-top-color:var(--line)}
+.h-stats div{padding:20px 40px;border-left:1px solid rgba(255,255,255,.12)}
+html.n .h-stats div{border-left-color:var(--line)}
+.h-stats div:first-child{border-left:0}
+.h-stats b{display:block;font:800 30px/1 var(--fh);letter-spacing:-.02em}
+.h-stats small{font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+
+/* facce */
+.face{display:inline-block;flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--bg3);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--oc,var(--acc))}
+.face img{width:100%;height:100%;object-fit:cover}
+.face.icon{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--oc),0 0 12px -2px var(--oc)}
+
+/* ---------- II. la città ---------- */
+.mp{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+.mp-l{position:relative;padding:14px;border:1px solid var(--line2);border-radius:22px;background:var(--bg2)}
+.mp-f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mp-f button,.ic-fl button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border:1.5px solid var(--line2);border-radius:999px;background:none;font:600 13px/1 var(--fb);color:var(--ink2);transition:.2s}
+.mp-f button:hover,.ic-fl button:hover{border-color:var(--acc)}
+.mp-f button.on,.ic-fl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.map{display:block;width:100%;height:auto;border-radius:14px;overflow:hidden;color:var(--landg)}
+.m-land{fill:var(--land)}
+.m-grid{color:var(--landg)}
+.m-water{fill:var(--wat)}
+.md{stroke:var(--land);stroke-width:7;paint-order:stroke;cursor:pointer;transition:fill .3s,opacity .3s,stroke .3s;stroke-linejoin:round}
+.md-nord{fill:var(--nfill)}.md-sud{fill:var(--sfill)}.md-isola{fill:var(--ifill)}
+.md:hover,.md.sel{fill:color-mix(in srgb,var(--acc) 32%,transparent);stroke:var(--acc);stroke-width:3}
+.md.dim{opacity:.18;pointer-events:none}
+.m-rail{fill:none;stroke:#ff9f3b;stroke-width:2.2;stroke-dasharray:8 5;opacity:.7;pointer-events:none;rx:12}
+.m-br path{stroke:var(--ink3);stroke-width:4;stroke-linecap:round;opacity:.65}
+.mw{fill:var(--ink3);font:500 12px var(--fm);letter-spacing:.4em;opacity:.7;pointer-events:none}
+.ml{fill:var(--ink);font:800 17px var(--fh);letter-spacing:-.01em;text-transform:uppercase;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.ml.sm{font-size:12px}
+.lm{pointer-events:none}
+.lm circle{fill:var(--acc);stroke:var(--land);stroke-width:2}
+.lm text{fill:var(--ink2);font:500 10.5px var(--fm);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.m-side text{fill:var(--ink3);font:600 11px var(--fm);letter-spacing:.3em}
+.m-rose circle{fill:none;stroke:var(--ink3);opacity:.5}
+.m-rose path{fill:var(--acc)}
+.m-rose text{fill:var(--ink3);font:600 11px var(--fm);text-anchor:middle}
+.mp-c{position:sticky;top:90px;overflow:hidden;border:1px solid var(--line2);border-radius:22px;background:var(--bg2);box-shadow:var(--shadow)}
+.mp-c.in>*{animation:cin .5s both}
+.mc-ph{position:relative;height:200px;background-size:cover;background-position:center}
+.side-b{position:absolute;left:14px;top:14px;padding:6px 11px;border-radius:999px;font:500 10.5px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;background:#2b6cff;color:#fff}
+.side-b.sud{background:#ff8a3b;color:#14100a}
+.side-b.isola{background:#ff3d6e}
+.mc-in{padding:20px 24px 24px}
+.mc-in small{font:italic 19px/1.2 var(--fs);color:var(--ink2)}
+.mc-in h3{margin:4px 0 10px;font:800 34px/1 var(--fh);letter-spacing:-.03em;text-transform:uppercase}
+.mc-in>p{margin:0 0 14px;font-size:15px;color:var(--ink2)}
+.mc-r{display:flex;align-items:center;gap:12px;margin-bottom:12px;font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.mc-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.mc-l span{margin-right:4px;font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.mc-l em{padding:4px 10px;border-radius:999px;background:var(--bg3);font:600 12.5px/1.2 var(--fb);font-style:normal}
+.mc-l a,.chip{display:inline-block;padding:5px 11px;border:1.5px solid var(--fc,var(--line2));border-radius:999px;font:600 12.5px/1.2 var(--fb);color:var(--fc,var(--ink))}
+.mc-in .btn{width:100%;justify-content:center;margin-top:6px}
+.thr{display:inline-flex;gap:3px}
+.thr i{width:15px;height:7px;border-radius:2px;background:var(--line2)}
+.thr i.on{background:#3bd6a0}
+.thr.t3 i.on{background:#ffbe3b}.thr.t4 i.on{background:#ff8a3b}.thr.t5 i.on{background:#ff3d4e}
+.by{margin-top:34px}
+.by-h{margin:0 0 12px;font:500 12px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.by-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.byc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:150px;padding:16px;border:0;border-radius:18px;overflow:hidden;text-align:left;color:#fff;isolation:isolate;background:#000}
+.byc span{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:brightness(.6);transition:transform .7s}
+.byc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.8),transparent 70%)}
+.byc:hover span{transform:scale(1.08)}
+.byc b{font:800 19px/1 var(--fh);text-transform:uppercase;letter-spacing:-.02em}
+.byc small{font:italic 15px/1.2 var(--fs);opacity:.85}
+
+/* ---------- III. Helios ---------- */
+.helios{overflow:hidden;background:radial-gradient(60% 50% at 80% 0%,color-mix(in srgb,#ffbe3b 10%,transparent),transparent 70%),var(--bg)}
+.hl-sun{position:absolute;right:-260px;top:-200px;color:#ffbe3b;opacity:.07;pointer-events:none}
+.acr{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 12px;font:900 clamp(56px,9vw,150px)/.9 var(--fh);letter-spacing:-.04em;text-transform:uppercase}
+.acr span{display:inline-flex;align-items:baseline;cursor:default}
+.acr b{color:#ffbe3b;font-weight:900;text-shadow:0 0 40px rgba(255,190,59,.35)}
+.acr em{display:inline-block;max-width:0;overflow:hidden;font:italic 400 .5em/1 var(--fs);letter-spacing:0;text-transform:none;color:var(--ink2);white-space:nowrap;transition:max-width .6s cubic-bezier(.2,.8,.2,1)}
+.acr span:hover em,.acr.open em{max-width:6.5em}
+.acr.open span em{transition-delay:calc(var(--i) * 90ms)}
+.acr-it{margin:0 0 50px;font-size:15px;color:var(--ink3)}
+.acr-it i{font:italic 18px var(--fs);color:var(--ink2)}
+.hl-g{display:grid;grid-template-columns:340px minmax(0,1fr);gap:26px}
+.hl-dir{position:relative;margin:0;border-radius:22px;overflow:hidden;min-height:440px;background:#000;color:#fff}
+.hl-dir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.1)}
+.hl-dir::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9),transparent 60%)}
+.hl-dir figcaption{position:absolute;left:22px;right:22px;bottom:22px;z-index:1}
+.hl-dir small{font:500 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:#ffbe3b}
+.hl-dir b{display:block;margin:6px 0 10px;font:800 28px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase}
+.hl-dir q{display:block;margin-bottom:12px;font:italic 19px/1.25 var(--fs)}
+.hl-dir a{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--fb);color:#ffbe3b}
+.dv-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dv{position:relative;padding:22px;border:1px solid var(--line2);border-radius:20px;background:var(--bg2);overflow:hidden;transition:transform .3s,border-color .3s}
+.dv:hover{transform:translateY(-4px);border-color:#ffbe3b}
+.dv-s{position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,59,calc(.12 + var(--i) * .04)),transparent 70%)}
+.dv small{font:500 10.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.dv b{display:block;margin:8px 0 2px;font:800 24px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase;color:#ffbe3b}
+html.n .dv b{color:#c98500}
+.dv em{display:block;margin-bottom:8px;font:italic 18px/1.2 var(--fs)}
+.dv p{margin:0;font-size:14px;color:var(--ink2)}
+.reg{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:50px;align-items:center;margin-top:60px;padding:40px;border:1px solid var(--line2);border-radius:28px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 8%,transparent),transparent 60%),var(--bg2)}
+.reg h3{margin:12px 0 14px;font:800 clamp(32px,3.4vw,50px)/.95 var(--fh);letter-spacing:-.03em;text-transform:uppercase}
+.reg-t>p{margin:0 0 22px;color:var(--ink2)}
+.reg-bar{display:flex;height:34px;margin-bottom:18px;border-radius:999px;overflow:hidden;font:500 11.5px/34px var(--fm);letter-spacing:.04em;text-transform:uppercase}
+.rb-y{background:#ffbe3b;color:#16110a;padding-left:14px;white-space:nowrap;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.rb-n{flex:1;background:#ff3d4e;color:#fff;text-align:right;padding-right:14px;white-space:nowrap}
+.reg-a{display:flex;flex-wrap:wrap;gap:10px}
+.reg-card{perspective:1200px}
+.reg-card.flip .idc{animation:flipc .55s cubic-bezier(.4,0,.2,1)}
+@keyframes flipc{0%{transform:rotateY(0)}50%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.idc{position:relative;aspect-ratio:1.58;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+.idc.blank{display:grid;place-items:center;border:2px dashed var(--line2);box-shadow:none;text-align:center;font:600 16px/1.4 var(--fb);color:var(--ink3)}
+.idc.lic{padding:18px 20px;background:linear-gradient(135deg,#fdfbf4,#f1e6c8 60%,#e8d8a8);color:#1a1408}
+.ic-h{display:flex;align-items:center;gap:10px;color:#b07800}
+.ic-h b{display:block;font:800 15px/1 var(--fh);letter-spacing:.04em;color:#1a1408}
+.ic-h small{font:500 10px/1.2 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:#6b5a30}
+.ic-b{display:grid;grid-template-columns:100px 1fr;gap:16px;margin-top:14px}
+.ic-ph{display:grid;place-items:center;height:120px;border-radius:12px;background:#1a1408}
+.idc.lic dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0}
+.idc.lic dt{font:500 9.5px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:#6b5a30}
+.idc.lic dd{margin:3px 0 0;font:700 15px/1.15 var(--fb)}
+.ic-bar{position:absolute;left:20px;right:20px;bottom:14px;height:18px;background:repeating-linear-gradient(90deg,#1a1408 0 2px,transparent 2px 4px,#1a1408 4px 5px,transparent 5px 8px);opacity:.75}
+.ic-holo{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 45%,rgba(120,220,255,.35) 50%,rgba(255,120,220,.3) 55%,transparent 70%);background-size:250% 100%;mix-blend-mode:overlay;animation:holo 4s ease-in-out infinite}
+@keyframes holo{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.idc.wanted{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;background:#14090b;color:#f4e9e9;border:3px solid #ff3d4e;text-align:center}
+.w-t{font:900 32px/1 var(--fh);letter-spacing:.08em;text-transform:uppercase;color:#ff3d4e}
+.idc.wanted small{font:500 10px/1.3 var(--fm);letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.w-ph{margin:8px 0;filter:drop-shadow(0 0 16px rgba(255,61,78,.4))}
+.w-n{font:800 20px/1 var(--fh);text-transform:uppercase}
+.w-r{margin-top:6px;font:800 15px/1 var(--fh);color:#ffbe3b}
+.w-st{position:absolute;right:16px;top:20px;padding:4px 8px;border:2px solid #ff3d4e;color:#ff3d4e;font:600 10px/1 var(--fm);font-style:normal;text-transform:uppercase;transform:rotate(10deg)}
+
+/* ---------- IV. origini ---------- */
+.or-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.or{position:relative;display:flex;flex-direction:column;padding:26px;border:1px solid var(--line2);border-radius:24px;background:var(--bg2);overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s;transition-delay:var(--d)}
+.or::before{content:"";position:absolute;right:-80px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--oc) 30%,transparent),transparent 70%);transition:transform .6s}
+.or:hover{transform:translateY(-6px);border-color:var(--oc);box-shadow:0 30px 60px -30px var(--oc);transition-delay:0s}
+.or:hover::before{transform:scale(1.4)}
+.or-h{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.or-n{font:500 12px/1 var(--fm);color:var(--ink3)}
+.or h3{position:relative;margin:0 0 6px;font:800 30px/1 var(--fh);letter-spacing:-.03em;text-transform:uppercase;color:var(--oc)}
+.or-t{position:relative;margin:0 0 12px;font:italic 20px/1.2 var(--fs)}
+.or>p{position:relative;font-size:14.5px;color:var(--ink2)}
+.or-p{display:flex;flex-wrap:wrap;gap:5px}
+.or-p i{padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--oc) 14%,transparent);font:600 12px/1.2 var(--fb);font-style:normal;color:var(--ink)}
+.or-l{margin-top:auto!important;padding-top:6px;font-size:13px!important}
+.or-l span{display:block;font:500 10.5px/1.4 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.or-b{position:relative;margin-top:14px;height:42px;border:1.5px solid var(--oc);border-radius:999px;background:none;font:700 13px/1 var(--fb);color:var(--oc);transition:.25s}
+.or-b:hover{background:var(--oc);color:#0b0b10}
+
+/* ---------- V. fazioni ---------- */
+.fz-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fz{display:flex;flex-direction:column;padding:26px;border:1px solid var(--line2);border-top:4px solid var(--fc);border-radius:22px;background:var(--bg2);transition:transform .3s,box-shadow .3s}
+.fz:hover{transform:translateY(-5px);box-shadow:0 30px 60px -30px var(--fc)}
+.fz-e{color:var(--fc);margin-bottom:12px}
+.fz-m{font:italic 17px/1.2 var(--fs);color:var(--ink3)}
+.fz h3{margin:6px 0 10px;font:800 26px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase}
+.fz>p{flex:1;margin:0 0 14px;font-size:14.5px;color:var(--ink2)}
+.fz dl{display:grid;grid-template-columns:1fr auto;gap:10px;margin:0 0 14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fz dt{font:500 10.5px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.fz dd{margin:5px 0 0;font:700 14px/1.2 var(--fb)}
+.st-pro{color:#3bd6a0}.st-contro{color:#ff5d6b}.st-diviso{color:#ffbe3b}
+.fz-l{display:flex;align-items:center;gap:12px;transition:transform .2s}
+.fz-l:hover{transform:translateX(4px)}
+.fz-l>span:not(.face){flex:1}
+.fz-l .face{flex:none}
+.fz-l small{display:block;font:500 10px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.fz-l b{font:700 15px/1.2 var(--fb)}
+.fz-l .face{--oc:var(--fc);width:42px;height:42px}
+
+/* ---------- VI. icone ---------- */
+.ic-fl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.ic-fl button .emb{color:var(--oc)}
+.ic-gr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ic{position:relative;display:block;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#000;color:#fff;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out,box-shadow .35s,opacity .9s;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.ic.off{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1}}
+.ic-p{position:absolute;inset:-12px;background-size:cover;background-position:center 25%;filter:grayscale(.85) contrast(1.15) brightness(.8);transition:filter .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.ic:hover .ic-p{filter:grayscale(0) contrast(1.05) brightness(.95);transform:scale(1.06)}
+.ic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.2) 45%,transparent 70%),linear-gradient(to top,color-mix(in srgb,var(--oc) 45%,transparent),transparent 40%);opacity:.95}
+.ic:hover{box-shadow:0 0 0 2px var(--oc),0 30px 60px -24px var(--oc)}
+.ic-g{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .3s}
+.ic:hover .ic-g{opacity:1}
+.ic-o{position:absolute;left:14px;top:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 7px;border-radius:999px;background:rgba(0,0,0,.6);font:600 11.5px/1 var(--fb);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ic-f{position:absolute;right:14px;top:16px;z-index:3;font:500 10px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.icb{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:18px}
+.icb small{font:500 10px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.icb h3{margin:6px 0 2px;font:800 clamp(22px,2vw,30px)/.95 var(--fh);letter-spacing:-.03em;text-transform:uppercase}
+.ic-r{margin:0;font:italic 17px/1.2 var(--fs);opacity:.85}
+.ic-q{max-height:0;margin:0;overflow:hidden;font-size:13.5px;line-height:1.4;opacity:0;transition:max-height .5s,opacity .5s,margin .5s}
+.ic:hover .ic-q{max-height:90px;margin-top:8px;opacity:.9}
+
+/* ---------- VII. crea ---------- */
+.crea{background:radial-gradient(50% 60% at 80% 50%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 70%),var(--bg)}
+.eg{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:40px;align-items:start}
+.eg-s{margin-bottom:24px}
+.eg-s>b{display:block;margin-bottom:10px;font:500 12px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border:1.5px solid var(--line2);border-radius:999px;background:var(--bg2);font:600 13.5px/1 var(--fb);color:var(--ink2);transition:.2s}
+.chips button:hover{border-color:var(--oc,var(--acc));transform:translateY(-1px)}
+.chips button.on{background:var(--oc,var(--acc));border-color:var(--oc,var(--acc));color:#0b0b10}
+.chips button.on .emb{color:#0b0b10!important}
+.eg-o{position:sticky;top:90px}
+.eg-card{position:relative;padding:22px 24px 24px;border-radius:26px;overflow:hidden;text-align:center;box-shadow:0 40px 80px -30px color-mix(in srgb,var(--oc) 70%,#000)}
+.eg-card.lic{background:linear-gradient(160deg,#fdfbf4,#efe3c2);color:#1a1408}
+.eg-card.wanted{background:#13090b;color:#f4e9e9;border:2px solid #ff3d4e}
+.eg-card.pulse{animation:pulse .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pulse{40%{transform:scale(1.025)}}
+.egc-h{display:flex;justify-content:space-between;align-items:center;font:500 10.5px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase}
+.egc-h span{display:inline-flex;align-items:center;gap:7px}
+.eg-card.lic .egc-h{color:#8a6200}
+.eg-card.wanted .egc-h{color:#ff5d6b}
+.egc-e{margin:18px auto 8px;width:150px;height:150px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--oc) 25%,transparent),transparent 70%)}
+.egc-e .emb{filter:drop-shadow(0 0 20px var(--oc));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}
+.eg-card h3{margin:0 0 6px;font:900 clamp(30px,3vw,42px)/1 var(--fh);letter-spacing:-.03em;text-transform:uppercase;transition:opacity .16s,transform .16s}
+.eg-card h3.swap{animation:swap .35s}
+@keyframes swap{40%{opacity:0;transform:translateY(-10px)}60%{opacity:0;transform:translateY(10px)}}
+.egc-m{margin:0 0 10px;font:600 13px/1.3 var(--fb);opacity:.75}
+.egc-t{margin:0 auto 16px;max-width:340px;font:italic 20px/1.25 var(--fs)}
+.egc-st{display:grid;gap:8px;margin-bottom:18px;text-align:left}
+.egc-st div{display:grid;grid-template-columns:72px 1fr 18px;align-items:center;gap:10px;font:500 11px/1 var(--fm);letter-spacing:.04em;text-transform:uppercase}
+.egc-st i{height:7px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden;position:relative}
+.egc-st i::after{content:"";position:absolute;inset:0;width:var(--v);background:var(--oc);border-radius:4px;transition:width .6s}
+.egc-a{display:flex;gap:8px;justify-content:center}
+.eg-card.lic .btn{color:#1a1408;border-color:rgba(26,20,8,.25)}
+.eg-card.wanted .btn{color:#f4e9e9;border-color:rgba(255,255,255,.25)}
+.eg-card .btn.on{color:#0b0b10;border-color:var(--oc);background:var(--oc);box-shadow:none}
+.spk{position:fixed;z-index:99;width:8px;height:8px;margin:-4px;border-radius:2px;pointer-events:none}
+
+/* ---------- VIII. in gioco ---------- */
+.al{margin-bottom:34px;border:1px solid var(--line2);border-radius:22px;background:var(--bg2);overflow:hidden}
+.al-h{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line);font:500 12px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.al-h b{display:flex;align-items:center;color:var(--ink);font-weight:500}
+.al-h strong{margin-left:6px;font:800 16px/1 var(--fh);color:var(--acc)}
+.al ol{list-style:none;margin:0;padding:0}
+.al li{display:grid;grid-template-columns:100px 190px 1fr auto;align-items:center;gap:18px;padding:14px 22px;border-top:1px solid var(--line);transition:background .4s}
+.al li:first-child{border-top:0}
+.al li.fresh{animation:fresh 1.2s}
+@keyframes fresh{from{background:color-mix(in srgb,var(--acc) 22%,transparent)}}
+.al li.won{opacity:.55}.al li.lost{opacity:.55}
+.al-w b{display:block;font:700 15px/1.1 var(--fb)}
+.al-w small{font:500 10.5px/1 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.al-t{font-size:15px;color:var(--ink2)}
+.al-b{height:36px;padding:0 16px;border:1.5px solid var(--acc);border-radius:999px;background:none;font:700 12.5px/1 var(--fb);color:var(--acc);transition:.2s}
+.al-b:hover{background:var(--acc);color:#0b0b10}
+.al-b[disabled]{border-color:var(--line2);color:var(--ink3);background:none}
+.gc{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:30px}
+.gc-l{display:grid;gap:12px}
+.sc{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:22px;padding:12px 20px 12px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:20px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.sc:hover{transform:translateX(6px);border-color:var(--acc);box-shadow:var(--shadow)}
+.sc.hot{box-shadow:inset 4px 0 0 var(--acc)}
+.sc-ph{height:96px;border-radius:13px;background-size:cover;background-position:center}
+.sc-t small{display:inline-flex;align-items:center;gap:5px;font:500 11px/1 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.sc-t small em{font-style:normal;color:#ff5d6b}
+.sc-t h3{margin:7px 0 4px;font:800 22px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase}
+.sc-t p{margin:0;font-size:14px;color:var(--ink3)}
+.sc-t p b{color:var(--ink)}
+.sc-who{display:flex}
+.sc-who .face{margin-left:-6px;width:40px;height:40px}
+.gc-r{display:grid;gap:14px;align-content:start}
+.gc-box{padding:20px;background:var(--bg2);border:1px solid var(--line);border-radius:20px}
+.gc-box>b{display:block;margin-bottom:12px;font:500 11.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.na{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);transition:padding .2s}
+.na:first-of-type{border-top:0}
+.na:hover{padding-left:4px}
+.na .face{width:40px;height:40px}
+.na span b{display:block;font:700 15px/1.15 var(--fb)}
+.na span small{display:block;font-size:12.5px;color:var(--ink3)}
+.na .fe{flex:none;display:grid;place-items:center;width:40px}
+.na .fe svg{width:32px;height:32px}
+.sq{flex:none;width:46px;height:46px;border-radius:10px;background-size:cover;background-position:center}
+.on-f{display:flex;flex-wrap:wrap;gap:8px}
+.on-n{margin:12px 0 0;font-size:13px;color:var(--ink3)}
+
+/* archivio e piede */
+.ar-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ar{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:240px;padding:22px;border-radius:22px;overflow:hidden;color:#fff;isolation:isolate}
+.ar-ph{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:brightness(.55) saturate(.8);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.ar::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.8),transparent 70%)}
+.ar:hover .ar-ph{transform:scale(1.07);filter:brightness(.7) saturate(1)}
+.ar-n{position:absolute;left:22px;top:20px;font:500 12px/1 var(--fm);opacity:.7}
+.ar b{font:800 26px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase}
+.ar small{max-height:0;overflow:hidden;font-size:14px;line-height:1.4;opacity:0;transition:max-height .5s,opacity .5s,margin .5s}
+.ar:hover small{max-height:70px;margin-top:8px;opacity:.85}
+.ar i{position:absolute;right:20px;top:18px;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;transition:.3s}
+.ar:hover i{background:var(--acc);border-color:var(--acc);color:#0b0b10;transform:rotate(-45deg)}
+.ft{padding:90px 0 60px;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
+.ft-w{display:flex;margin:0 0 18px;font:900 clamp(56px,11.5vw,200px)/.85 var(--fh);letter-spacing:-.05em;color:var(--ink)}
+.ft-w span{transition:color .3s,transform .3s}
+.ft-w span:hover{color:var(--c);transform:translateY(-8px)}
+.ft p{max-width:720px}
+.ft-l{display:flex;flex-wrap:wrap;gap:22px;font:600 14px/1 var(--fb);color:var(--ink)}
+.ft-l a:hover{color:var(--acc)}
+
+/* ---------- viste ---------- */
+.vh{position:relative;display:flex;align-items:flex-end;height:var(--vh);min-height:480px;color:#fff;overflow:hidden;isolation:isolate;background:#000}
+.vh-ph{position:absolute;inset:-20px;z-index:-2;background-size:cover;background-position:center;filter:saturate(.85) brightness(.7);animation:kb 24s ease-out both}
+html.n .vh-ph{filter:saturate(1) brightness(.85)}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.vh-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--bg) 0,rgba(0,0,0,.3) 38%,rgba(0,0,0,.2) 70%,rgba(0,0,0,.5)),linear-gradient(90deg,rgba(0,0,0,.55),transparent 60%)}
+.vh-in{width:100%;padding-bottom:56px}
+.v-back{display:flex;width:max-content;align-items:center;gap:8px;margin-bottom:22px;padding:9px 15px 9px 12px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;font:600 13px/1 var(--fb);transition:.25s}
+.v-back:hover{background:#fff;color:#000}
+.vh .k{color:#fff;opacity:.9}
+.vh h1{margin:12px 0 14px;font:900 clamp(52px,8vw,140px)/.88 var(--fh);letter-spacing:-.04em;text-transform:uppercase;animation:tin 1s cubic-bezier(.2,.8,.2,1) both}
+.vh-l{max-width:720px;margin:0;font:italic 400 24px/1.35 var(--fs);opacity:.95}
+.vh-st{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25)}
+.vh-st small{display:block;font:500 10.5px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.vh-st b{display:block;margin-top:6px;font:700 18px/1 var(--fb)}
+.vh-st .thr{margin-top:10px}
+.vh-who{display:flex;align-items:center}
+.vh-who .face{margin-right:-6px;width:46px;height:46px}
+.vh-who span{margin-left:20px;font:600 14px/1 var(--fb)}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:50px}
+.ct-q{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cq{padding:22px;background:var(--bg2);border:1px solid var(--line);border-radius:20px}
+.cq span{font:500 12px/1 var(--fm);color:var(--acc)}
+.cq b{display:block;margin:8px 0 6px;font:800 21px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase}
+.cq p{margin:0;font:italic 18px/1.3 var(--fs);color:var(--ink2)}
+.ct-a{display:grid;gap:14px;align-content:start}
+.ct-more{padding-top:0}
+.cm-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cm{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:190px;padding:16px;border-radius:18px;overflow:hidden;color:#fff;isolation:isolate}
+.cm>span{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;filter:brightness(.6);transition:transform .7s}
+.cm::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.8),transparent 65%)}
+.cm:hover>span{transform:scale(1.07)}
+.cm b{font:800 20px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase}
+.dz{padding:110px 0 100px}
+.dz-g{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:60px;align-items:start}
+.dz-ph{position:sticky;top:90px;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--oc),0 40px 80px -30px var(--oc)}
+.dz-img{position:absolute;inset:0;background-size:cover;background-position:center 25%;filter:contrast(1.05);animation:kb 20s ease-out both}
+.dz-tint{position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--oc) 55%,transparent),transparent 45%);mix-blend-mode:multiply}
+.dz-scan{position:absolute;left:0;right:0;height:80px;background:linear-gradient(transparent,color-mix(in srgb,var(--oc) 40%,transparent),transparent);animation:scan 3.6s linear infinite;mix-blend-mode:screen}
+@keyframes scan{from{top:-80px}to{top:100%}}
+.dz-cap{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.6);font:500 10.5px/1 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.dz-cap .sun{color:#ffbe3b}
+.dz-t .v-back{border-color:var(--line2)}
+.dz-t .v-back:hover{background:var(--ink);color:var(--bg)}
+.dz-t .k{color:var(--oc)}
+.dz-t h1{margin:14px 0 4px;font:900 clamp(54px,6.6vw,112px)/.88 var(--fh);letter-spacing:-.045em;text-transform:uppercase;color:var(--oc)}
+.dz-r{margin:0 0 16px;font:italic 26px/1.2 var(--fs)}
+.dz-q{margin:0 0 14px;padding-left:16px;border-left:3px solid var(--oc);font:italic 22px/1.3 var(--fs);color:var(--ink)}
+.dz-t>p{font-size:16.5px;color:var(--ink2)}
+.dz-st{display:grid;gap:12px;margin:28px 0}
+.dz-st div{display:grid;grid-template-columns:100px 1fr 24px;align-items:center;gap:14px}
+.dz-st span{font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.dz-st i{position:relative;height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.dz-st i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v);border-radius:5px;background:var(--oc);animation:bar 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bar{from{width:0}}
+.dz-st b{font:700 15px/1 var(--fb)}
+.dz-cols{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:26px}
+.dz-cols b,.dz-sc>b{display:block;margin:0 0 10px;font:500 11.5px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--oc)}
+.dz-cols p{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.dz-cols .chip{--fc:var(--oc)}
+.dz-m{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:26px}
+.dz-m a{display:flex;align-items:center;gap:9px;font:700 14px/1 var(--fb)}
+.dz-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 22px;border-radius:20px;background:var(--bg2);border:1px solid var(--oc)}
+.dz-cta small{display:block;font:500 10.5px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.dz-cta b{font:700 17px/1.3 var(--fb)}
+.dz-cta .btn.on{background:var(--oc);border-color:var(--oc)}
+.posts{display:grid;gap:30px;max-width:1140px}
+.post,.reply{display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:start}
+.po-who{position:sticky;top:90px;text-align:center}
+.po-ph{display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--bg3);box-shadow:0 0 0 2px var(--oc,var(--acc)),var(--shadow)}
+.po-ph img{width:100%;height:100%;object-fit:cover}
+.po-who b{display:block;margin-top:12px;font:800 19px/1 var(--fh);letter-spacing:-.02em;text-transform:uppercase}
+.po-who small{display:block;margin-top:5px;font-size:13px;color:var(--ink3)}
+.po-who em{display:block;margin-top:4px;font:500 12px/1 var(--fm);color:var(--oc,var(--acc));font-style:normal}
+.po-b{padding:24px 30px 26px;background:var(--bg2);border:1px solid var(--line);border-radius:22px}
+.po-b header{display:flex;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);font:500 11.5px/1 var(--fm);letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+.po-b p{margin:0 0 14px;font:17px/1.75 var(--fb);color:var(--ink)}
+.post.npc .po-b{background:linear-gradient(135deg,color-mix(in srgb,var(--oc) 12%,transparent),transparent 45%),var(--bg2);border-color:var(--oc)}
+.po-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--bg3);font:700 14px/1 var(--fb)}
+.po-act small{display:block;margin-bottom:4px;font:500 10px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.dice{display:inline-flex;gap:5px}
+.dice i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--bg);border:1.5px solid var(--line2);font:500 15px/1 var(--fm);font-style:normal}
+.dice i.mid{border-color:var(--acc);color:var(--acc)}
+.dice i.six{background:var(--acc);border-color:var(--acc);color:#0b0b10}
+.po-act>b,#rres{margin-left:auto;font:800 15px/1 var(--fh);text-transform:uppercase}
+.r-ok{color:#3bd6a0}.r-mid{color:#ffbe3b}.r-ko{color:#ff5d6b}
+.reply textarea{width:100%;min-height:140px;padding:14px 16px;border:1.5px solid var(--line2);border-radius:14px;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb);resize:vertical}
+.rl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.rl label{display:flex;align-items:center;gap:8px;font:500 11.5px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.rl select{height:40px;padding:0 10px;border:1.5px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink);font:500 14px var(--fm)}
+.rl .btn.on{margin-left:auto}
+#rres{margin-left:0}
+.pg{max-width:1280px}
+.pg>*{max-width:780px}
+.pg p{font:18.5px/1.75 var(--fb);color:var(--ink2)}
+.pg-n{margin-top:30px;padding:16px 18px;border:1.5px dashed var(--line2);border-radius:14px;font:500 13px/1.4 var(--fm);color:var(--ink3)}
+
+/* teletrasporto (il raggio di Helios) */
+.zeta{position:fixed;inset:0;z-index:95;pointer-events:none;visibility:hidden}
+.zeta::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--zx,50%) var(--zy,50%),#fff 0,color-mix(in srgb,var(--acc) 80%,#fff) 12%,var(--acc) 30%,color-mix(in srgb,var(--acc) 30%,#05060a) 60%,#05060a 85%);clip-path:circle(0 at var(--zx,50%) var(--zy,50%))}
+.zeta.in,.zeta.out{visibility:visible}
+.zeta.in::before{clip-path:circle(150% at var(--zx,50%) var(--zy,50%));transition:clip-path .48s cubic-bezier(.7,0,.3,1)}
+.zeta.out::before{clip-path:circle(150% at var(--zx,50%) var(--zy,50%));opacity:0;transition:opacity .7s .05s}
+.toast{position:fixed;left:24px;bottom:24px;z-index:96;display:grid;gap:10px;max-width:440px}
+.toast div{padding:14px 18px;background:var(--glass);color:var(--ink);border:1px solid var(--line2);border-left:4px solid var(--acc);border-radius:14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--shadow);font-size:15px;line-height:1.45;animation:tin2 .45s cubic-bezier(.2,.8,.2,1)}
+.toast div.out{opacity:0;transform:translateX(-20px);transition:.45s}
+@keyframes tin2{from{opacity:0;transform:translateY(14px)}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:vtc .95s cubic-bezier(.6,0,.2,1)}
+@keyframes vtc{from{clip-path:circle(0 at var(--vx,90%) var(--vy,32px))}to{clip-path:circle(160vmax at var(--vx,90%) var(--vy,32px))}}
+
+@media (max-width:1280px){.tb-logo small{display:none}.tb-nav a{padding:9px 9px}.ic-gr{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1100px){.mp,.hl-g,.reg,.eg,.gc,.ct,.dz-g{grid-template-columns:1fr}.mp-c,.eg-o,.dz-ph{position:relative;top:0}.or-g,.fz-g,.dv-g{grid-template-columns:1fr 1fr}.hs-main{grid-template-columns:1fr}.by-g,.cm-g{grid-template-columns:1fr 1fr}.al li{grid-template-columns:1fr auto}.al-sev,.al-t{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="v-home">
+<div id="gate" class="gate" hidden></div>
+<header class="tb" id="tb"></header>
+<main id="main"><div id="home"></div><div id="other" hidden></div></main>
+<div class="zeta" id="zeta" aria-hidden="true"></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+<script>/* Mirabilia · dati del prototipo */
+window.MB = (function () {
+  var U = function (id, w, h, face) { return "https://images.unsplash.com/photo-" + id + "?w=" + (w || 1400) + (h ? "&h=" + h : "") + "&fit=crop" + (face ? "&crop=faces" : "") + "&q=62&auto=format"; };
+  var PH = {
+    north: "1785492698538-c58d3d76c935", south: "1712111858775-eae10c87261f", skyline: "1632938716232-a634d442b763", helios: "1551650661-777b616c1972",
+    bright: "1650927870631-2d87ffe6974a", campus: "1784652852605-6945598f2af3", haven: "1786233837641-b45764a14806", oldward: "1772567680655-223774c20c84",
+    loop: "1635695068489-8dfd896864ee", docks: "1788088676914-ad7e40cd7037", sanctum: "1751923144708-d154e6cd5fe7", candles: "1790950231458-27d8c48a4a05",
+    faro: "1770723965117-cffbc9e307a2", thalassa: "1668110648714-1070e851f855", hesperia: "1745331383290-2fe806c74bd8", altrove: "1628818144466-856f7d477125",
+    storm: "1605727216801-e27ce1d0cc28", trails: "1506606401543-2e73709cebb4", fog: "1771799831796-4f29f430d531", alley: "1634461909815-fbfe910c162c",
+    server: "1782094673136-5198a372980c", chem: "1768128834406-f5b1b962af9d", bridge: "1518391846015-55a9cc003b25", rain: "1638782779161-50f17e851787",
+    papers: "1774535852012-0c634d8f2da0", times: "1515693516428-3c89b92d3220", clouds: "1516907450399-41d50409e739", neon: "1601042879364-f3947d3f9c16"
+  };
+  var FACE = {
+    aurora: "1568038479111-87bf80659645", corvo: "1637059880830-59a90102de77", kestrel: "1637325262485-5cf1abb98c05", mercurio: "1584984647264-7e6f4e6d6b91",
+    valkira: "1517462964-21fdcec3f25b", tessitrice: "1672794444732-e007954a177c", vesper: "1450133064473-71024230f91b", magistra: "1506863530036-1efeddceb993",
+    lodestar: "1770896686915-140095250023", sorriso: "1770896687186-895de50a4123", margravio: "1583239139429-0bfc674f8366", crane: "1562901169-5bf47e283c3a",
+    ines: "1759354192456-71975b190c51", theo: "1638792798086-cda710046525", rosa: "1667053508464-eb11b394df83", dario: "1681404141874-633aa2de7c76",
+    sam: "1756594707194-e199db557e93", zoe: "1636208640803-6a443f9676d4", nora: "1626775550407-c09be28b6053", ivo: "1574874920378-7c8112ba41fa"
+  };
+
+  var ORIG = [
+    { id: "nati", n: "Nati", s: "Nata/o", c: "#ff3d6e", t: "Il gene ce l’hai dalla nascita. Il mondo te lo fa pagare.", d: "Portatori del gene Prodigio, che si accende con la pubertà. Sono il gruppo più numeroso e il più temuto: c’è chi li vuole schedare, chi li vuole curare, chi li vuole e basta. Sull’isola di Haven hanno una casa.", like: "X-Men, Inumani, metaumani DC", pw: ["Telepatia", "Teletrasporto", "Controllo del metallo", "Ali", "Mimetismo", "Fattore rigenerante"] },
+    { id: "alterati", n: "Alterati", s: "Alterata/o", c: "#2fe3a0", t: "Un incidente, una scarica, un morso. E niente è più come prima.", d: "Persone comuni cambiate da un evento: un laboratorio, un fulmine, una sostanza. I loro poteri arrivano con un manuale d’istruzioni scritto male e una cartella clinica che nessuno sa leggere.", like: "Spider-Man, Flash, Hulk", pw: ["Supervelocità", "Elettricità", "Agilità aracnide", "Forza mutante", "Restringimento", "Corpo di fiamma"] },
+    { id: "tecnici", n: "Tecnici", s: "Tecnica/o", c: "#38a8ff", t: "Nessun potere. Solo un piano, e un’armatura da diciotto milioni.", d: "Geni, soldati, vigilanti: tutto quello che fanno lo hanno costruito, comprato o imparato. Le loro armi si guastano, si aggiornano, si rubano. Il loro superpotere è prepararsi.", like: "Iron Man, Batman, Cyborg", pw: ["Armatura", "Arsenale", "Arti marziali", "Hacking", "Droni", "Arco e frecce"] },
+    { id: "mistici", n: "Mistici", s: "Mistica/o", c: "#a875ff", t: "La realtà ha delle crepe. Tu sai dove mettere le dita.", d: "Studiosi del Velo, la membrana che separa New Arcadia dall’Altrove. Ogni incantesimo ha un prezzo, e il conto arriva sempre. Sanctum Hill è il loro quartiere, e il loro problema.", like: "Doctor Strange, Zatanna, Constantine", pw: ["Arti mistiche", "Negromanzia", "Illusione", "Sigilli", "Proiezione astrale", "Patto demoniaco"] },
+    { id: "cosmici", n: "Cosmici", s: "Cosmica/o", c: "#ffbe3b", t: "Sei arrivata da lontano. O qualcosa di lontano è arrivato a te.", d: "Alieni rifugiati, portatori di reliquie stellari, umani scelti da forze che non capiscono. Guardano la Terra con amore, o con fame. Dalla Breccia del 2011, nessuno guarda il cielo allo stesso modo.", like: "Superman, Captain Marvel, Lanterna Verde", pw: ["Energia solare", "Volo", "Anello della volontà", "Forza aliena", "Gravità", "Luce stellare"] },
+    { id: "leggende", n: "Leggende", s: "Leggenda", c: "#ff6a3d", t: "Gli dèi non sono morti. Hanno solo smesso di farsi vedere.", d: "Semidei, eredi di pantheon dimenticati, guerriere di isole che non stanno sulle mappe. Portano nomi antichi in una città che non ha memoria. Hesperia li manda, l’Olimpo li rinnega.", like: "Wonder Woman, Thor, Shazam", pw: ["Sangue divino", "Fulmine antico", "Armi sacre", "Mutaforma", "Profezia", "Forza titanica"] }
+  ];
+
+  var FACT = [
+    { id: "helios", n: "H.E.L.I.O.S.", m: "Il sole non dorme.", hq: "Torre Helios · Helios Plaza", lead: "crane", st: "Pro", c: "#ffbe3b", d: "L’agenzia federale che vigila sui Prodigi: li recluta, li addestra, li registra e, quando serve, li contiene. Se succede qualcosa di straordinario a New Arcadia, Helios lo sa da prima." },
+    { id: "paragon", n: "Il Paragon", m: "Prima che il mondo cada.", hq: "Paragon Tower · Skyline", lead: "aurora", st: "Diviso", c: "#38a8ff", d: "La squadra più famosa del pianeta: sette fondatori, una torre con il loro nome e una stazione in orbita, il Faro. Rispondono alle catastrofi. Sulla Legge Prometeo hanno litigato in diretta televisiva." },
+    { id: "halloway", n: "Casa Halloway", m: "Nessuno resta fuori.", hq: "Istituto Halloway · Haven Island", lead: "magistra", st: "Contro", c: "#ff3d6e", d: "Scuola, rifugio e famiglia per i Nati. Insegna a controllare il dono e a vivere in un mondo che ha paura. Le porte sono aperte a tutti: è il mondo fuori che le vorrebbe chiudere." },
+    { id: "notturni", n: "I Notturni", m: "La città è nostra quando spegne le luci.", hq: "Old Ward · tetti e cantine", lead: "corvo", st: "Contro", c: "#8f9bb0", d: "Vigilanti del South Side, senza squadra ufficiale e senza permessi. Si coordinano su frequenze rubate alla polizia e si fidano a malapena l’uno dell’altro. Ma quando arrivano, arrivano tutti." },
+    { id: "liberi", n: "I Liberi", m: "Nessuna bandiera, nessun padrone.", hq: "Ovunque · niente indirizzo", lead: "lodestar", st: "Contro", c: "#2fe3a0", d: "Indipendenti, mercenari, ex eroi, quasi criminali. Chi non firma, chi non si fida, chi lavora per chi paga meglio. Alcuni sono la cosa più vicina a un eroe che il South Side abbia mai avuto." },
+    { id: "sinedrio", n: "Il Sinedrio", m: "Ogni corona ha bisogno di una testa.", hq: "Sconosciuta · forse Kardova", lead: "margravio", st: "Pro (per finta)", c: "#c0303a", d: "Una società segreta di criminali, tiranni e geni che vogliono un mondo in ordine: il loro. Finanziano la Legge Prometeo da dietro le quinte, perché una lista di Prodigi è una lista di bersagli." }
+  ];
+
+  var ICONS = [
+    { id: "aurora", c: "Aurora", r: "Halley Sorensen", o: "cosmici", f: "paragon", side: "nord", arch: "L’ultima figlia delle stelle · Superman, Captain Marvel", q: "Volo perché qualcuno deve guardare la città dall’alto. E ricordarle quanto è bella.", p: "Arrivata bambina in una capsula, durante la Breccia del 2011, da un mondo che il Re Vuoto ha spento. Cresciuta da una coppia di pompieri di Brightwater, oggi guida il Paragon e scrive per l’Arcadia Herald sotto pseudonimo.", pw: ["Energia solare", "Volo", "Forza", "Vista termica"], st: [5, 5, 3, 5] },
+    { id: "corvo", c: "Corvo", r: "Julian Ashcroft", o: "tecnici", f: "notturni", side: "sud", arch: "Il cavaliere della notte · Batman, Daredevil", q: "Il South Side non ha bisogno di un eroe. Ha bisogno di qualcuno che resti.", p: "Erede di una famiglia di costruttori che ha fatto il South Side e poi lo ha venduto. Di giorno firma assegni per gli orfanotrofi dell’Old Ward. Di notte fa visita a chi li riempie.", pw: ["Arti marziali", "Arsenale", "Deduzione", "Paura"], st: [3, 3, 5, 5] },
+    { id: "kestrel", c: "Kestrel", r: "Tessa Kade", o: "tecnici", f: "paragon", side: "nord", arch: "La geniale in armatura · Iron Man, Cyborg", q: "Ho brevettato il futuro. Ora devo solo convincerlo a comportarsi bene.", p: "Fondatrice della Kade Dynamics, la torre più alta dello Skyline. Ha costruito la sua prima armatura per scappare da un rapimento a diciannove anni. Ne ha costruite altre quarantadue da allora.", pw: ["Armatura", "Droni", "Hacking", "Volo"], st: [4, 4, 5, 3] },
+    { id: "mercurio", c: "Mercurio", r: "Danny Reyes", o: "alterati", f: "paragon", side: "nord", arch: "Il velocista · Flash, Quicksilver", q: "Arrivo sempre in tempo. È il resto del mondo che è in ritardo.", p: "Tecnico della scientifica, colpito da una scarica del reattore di NovaLab durante un temporale. Adesso corre più veloce del suono e fa ancora tardi agli appuntamenti.", pw: ["Supervelocità", "Riflessi", "Vibrazione", "Fase"], st: [3, 5, 4, 4] },
+    { id: "valkira", c: "Valkira", r: "Sigrun di Hesperia", o: "leggende", f: "paragon", side: "nord", arch: "La guerriera degli dèi · Wonder Woman, Thor", q: "Sono venuta a proteggere un mondo che non sapeva di avere bisogno di me.", p: "Figlia di un’isola che non sta sulle carte, ultima delle guerriere scelte dalle Moire. Porta una lancia forgiata da un titano e una pazienza forgiata da nessuno.", pw: ["Sangue divino", "Armi sacre", "Forza", "Volo"], st: [5, 4, 4, 5] },
+    { id: "tessitrice", c: "Tessitrice", r: "Mia Navarro", o: "alterati", f: "liberi", side: "sud", arch: "L’eroina di quartiere · Spider-Man, Spider-Gwen", q: "Affitto, esami, criminali. In quest’ordine, se va bene.", p: "Studentessa di biologia ad Arcadia University, punta da un ragno uscito da un frigorifero di NovaLab. Fa la cameriera a The Loop e la supereroina nei turni liberi.", pw: ["Agilità aracnide", "Ragnatele", "Senso del pericolo", "Forza"], st: [3, 4, 4, 5] },
+    { id: "vesper", c: "Dottor Vesper", r: "Ignatius Vesper", o: "mistici", f: "liberi", side: "sud", arch: "Lo stregone supremo · Doctor Strange, Constantine", q: "Ogni incantesimo ha un prezzo. Io pago a rate.", p: "Ex chirurgo, ex alcolista, ex molte cose. Custode del Sanctum di Sanctum Hill e unico uomo a New Arcadia che sappia dove il Velo è più sottile. Fuma troppo e salva il mondo un martedì sì e uno no.", pw: ["Arti mistiche", "Sigilli", "Proiezione astrale", "Patto"], st: [2, 2, 5, 4] },
+    { id: "magistra", c: "Magistra", r: "Eleanor Halloway", o: "nati", f: "halloway", side: "isola", arch: "La mente che accoglie · Professor X, Jean Grey", q: "Il gene non è una condanna. È un modo diverso di essere a casa.", p: "La telepate più potente della costa est. Ha fondato l’Istituto su Haven Island dopo che sua sorella è stata schedata e poi è sparita. Sente ogni pensiero dell’isola e risponde solo a quelli gentili.", pw: ["Telepatia", "Telecinesi", "Scudi psichici", "Empatia"], st: [1, 2, 5, 5] },
+    { id: "lodestar", c: "Lodestar", r: "Konrad Weiss", o: "nati", f: "liberi", side: "isola", arch: "Il magnete ribelle · Magneto", q: "Hanno già fatto una lista, una volta. Io c’ero.", p: "Sopravvissuto da bambino a un campo di internamento per Nati negli anni Settanta, piega il ferro e la volontà altrui. Vecchio amico di Magistra, oggi suo avversario più gentile e più pericoloso.", pw: ["Controllo del metallo", "Campi magnetici", "Volo", "Carisma"], st: [3, 3, 5, 5] },
+    { id: "sorriso", c: "Il Sorriso", r: "sconosciuto", o: "alterati", f: "sinedrio", side: "sud", arch: "Il caos che ride · Joker, Green Goblin", q: "Volete un nome? Scegliete voi. Io scelgo la battuta.", p: "Comparso dopo l’esplosione di un impianto chimico a The Loop. Ride, sempre. Lascia biglietti da visita con una faccina disegnata a mano e nessuna impronta. Il Sinedrio lo usa; lui pensa di usare il Sinedrio.", pw: ["Tossine", "Imprevedibilità", "Resistenza", "Gadget"], st: [2, 3, 5, 2] },
+    { id: "margravio", c: "Il Margravio", r: "Viktor Kardas", o: "mistici", f: "sinedrio", side: "estero", arch: "Il sovrano di ferro · Doctor Doom, Lex Luthor", q: "La libertà è un esperimento fallito. Io propongo un ordine.", p: "Sovrano di Kardova, piccolo stato montano dell’Europa orientale, genio della scienza e della stregoneria insieme. Ha l’immunità diplomatica, una maschera d’argento e un seggio vuoto alle Nazioni Unite.", pw: ["Arti mistiche", "Armatura", "Diplomazia", "Robot"], st: [3, 2, 5, 5] },
+    { id: "crane", c: "Direttrice Crane", r: "Odessa Crane", o: "tecnici", f: "helios", side: "nord", arch: "La direttrice · Nick Fury, Amanda Waller", q: "Non mi serve che mi amiate. Mi serve che siate puntuali.", p: "Direttrice di H.E.L.I.O.S. da undici anni, senza poteri e senza paura. Ha un fascicolo su ogni Prodigio della città, compresi quelli che pensano di non averne uno.", pw: ["Strategia", "Informazioni", "Agenti", "Ricatto"], st: [2, 2, 5, 5] }
+  ];
+
+  var DIST = [
+    { id: "skyline", n: "Skyline", side: "nord", ph: "skyline", t: "Il cuore di vetro del North Side", d: "Grattacieli, uffici stampa, rooftop bar e la Paragon Tower con la sua guglia d’oro. Qui le cose belle succedono davanti alle telecamere, e quelle brutte a due piani di distanza.", lm: ["Paragon Tower", "Kade Dynamics", "Arcadia Herald"], fac: ["paragon"], lv: 2 },
+    { id: "helios", n: "Helios Plaza", side: "nord", ph: "helios", t: "Dove la città viene sorvegliata", d: "La piazza del municipio e la Torre Helios, con il disco solare in cima che di notte non si spegne mai. Ogni tanto, sopra le nuvole, passa l’ombra della portaerei Icaro.", lm: ["Torre Helios", "Municipio", "Corte federale"], fac: ["helios"], lv: 1 },
+    { id: "bright", n: "Brightwater", side: "nord", ph: "bright", t: "Il quartiere che non va a dormire", d: "Neon, teatri, club e cucine aperte fino all’alba. Il posto dove gli eroi vanno a bere e i cattivi vanno a farsi vedere. Il confine con il fiume è una festa continua.", lm: ["Il Prisma (club)", "Teatro Halley", "Lungofiume"], fac: ["liberi"], lv: 2 },
+    { id: "campus", n: "Campus", side: "nord", ph: "campus", t: "Scienza, esami e incidenti di laboratorio", d: "Arcadia University e NovaLab, il centro di ricerca che ha creato più Alterati di qualunque incidente naturale. Studenti brillanti, dottorandi stanchi, frigoriferi da non aprire.", lm: ["Arcadia University", "NovaLab", "Reattore Zenit"], fac: ["helios"], lv: 3 },
+    { id: "haven", n: "Haven Island", side: "isola", ph: "haven", t: "L’isola in mezzo al fiume", d: "Né Nord né Sud: un’isola stretta nel fiume Ashby dove vive la più grande comunità di Nati della costa. Murales, mercati, l’Istituto Halloway e i droni di Helios che girano in tondo.", lm: ["Istituto Halloway", "Il Mercato Alto", "Ponte dei Nati"], fac: ["halloway"], lv: 3 },
+    { id: "oldward", n: "Old Ward", side: "sud", ph: "oldward", t: "Guglie gotiche e debiti di famiglia", d: "La città vecchia: cattedrali, gargoyle, palazzi di mattoni anneriti. Le famiglie criminali hanno ancora i loro ristoranti e i vigilanti i loro tetti. La polizia ha il resto, cioè poco.", lm: ["Cattedrale di San Giuda", "Ashcroft Manor", "Il Mercato dei Morti"], fac: ["notturni"], lv: 4 },
+    { id: "loop", n: "The Loop", side: "sud", ph: "loop", t: "Ferrovia sopraelevata e ferro rovente", d: "Il cuore operaio del South Side, chiuso dall’anello della ferrovia sopraelevata. Fabbriche, diner aperti 24 ore, palestre di boxe e un impianto chimico che nessuno ha bonificato davvero.", lm: ["L’Anello (sopraelevata)", "Impianto Graff", "Diner Ruby’s"], fac: ["liberi", "sinedrio"], lv: 4 },
+    { id: "docks", n: "Docklands", side: "sud", ph: "docks", t: "Il porto che accoglie tutto", d: "Container, gru, nebbia. Da qui passa tutto quello che la città finge di non comprare. E, ogni tanto, qualcosa che arriva dal fondo della baia, da Thalassa.", lm: ["Molo 9", "La Lanterna", "Mercato del pesce"], fac: ["sinedrio"], lv: 5 },
+    { id: "sanctum", n: "Sanctum Hill", side: "sud", ph: "sanctum", t: "Dove il Velo è più sottile", d: "Una collina di ville vittoriane, librerie dell’occulto e strade che non sono sempre dove le hai lasciate. In cima, il Sanctum di Vesper. In fondo, la porta per l’Altrove.", lm: ["Il Sanctum", "Libreria Ossian", "La Porta di Ferro"], fac: ["liberi"], lv: 3 }
+  ];
+  var BEYOND = [
+    { id: "faro", n: "Il Faro", t: "La stazione del Paragon, in orbita", ph: "faro" },
+    { id: "thalassa", n: "Thalassa", t: "Il regno sul fondo della baia", ph: "thalassa" },
+    { id: "hesperia", n: "Hesperia", t: "L’isola delle guerriere, fuori dalle mappe", ph: "hesperia" },
+    { id: "altrove", n: "L’Altrove", t: "Oltre il Velo, dove la fisica sbaglia", ph: "altrove" }
+  ];
+
+  var PCS = [
+    { id: "ines", n: "Ines Moreau", cn: "Sparrow", o: "nati", f: "halloway", u: "@ali" },
+    { id: "theo", n: "Theo Grant", cn: "Static", o: "alterati", f: "liberi", u: "@volt" },
+    { id: "rosa", n: "Rosa Kim", cn: "Agente Kim", o: "tecnici", f: "helios", u: "@badge" },
+    { id: "dario", n: "Dario Leone", cn: "Hex", o: "mistici", f: "liberi", u: "@candle" },
+    { id: "sam", n: "Sam Okoye", cn: "Bulwark", o: "tecnici", f: "notturni", u: "@iron" },
+    { id: "zoe", n: "Zoe Lark", cn: "Firefly", o: "cosmici", f: "paragon", u: "@glow" },
+    { id: "nora", n: "Nora Vance", cn: "Echo", o: "nati", f: "halloway", u: "@echo" },
+    { id: "ivo", n: "Ivo Marek", cn: "Detective Marek", o: "tecnici", f: "helios", u: "@rain" }
+  ];
+
+  var SCENES = [
+    { id: 1, t: "Il treno delle due", d: "loop", ph: "loop", who: ["theo", "tessitrice", "sam"], last: "8 min fa", turn: "theo", hot: true },
+    { id: 2, t: "Gala sotto la guglia", d: "skyline", ph: "skyline", who: ["zoe", "kestrel", "rosa"], last: "35 min fa", turn: "rosa" },
+    { id: 3, t: "Il ponte dei Nati", d: "haven", ph: "haven", who: ["ines", "nora", "lodestar"], last: "1 ora fa", turn: "nora", hot: true },
+    { id: 4, t: "Una porta che non c’era", d: "sanctum", ph: "candles", who: ["dario", "vesper"], last: "ieri", turn: "dario" },
+    { id: 5, t: "Nebbia al molo 9", d: "docks", ph: "docks", who: ["ivo", "corvo"], last: "ieri", turn: "ivo" }
+  ];
+
+  var ALERTS = [
+    ["loop", 4, "Deragliamento sull’Anello: carrozza sospesa a trenta metri"],
+    ["haven", 3, "Drone Helios abbattuto sopra il Mercato Alto"],
+    ["skyline", 2, "Black-out alla Kade Dynamics, piani 60-72"],
+    ["docks", 5, "Container al molo 9: firma energetica non umana"],
+    ["sanctum", 3, "Una strada di Sanctum Hill è scomparsa. Di nuovo."],
+    ["bright", 2, "Rissa tra Prodigi al Prisma, sei feriti lievi"],
+    ["campus", 4, "NovaLab: allarme di contenimento al livello Zenit"],
+    ["oldward", 4, "Biglietto con faccina disegnata a mano sulla porta del distretto"],
+    ["helios", 1, "Icaro in rotta su New Arcadia: esercitazione, dicono"],
+    ["docks", 3, "Qualcosa di grosso si muove sotto la baia"]
+  ];
+
+  var POSTS = [
+    { who: "theo", t: "02:04", txt: ["L’Anello alle due di notte è un posto per insonni, turnisti e gente che non vuole essere trovata. Theo è un po’ tutte e tre le cose, con le cuffie nelle orecchie e il cappuccio tirato su, quando le luci della carrozza fanno uno scatto. Poi un altro.", "Non è il treno. È lui. Se ne accorge dal formicolio alle dita, da quell’odore di ozono che gli resta addosso dopo. Stringe i pugni dentro le tasche. «Calma» si dice. «Calma, calma, calma.»", "Il treno frena di colpo a metà della curva sopra Harlan Street. E la carrozza davanti alla sua, semplicemente, non c’è più."], act: ["Resistere", "Disperata", "Grande", [3, 5], "Parziale"] },
+    { who: "tessitrice", t: "02:07", npc: true, txt: ["Il rumore arriva prima di lei: un sibilo, una corda tesa, una ragnatela che si aggancia al pilone. Poi Tessitrice atterra sul tetto della carrozza sospesa nel vuoto, a gambe larghe, e la carrozza smette di scivolare.", "«Ok, ok, ok» dice, a nessuno e a tutti. «Chi è stato a staccare il vagone? Alzi la mano. Anzi no, non muovetevi.» Poi guarda giù, verso il finestrino di Theo, e il formicolio nelle sue dita. «Tu. Sei tu che fai le scintille?»"] },
+    { who: "sam", t: "02:12", txt: ["Bulwark arriva dalla strada, perché è l’unico modo in cui arriva: pesante, rumoroso, l’esoscheletro che sbuffa vapore ogni tre passi. Si piazza sotto la carrozza, le braccia alzate, e conta fino a tre.", "«Ragno» dice nella radio rubata alla polizia. «Ti do dieci secondi prima che il pistone sinistro decida di andare in pensione. Il ragazzo con le scintille lo prendo io. Il resto è tuo.»"], act: ["Sopportare", "Rischiosa", "Standard", [6, 2], "Successo"] }
+  ];
+
+  var PAGES = {
+    regolamento: { t: "Regolamento", k: "Archivio · 01", ph: "papers", p: ["Mirabilia è un GDR play-by-forum di supereroi originale, ambientato a New Arcadia, oggi. I personaggi sono tutti originali: le Icone sono PNG dello staff, ispirate ai grandi archetipi del fumetto americano.", "Ogni giocatore può avere fino a tre personaggi. Le schede vengono approvate entro 72 ore. Il tono è da serie tv: azione, dramma, romance, ironia. Niente cinismo gratuito, niente fanservice."] },
+    ambientazione: { t: "Ambientazione", k: "Archivio · 02", ph: "fog", p: ["New Arcadia sta dove le mappe mettono la baia del Delaware, tra New York e Baltimora. Il fiume Ashby la divide in due: il North Side di vetro e luce, il South Side di mattoni, ferro e cattedrali. In mezzo, Haven Island.", "1938: il primo vigilante mascherato. 1962: la Cascata, la pioggia di luce che accende il gene Prodigio. 2011: la Breccia, l’invasione dal cielo respinta dal primo Paragon. 2027: la Legge Prometeo divide il mondo in chi firma e chi no."] },
+    sistema: { t: "Origini e sistema", k: "Archivio · 03", ph: "storm", p: ["Sei Origini (Nati, Alterati, Tecnici, Mistici, Cosmici, Leggende), tre attributi (Corpo, Ingegno, Cuore) e un sistema Forged in the Dark semplificato: si tira un pugno di d6, si tiene il più alto.", "I poteri sono Talenti con un livello e un costo: lo Stress. Quando lo Stress finisce, il potere scappa di mano."] },
+    helios: { t: "H.E.L.I.O.S.", k: "Archivio · 04", ph: "helios", p: ["Homeland Enforcement & Liaison for Intelligence on Outstanding Superhumans. Sei divisioni, tutte con il nome di un momento del sole: Alba, Meriggio, Crepuscolo, Eclisse, Zenit, Corona.", "Si può giocare un agente senza poteri, un Prodigio reclutato, o qualcuno che Helios sta cercando."] },
+    prestavolti: { t: "Prestavolti", k: "Archivio · 05", ph: "neon", p: ["Nel GDR i prestavolti sono persone reali. In questo prototipo usiamo solo foto di repertorio: nessun volto famoso."] },
+    staff: { t: "Staff e contatti", k: "Archivio · 06", ph: "server", p: ["Lo staff gioca le Icone e muove la trama della città. Per tutto il resto: messaggi privati, bacheca, o un segnale luminoso sopra Helios Plaza."] }
+  };
+
+  return { U: U, PH: PH, FACE: FACE, ORIG: ORIG, FACT: FACT, ICONS: ICONS, DIST: DIST, BEYOND: BEYOND, PCS: PCS, SCENES: SCENES, ALERTS: ALERTS, POSTS: POSTS, PAGES: PAGES };
+})();
+</script>
+<script>/* Mirabilia · prototipo */
+(function () {
+  "use strict";
+  var M = window.MB, d = document, H = d.documentElement;
+  var MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function q(s, r) { return (r || d).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function store(k, v) { try { if (v === undefined) { var x = localStorage.getItem("mb:" + k); return x ? JSON.parse(x) : null; } localStorage.setItem("mb:" + k, JSON.stringify(v)); } catch (e) { return null; } }
+  function sstore(k, v) { try { if (v === undefined) return sessionStorage.getItem("mb:" + k); sessionStorage.setItem("mb:" + k, v); } catch (e) { return null; } }
+  function P(key, w, h, face) { return M.U(M.PH[key] || M.FACE[key] || key, w, h, face); }
+  function bg(key, w, h, face) { return "background-image:url('" + P(key, w, h, face) + "')"; }
+  function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function by(arr) { var o = {}; arr.forEach(function (x) { o[x.id] = x; }); return o; }
+  var OX = by(M.ORIG), FX = by(M.FACT), IX = by(M.ICONS), DX = by(M.DIST), PX = by(M.PCS);
+  var SIDE = { nord: "North Side", sud: "South Side", isola: "Haven Island", estero: "Fuori città" };
+  var NOW = new Date(), MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  var DATE = NOW.getDate() + " " + MESI[NOW.getMonth()] + " " + NOW.getFullYear();
+  var BRECCIA = Math.floor((NOW - new Date(2011, 4, 14)) / 864e5);
+  function who(id) {
+    if (PX[id]) { var p = PX[id]; return { n: p.cn, r: p.n + " · " + OX[p.o].n, img: M.U(M.FACE[p.id], 200, 200, true), o: p.o }; }
+    if (IX[id]) { var c = IX[id]; return { n: c.c, r: OX[c.o].n + " · Icona", img: M.U(M.FACE[c.id], 200, 200, true), o: c.o, icon: true }; }
+    return { n: id, r: "", img: "", o: "nati" };
+  }
+  function face(id, cls) { var w = who(id); return '<span class="face' + (w.icon ? " icon" : "") + (cls ? " " + cls : "") + '" style="--oc:' + OX[w.o].c + '" title="' + esc(w.n) + '"><img src="' + w.img + '" alt="" loading="lazy" referrerpolicy="no-referrer"></span>'; }
+  var ICO = {
+    sun: '<svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>',
+    moon: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    back: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" width="17" height="17"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 22s7-7.4 7-12.5A7 7 0 0 0 5 9.5C5 14.6 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg>',
+    dice: '<svg viewBox="0 0 24 24" width="16" height="16"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>',
+    redo: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    hand: '<svg viewBox="0 0 64 64" width="64" height="64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 34V14a3 3 0 0 1 6 0v16M28 28V9a3 3 0 0 1 6 0v19M34 28V11a3 3 0 0 1 6 0v19M40 30V17a3 3 0 0 1 6 0v21c0 10-6 18-15 18-6 0-10-3-13-8l-7-11a3 3 0 0 1 5-3l5 6"/></g></svg>'
+  };
+  function sunMark(sz, cls) {
+    var r = ""; for (var i = 0; i < 12; i++) r += '<path d="M50 6 L53 18 L47 18Z" transform="rotate(' + (i * 30) + ' 50 50)"/>';
+    return '<svg class="sun ' + (cls || "") + '" viewBox="0 0 100 100" width="' + sz + '" height="' + sz + '" aria-hidden="true"><g class="sun-r" fill="currentColor">' + r + '</g><circle cx="50" cy="50" r="22" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="13" fill="currentColor"/></svg>';
+  }
+  var EMB = {
+    nati: '<path d="M30 15c25 15 25 55 0 70M70 15c-25 15-25 55 0 70M34 32h32M30 50h40M34 68h32" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+    alterati: '<path d="M58 8L22 56h24l-6 36 38-50H54z" fill="currentColor"/>',
+    tecnici: '<path d="M50 8l36 21v42L50 92 14 71V29z" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="12" fill="currentColor"/>',
+    mistici: '<circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="5"/><path d="M14 50c12-18 60-18 72 0-12 18-60 18-72 0z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="9" fill="currentColor"/>',
+    cosmici: '<path d="M50 6l11 31h33L67 56l10 32-27-19-27 19 10-32L6 37h33z" fill="currentColor"/>',
+    leggende: '<path d="M50 8L88 86H12z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 38v34M38 54h24" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>'
+  };
+  function emblem(o, sz, cls) { return '<svg class="emb ' + (cls || "") + '" viewBox="0 0 100 100" width="' + sz + '" height="' + sz + '" style="color:' + OX[o].c + '" aria-hidden="true">' + EMB[o] + "</svg>"; }
+  var FEMB = {
+    helios: function () { return sunMark(46); },
+    paragon: function () { return '<svg viewBox="0 0 100 100" width="46" height="46"><path d="M50 8l12 26 28 4-20 20 5 28-25-13-25 13 5-28-20-20 28-4z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M30 92h40" stroke="currentColor" stroke-width="5"/></svg>'; },
+    halloway: function () { return '<svg viewBox="0 0 100 100" width="46" height="46"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 12v76M12 50h76" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="12" fill="currentColor"/></svg>'; },
+    notturni: function () { return '<svg viewBox="0 0 100 100" width="46" height="46"><path d="M64 10a40 40 0 1 0 26 54A32 32 0 0 1 64 10z" fill="currentColor"/></svg>'; },
+    liberi: function () { return '<svg viewBox="0 0 100 100" width="46" height="46"><path d="M40 30a18 18 0 1 0 0 40h6M60 70a18 18 0 1 0 0-40h-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>'; },
+    sinedrio: function () { return '<svg viewBox="0 0 100 100" width="46" height="46"><path d="M10 18h80L50 88z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="40" r="9" fill="currentColor"/></svg>'; }
+  };
+
+  /* ---------- notifiche ---------- */
+  function toast(t, ms) {
+    var box = q("#toast"), e = d.createElement("div");
+    e.innerHTML = t; box.appendChild(e);
+    qa("div", box).slice(0, -3).forEach(function (x) { x.remove(); });
+    setTimeout(function () { e.classList.add("out"); setTimeout(function () { e.remove(); }, 500); }, ms || 4800);
+  }
+
+  /* ---------- origine (colore) e lato (tema) ---------- */
+  function origin() { return store("origin") || null; }
+  function setOrigin(o, quiet) {
+    store("origin", o);
+    H.style.setProperty("--acc", OX[o].c);
+    H.setAttribute("data-o", o);
+    badge();
+    if (!quiet) toast('<b style="color:' + OX[o].c + '">' + OX[o].n + ".</b> " + esc(OX[o].t));
+  }
+  function side() { return H.classList.contains("n") ? "n" : "s"; }
+  var VT = false;
+  function setSide(c, ev) {
+    var apply = function () { H.classList.toggle("n", c === "n"); H.classList.toggle("s", c !== "n"); store("side", c); syncSide(); };
+    if (ev && d.startViewTransition && MOTION && !VT) {
+      VT = true; setTimeout(function () { VT = false; }, 1100);
+      H.style.setProperty("--vx", (ev.clientX || innerWidth - 140) + "px"); H.style.setProperty("--vy", (ev.clientY || 32) + "px");
+      d.startViewTransition(apply);
+    } else apply();
+    toast(c === "n" ? "<b>North Side.</b> Vetro, luce, telecamere: qui gli eroi fanno colazione in diretta." : "<b>South Side.</b> Mattoni, ferro, la sopraelevata che urla sopra le teste. Qui gli eroi arrivano dal buio.");
+  }
+  function syncSide() { var b = q("#sideBtn"); if (b) b.innerHTML = '<i class="sb-k">' + (side() === "n" ? ICO.sun : ICO.moon) + "</i><span>" + (side() === "n" ? "North Side" : "South Side") + "</span>"; }
+  function hero() { return store("hero"); }
+  function badge() {
+    var b = q("#meBadge"); if (!b) return;
+    var o = origin(), h = hero();
+    b.innerHTML = o ? emblem(h ? h.o : o, 22) + "<span><small>" + (h ? (h.reg ? "Registrato" : "Clandestino") : "Recluta") + "</small><b>" + esc(h ? h.cn : OX[o].s) + "</b></span>" : sunMark(22) + "<span><small>Valutazione</small><b>in sospeso</b></span>";
+  }
+
+  /* ---------- la barra ---------- */
+  function topbar() {
+    q("#tb").innerHTML = '<a class="tb-logo" href="#">' + sunMark(26, "spin") + "<b>Mirabilia</b><small>New Arcadia · GDR</small></a>" +
+      '<nav class="tb-nav">' + [["citta", "Città"], ["helios", "Helios"], ["origini", "Origini"], ["fazioni", "Fazioni"], ["icone", "Icone"], ["crea", "Crea"], ["gioco", "In gioco"]].map(function (x) { return '<a href="#' + x[0] + '" data-n="' + x[0] + '">' + x[1] + "</a>"; }).join("") + "</nav>" +
+      '<div class="tb-r"><a class="tb-ic" href="#gioco" id="bellBtn" title="Allerte Helios">' + ICO.bell + '<i id="bellN">3</i></a><button class="tb-side" id="sideBtn" title="Cambia lato della città"></button><a class="tb-me" id="meBadge" href="#crea"></a></div>';
+    syncSide(); badge();
+  }
+  function navOn(v) { qa(".tb-nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-n") === v); }); }
+
+  /* ---------- la soglia: valutazione Prodigio ---------- */
+  function gate(force) {
+    var g = q("#gate");
+    if (!force && sstore("in")) { g.hidden = true; return; }
+    g.hidden = false; g.className = "gate";
+    var lines = ["Campione biometrico acquisito", "Sequenza genetica · 2.311 marcatori", "Firma energetica a riposo · 0,41 MJ", "Confronto con il registro Prometeo", "Gene Prodigio: rilevato", "Classificazione in corso…"];
+    g.innerHTML = '<div class="hs-bg" aria-hidden="true"></div><div class="hs"><div class="hs-h">' + sunMark(54, "spin") + '<div><b>H.E.L.I.O.S.</b><small>Valutazione Prodigio · sportello 7 · New Arcadia</small></div></div>' +
+      '<div class="hs-main"><button class="hs-pad" id="hsPad" aria-label="Tieni premuto per la scansione"><svg class="hs-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92"/><circle class="hs-prog" id="hsProg" cx="100" cy="100" r="92"/></svg><span class="hs-hand">' + ICO.hand + '</span><i class="hs-scan"></i></button>' +
+      '<div class="hs-side"><h1>Chi sei, <em>davvero?</em></h1><p id="hsTxt">Appoggia la mano sul sensore e tieni premuto. Helios saprà la tua origine prima di te.</p><ol class="hs-log" id="hsLog"></ol><div class="hs-res" id="hsRes"></div></div></div>' +
+      '<button class="g-skip" id="gSkip">o premi un tasto qualsiasi</button></div>';
+    var pad = q("#hsPad", g), prog = q("#hsProg", g), log = q("#hsLog", g), res = q("#hsRes", g), txt = q("#hsTxt", g), k = 0, t0 = 0, raf = 0, hold = false, done = false, auto = false, shown = 0;
+    var C = 2 * Math.PI * 92; prog.style.strokeDasharray = C; prog.style.strokeDashoffset = C;
+    function tick(now) {
+      if (done) return;
+      if (hold) { k = Math.min(1, k + (now - t0) / (auto ? 1600 : 1900)); } else { k = Math.max(0, k - (now - t0) / 700); }
+      t0 = now;
+      prog.style.strokeDashoffset = C * (1 - k);
+      g.style.setProperty("--k", k.toFixed(3));
+      var want = Math.floor(k * lines.length);
+      while (shown < want) { var li = d.createElement("li"); li.textContent = lines[shown++]; log.appendChild(li); }
+      if (!hold && k === 0) { shown = 0; log.innerHTML = ""; }
+      if (k >= 1) { finish(); return; }
+      raf = requestAnimationFrame(tick);
+    }
+    function start() { if (done) return; hold = true; g.classList.add("hold"); t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+    function stop() { if (done || auto) return; hold = false; g.classList.remove("hold"); if (k < 1 && k > .05) txt.textContent = "Non staccare la mano: il sensore ha bisogno di tempo. Riprova."; }
+    function finish() {
+      done = true; g.classList.add("got"); g.classList.remove("hold");
+      var o = origin() || rnd(M.ORIG).id, O = OX[o], lv = rnd(["Beta", "Gamma", "Gamma", "Delta", "Epsilon"]), sd = rnd(["North Side", "South Side", "Haven Island"]);
+      setOrigin(o, true);
+      txt.textContent = "Scansione completata. Questo è quello che Helios sa di te.";
+      res.innerHTML = '<div class="hr-c" style="--oc:' + O.c + '">' + emblem(o, 70) + '<div><small>Origine</small><b>' + O.n + '</b><p>' + esc(O.t) + '</p></div></div><dl><div><dt>Classe di potenza</dt><dd>' + lv + "</dd></div><div><dt>Residenza</dt><dd>" + sd + '</dd></div><div><dt>Registro Prometeo</dt><dd class="warn">non firmato</dd></div></dl><div class="hr-a"><button class="btn on" id="hsGo">' + ICO.arrow + 'Entra a New Arcadia</button><button class="btn ghost" id="hsRe">' + ICO.redo + "Rifai</button></div>";
+      q("#hsGo", g).addEventListener("click", enter);
+      q("#hsRe", g).addEventListener("click", function () { store("origin", null); gate(true); });
+    }
+    function enter() {
+      g.classList.add("out");
+      setTimeout(function () { g.hidden = true; g.innerHTML = ""; sstore("in", "1"); toast('<b>Benvenuta a New Arcadia.</b> La tua origine colora il sito: puoi cambiarla nelle Origini o crearti un Prodigio nella sezione <b>Crea</b>.', 6000); }, 900);
+    }
+    pad.addEventListener("pointerdown", function (e) { e.preventDefault(); try { pad.setPointerCapture(e.pointerId); } catch (x) {} start(); });
+    pad.addEventListener("pointerup", stop); pad.addEventListener("pointercancel", stop);
+    function autoRun() { if (done) { enter(); return; } auto = true; start(); }
+    q("#gSkip", g).addEventListener("click", autoRun);
+    var kd = function (e) {
+      if (g.hidden) { d.removeEventListener("keydown", kd); d.removeEventListener("keyup", ku); return; }
+      if (e.key === "Tab" || e.key === "Shift") return;
+      e.preventDefault();
+      if (done) { if (e.key === "Enter" || e.key === " ") enter(); return; }
+      if (e.key === " ") { if (!hold) start(); } else autoRun();
+    };
+    var ku = function (e) { if (e.key === " ") stop(); };
+    d.addEventListener("keydown", kd); d.addEventListener("keyup", ku);
+  }
+
+  /* ---------- I. la città, adesso ---------- */
+  var PINGS = ["Firma Nata · 0,3 km", "Anomalia termica · tetto", "Volo non autorizzato", "Drone Helios 17", "Picco mistico · Velo instabile", "Velocità anomala · 340 km/h", "Prodigio non registrato", "Segnale cifrato Paragon"];
+  function heroSec() {
+    var t = "MIRABILIA".split("").map(function (c, i) { return '<span style="--i:' + i + ";--c:" + M.ORIG[i % 6].c + '">' + c + "</span>"; }).join("");
+    return '<section class="hero" id="s-home"><div class="h-ph h-n" style="' + bg("north", 2200) + '"></div><div class="h-ph h-s" style="' + bg("south", 2200) + '"></div><div class="h-veil"></div>' +
+      '<div class="hud" id="hud" aria-hidden="true"><div class="hud-ret" id="hudR"><i></i><span class="hud-c" id="hudC"></span><span class="hud-s" id="hudS">scansione · area libera</span></div></div><div class="h-pings" id="pings" aria-hidden="true"></div><button class="h-streak" id="streak" aria-label="Qualcosa nel cielo"><i></i></button>' +
+      '<div class="h-in wrap"><p class="h-k"><i class="live"></i>New Arcadia · ' + DATE + ' · livello di allerta <b>arancione</b></p><h1 class="h-t" aria-label="Mirabilia">' + t + "</h1>" +
+      '<p class="h-sub">Una città, due anime, sei origini e un’agenzia che guarda tutto.</p><p class="h-lede">Il GDR di supereroi originale: personaggi tutti tuoi, in un mondo che sa di fumetto americano, di serie tv e di notti lunghe. Nord di vetro e luce, Sud di ferro e cattedrali. In mezzo, un fiume. Sopra, Helios.</p>' +
+      '<div class="h-acts"><a class="btn on" href="#citta">' + ICO.arrow + 'Esplora la città</a><a class="btn" href="#crea">' + ICO.spark + 'Crea il tuo Prodigio</a><a class="btn ghost" href="#helios">Il dossier Helios</a></div></div>' +
+      '<div class="h-stats"><div><b>4.812</b><small>Prodigi registrati</small></div><div><b>~11.300</b><small>non registrati, stima</small></div><div><b>' + BRECCIA.toLocaleString("it-IT") + '</b><small>giorni dalla Breccia</small></div><div><b>6</b><small>origini conosciute</small></div></div></section>';
+  }
+  function heroLive(s) {
+    var R = q("#hudR", s), C = q("#hudC", s), S = q("#hudS", s), pings = q("#pings", s), st = q("#streak", s);
+    s.addEventListener("pointermove", function (e) {
+      var r = s.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      R.style.transform = "translate(" + x + "px," + y + "px)";
+      C.textContent = (39.74 + (y / r.height) * .12).toFixed(3) + " N · " + (75.55 - (x / r.width) * .18).toFixed(3) + " W";
+      qa(".h-ph", s).forEach(function (p) { p.style.transform = "scale(1.08) translate(" + ((.5 - x / r.width) * 18).toFixed(1) + "px," + ((.5 - y / r.height) * 10).toFixed(1) + "px)"; });
+      s.classList.add("aim");
+    });
+    s.addEventListener("pointerleave", function () { s.classList.remove("aim"); });
+    function ping() {
+      if (q("#home").hidden) return;
+      var p = d.createElement("span"); p.className = "ping";
+      p.style.left = (38 + Math.random() * 52) + "%"; p.style.top = (12 + Math.random() * 34) + "%";
+      p.innerHTML = "<i></i><b>" + rnd(PINGS) + "</b>";
+      pings.appendChild(p); setTimeout(function () { p.remove(); }, 3600);
+      S.textContent = rnd(["scansione · area libera", "firma rilevata · in analisi", "tracciamento · 3 bersagli", "nessuna minaccia"]);
+    }
+    if (MOTION) setInterval(ping, 2200);
+    st.addEventListener("click", function () { toast("Era <b>Aurora</b>, in ritardo per una riunione del Paragon. O almeno così dice Helios."); });
+    if (MOTION) setInterval(function () { if (q("#home").hidden) return; st.classList.remove("go"); void st.offsetWidth; st.classList.add("go"); }, 11000);
+  }
+
+  /* ---------- II. la città ---------- */
+  var MAPD = {
+    campus: "M18 34L298 28 302 276 22 284Z", skyline: "M302 28L560 34 562 290 302 276Z", helios: "M560 34L816 30C808 90 826 140 820 176L562 182Z", bright: "M562 182L820 176C840 220 846 262 842 294L562 290Z",
+    loop: "M20 340L300 344 304 602 18 606Z", oldward: "M304 344L562 350 560 602 304 602Z", docks: "M562 350L856 350C832 392 868 440 860 482L560 484Z", sanctum: "M560 484L860 482C878 538 858 580 868 606L560 602Z",
+    haven: "M548 322C566 304 664 300 700 318 688 340 600 344 548 322Z"
+  };
+  var LBL = { campus: [160, 160], skyline: [432, 160], helios: [690, 108], bright: [700, 240], loop: [160, 474], oldward: [432, 474], docks: [708, 420], sanctum: [712, 548], haven: [624, 324] };
+  var LMK = [[400, 110, "Paragon Tower", "tower"], [700, 84, "Torre Helios", "sun"], [150, 90, "NovaLab", "lab"], [624, 314, "Ist. Halloway", "dot"], [420, 400, "S. Giuda", "spire"], [150, 420, "Impianto Graff", "lab"], [760, 380, "Molo 9", "dot"], [690, 520, "Il Sanctum", "eye"]];
+  function mapSvg() {
+    var dist = M.DIST.map(function (x) { return '<path class="md md-' + x.side + '" data-d="' + x.id + '" d="' + MAPD[x.id] + '"/>'; }).join("");
+    var lab = M.DIST.map(function (x) { var p = LBL[x.id]; return '<text class="ml' + (x.id === "haven" ? " sm" : "") + '" x="' + p[0] + '" y="' + p[1] + '">' + esc(x.n) + "</text>"; }).join("");
+    var lm = LMK.map(function (l) { return '<g class="lm lm-' + l[3] + '" transform="translate(' + l[0] + " " + l[1] + ')"><circle r="5"/><text x="9" y="4">' + esc(l[2]) + "</text></g>"; }).join("");
+    return '<svg class="map" id="map" viewBox="0 0 1000 620" role="group" aria-label="Mappa di New Arcadia"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-width=".6"/></pattern><linearGradient id="wat" x1="0" x2="1"><stop offset="0" class="w1"/><stop offset="1" class="w2"/></linearGradient></defs>' +
+      '<rect class="m-land" width="1000" height="620"/><rect class="m-grid" width="1000" height="620" fill="url(#grid)"/>' +
+      '<path class="m-water" d="M840 0C820 120 880 200 850 300 820 380 900 470 862 620H1000V0Z"/><path class="m-water" d="M0 292C200 284 380 298 520 296 640 294 760 298 860 298V346C760 352 640 348 520 346 380 344 200 334 0 328Z"/>' +
+      dist + '<path class="m-rail" d="M60 380H270V570H60Z"/>' +
+      '<g class="m-br"><path d="M180 286V334M420 292V344M600 296V348M760 296V348"/></g>' +
+      '<text class="mw" x="930" y="300" transform="rotate(90 930 300)">ARCADIA BAY</text><text class="mw" x="210" y="316">FIUME ASHBY</text>' + lab + lm +
+      '<g class="m-side"><text x="24" y="22">NORTH SIDE</text><text x="24" y="614">SOUTH SIDE</text></g><g class="m-rose" transform="translate(950 560)"><circle r="22"/><path d="M0-18L5 0 0 18-5 0Z"/><text y="-28">N</text></g></svg>';
+  }
+  function cittaSec() {
+    return '<section class="sec citta" id="s-citta"><div class="wrap"><header class="sh rv"><span class="k">01 — La città</span><h2>New <em>Arcadia</em></h2><p>Sulla costa est, dove le mappe mettono la baia del Delaware. Il fiume Ashby la taglia in due: a nord il vetro e la luce di chi sta in copertina, a sud il ferro, i mattoni e le cattedrali di chi tiene in piedi tutto il resto. In mezzo, un’isola.</p></header>' +
+      '<div class="mp rv"><div class="mp-l"><div class="mp-f" id="mpF"><button data-f="all" class="on">Tutta la città</button><button data-f="nord">North Side</button><button data-f="sud">South Side</button><button data-f="isola">Haven Island</button></div>' + mapSvg() + '</div><aside class="mp-c" id="mpC"></aside></div>' +
+      '<div class="by rv"><p class="by-h">Fuori dalla mappa</p><div class="by-g">' + M.BEYOND.map(function (b) { return '<button class="byc" data-b="' + b.id + '"><span style="' + bg(b.ph, 600, 360) + '"></span><b>' + esc(b.n) + "</b><small>" + esc(b.t) + "</small></button>"; }).join("") + "</div></div></div></section>";
+  }
+  function threat(lv) { var s = ""; for (var i = 1; i <= 5; i++) s += '<i class="' + (i <= lv ? "on" : "") + '"></i>'; return '<span class="thr t' + lv + '">' + s + "</span>"; }
+  function cittaLive(s) {
+    var map = q("#map", s), card = q("#mpC", s);
+    function fill(id) {
+      var x = DX[id];
+      qa(".md", map).forEach(function (p) { p.classList.toggle("sel", p.getAttribute("data-d") === id); });
+      card.innerHTML = '<div class="mc-ph" style="' + bg(x.ph, 900, 460) + '"><span class="side-b ' + x.side + '">' + SIDE[x.side] + "</span></div>" +
+        '<div class="mc-in"><small>' + esc(x.t) + "</small><h3>" + esc(x.n) + "</h3><p>" + esc(x.d) + '</p><div class="mc-r"><span>Tensione</span>' + threat(x.lv) + "</div>" +
+        '<p class="mc-l"><span>Luoghi</span>' + x.lm.map(function (l) { return "<em>" + esc(l) + "</em>"; }).join("") + "</p>" +
+        '<p class="mc-l"><span>Chi comanda</span>' + x.fac.map(function (f) { return '<a href="#fazioni" style="--fc:' + FX[f].c + '">' + esc(FX[f].n) + "</a>"; }).join("") + "</p>" +
+        '<a class="btn on" href="#distretto/' + x.id + '">' + ICO.arrow + "Entra nel distretto</a></div>";
+      card.classList.remove("in"); void card.offsetWidth; card.classList.add("in");
+    }
+    map.addEventListener("pointerover", function (e) { var p = e.target.closest && e.target.closest(".md"); if (p && !p.classList.contains("sel")) fill(p.getAttribute("data-d")); });
+    map.addEventListener("click", function (e) { var p = e.target.closest(".md"); if (p) location.hash = "#distretto/" + p.getAttribute("data-d"); });
+    q("#mpF", s).addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      qa("button", b.parentNode).forEach(function (x) { x.classList.toggle("on", x === b); });
+      var f = b.getAttribute("data-f");
+      qa(".md", map).forEach(function (p) { var x = DX[p.getAttribute("data-d")]; p.classList.toggle("dim", f !== "all" && x.side !== f); });
+      var first = M.DIST.filter(function (x) { return f === "all" || x.side === f; })[0]; if (first) fill(first.id);
+    });
+    s.addEventListener("click", function (e) { var b = e.target.closest(".byc"); if (!b) return; var x = M.BEYOND.filter(function (y) { return y.id === b.getAttribute("data-b"); })[0]; toast("<b>" + esc(x.n) + ".</b> " + esc(x.t) + ". Nel GDR completo ha la sua sezione di gioco."); });
+    fill("skyline");
+  }
+
+  /* ---------- III. H.E.L.I.O.S. ---------- */
+  var ACR = [["H", "Homeland"], ["E", "Enforcement"], ["L", "Liaison"], ["I", "Intelligence"], ["O", "Outstanding"], ["S", "Superhumans"]];
+  var DIV = [["Alba", "Reclutamento e Accademia", "Trova i Prodigi prima di chiunque altro e insegna loro a non far saltare in aria i quartieri."], ["Meriggio", "Operazioni sul campo", "Le squadre che arrivano quando il Paragon è impegnato e la polizia è scappata."], ["Crepuscolo", "Contenimento", "Gestisce il Pozzo, la prigione sotto la baia. Nessuno ne è mai uscito. Quasi."], ["Eclisse", "Operazioni nere", "Ufficialmente non esiste. Ufficiosamente, ha un fascicolo su di te."], ["Zenit", "Ricerca", "Lavora con NovaLab sul gene Prodigio, sui materiali alieni, sul Velo."], ["Corona", "Collegamento", "Parla con il Paragon, con i governi, con Thalassa. Spesso nella stessa giornata."]];
+  function heliosSec() {
+    var reg = store("reg");
+    return '<section class="sec helios" id="s-helios"><div class="hl-sun" aria-hidden="true">' + sunMark(900, "spin") + '</div><div class="wrap"><header class="sh rv"><span class="k">02 — L’agenzia</span><h2>H.E.L.I.O.S. <em>ti guarda</em></h2><p>Un’agenzia federale, una torre con un sole in cima, una portaerei volante che si chiama Icaro (sì, lo sanno). Recluta, addestra, registra e contiene i Prodigi. Passa sulle lettere.</p></header>' +
+      '<div class="acr rv" id="acr">' + ACR.map(function (a, i) { return '<span style="--i:' + i + '"><b>' + a[0] + "</b><em>" + a[1].slice(1) + "</em></span>"; }).join("") + "</div>" +
+      '<p class="acr-it rv">Homeland Enforcement &amp; Liaison for Intelligence on Outstanding Superhumans · <i>Agenzia federale per la sicurezza e il collegamento con gli individui straordinari</i></p>' +
+      '<div class="hl-g rv"><figure class="hl-dir"><img src="' + M.U(M.FACE.crane, 700, 860, true) + '" alt="" referrerpolicy="no-referrer"><figcaption><small>Direttrice</small><b>Odessa Crane</b><q>' + esc(IX.crane.q) + '</q><a href="#icona/crane">Fascicolo ' + ICO.arrow + "</a></figcaption></figure>" +
+      '<div class="dv-g">' + DIV.map(function (x, i) { return '<div class="dv" style="--i:' + i + '"><i class="dv-s"></i><small>Divisione</small><b>' + x[0] + "</b><em>" + x[1] + "</em><p>" + x[2] + "</p></div>"; }).join("") + "</div></div>" +
+      '<div class="reg rv" id="reg"><div class="reg-t"><span class="k">La Legge Prometeo · 2027</span><h3>Firmi, o <em>sparisci?</em></h3><p>Da gennaio ogni Prodigio deve registrarsi con Helios: nome vero, poteri, indirizzo. Chi firma ottiene una licenza e uno stipendio. Chi non firma diventa un problema federale. Il Paragon si è spaccato, Haven Island è in piazza, il Sinedrio applaude. Tu?</p>' +
+      '<div class="reg-bar"><span class="rb-y" id="rbY" style="width:41%">Registrati 41%</span><span class="rb-n" id="rbN">Clandestini 59%</span></div>' +
+      '<div class="reg-a"><button class="btn on" data-reg="1">Firmo il registro</button><button class="btn danger" data-reg="0">Brucio il modulo</button></div></div><div class="reg-card" id="regCard">' + idCard(reg) + "</div></div></div></section>";
+  }
+  function idCard(reg) {
+    var h = hero(), o = (h && h.o) || origin() || "nati", O = OX[o], cn = h ? h.cn : "Recluta senza nome", num = "HX-27-" + (4800 + (cn.length * 37) % 900);
+    if (reg === null || reg === undefined) return '<div class="idc blank"><p>La tua tessera apparirà qui.<br><small>Scegli da che parte stare.</small></p></div>';
+    if (reg) return '<div class="idc lic" style="--oc:' + O.c + '"><div class="ic-h">' + sunMark(30) + '<span><b>H.E.L.I.O.S.</b><small>Licenza Prodigio · Legge Prometeo</small></span></div><div class="ic-b"><div class="ic-ph">' + emblem(o, 76) + '</div><dl><div><dt>Nome in codice</dt><dd>' + esc(cn) + "</dd></div><div><dt>Origine</dt><dd>" + O.n + "</dd></div><div><dt>Numero</dt><dd>" + num + "</dd></div><div><dt>Validità</dt><dd>12/2028</dd></div></dl></div><i class=\"ic-bar\"></i><i class=\"ic-holo\"></i></div>";
+    return '<div class="idc wanted"><b class="w-t">Ricercato</b><small>Prodigio non registrato · Legge Prometeo, art. 4</small><div class="w-ph">' + emblem(o, 90) + '</div><b class="w-n">' + esc(cn) + '</b><small>Origine: ' + O.n + '</small><b class="w-r">Ricompensa 50.000 $</b><i class="w-st">Helios · Eclisse</i></div>';
+  }
+  function heliosLive(s) {
+    var acr = q("#acr", s);
+    if (window.IntersectionObserver && MOTION) new IntersectionObserver(function (en) { if (en[0].isIntersecting) { acr.classList.add("open"); setTimeout(function () { acr.classList.remove("open"); }, 2600); } }, { threshold: .6 }).observe(acr);
+    q("#reg", s).addEventListener("click", function (e) {
+      var b = e.target.closest("[data-reg]"); if (!b) return;
+      var r = b.getAttribute("data-reg") === "1"; store("reg", r);
+      var h = hero(); if (h) { h.reg = r; store("hero", h); badge(); }
+      var y = r ? 42 : 40; q("#rbY", s).style.width = y + "%"; q("#rbY", s).textContent = "Registrati " + y + "%"; q("#rbN", s).textContent = "Clandestini " + (100 - y) + "%";
+      var c = q("#regCard", s); c.classList.remove("flip"); void c.offsetWidth; c.classList.add("flip");
+      setTimeout(function () { c.innerHTML = idCard(r); }, 260);
+      toast(r ? "<b>Hai firmato.</b> Helios ti manda un badge, un cercapersone e un regolamento di 340 pagine." : "<b>Modulo bruciato.</b> Da stanotte il tuo nome è in una lista. Magistra ti ha già lasciato la porta aperta.");
+    });
+  }
+
+  /* ---------- IV. le origini ---------- */
+  function originiSec() {
+    return '<section class="sec origini" id="s-origini"><div class="wrap"><header class="sh rv"><span class="k">03 — Le sei origini</span><h2>Da dove <em>vengono i poteri</em></h2><p>Ogni Prodigio ha un’origine. Decide i poteri, i problemi e chi ti guarda storto. Scegline una e tutto il sito si colorerà con te.</p></header>' +
+      '<div class="or-g">' + M.ORIG.map(function (o, i) { return '<article class="or rv" style="--oc:' + o.c + ";--d:" + (i * .06) + 's"><div class="or-h">' + emblem(o.id, 54) + '<span class="or-n">0' + (i + 1) + "</span></div><h3>" + o.n + '</h3><p class="or-t">' + esc(o.t) + "</p><p>" + esc(o.d) + '</p><p class="or-p">' + o.pw.map(function (p) { return "<i>" + esc(p) + "</i>"; }).join("") + '</p><p class="or-l"><span>Per chi ama</span>' + esc(o.like) + '</p><button class="or-b" data-o="' + o.id + '">' + (origin() === o.id ? "La tua origine" : "È la mia origine") + "</button></article>"; }).join("") + "</div></div></section>";
+  }
+  function originiLive(s) {
+    s.addEventListener("click", function (e) {
+      var b = e.target.closest(".or-b"); if (!b) return;
+      setOrigin(b.getAttribute("data-o"));
+      qa(".or-b", s).forEach(function (x) { x.textContent = x === b ? "La tua origine" : "È la mia origine"; });
+      var c = q("#regCard"); if (c && store("reg") !== null) c.innerHTML = idCard(store("reg"));
+    });
+  }
+
+  /* ---------- V. le fazioni ---------- */
+  function fazioniSec() {
+    return '<section class="sec fazioni" id="s-fazioni"><div class="wrap"><header class="sh rv"><span class="k">04 — Le fazioni</span><h2>Con chi <em>stai</em></h2><p>Sei bandiere, sei modi di salvare la città, o di prenderla. Ogni fazione ha una posizione sulla Legge Prometeo, e nessuna è innocente.</p></header>' +
+      '<div class="fz-g">' + M.FACT.map(function (f, i) { var l = IX[f.lead]; return '<article class="fz rv" style="--fc:' + f.c + '"><div class="fz-e">' + FEMB[f.id]() + '</div><small class="fz-m">«' + esc(f.m) + "»</small><h3>" + esc(f.n) + "</h3><p>" + esc(f.d) + '</p><dl><div><dt>Base</dt><dd>' + esc(f.hq) + '</dd></div><div><dt>Prometeo</dt><dd class="st-' + f.st.split(" ")[0].toLowerCase() + '">' + esc(f.st) + '</dd></div></dl><a class="fz-l" href="#icona/' + l.id + '">' + face(l.id) + "<span><small>Guida</small><b>" + esc(l.c) + "</b></span>" + ICO.arrow + "</a></article>"; }).join("") + "</div></div></section>";
+  }
+
+  /* ---------- VI. le icone ---------- */
+  function iconCard(c) {
+    var O = OX[c.o];
+    return '<a class="ic rv" href="#icona/' + c.id + '" data-o="' + c.o + '" style="--oc:' + O.c + '"><span class="ic-p" style="' + bg(M.FACE[c.id], 640, 820, true) + '"></span><i class="ic-g"></i><span class="ic-o">' + emblem(c.o, 18) + O.n + '</span><span class="ic-f">' + esc(FX[c.f].n) + "</span><div class=\"icb\"><small>" + SIDE[c.side] + "</small><h3>" + esc(c.c) + '</h3><p class="ic-r">' + esc(c.r) + '</p><p class="ic-q">«' + esc(c.q) + "»</p></div></a>";
+  }
+  function iconeSec() {
+    return '<section class="sec icone" id="s-icone"><div class="wrap"><header class="sh rv"><span class="k">05 — Le icone</span><h2>Leggende <em>di quartiere</em></h2><p>I nomi che la città conosce. Le Icone sono personaggi dello staff: originali, ma con l’anima di qualcuno che hai già amato nei fumetti. Incontrali in gioco, sfidali, diventa il loro erede.</p></header>' +
+      '<div class="ic-fl rv" id="icF"><button data-f="all" class="on">Tutte</button>' + M.ORIG.map(function (o) { return '<button data-f="' + o.id + '" style="--oc:' + o.c + '">' + emblem(o.id, 14) + o.n + "</button>"; }).join("") + '</div><div class="ic-gr" id="icG">' + M.ICONS.map(iconCard).join("") + "</div></div></section>";
+  }
+  function iconeLive(s) {
+    q("#icF", s).addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      qa("button", b.parentNode).forEach(function (x) { x.classList.toggle("on", x === b); });
+      var f = b.getAttribute("data-f");
+      qa(".ic", s).forEach(function (c, i) { var on = f === "all" || c.getAttribute("data-o") === f; c.classList.toggle("off", !on); if (on && MOTION) { c.style.animation = "none"; void c.offsetWidth; c.style.animation = "pop .5s cubic-bezier(.2,.8,.2,1) " + (i * .03) + "s both"; } });
+    });
+    tilt(q("#icG", s), ".ic");
+  }
+  function tilt(root, sel) {
+    root.addEventListener("pointermove", function (e) { var c = e.target.closest(sel); if (!c) return; var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.setProperty("--rx", ((.5 - y) * 10).toFixed(2) + "deg"); c.style.setProperty("--ry", ((x - .5) * 12).toFixed(2) + "deg"); c.style.setProperty("--gx", (x * 100).toFixed(1) + "%"); c.style.setProperty("--gy", (y * 100).toFixed(1) + "%"); });
+    root.addEventListener("pointerout", function (e) { var c = e.target.closest(sel); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); } });
+  }
+
+  /* ---------- VII. crea il tuo Prodigio ---------- */
+  var WORDS = { "Telepatia": ["Whisper", "Psyche", "Echo", "Mindwave"], "Teletrasporto": ["Blink", "Sparrow", "Warp", "Shift"], "Controllo del metallo": ["Ferrum", "Lodestone", "Magnet", "Alloy"], "Ali": ["Kite", "Falco", "Gale", "Plume"], "Mimetismo": ["Mirage", "Chameleon", "Veil", "Mask"], "Fattore rigenerante": ["Revenant", "Mend", "Scar", "Phoenix"],
+    "Supervelocità": ["Blur", "Dash", "Sprint", "Streak"], "Elettricità": ["Volt", "Static", "Spark", "Arc"], "Agilità aracnide": ["Silk", "Widow", "Thread", "Skitter"], "Forza mutante": ["Brute", "Goliath", "Tank", "Ruckus"], "Restringimento": ["Atom", "Mite", "Quark", "Speck"], "Corpo di fiamma": ["Blaze", "Ember", "Pyre", "Cinder"],
+    "Armatura": ["Bastion", "Ironclad", "Rampart", "Bulwark"], "Arsenale": ["Arsenal", "Trigger", "Payload", "Ordnance"], "Arti marziali": ["Shrike", "Ronin", "Kata", "Raven"], "Hacking": ["Glitch", "Cipher", "Proxy", "Root"], "Droni": ["Swarm", "Hive", "Wasp", "Drift"], "Arco e frecce": ["Quiver", "Fletch", "Longbow", "Hawk"],
+    "Arti mistiche": ["Arcana", "Hex", "Sigil", "Rune"], "Negromanzia": ["Wraith", "Requiem", "Shade", "Grave"], "Illusione": ["Phantasm", "Prism", "Trick", "Mirage"], "Sigilli": ["Glyph", "Warden", "Seal", "Ward"], "Proiezione astrale": ["Astral", "Wander", "Specter", "Drift"], "Patto demoniaco": ["Brimstone", "Pact", "Debt", "Cinder"],
+    "Energia solare": ["Solar", "Corona", "Dawn", "Flare"], "Volo": ["Comet", "Zenith", "Halo", "Skyward"], "Anello della volontà": ["Lantern", "Beacon", "Will", "Ring"], "Forza aliena": ["Meteor", "Nova", "Quasar", "Titan"], "Gravità": ["Gravity", "Orbit", "Mass", "Pull"], "Luce stellare": ["Starlight", "Lumen", "Pulsar", "Glow"],
+    "Sangue divino": ["Valor", "Olympia", "Aegis", "Hera"], "Fulmine antico": ["Thunder", "Tempest", "Storm", "Bolt"], "Armi sacre": ["Paladin", "Spear", "Blade", "Oath"], "Mutaforma": ["Fable", "Totem", "Lycan", "Skin"], "Profezia": ["Oracle", "Sibyl", "Omen", "Augur"], "Forza titanica": ["Atlas", "Colossus", "Kronos", "Titan"] };
+  var PRE = ["", "", "", "", "Captain ", "Doctor ", "Miss ", "Lady ", "Mister ", "Night ", "Red ", "Silver "];
+  var MOT = [["vendetta", "Vendetta", "Ha un conto aperto con il Sinedrio. E non accetta pagamenti a rate."], ["redenzione", "Redenzione", "Ha fatto cose terribili, prima. Ora prova a pareggiare i conti."], ["fama", "Fama", "Vuole il suo nome in prima pagina sull’Arcadia Herald. Possibilmente con una bella foto."], ["dovere", "Dovere", "Qualcuno deve farlo. Tanto vale che sia lei, o lui, o loro."], ["curiosita", "Curiosità", "Vuole capire cosa è diventato, e fin dove può arrivare prima di rompersi."], ["amore", "Amore", "Protegge una persona sola. Il resto della città è un effetto collaterale."]];
+  var ST = { nati: [2, 3, 4], alterati: [4, 3, 3], tecnici: [3, 5, 3], mistici: [2, 4, 4], cosmici: [5, 2, 3], leggende: [4, 2, 4] };
+  var EG = { o: null, pw: null, mv: "dovere", sd: "sud", reg: false, seed: 1 };
+  function creaSec() {
+    return '<section class="sec crea" id="s-crea"><div class="wrap"><header class="sh rv"><span class="k">06 — Il laboratorio delle origini</span><h2>Crea il tuo <em>Prodigio</em></h2><p>Origine, potere, motivo, lato della città, e la scelta che conta: firmare o no. Il resto lo scriviamo insieme, in gioco.</p></header>' +
+      '<div class="eg rv"><div class="eg-f" id="egF"></div><div class="eg-o" id="egO"></div></div></div></section>';
+  }
+  function egForm() {
+    var o = EG.o, pws = OX[o].pw;
+    return '<div class="eg-s"><b>1 · Origine</b><div class="chips">' + M.ORIG.map(function (x) { return '<button data-k="o" data-v="' + x.id + '" class="' + (o === x.id ? "on" : "") + '" style="--oc:' + x.c + '">' + emblem(x.id, 16) + x.n + "</button>"; }).join("") + "</div></div>" +
+      '<div class="eg-s"><b>2 · Potere</b><div class="chips">' + pws.map(function (p) { return '<button data-k="pw" data-v="' + esc(p) + '" class="' + (EG.pw === p ? "on" : "") + '">' + esc(p) + "</button>"; }).join("") + "</div></div>" +
+      '<div class="eg-s"><b>3 · Movente</b><div class="chips">' + MOT.map(function (m) { return '<button data-k="mv" data-v="' + m[0] + '" class="' + (EG.mv === m[0] ? "on" : "") + '">' + m[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div class="eg-s"><b>4 · Lato della città</b><div class="chips">' + [["nord", "North Side"], ["sud", "South Side"], ["isola", "Haven Island"]].map(function (x) { return '<button data-k="sd" data-v="' + x[0] + '" class="' + (EG.sd === x[0] ? "on" : "") + '">' + x[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div class="eg-s"><b>5 · Legge Prometeo</b><div class="chips">' + '<button data-k="reg" data-v="1" class="' + (EG.reg ? "on" : "") + '">Registrato</button><button data-k="reg" data-v="0" class="' + (!EG.reg ? "on" : "") + '">Clandestino</button></div></div>';
+  }
+  function egName() { var w = WORDS[EG.pw] || ["Nova"]; var s = EG.seed; return PRE[s % PRE.length] + w[(s * 7) % w.length]; }
+  function egOut() {
+    var o = EG.o, O = OX[o], cn = egName(), b = ST[o], s = EG.seed, mv = MOT.filter(function (m) { return m[0] === EG.mv; })[0];
+    var stats = [["Corpo", b[0]], ["Ingegno", b[1]], ["Cuore", b[2]], ["Potere", 2 + (s % 3)]].map(function (x) { var v = Math.max(1, Math.min(5, x[1] + ((s >> x[0].length) % 3) - 1)); return [x[0], x[0] === "Potere" ? x[1] : v]; });
+    return '<div class="eg-card ' + (EG.reg ? "lic" : "wanted") + '" style="--oc:' + O.c + '"><div class="egc-h"><span>' + (EG.reg ? sunMark(22) + " Licenza H.E.L.I.O.S." : "Ricercato · non registrato") + '</span><span class="egc-n">' + (EG.reg ? "HX-27-" + (4200 + s % 800) : "Taglia 50.000 $") + "</span></div>" +
+      '<div class="egc-e">' + emblem(o, 120, "big") + '</div><h3 id="egCn">' + esc(cn) + '</h3><p class="egc-m">' + O.s + " · " + esc(EG.pw) + " · " + SIDE[EG.sd] + '</p><p class="egc-t">' + esc(mv[2]) + "</p>" +
+      '<div class="egc-st">' + stats.map(function (x) { return "<div><span>" + x[0] + '</span><i style="--v:' + x[1] * 20 + '%"></i><b>' + x[1] + "</b></div>"; }).join("") + "</div>" +
+      '<div class="egc-a"><button class="btn" id="egRe">' + ICO.redo + 'Altro nome</button><button class="btn on" id="egSave">' + ICO.spark + "È il mio Prodigio</button></div></div>";
+  }
+  function creaLive(s) {
+    var F = q("#egF", s), O = q("#egO", s), h = hero();
+    EG.o = h ? h.o : origin() || "nati"; EG.pw = h ? h.pw : OX[EG.o].pw[0]; if (h) { EG.mv = h.mv; EG.sd = h.sd; EG.reg = h.reg; EG.seed = h.seed; } else EG.reg = !!store("reg");
+    function draw(re) { F.innerHTML = egForm(); O.innerHTML = egOut(); if (re) { var c = q(".eg-card", O); c.classList.add("pulse"); } }
+    F.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-k]"); if (!b) return;
+      var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
+      if (k === "o") { EG.o = v; EG.pw = OX[v].pw[0]; } else if (k === "reg") EG.reg = v === "1"; else EG[k] = v;
+      EG.seed = (EG.seed * 31 + v.length * 17 + 7) % 9973;
+      draw(true);
+    });
+    O.addEventListener("click", function (e) {
+      if (e.target.closest("#egRe")) { EG.seed = (EG.seed * 13 + 101) % 9973; var n = q("#egCn", O); n.classList.remove("swap"); void n.offsetWidth; n.classList.add("swap"); setTimeout(function () { n.textContent = egName(); }, 160); return; }
+      if (e.target.closest("#egSave")) {
+        var hh = { cn: egName(), o: EG.o, pw: EG.pw, mv: EG.mv, sd: EG.sd, reg: EG.reg, seed: EG.seed };
+        store("hero", hh); store("reg", EG.reg); setOrigin(EG.o, true); badge();
+        var c = q("#regCard"); if (c) c.innerHTML = idCard(EG.reg);
+        toast("<b>" + esc(hh.cn) + "</b> è nato. " + (hh.reg ? "Helios ha già stampato la tua licenza." : "Helios non lo sa. Ancora.") + " Lo trovi in alto a destra.");
+        burst(e.target.closest("#egSave"));
+      }
+    });
+    draw();
+  }
+  function burst(el) {
+    if (!MOTION || !el) return;
+    var r = el.getBoundingClientRect();
+    for (var i = 0; i < 26; i++) { var p = d.createElement("i"); p.className = "spk"; p.style.left = r.left + r.width / 2 + "px"; p.style.top = r.top + r.height / 2 + "px"; p.style.background = M.ORIG[i % 6].c; d.body.appendChild(p); var a = Math.random() * 6.28, dd = 60 + Math.random() * 120; p.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + Math.cos(a) * dd + "px," + Math.sin(a) * dd + "px) scale(.3)", opacity: 0 }], { duration: 700 + Math.random() * 400, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = function () { this.effect.target.remove(); }; }
+  }
+
+  /* ---------- VIII. in gioco: allerte e scene ---------- */
+  function sceneRow(sc) { var x = DX[sc.d]; return '<a class="sc' + (sc.hot ? " hot" : "") + '" href="#giocata/' + sc.id + '"><span class="sc-ph" style="' + bg(sc.ph, 400, 300) + '"></span><div class="sc-t"><small>' + ICO.pin + esc(x.n) + " · " + SIDE[x.side] + (sc.hot ? " · <em>in corso</em>" : "") + "</small><h3>" + esc(sc.t) + "</h3><p>tocca a <b>" + esc(who(sc.turn).n) + "</b> · " + esc(sc.last) + '</p></div><div class="sc-who">' + sc.who.map(function (w) { return face(w); }).join("") + "</div></a>"; }
+  function giocoSec() {
+    return '<section class="sec gioco" id="s-gioco"><div class="wrap"><header class="sh rv"><span class="k">07 — In gioco adesso</span><h2>La città <em>non dorme</em></h2><p>Le allerte di Helios arrivano in tempo reale: rispondi e guarda cosa succede. Sotto, le scene aperte stanotte.</p></header>' +
+      '<div class="al rv"><div class="al-h"><b><i class="live"></i>Allerte H.E.L.I.O.S.</b><span>Reputazione <strong id="rep">' + (store("rep") || 0) + '</strong></span></div><ol id="alL"></ol></div>' +
+      '<div class="gc rv"><div class="gc-l">' + M.SCENES.map(sceneRow).join("") + '</div><aside class="gc-r"><div class="gc-box"><b>Nuovi Prodigi</b>' + M.PCS.slice(0, 5).map(function (p) { return '<a class="na" href="#gioco">' + face(p.id) + "<span><b>" + esc(p.cn) + "</b><small>" + esc(p.n) + " · " + OX[p.o].n + " · " + esc(FX[p.f].n) + "</small></span></a>"; }).join("") + '</div><div class="gc-box"><b>Online ora</b><div class="on-f">' + M.PCS.map(function (p) { return face(p.id); }).join("") + face("magistra") + face("corvo") + '</div><p class="on-n">27 utenti · 9 Prodigi in scena</p></div></aside></div></div></section>';
+  }
+  var AK = 0;
+  function alertLi(a, fresh) {
+    var x = DX[a[0]], li = d.createElement("li"); li.className = "lv" + a[1] + (fresh ? " fresh" : "");
+    li.innerHTML = '<span class="al-sev">' + threat(a[1]) + '</span><span class="al-w"><b>' + esc(x.n) + "</b><small>" + SIDE[x.side] + " · adesso</small></span><span class=\"al-t\">" + esc(a[2]) + '</span><button class="al-b">Rispondi</button>';
+    return li;
+  }
+  function giocoLive(s) {
+    var L = q("#alL", s);
+    for (var i = 0; i < 4; i++) L.appendChild(alertLi(M.ALERTS[AK++ % M.ALERTS.length]));
+    if (MOTION) setInterval(function () { if (q("#home").hidden) return; L.insertBefore(alertLi(M.ALERTS[AK++ % M.ALERTS.length], true), L.firstChild); qa("li", L).slice(5).forEach(function (x) { x.remove(); }); var n = q("#bellN"); if (n) n.textContent = Math.min(9, +n.textContent + 1); }, 9000);
+    L.addEventListener("click", function (e) {
+      var b = e.target.closest(".al-b"); if (!b || b.disabled) return;
+      var li = b.closest("li"), reg = !!store("reg"), win = Math.random() > .28, pts = win ? 5 + Math.floor(Math.random() * 12) : -3;
+      var rep = (store("rep") || 0) + pts; store("rep", rep); q("#rep", s).textContent = rep;
+      b.disabled = true; b.textContent = win ? "Risolta" : "Andata male"; li.classList.add(win ? "won" : "lost");
+      toast(win ? (reg ? "<b>Intervento riuscito.</b> Helios registra +" + pts + " di reputazione e ti manda la fattura dei danni." : "<b>Fatto, nell’ombra.</b> +" + pts + " reputazione per strada. Helios ha visto solo una sagoma.") : (reg ? "<b>È andata male.</b> Due feriti, un muro in meno, un rapporto da compilare. " + pts + "." : "<b>È andata male.</b> E un drone di Helios ti ha fotografato di profilo. " + pts + "."));
+    });
+  }
+
+  /* ---------- IX. archivio e piede ---------- */
+  function archivioSec() {
+    return '<section class="sec archivio" id="s-archivio"><div class="wrap"><header class="sh rv"><span class="k">08 — Fuori dal gioco</span><h2>L’<em>archivio</em></h2><p>Regole, ambientazione, sistema e tutto quello che serve prima di indossare la maschera.</p></header>' +
+      '<div class="ar-g rv">' + Object.keys(M.PAGES).map(function (k, i) { var p = M.PAGES[k]; return '<a class="ar" href="#pagina/' + k + '"><span class="ar-ph" style="' + bg(p.ph, 700, 500) + '"></span><span class="ar-n">0' + (i + 1) + "</span><b>" + esc(p.t) + "</b><small>" + esc(p.p[0].slice(0, 96)) + "…</small><i>" + ICO.arrow + "</i></a>"; }).join("") + "</div></div></section>";
+  }
+  function footer() {
+    return '<footer class="ft"><div class="wrap"><p class="ft-w">' + "MIRABILIA".split("").map(function (c, i) { return '<span style="--c:' + M.ORIG[i % 6].c + '">' + c + "</span>"; }).join("") + '</p><p>Mirabilia è un prototipo di GDR play-by-forum amatoriale. Mondo e personaggi sono originali, ispirati con amore al fumetto americano di supereroi. Foto: Unsplash, nessun volto famoso.</p><p class="ft-l"><a href="#citta">La città</a><a href="#helios">Helios</a><a href="#crea">Crea</a><a href="#archivio">Archivio</a><a href="#soglia">Rifai la valutazione</a></p></div></footer>';
+  }
+
+  /* ---------- la home ---------- */
+  var HOME_BUILT = false;
+  function buildHome() {
+    var h = q("#home");
+    h.innerHTML = heroSec() + cittaSec() + heliosSec() + originiSec() + fazioniSec() + iconeSec() + creaSec() + giocoSec() + archivioSec() + footer();
+    heroLive(q("#s-home", h)); cittaLive(q("#s-citta", h)); heliosLive(q("#s-helios", h)); originiLive(q("#s-origini", h)); iconeLive(q("#s-icone", h)); creaLive(q("#s-crea", h)); giocoLive(q("#s-gioco", h));
+    reveal(h); HOME_BUILT = true;
+  }
+  function reveal(root) {
+    var els = qa(".rv", root);
+    if (!window.IntersectionObserver || !MOTION) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ---------- viste ---------- */
+  function back(href, t) { return '<a class="v-back" href="' + (href || "#") + '">' + ICO.back + esc(t) + "</a>"; }
+  function vDist(id) {
+    var x = DX[id]; if (!x) return null;
+    var sc = M.SCENES.filter(function (s) { return s.d === id; }), icons = M.ICONS.filter(function (c) { return x.fac.indexOf(c.f) > -1; }).slice(0, 4);
+    return '<section class="vh" style="--vh:72vh"><div class="vh-ph" style="' + bg(x.ph, 2200) + '"></div><div class="vh-veil"></div><div class="wrap vh-in">' + back("#citta", "La mappa") + '<small class="k">' + ICO.pin + SIDE[x.side] + " · " + esc(x.t) + "</small><h1>" + esc(x.n) + '</h1><p class="vh-l">' + esc(x.d) + '</p><div class="vh-st"><div><small>Lato</small><b>' + SIDE[x.side] + "</b></div><div><small>Tensione</small>" + threat(x.lv) + "</div><div><small>Scene aperte</small><b>" + sc.length + "</b></div></div></div></section>" +
+      '<section class="sec"><div class="wrap ct"><div><h2 class="h2s">I <em>luoghi</em></h2><div class="ct-q">' + x.lm.map(function (l, i) { return '<div class="cq rv"><span>' + ("0" + (i + 1)).slice(-2) + "</span><b>" + esc(l) + "</b><p>" + rnd(["Ci si incontra qui quando non ci si vuole incontrare.", "Il posto dove cominciano metà delle giocate del quartiere.", "Aperto tutta la notte. Chiuso per chiunque faccia domande.", "Helios ha una telecamera qui. Forse due."]) + "</p></div>"; }).join("") + "</div></div>" +
+      '<aside class="ct-a"><div class="gc-box"><b>Chi comanda</b>' + x.fac.map(function (f) { var F = FX[f]; return '<a class="na" href="#fazioni"><span class="fe" style="color:' + F.c + '">' + FEMB[f]() + "</span><span><b>" + esc(F.n) + "</b><small>«" + esc(F.m) + "»</small></span></a>"; }).join("") + "</div>" +
+      (icons.length ? '<div class="gc-box"><b>Icone di casa</b>' + icons.map(function (c) { return '<a class="na" href="#icona/' + c.id + '">' + face(c.id) + "<span><b>" + esc(c.c) + "</b><small>" + OX[c.o].n + "</small></span></a>"; }).join("") + "</div>" : "") +
+      '<div class="gc-box"><b>Scene aperte</b>' + (sc.length ? sc.map(function (s) { return '<a class="na" href="#giocata/' + s.id + '"><span class="sq" style="' + bg(s.ph, 120, 120) + '"></span><span><b>' + esc(s.t) + "</b><small>" + esc(s.last) + "</small></span></a>"; }).join("") : '<p class="muted">Nessuna, per ora. Apri tu la prima.</p>') + "</div></aside></div></section>" +
+      '<section class="sec ct-more"><div class="wrap"><h2 class="h2s">Altri <em>quartieri</em></h2><div class="cm-g">' + M.DIST.filter(function (y) { return y.id !== id; }).map(function (y) { return '<a class="cm" href="#distretto/' + y.id + '"><span style="' + bg(y.ph, 500, 340) + '"></span><small class="side-b ' + y.side + '">' + SIDE[y.side] + "</small><b>" + esc(y.n) + "</b></a>"; }).join("") + "</div></div></section>";
+  }
+  function vIcona(id) {
+    var c = IX[id]; if (!c) return null;
+    var O = OX[c.o], F = FX[c.f], lab = ["Corpo", "Velocità", "Ingegno", "Volontà"];
+    var mates = M.ICONS.filter(function (x) { return x.id !== id && (x.f === c.f || x.o === c.o); }).slice(0, 4);
+    return '<section class="dz" style="--oc:' + O.c + '"><div class="wrap dz-g"><div class="dz-ph"><div class="dz-img" style="' + bg(M.FACE[id], 1100, 1400, true) + '"></div><i class="dz-tint"></i><i class="dz-scan"></i><span class="dz-cap">' + sunMark(16) + " Archivio H.E.L.I.O.S. · " + esc(SIDE[c.side]) + "</span></div>" +
+      '<div class="dz-t">' + back("#icone", "Tutte le icone") + '<small class="k">' + emblem(c.o, 16) + O.n + " · " + esc(F.n) + "</small><h1>" + esc(c.c) + '</h1><p class="dz-r">' + esc(c.r) + '</p><p class="dz-q">«' + esc(c.q) + "»</p><p>" + esc(c.p) + "</p>" +
+      '<div class="dz-st">' + c.st.map(function (v, i) { return "<div><span>" + lab[i] + '</span><i style="--v:' + v * 20 + '%"></i><b>' + v + "</b></div>"; }).join("") + "</div>" +
+      '<div class="dz-cols"><div><b>Poteri</b><p>' + c.pw.map(function (p) { return '<span class="chip">' + esc(p) + "</span>"; }).join("") + '</p></div><div><b>Archetipo</b><p class="muted">' + esc(c.arch) + "</p></div></div>" +
+      (mates.length ? '<div class="dz-sc"><b>Nella stessa orbita</b><div class="dz-m">' + mates.map(function (x) { return '<a href="#icona/' + x.id + '">' + face(x.id) + "<span>" + esc(x.c) + "</span></a>"; }).join("") + "</div></div>" : "") +
+      '<div class="dz-cta"><div><small>Nel GDR</small><b>Icona dello staff · incontrala in gioco</b></div><a class="btn on" href="#crea">Crea chi le sta accanto</a></div></div></div></section>';
+  }
+  function vGiocata(id) {
+    var sc = M.SCENES.filter(function (x) { return String(x.id) === String(id); })[0] || M.SCENES[0], x = DX[sc.d];
+    var posts = M.POSTS.map(function (p, i) {
+      var w = who(p.who), O = OX[w.o];
+      return '<article class="post rv' + (p.npc ? " npc" : "") + '" style="--oc:' + O.c + '"><div class="po-who"><span class="po-ph"><img src="' + M.U(M.FACE[p.who], 420, 540, true) + '" alt="" referrerpolicy="no-referrer"></span><b>' + esc(w.n) + "</b><small>" + esc(w.r) + '</small><em>' + (p.npc ? "Icona · staff" : esc(PX[p.who].u)) + "</em></div>" +
+        '<div class="po-b"><header><span>' + esc(x.n) + " · " + DATE + " · " + p.t + "</span><span>#" + (i + 1) + "</span></header>" + p.txt.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+        (p.act ? '<div class="po-act"><span><small>Azione</small>' + p.act[0] + "</span><span><small>Posizione</small>" + p.act[1] + "</span><span><small>Effetto</small>" + p.act[2] + '</span><span class="dice">' + p.act[3].map(function (v) { return '<i class="' + (v === 6 ? "six" : v >= 4 ? "mid" : "") + '">' + v + "</i>"; }).join("") + '</span><b class="r-' + (p.act[4] === "Successo" ? "ok" : "mid") + '">' + p.act[4] + "</b></div>" : "") + "</div></article>";
+    }).join("");
+    return '<section class="vh" style="--vh:60vh"><div class="vh-ph" style="' + bg(sc.ph, 2200) + '"></div><div class="vh-veil"></div><div class="wrap vh-in">' + back("#gioco", "Tutte le scene") + '<small class="k">' + ICO.pin + esc(x.n) + " · " + SIDE[x.side] + " · giocata n. " + sc.id + "</small><h1>" + esc(sc.t) + '</h1><div class="vh-who">' + sc.who.map(function (w) { return face(w); }).join("") + "<span>tocca a <b>" + esc(who(sc.turn).n) + "</b></span></div></div></section>" +
+      '<section class="sec"><div class="wrap posts">' + posts + '<div class="reply rv"><div class="po-who"><span class="po-ph"><img src="' + M.U(M.FACE.theo, 420, 540, true) + '" alt="" referrerpolicy="no-referrer"></span><b>Static</b><small>Theo Grant · Alterati</small></div><div class="po-b"><header><span>Rispondi come Static</span><span>il tuo turno</span></header><textarea placeholder="Le scintille, il vuoto, il ragno sul tetto…"></textarea><div class="rl"><label>Dadi <select id="nd"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><button class="btn" id="roll">' + ICO.dice + 'Tira i dadi</button><span class="dice" id="dice"></span><b id="rres"></b><button class="btn on" id="send">Pubblica</button></div></div></div></div></section>';
+  }
+  function giocataLive(o) {
+    var r = q("#roll", o); if (!r) return;
+    r.addEventListener("click", function () {
+      var n = +q("#nd", o).value, box = q("#dice", o), res = q("#rres", o), k = 0; res.textContent = ""; r.disabled = true;
+      var it = setInterval(function () { var v = []; for (var i = 0; i < n; i++) v.push(1 + Math.floor(Math.random() * 6)); box.innerHTML = v.map(function (x) { return '<i class="' + (x === 6 ? "six" : x >= 4 ? "mid" : "") + '">' + x + "</i>"; }).join(""); if (++k > 9) { clearInterval(it); r.disabled = false; var hi = Math.max.apply(null, v), six = v.filter(function (x) { return x === 6; }).length; res.className = hi === 6 ? "r-ok" : hi >= 4 ? "r-mid" : "r-ko"; res.textContent = six > 1 ? "Critico!" : hi === 6 ? "Successo" : hi >= 4 ? "Successo con un prezzo" : "Problemi"; } }, 70);
+    });
+    q("#send", o).addEventListener("click", function () { toast("Prototipo: il post resta qui. Nel GDR vero, Tessitrice riceverebbe una notifica (e una battuta)."); });
+  }
+  function vPagina(id) {
+    var p = M.PAGES[id]; if (!p) return null;
+    return '<section class="vh" style="--vh:52vh"><div class="vh-ph" style="' + bg(p.ph, 2000) + '"></div><div class="vh-veil"></div><div class="wrap vh-in">' + back("#archivio", "L’archivio") + '<small class="k">' + esc(p.k) + "</small><h1>" + esc(p.t) + "</h1></div></section>" +
+      '<section class="sec"><div class="wrap pg">' + p.p.map(function (x) { return '<p class="rv">' + esc(x) + "</p>"; }).join("") + '<div class="pg-n rv">Prototipo: qui andrebbe la pagina completa del manuale.</div></div></section>';
+  }
+  function v404() { return '<section class="vh" style="--vh:80vh"><div class="vh-ph" style="' + bg("fog", 2000) + '"></div><div class="vh-veil"></div><div class="wrap vh-in"><small class="k">Errore 404 · Helios ha perso il segnale</small><h1>Fuori mappa</h1><p class="vh-l">Questa pagina è finita oltre il Velo. Vesper dice che tornerà. Vesper dice molte cose.</p>' + back("#", "Torna a New Arcadia") + "</div></section>"; }
+
+  /* ---------- router ---------- */
+  var SEC = { citta: "s-citta", helios: "s-helios", origini: "s-origini", fazioni: "s-fazioni", icone: "s-icone", crea: "s-crea", gioco: "s-gioco", archivio: "s-archivio" };
+  var curView = null, first = true, pt = { x: innerWidth / 2, y: innerHeight / 2 };
+  d.addEventListener("pointerdown", function (e) { pt = { x: e.clientX, y: e.clientY }; }, true);
+  function scrollToSec(id, instant) { var el = q("#" + id); if (!el) return; scrollTo({ top: el.getBoundingClientRect().top + scrollY - 50, behavior: instant ? "auto" : "smooth" }); }
+  function render() {
+    var h = decodeURIComponent(location.hash.slice(1)), parts = h.split("/"), v = parts[0], home = q("#home"), other = q("#other");
+    if (v === "soglia") { gate(true); v = ""; }
+    if (v === "" || SEC[v]) {
+      if (!HOME_BUILT) buildHome();
+      var was = curView;
+      other.hidden = true; other.innerHTML = ""; home.hidden = false;
+      d.body.className = "v-home"; curView = "home"; navOn(v);
+      if (SEC[v]) setTimeout(function () { scrollToSec(SEC[v], was !== "home"); }, was === "home" ? 0 : 30);
+      else if (was && was !== "home") scrollTo(0, 0);
+      return;
+    }
+    var html = null, after = null;
+    if (v === "distretto") html = vDist(parts[1]);
+    else if (v === "icona") html = vIcona(parts[1]);
+    else if (v === "giocata") { html = vGiocata(parts[1]); after = giocataLive; }
+    else if (v === "pagina") html = vPagina(parts[1]);
+    if (!html) { html = v404(); v = "404"; }
+    home.hidden = true; other.hidden = false; other.innerHTML = html;
+    d.body.className = "v-" + v; curView = v;
+    navOn(v === "distretto" ? "citta" : v === "icona" ? "icone" : v === "giocata" ? "gioco" : "");
+    scrollTo(0, 0);
+    if (after) after(other);
+    reveal(other);
+  }
+  function go() {
+    var v = decodeURIComponent(location.hash.slice(1)).split("/")[0];
+    if (first || !MOTION) { render(); first = false; return; }
+    if (curView === "home" && (v === "" || SEC[v])) { render(); return; }
+    var z = q("#zeta"); z.style.setProperty("--zx", pt.x + "px"); z.style.setProperty("--zy", pt.y + "px"); z.className = "zeta in";
+    setTimeout(function () { render(); z.className = "zeta out"; }, 480);
+    setTimeout(function () { z.className = "zeta"; }, 1250);
+  }
+
+  /* ---------- avvio ---------- */
+  function boot() {
+    var sd = store("side"); H.classList.toggle("n", sd === "n"); H.classList.toggle("s", sd !== "n");
+    var o = origin(); if (o) { H.style.setProperty("--acc", OX[o].c); H.setAttribute("data-o", o); }
+    topbar();
+    d.addEventListener("click", function (e) { if (e.target.closest("#sideBtn")) setSide(side() === "n" ? "s" : "n", e); });
+    addEventListener("scroll", function () { q("#tb").classList.toggle("solid", scrollY > 40); }, { passive: true });
+    addEventListener("hashchange", go);
+    render(); first = false;
+    gate(false);
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
