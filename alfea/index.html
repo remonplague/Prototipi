@@ -86,9 +86,9 @@ p{margin:0 0 1em}
 .soglia{position:fixed;inset:0;z-index:90;background:#030606;overflow-y:auto;overscroll-behavior:contain;clip-path:circle(150% at 50% 50%)}
 .soglia[hidden]{display:none}
 .soglia .ph{position:fixed;inset:0}
-.soglia .ph>img{object-position:62% 50%;filter:saturate(.7) contrast(1.1) brightness(.55)}
-.soglia .glow{position:fixed;inset:0;background:radial-gradient(38% 42% at 63% 58%,rgba(var(--elrgb),.38),transparent 70%);transition:background .6s;pointer-events:none}
-.soglia .shade{position:fixed;inset:0;background:linear-gradient(90deg,rgba(3,6,6,.92) 0%,rgba(3,6,6,.6) 45%,rgba(3,6,6,.15) 75%),linear-gradient(0deg,rgba(3,6,6,.8),transparent 40%)}
+.soglia .ph>img{object-position:62% 50%;filter:saturate(.75) contrast(1.08) brightness(.82)}
+.soglia .glow{position:fixed;inset:0;background:radial-gradient(34% 40% at 64% 60%,rgba(var(--elrgb),.5),transparent 72%);transition:background .6s;pointer-events:none}
+.soglia .shade{position:fixed;inset:0;background:linear-gradient(90deg,rgba(3,6,6,.9) 0%,rgba(3,6,6,.55) 42%,rgba(3,6,6,0) 72%),linear-gradient(0deg,rgba(3,6,6,.8),transparent 40%)}
 .soglia .in{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:90px max(20px,6vw) 60px;max-width:860px}
 .soglia .where{font:600 12.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);opacity:0;animation:up .9s .2s forwards}
 .soglia h1{font:italic 500 clamp(38px,5.2vw,68px)/1.06 var(--serif);max-width:16ch;opacity:0;animation:up 1s .7s forwards}
@@ -140,6 +140,7 @@ body[data-el=luce] .hero .runes{display:block}
 .status .dot{width:6px;height:6px;border-radius:50%;background:var(--el)}
 .status .sep{width:3px;height:3px;border-radius:50%;background:var(--ink3)}
 @media (max-width:700px){.status .opt{display:none}}
+@media (max-width:520px){.status .opt2{display:none}.status{gap:10px;padding:7px 14px}}
 
 /* ============ NELLE PUNTATE PRECEDENTI ============ */
 .prev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
@@ -193,7 +194,7 @@ body[data-el=luce] .hero .runes{display:block}
 .pcard .nums div{background:rgba(5,10,10,.7);padding:12px 14px}
 .pcard .nums b{display:block;font:500 26px/1 var(--disp)}
 .pcard .nums span{font-size:12.5px;color:var(--ink3)}
-.pcard .acts{display:flex;gap:10px;flex-wrap:wrap}
+.pcard .pacts{display:flex;gap:10px;flex-wrap:wrap}
 @media (max-width:900px){.places{grid-template-columns:1fr}.plist{flex-direction:row;overflow-x:auto;border:0;gap:6px;padding-bottom:6px}.plist button{flex:none;border:1px solid var(--line);padding:8px 14px;min-height:44px}.plist button span{display:none}.plist button b{font-size:19px}.plist button[aria-selected=true]{padding-left:14px;border-color:var(--el)}.plist .out{display:none}.pcard{min-height:520px}}
 
 /* ============ CRONACA ============ */
@@ -767,7 +768,7 @@ a.li:hover{border-color:rgba(var(--elrgb),.5)}
  </div>
 </footer>
 
-<div class="status" id="status" aria-live="off"><i class="dot"></i><b id="st-time">Sabato 11:00</b><i class="sep"></i><span id="st-state">Tempo libero</span><i class="sep opt"></i><span class="opt">Nebbia, −2°</span><i class="sep opt"></i><span class="opt" id="st-moon">Luna</span><i class="sep"></i><span id="st-ev">Notte più Lunga</span></div>
+<div class="status" id="status" aria-live="off"><i class="dot"></i><b id="st-time">Sabato 11:00</b><i class="sep"></i><span id="st-state">Tempo libero</span><i class="sep opt"></i><span class="opt">Nebbia, −2°</span><i class="sep opt"></i><span class="opt" id="st-moon">Luna</span><i class="sep opt2"></i><span class="opt2" id="st-ev">Notte più Lunga</span></div>
 <div class="pop" id="pop" hidden><div class="popc" role="dialog" aria-modal="true" aria-labelledby="pop-t"><header><h3 id="pop-t">Pop-up</h3><button class="tb" id="pop-x" aria-label="Chiudi"><svg class="ico"><use href="#i-close"/></svg></button></header><div class="popb" id="pop-b"></div></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>
@@ -908,7 +909,7 @@ function renderPlaces(){
  showPlace(curPlace,true)}
 function showPlace(i,now){const s=i==='v'?VESPRO:SEZ[i];if(!s)return;curPlace=i;$$('#plist button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==String(i)));
  const open=s.t.filter(t=>t[3]!=='Conclusa').length,msgs=s.t.reduce((a,t)=>a+t[5],0);
- const html=`<div class="ph"><img src="${U(SIMG[s.id],1600)}" alt=""></div><div class="shade"></div><div class="body"><div class="kick">${ZONE[s.id]||'Dentro la Barriera'}</div><h3 style="margin-top:14px">${esc(s.n)}</h3><div class="s">${esc(s.s)}</div><p>${esc(s.d)}</p><div class="subs">${s.sub.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><div class="nums"><div><b>${open}</b><span>giocate aperte</span></div><div><b>${msgs}</b><span>messaggi</span></div><div><b>${esc(s.t[0][4].replace(' fa',''))}</b><span>ultimo</span></div></div><div class="acts"><a class="btn" href="#sezione-${s.id}">Entra</a><button class="btn ghost" data-toast="Prototipo: qui si apre il modulo per una nuova giocata, con luogo, momento, obiettivo e Orologio.">Apri una giocata</button></div></div>`;
+ const html=`<div class="ph"><img src="${U(SIMG[s.id],1600)}" alt=""></div><div class="shade"></div><div class="body"><div class="kick">${ZONE[s.id]||'Dentro la Barriera'}</div><h3 style="margin-top:14px">${esc(s.n)}</h3><div class="s">${esc(s.s)}</div><p>${esc(s.d)}</p><div class="subs">${s.sub.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><div class="nums"><div><b>${open}</b><span>giocate aperte</span></div><div><b>${msgs}</b><span>messaggi</span></div><div><b>${esc(s.t[0][4].replace(' fa',''))}</b><span>ultimo</span></div></div><div class="pacts"><a class="btn" href="#sezione-${s.id}">Entra</a><button class="btn ghost" data-toast="Prototipo: qui si apre il modulo per una nuova giocata, con luogo, momento, obiettivo e Orologio.">Apri una giocata</button></div></div>`;
  const c=$('#pcard'),old=$('.ph>img',c);
  if(old&&!now&&!reduce){old.classList.add('fade');setTimeout(()=>{if(curPlace===i)c.innerHTML=html},220)}else c.innerHTML=html}
 function renderFactions(){$('#factions').innerHTML=FAC.map(f=>{const h=f.h&&!vespro;return `<div class="fac${h?' hidden':''}">${clock(f.seg,f.f,56)}<div><b>${h?'Una fazione senza nome':esc(f.n)}</b><span>${h?'Qualcuno disegna una falce di luna rovesciata nei bagni del terzo piano.':esc(f.l)}</span></div><div class="cl">${h?'???':esc(f.c)}<small>${f.f} su ${f.seg}</small></div></div>`}).join('')}
