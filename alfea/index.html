@@ -1206,7 +1206,7 @@ function show(v,arg){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+
  if(v==='sezione')renderSez(arg);if(v==='topic')renderTopic(arg);if(v==='scheda')renderScheda(arg);fxRun(v==='home')}
 function route(){const h=decodeURIComponent(location.hash.slice(1));let v='home',arg='';
  if(h==='biblioteca'||h==='grimorio')v=h;else if(h.startsWith('sezione-')){v='sezione';arg=h.slice(8)}else if(h.startsWith('topic-')){v='topic';arg=h.slice(6)}else if(h.startsWith('scheda-')){v='scheda';arg=h.slice(7)}
- closePop();show(v,arg);
+ closePop();if(h==='soglia'){show('home');scrollTo(0,0);openSoglia();return}show(v,arg);
  const el=v==='home'&&h&&h!=='home'?document.getElementById(h):null;
  if(el){$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===h));el.scrollIntoView()}else scrollTo(0,0)}
 addEventListener('hashchange',route);
