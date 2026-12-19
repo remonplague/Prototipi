@@ -3,420 +3,439 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alfea GDR</title>
-<meta name="claude:search" content="Prototipo di sito per un GDR play-by-forum ispirato a Fate: The Winx Saga, ambientato ad Alfea con personaggi e storia originali. Si sceglie un elemento magico, si dirada la nebbia sulla mappa notturna del collegio e si naviga tra sezioni, ambientazione, sistema Forged in the Dark con tiratore di dadi, topic e schede personaggio. Look notturno da bosco nebbioso, verde-acqua scuro con la luce iridescente della Barriera.">
+<title>Alfea · Fate GDR</title>
+<meta name="claude:search" content="Prototipo fotografico di un GDR play-by-forum ispirato a Fate: The Winx Saga, con storia, personaggi e sistema originali. Si entra dal Primo Mondo scegliendo il proprio elemento, poi si esplora Alfea tra lago, bosco, biblioteca e serre, con giocate, schede e un tiratore di dadi Forged in the Dark. Look cinematografico irlandese: verde-acqua freddo, nebbia e luce calda di fuoco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ===== Base: palette notturna del bosco, accento = elemento scelto ===== */
-:root{color-scheme:dark;--bg:#07110f;--s1:#0c1a18;--s2:#11231f;--s3:#183029;--line:rgba(190,232,220,.13);--line2:rgba(190,232,220,.24);--ink:#e8f1ee;--ink2:#a6bcb6;--ink3:#728d86;--bar:#8fead9;--el:#8fead9;--elrgb:143,234,217;--warm:#ffcf8a;--bad:#ff7a7a;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-body[data-el=fuoco]{--el:#ff7d47;--elrgb:255,125,71}
-body[data-el=acqua]{--el:#4fbcf0;--elrgb:79,188,240}
-body[data-el=terra]{--el:#8acb6c;--elrgb:138,203,108}
-body[data-el=aria]{--el:#b4dcff;--elrgb:180,220,255}
-body[data-el=mente]{--el:#c6a0ff;--elrgb:198,160,255}
-body[data-el=luce]{--el:#ffd873;--elrgb:255,216,115}
-body[data-el=spec]{--el:#d5dee1;--elrgb:213,222,225}
-body[data-el=sangue]{--el:#e2394f;--elrgb:226,57,79}
+/* ============ BASE · grado colore di Fate: ombre verde-acqua, luce di fuoco ============ */
+:root{color-scheme:dark;--bg:#050a0a;--s1:#0a1414;--s2:#0e1b1a;--s3:#142725;--line:rgba(205,228,222,.12);--line2:rgba(205,228,222,.22);--ink:#eef2ef;--ink2:#b5c4bf;--ink3:#7f948e;--el:#ff9a5c;--elrgb:255,154,92;--teal:#7fcfc2;--disp:"Cinzel","Trajan Pro",Georgia,serif;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme]{color-scheme:dark}
+body[data-el=fuoco]{--el:#ff8a4c;--elrgb:255,138,76}
+body[data-el=acqua]{--el:#5cc3f2;--elrgb:92,195,242}
+body[data-el=terra]{--el:#9bd07a;--elrgb:155,208,122}
+body[data-el=aria]{--el:#bfe0ff;--elrgb:191,224,255}
+body[data-el=mente]{--el:#d0a8ff;--elrgb:208,168,255}
+body[data-el=luce]{--el:#ffd77a;--elrgb:255,215,122}
+body[data-el=spec]{--el:#dfe6e8;--elrgb:223,230,232}
+body[data-el=sangue]{--el:#e23a50;--elrgb:226,58,80}
 *{box-sizing:border-box;min-width:0}
-html{overflow-y:scroll;scrollbar-gutter:stable;scroll-padding-top:76px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{overflow-y:scroll;scrollbar-gutter:stable;scroll-padding-top:80px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-img,svg{max-width:100%}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0;letter-spacing:.005em}
-p{margin:0 0 .9em}
-:focus-visible{outline:2px solid var(--el);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-.band{padding-block:clamp(44px,6vw,84px)}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;font-weight:500;line-height:1.05}
+p{margin:0 0 1em}
+::selection{background:rgba(var(--elrgb),.35)}
+:focus-visible{outline:2px solid var(--el);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(18px,4vw)}
+.band{position:relative;padding-block:clamp(70px,9vw,130px)}
 .view{display:none}.view.on{display:block}
 .muted{color:var(--ink2)}.small{font-size:13.5px}
-.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.sig{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--el);color:#071210;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .2s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(var(--elrgb),.35)}
-.btn.ghost{background:rgba(8,20,18,.55);color:var(--ink);border:1px solid var(--line2)}
+.sig{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kick{font:600 12.5px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:28px;height:1px;background:var(--el)}
+.h2{font-family:var(--disp);font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:.02em;line-height:1.02;margin-top:14px}
+.h2 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0;color:var(--el)}
+.lede{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.9vw,24px);line-height:1.4;color:#d8e2de;max-width:52ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid rgba(var(--elrgb),.9);background:rgba(var(--elrgb),.92);color:#120806;font:700 13px var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .25s,box-shadow .25s,transform .2s}
+.btn:hover{box-shadow:0 0 0 4px rgba(var(--elrgb),.18),0 10px 40px -8px rgba(var(--elrgb),.7);transform:translateY(-1px)}
+.btn.ghost{background:rgba(5,10,10,.35);color:var(--ink);border-color:rgba(238,242,239,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .btn.ghost:hover{border-color:var(--el);box-shadow:none}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
-.chip.on{color:var(--el);border-color:rgba(var(--elrgb),.5);background:rgba(var(--elrgb),.08)}
-.chip.night{color:#b9c7ff;border-color:rgba(185,199,255,.35)}
-.chip.day{color:var(--warm);border-color:rgba(255,207,138,.35)}
-.head2{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.head2 h2{font-size:clamp(32px,4.2vw,50px)}
-.head2 p{margin:6px 0 0;color:var(--ink2);max-width:60ch}
-.card{background:linear-gradient(180deg,var(--s1),var(--s2));border:1px solid var(--line);border-radius:16px}
-.dots{display:inline-flex;gap:4px}.dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line2)}.dots i.f{background:var(--el);border-color:var(--el)}
-.track{display:inline-flex;gap:3px;flex:none}.track i{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--line2)}.track i.f{background:var(--ink2);border-color:var(--ink2)}.track.fi i{border-radius:50%;transform:rotate(45deg);border-radius:2px}.track.fi i.f{background:var(--el);border-color:var(--el)}
-.clk path{transition:fill-opacity .3s}
-.sample{font-size:13px;color:var(--ink3);margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.chip.night{color:#c3cdfa;border-color:rgba(195,205,250,.35)}
+.chip.day{color:#ffd8a8;border-color:rgba(255,216,168,.35)}
+.chip.on{color:var(--el);border-color:rgba(var(--elrgb),.5)}
+.dots{display:inline-flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line2)}.dots i.f{background:var(--c,var(--el));border-color:var(--c,var(--el))}
+.track{display:inline-flex;gap:3px;flex:none}.track i{width:12px;height:12px;border:1.5px solid var(--line2)}.track i.f{background:var(--ink2);border-color:var(--ink2)}.track.fi i{transform:rotate(45deg);width:11px;height:11px;margin:1px}.track.fi i.f{background:var(--c,var(--el));border-color:var(--c,var(--el))}
+.sample{font-size:13px;color:var(--ink3);margin-top:18px}
+/* foto con il grado colore della serie */
+.ph{position:relative;overflow:hidden;background:#0a1414}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.06) brightness(.8)}
+.ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(9,38,36,.3),rgba(9,38,36,.3))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ===== Barra in alto ===== */
-.top{position:sticky;top:0;z-index:40;height:64px;background:rgba(6,15,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{height:100%;display:flex;align-items:center;gap:22px;max-width:none}
-.logo{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.22em;padding-left:.1em;display:flex;align-items:center;gap:10px}
-.logo b{flex:none;display:block;width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--el);box-shadow:0 0 12px rgba(var(--elrgb),.7)}
-.nav{display:flex;gap:4px}
-.nav a{padding:8px 14px;border-radius:999px;color:var(--ink2);font-weight:600;font-size:15px}
-.nav a:hover,.nav a.on{color:var(--ink);background:rgba(var(--elrgb),.1)}
-.tools{margin-left:auto;display:flex;align-items:center;gap:2px}
-.tb{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--ink2)}
-.tb:hover{color:var(--ink);background:rgba(255,255,255,.05)}
-.tb .badge{position:absolute;top:8px;right:8px;min-width:16px;height:16px;border-radius:8px;background:var(--el);color:#071210;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
-.mybadge{margin-left:8px;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:999px;border:1px solid rgba(var(--elrgb),.45);color:var(--el);font-weight:700;font-size:14px;background:rgba(var(--elrgb),.07)}
+/* ============ BARRA IN ALTO ============ */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;height:72px;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.topbar.solid,body:not(.at-home) .topbar{background:rgba(5,10,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.topbar .in{height:100%;display:flex;align-items:center;gap:28px;padding-inline:max(18px,2.6vw)}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font:500 25px var(--disp);letter-spacing:.32em;padding-left:.05em}
+.logo span{font:italic 500 14px var(--serif);color:var(--ink2);margin-top:3px;letter-spacing:.02em}
+.nav{display:flex;gap:6px;margin-inline:auto}
+.nav a{padding:10px 12px;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);position:relative}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--el);transform:scaleX(0);transition:transform .25s}
+.nav a:hover,.nav a.on{color:var(--ink)}.nav a.on::after,.nav a:hover::after{transform:scaleX(1)}
+.tools{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav+.tools{margin-left:0}
+.tb{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink2)}
+.tb:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.tb .badge{position:absolute;top:7px;right:6px;min-width:16px;height:16px;border-radius:8px;background:var(--el);color:#120806;font-size:10.5px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.me{display:flex;align-items:center;gap:10px;margin-left:8px;padding:4px 14px 4px 4px;border:1px solid var(--line2);border-radius:999px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.me .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--elrgb),.14);color:var(--el);box-shadow:inset 0 0 0 1px rgba(var(--elrgb),.5)}
+.me:hover{border-color:rgba(var(--elrgb),.6);color:var(--ink)}
 .menu-btn{display:none}
-@media (max-width:860px){.nav{display:none}.menu-btn{display:grid}.mybadge span{display:none}.mybadge{padding:0 10px}.logo{font-size:23px}}
-@media (max-width:420px){.tb.hide-s{display:none}}
+@media (max-width:1060px){.nav{display:none}.menu-btn{display:grid}.tools{margin-left:auto}}
+@media (max-width:520px){.me span{display:none}.me{padding:4px}.tb.hs{display:none}.logo b{font-size:21px}}
 
-/* ===== Soglia (scelta dell'elemento) ===== */
-.soglia{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow-y:auto;overscroll-behavior:contain;padding:28px 16px;background:radial-gradient(120% 80% at 50% 110%,#16352f 0%,#0a1816 45%,#050c0b 100%)}
+/* ============ INGRESSO: IL PRIMO MONDO ============ */
+.soglia{position:fixed;inset:0;z-index:90;background:#030606;overflow-y:auto;overscroll-behavior:contain;clip-path:circle(150% at 50% 50%)}
 .soglia[hidden]{display:none}
-.soglia::before{content:"";position:fixed;inset:-10% 46% -10% 46%;background:repeating-linear-gradient(180deg,rgba(143,234,217,0) 0 14px,rgba(143,234,217,.22) 14px 15px),linear-gradient(90deg,transparent,rgba(var(--elrgb),.28),transparent);background-size:100% 600px,100% 100%;animation:veil 7s linear infinite;filter:blur(.5px);pointer-events:none}
-@keyframes veil{to{background-position:0 600px,0 0}}
-.soglia .in{position:relative;max-width:880px;text-align:center;transition:opacity .6s,transform .9s}
-.soglia.cross .in{opacity:0;transform:scale(1.08)}
-.soglia.cross{transition:opacity .9s .3s;opacity:0}
-.soglia h1{font-size:clamp(64px,11vw,128px);letter-spacing:.16em;padding-left:.16em;font-weight:600}
-.soglia .lead{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.4vw,27px);color:var(--ink2);margin:8px auto 30px;max-width:34ch;line-height:1.3}
-.soglia h2{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:14px}
-.els{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:left}
-.elb{display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(10,24,21,.72);transition:border-color .2s,transform .2s,background .2s;--c:#8fead9}
-.elb .sig{width:28px;height:28px;color:var(--c)}
-.elb b{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1}
-.elb span{font-size:13.5px;color:var(--ink2);line-height:1.4}
-.elb:hover{border-color:var(--c);transform:translateY(-2px)}
-.elb[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0a1815);box-shadow:0 0 0 1px var(--c),0 10px 40px -10px var(--c)}
-.soglia .go{margin-top:26px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.soglia .ph{position:fixed;inset:0}
+.soglia .ph>img{object-position:62% 50%;filter:saturate(.7) contrast(1.1) brightness(.55)}
+.soglia .glow{position:fixed;inset:0;background:radial-gradient(38% 42% at 63% 58%,rgba(var(--elrgb),.38),transparent 70%);transition:background .6s;pointer-events:none}
+.soglia .shade{position:fixed;inset:0;background:linear-gradient(90deg,rgba(3,6,6,.92) 0%,rgba(3,6,6,.6) 45%,rgba(3,6,6,.15) 75%),linear-gradient(0deg,rgba(3,6,6,.8),transparent 40%)}
+.soglia .in{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:90px max(20px,6vw) 60px;max-width:860px}
+.soglia .where{font:600 12.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);opacity:0;animation:up .9s .2s forwards}
+.soglia h1{font:italic 500 clamp(38px,5.2vw,68px)/1.06 var(--serif);max-width:16ch;opacity:0;animation:up 1s .7s forwards}
+.soglia .q{font:500 clamp(22px,2.3vw,28px) var(--disp);letter-spacing:.06em;opacity:0;animation:up 1s 1.5s forwards;margin-top:10px}
+.soglia .els{display:flex;flex-wrap:wrap;gap:8px;opacity:0;animation:up 1s 1.9s forwards}
+.elb{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border:1px solid rgba(238,242,239,.25);background:rgba(3,6,6,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);transition:.25s;--c:#fff}
+.elb .sig{color:var(--c);width:22px;height:22px}
+.elb:hover{border-color:var(--c);color:var(--ink)}
+.elb[aria-pressed=true]{border-color:var(--c);color:var(--ink);background:color-mix(in srgb,var(--c) 18%,rgba(3,6,6,.6));box-shadow:0 0 30px -6px var(--c)}
+.soglia .pick{font:italic 500 20px var(--serif);color:#e8dccf;min-height:30px;opacity:0;animation:up 1s 2.1s forwards}
+.soglia .go{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:up 1s 2.3s forwards}
 .soglia .go .btn[disabled]{opacity:.35;pointer-events:none}
-@media (max-width:720px){.els{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.soglia .skip{position:fixed;top:22px;right:24px;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);padding:12px;z-index:2}
+.soglia .skip:hover{color:var(--ink)}
+.soglia.cross{animation:portal 1.3s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes portal{0%{clip-path:circle(150% at 63% 58%)}100%{clip-path:circle(0% at 63% 58%)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 
-/* ===== Hero: la mappa notturna di Alfea ===== */
-.hero{position:relative;height:calc(100svh - 64px);min-height:600px;max-height:980px;overflow:hidden;background:#06100e}
-.scene,.scene svg,.scene canvas{position:absolute;inset:0;width:100%;height:100%}
-.scene canvas{pointer-events:none}
-#fog{image-rendering:auto}
-.hs{cursor:pointer}
-.hs .dot{fill:var(--el)}
-.hs .ring{fill:none;stroke:var(--el);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
-.hs .lbl{font:600 23px var(--serif);fill:#f2f7f5;text-anchor:middle;paint-order:stroke;stroke:rgba(4,12,10,.85);stroke-width:5px;stroke-linejoin:round}
-.hs .sub{font:500 14px var(--sans);fill:#cfe0db;text-anchor:middle;paint-order:stroke;stroke:rgba(4,12,10,.9);stroke-width:4px;opacity:0;transition:opacity .2s}
-.hs:hover .sub,.hs:focus .sub{opacity:1}
-.hs:hover .lbl{fill:var(--el)}
-.hs:focus{outline:none}.hs:focus-visible .ring{stroke-width:4}
-@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
-.runes{display:none}
-body[data-el=luce] .runes{display:inline}
-.runes text{font:italic 600 30px var(--serif);fill:#fff1c4;text-anchor:middle}
-.runes .rr{font:400 22px var(--serif);letter-spacing:.4em;fill:#ffe39a}
-.hero-ui{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto 1fr auto;gap:18px;padding:clamp(20px,3.2vw,44px)}
-.hero-ui>*{pointer-events:auto}
-.htitle{grid-column:1;grid-row:1;max-width:560px;pointer-events:none}
-.htitle .kick{font-size:14px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:8px}
-.htitle .kick i{width:22px;height:1px;background:var(--el)}
-.htitle h1{font-size:clamp(78px,10vw,140px);font-weight:600;letter-spacing:.06em;margin:6px 0 4px;text-shadow:0 2px 30px rgba(0,0,0,.6)}
-.htitle .tag{font-family:var(--serif);font-size:clamp(20px,2vw,25px);font-style:italic;line-height:1.3;color:#d8e6e2;max-width:30ch;text-shadow:0 1px 12px rgba(0,0,0,.8)}
-.htitle .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;pointer-events:auto}
-.status{position:absolute;top:clamp(20px,3.2vw,44px);right:clamp(20px,3.2vw,44px);width:340px;display:flex;flex-direction:column;gap:10px;z-index:2}
-.pane{background:rgba(6,16,14,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.pane h3{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--ink2);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.now-t{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1}
-.now-l{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.bar-clk{display:flex;gap:14px;align-items:center}
-.bar-clk b{font-family:var(--serif);font-size:24px;font-weight:600;display:block;line-height:1.05}
-.bar-clk p{margin:4px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.4}
-.linkish{color:var(--el);font-weight:600;font-size:13.5px}
-.mine{display:flex;gap:12px;align-items:flex-start}
-.mine .sig{width:30px;height:30px;color:var(--el);margin-top:2px}
-.mine b{font-family:var(--serif);font-size:22px;display:block;line-height:1.1}
-.mine p{margin:3px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.4}
-.hint{grid-column:1;grid-row:3;align-self:end;font-size:13.5px;color:#c4d6d1;display:flex;align-items:center;gap:8px;text-shadow:0 1px 8px #000;pointer-events:none}
-.hint i{width:8px;height:8px;border-radius:50%;background:var(--el);box-shadow:0 0 10px var(--el)}
-.toggle{grid-column:2;grid-row:3;justify-self:end;align-self:end;display:flex;padding:4px;border-radius:999px;background:rgba(6,16,14,.8);border:1px solid var(--line2)}
-.toggle button{min-height:38px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2)}
-.toggle button[aria-pressed=true]{background:var(--el);color:#071210}
-.secs{position:absolute;left:0;right:0;bottom:84px;display:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px clamp(20px,3.2vw,44px) 10px;scrollbar-width:thin}
-.hero[data-mode=list] .secs{display:flex}
-.hero[data-mode=list] .hs-layer{display:none}
-.sec{scroll-snap-align:start;flex:0 0 230px;display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:14px;background:rgba(6,16,14,.82);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s}
-.sec:hover{border-color:var(--el)}
-.sec b{font-family:var(--serif);font-size:24px;line-height:1.05}
-.sec span{font-size:13.5px;color:var(--ink2);line-height:1.4}
-.sec em{font-style:normal;font-size:13px;color:var(--el);margin-top:auto;padding-top:8px}
-.sec.vespro{border-color:rgba(226,57,79,.6);background:rgba(40,6,12,.85)}
-@media (max-width:899px){
- .hero{height:auto;min-height:0;max-height:none;overflow:visible}
- .scene{position:relative;height:74svh;min-height:520px;overflow:hidden}
- .hero-ui{position:absolute;inset:0;bottom:auto;height:74svh;min-height:520px;grid-template-columns:1fr;grid-template-rows:auto 1fr}
- .toggle,.hint{display:none}
- .hs-layer{display:none}
- .secs{display:flex;bottom:auto;top:calc(max(74svh,520px) - 150px)}
- .status{position:static;width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));padding:16px max(16px,4vw) 0}
- .pane{background:var(--s1)}
-}
-#stars .tw{animation:tw 3.2s ease-in-out infinite alternate}
-@keyframes tw{to{opacity:.12}}
-.shim{animation:shim 10s linear infinite}
-@keyframes shim{to{stroke-dashoffset:-400}}
+/* ============ HERO ============ */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#050a0a}
+.hero .ph{position:absolute;inset:0}
+.hero .ph>img{object-position:28% 46%;filter:saturate(.72) contrast(1.08) brightness(.7);transform:scale(1.04);animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.1) translate(-1.2%,-.8%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,10,10,1) 0%,rgba(5,10,10,.55) 30%,rgba(5,10,10,0) 60%),linear-gradient(180deg,rgba(5,10,10,.7),transparent 22%),radial-gradient(70% 60% at 25% 40%,transparent,rgba(5,10,10,.45))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.veil{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72'%3E%3Cpath d='M21 0l21 12v24L21 48 0 36V12zM21 48v24' fill='none' stroke='%23d9fff6' stroke-width='.8'/%3E%3C/svg%3E"),linear-gradient(120deg,rgba(143,234,217,.35),rgba(190,170,255,.3),rgba(255,205,150,.3),rgba(143,234,217,.35));-webkit-mask-image:radial-gradient(circle 190px at var(--mx,-500px) var(--my,-500px),#000 0%,rgba(0,0,0,.4) 45%,transparent 72%);mask-image:radial-gradient(circle 190px at var(--mx,-500px) var(--my,-500px),#000 0%,rgba(0,0,0,.4) 45%,transparent 72%)}
+.hero.touch .veil{opacity:.55}
+.hero .runes{position:absolute;left:42%;top:56%;font:italic 500 clamp(22px,2.4vw,32px) var(--serif);color:#fff1c4;text-shadow:0 0 18px rgba(255,215,122,.8);pointer-events:none;display:none;-webkit-mask-image:radial-gradient(circle 170px at var(--rx,-500px) var(--ry,-500px),#000 30%,transparent 75%);mask-image:radial-gradient(circle 170px at var(--rx,-500px) var(--ry,-500px),#000 30%,transparent 75%)}
+body[data-el=luce] .hero .runes{display:block}
+.hero .content{position:absolute;left:0;right:0;bottom:0;padding:0 max(18px,5vw) clamp(70px,9vh,110px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px}
+.hero h1{font:500 clamp(84px,13vw,188px)/.9 var(--disp);letter-spacing:.14em;margin:18px 0 6px -.04em;text-shadow:0 4px 60px rgba(0,0,0,.6)}
+.hero .tag{font:italic 500 clamp(22px,2.3vw,30px)/1.3 var(--serif);color:#e4ebe8;max-width:30ch;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.onair{width:340px;padding:20px 22px;border:1px solid rgba(238,242,239,.18);background:rgba(5,10,10,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.onair .lbl{display:flex;align-items:center;gap:8px;font:700 11.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--el)}
+.onair .lbl i{width:7px;height:7px;border-radius:50%;background:var(--el);box-shadow:0 0 0 0 rgba(var(--elrgb),.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(var(--elrgb),0)}100%{box-shadow:0 0 0 0 rgba(var(--elrgb),0)}}
+.onair b{display:block;font:500 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-top:12px}
+.onair h3{font:italic 500 30px/1.1 var(--serif);margin:4px 0 10px}
+.onair p{margin:0;font-size:14px;color:var(--ink2)}
+.onair .bar{height:2px;background:rgba(255,255,255,.12);margin-top:16px}.onair .bar i{display:block;height:100%;background:var(--el);width:62%}
+.scrolly{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrolly i{width:1px;height:34px;background:linear-gradient(var(--ink3),transparent)}
+@media (max-width:900px){.hero .content{grid-template-columns:1fr}.onair{width:auto;max-width:420px}.hero .ph>img{object-position:22% 45%}.scrolly{display:none}}
 
-/* ===== Fuori dal gioco ===== */
-.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ogt{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:22px;border-radius:16px;background:linear-gradient(160deg,var(--s2),var(--s1) 60%);border:1px solid var(--line);transition:border-color .2s,transform .2s;overflow:hidden}
-.ogt::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(var(--elrgb),.12),transparent 70%);transition:opacity .3s;opacity:0}
-.ogt:hover{border-color:rgba(var(--elrgb),.55);transform:translateY(-2px)}
-.ogt:hover::after{opacity:1}
-.ogt .ico{grid-row:1/4;width:40px;height:40px;color:var(--el);stroke-width:1.3;margin-top:2px}
-.ogt b{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.05}
+/* ============ STATO (in basso) ============ */
+.status{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;border:1px solid var(--line2);border-radius:999px;background:rgba(5,10,10,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:600 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);max-width:calc(100vw - 32px)}
+.status b{color:var(--ink);font-weight:700}
+.status .dot{width:6px;height:6px;border-radius:50%;background:var(--el)}
+.status .sep{width:3px;height:3px;border-radius:50%;background:var(--ink3)}
+@media (max-width:700px){.status .opt{display:none}}
+
+/* ============ NELLE PUNTATE PRECEDENTI ============ */
+.prev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.still{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;background:#0a1414}
+.still>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) contrast(1.08) brightness(.75);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.still::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,10,0) 35%,rgba(5,10,10,.95)),linear-gradient(0deg,rgba(9,38,36,.3),rgba(9,38,36,.3))}
+.still:hover>img{transform:scale(1.06);filter:saturate(.85) contrast(1.08) brightness(.85)}
+.still .cap{position:absolute;left:0;right:0;bottom:0;padding:20px;z-index:1}
+.still .ep{font:700 11.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--el)}
+.still h3{font:italic 500 27px/1.1 var(--serif);margin:8px 0 8px}
+.still p{font-size:14px;color:var(--ink2);margin:0;line-height:1.5}
+@media (max-width:980px){.prev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.prev{grid-template-columns:1fr}.still{aspect-ratio:4/3}}
+
+/* ============ FUORI DAL GIOCO ============ */
+.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.ogt{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:250px;padding:26px;overflow:hidden;background:#0a1414;border:1px solid var(--line)}
+.ogt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.6) contrast(1.05) brightness(.45);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .5s}
+.ogt::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,10,.1),rgba(5,10,10,.92) 85%)}
+.ogt:hover>img{transform:scale(1.06);filter:saturate(.75) contrast(1.05) brightness(.6)}
+.ogt:hover{border-color:rgba(var(--elrgb),.5)}
+.ogt>*:not(img){position:relative}
+.ogt small{font:700 11.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--el)}
+.ogt b{font:500 28px/1.1 var(--disp);letter-spacing:.04em;margin:8px 0 6px;display:block}
 .ogt span{color:var(--ink2);font-size:14.5px}
-.ogt small{font-size:13px;color:var(--ink3);display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
-.ogt small b{font:inherit;color:var(--ink2);font-weight:700}
+.ogt em{font-style:normal;font-size:13px;color:var(--ink3);margin-top:12px;display:block}
 @media (max-width:900px){.og{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.og{grid-template-columns:1fr}}
 
-/* ===== Cronaca ===== */
-.cron{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.story{font-family:var(--serif);font-size:clamp(20px,1.8vw,23px);line-height:1.5;color:#dbe7e3}
-.story p:first-child::first-letter{float:left;font-size:4.1em;line-height:.8;padding:6px 10px 0 0;color:var(--el);font-weight:700}
-.event{margin-top:22px;display:flex;gap:18px;align-items:center;padding:18px 20px;border-radius:16px;border:1px solid rgba(var(--elrgb),.4);background:linear-gradient(110deg,rgba(var(--elrgb),.12),transparent 70%)}
-.event .n{font-family:var(--serif);font-size:58px;font-weight:700;line-height:.9;color:var(--el);text-align:center;min-width:64px}
-.event .n small{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:4px}
-.event b{font-family:var(--serif);font-size:25px;display:block;line-height:1.1}
-.event p{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
-.factions{display:grid;gap:10px}
-.fac{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:14px 18px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
-.fac b{font-family:var(--serif);font-size:22px;display:block;line-height:1.1}
+/* ============ I LUOGHI ============ */
+.places{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.6fr);gap:clamp(24px,3vw,48px);margin-top:44px;align-items:stretch}
+.plist{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.plist button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;text-align:left;padding:15px 4px;border-bottom:1px solid var(--line);min-height:56px;transition:padding .25s,color .25s;color:var(--ink2)}
+.plist button b{font:500 25px/1.1 var(--serif);color:var(--ink)}
+.plist button span{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.plist button[aria-selected=true]{padding-left:14px;color:var(--el)}
+.plist button[aria-selected=true] b{color:var(--el);font-style:italic}
+.plist button:hover b{font-style:italic}
+.plist .out{margin-top:16px;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.pcard{position:relative;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border:1px solid var(--line);background:#0a1414}
+.pcard .ph{position:absolute;inset:0}
+.pcard .ph>img{transition:opacity .6s}
+.pcard .ph>img.fade{opacity:0}
+.pcard .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,10,.05) 25%,rgba(5,10,10,.95) 92%)}
+.pcard .body{position:relative;padding:clamp(22px,3vw,40px)}
+.pcard h3{font:500 clamp(38px,4.4vw,58px)/1 var(--disp);letter-spacing:.03em}
+.pcard .s{font:italic 500 23px var(--serif);color:var(--el);margin:6px 0 14px}
+.pcard p{color:#d7e1dd;max-width:60ch;margin:0 0 16px}
+.pcard .subs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.pcard .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:22px;max-width:520px}
+.pcard .nums div{background:rgba(5,10,10,.7);padding:12px 14px}
+.pcard .nums b{display:block;font:500 26px/1 var(--disp)}
+.pcard .nums span{font-size:12.5px;color:var(--ink3)}
+.pcard .acts{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:900px){.places{grid-template-columns:1fr}.plist{flex-direction:row;overflow-x:auto;border:0;gap:6px;padding-bottom:6px}.plist button{flex:none;border:1px solid var(--line);padding:8px 14px;min-height:44px}.plist button span{display:none}.plist button b{font-size:19px}.plist button[aria-selected=true]{padding-left:14px;border-color:var(--el)}.plist .out{display:none}.pcard{min-height:520px}}
+
+/* ============ CRONACA ============ */
+.cron-bg{position:absolute;inset:0;overflow:hidden}
+.cron-bg>img{width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.35) contrast(1.1)}
+.cron-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(5,10,10,.55) 25%,rgba(5,10,10,.6) 75%,var(--bg))}
+.cron{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start;margin-top:44px}
+.event{display:flex;gap:24px;align-items:center;padding:26px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-top:28px}
+.event .n{font:500 76px/.85 var(--disp);color:var(--el);text-align:center;min-width:90px}
+.event .n small{display:block;font:700 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink2);margin-top:10px}
+.event b{font:italic 500 30px/1.1 var(--serif);display:block}
+.event p{margin:6px 0 0;font-size:14.5px;color:var(--ink2)}
+.luce-hint{font:italic 500 18px var(--serif);color:var(--ink3);margin-top:20px}
+.factions{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.fac{display:grid;grid-template-columns:62px 1fr auto;gap:18px;align-items:center;padding:16px 20px;background:rgba(5,10,10,.78)}
+.fac b{font:500 24px/1.1 var(--serif);display:block}
 .fac span{font-size:13.5px;color:var(--ink2);display:block}
-.fac .cl{font-size:14px;color:var(--ink);text-align:right;font-weight:600}
-.fac .cl small{display:block;font-weight:500;color:var(--ink3);font-size:13px}
+.fac .cl{text-align:right;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.fac .cl small{display:block;font:500 22px var(--disp);letter-spacing:0;color:var(--ink);text-transform:none;margin-top:2px}
 .fac.hidden b{color:var(--ink3);font-style:italic}
-.luce-hint{font-size:13.5px;color:var(--ink3);margin-top:14px;font-style:italic}
 @media (max-width:900px){.cron{grid-template-columns:1fr}}
 @media (max-width:480px){.fac{grid-template-columns:52px 1fr}.fac .cl{grid-column:2;text-align:left}}
 
-/* ===== Nuovi arrivi, suite, messaggi ===== */
-.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pc{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);transition:border-color .2s;--c:#8fead9}
-.pc:hover{border-color:var(--c)}
-.por{display:block;width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#0b1715}
-.por svg{display:block;width:100%;height:100%}
-.pc b{font-family:var(--serif);font-size:24px;line-height:1.05;display:block}
-.pc .vi{font-size:13.5px;color:var(--c);font-weight:600;display:flex;align-items:center;gap:6px;margin:4px 0 2px}
-.pc .vi .sig{width:16px;height:16px}
-.pc .or{font-size:13.5px;color:var(--ink2);line-height:1.4}
-.th{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.3;color:#e3d8ff;filter:blur(4.5px);user-select:none}
-.th-lock{font-size:12.5px;color:var(--ink3);margin-top:4px;display:block}
+/* ============ NUOVI ARRIVI ============ */
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.pc{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#0a1414;--c:#fff}
+.pc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.06) brightness(.82);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,10,10,0) 40%,rgba(5,10,10,.96)),linear-gradient(0deg,rgba(9,38,36,.28),rgba(9,38,36,.28))}
+.pc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;z-index:1;background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%);opacity:.55;transition:opacity .5s}
+.pc:hover>img{transform:scale(1.05)}.pc:hover::after{opacity:.95}
+.pc .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px}
+.pc .vi{display:flex;align-items:center;gap:8px;font:700 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
+.pc h3{font:500 34px/1.05 var(--serif);margin:8px 0 4px}
+.pc .or{font-size:14px;color:var(--ink2)}
+.th{margin-top:12px;font:italic 500 19px/1.3 var(--serif);color:#efe3ff;filter:blur(5px);user-select:none;max-height:0;opacity:0;transition:max-height .5s,opacity .5s}
+.pc:hover .th,.pc:focus-visible .th{max-height:120px;opacity:1}
 body[data-el=mente] .th{filter:none;user-select:auto}
-body[data-el=mente] .th-lock{display:none}
-@media (max-width:1000px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.cast{grid-template-columns:1fr}}
-.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-@media (max-width:900px){.two{grid-template-columns:1fr}}
-.latest{display:grid}
-.lt{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line)}
-.lt:hover b{color:var(--el)}
-.mini{width:44px;height:44px;border-radius:50%;overflow:hidden;display:block;border:1.5px solid var(--c,#8fead9)}
-.mini svg{width:100%;height:100%;display:block}
-.lt b{font-family:var(--serif);font-size:20px;line-height:1.15;display:block;transition:color .2s}
-.lt span{font-size:13.5px;color:var(--ink2)}
-.lt time{font-size:13px;color:var(--ink3);white-space:nowrap}
-.balance{display:grid;gap:10px}
-.bal{display:grid;grid-template-columns:110px 1fr 30px;gap:12px;align-items:center;font-size:14.5px}
-.bal .b{height:10px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
-.bal .b i{display:block;height:100%;border-radius:5px}
-.bal b{text-align:right;font-weight:700}
-.suites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
-.su{padding:16px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
-.su b{font-family:var(--serif);font-size:22px;display:block;line-height:1.1}
-.su .ty{font-size:13px;color:var(--el);font-weight:600}
-.su .mem{display:flex;margin:10px 0}
-.su .mem .mini{width:32px;height:32px;margin-right:-8px;border-color:var(--s1)}
-.su .meter{font-size:13px;color:var(--ink2);display:grid;grid-template-columns:70px 1fr;gap:4px 8px;align-items:center}
-@media (max-width:1000px){.suites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th-lock{font-size:12.5px;color:var(--ink3);display:none;margin-top:4px}
+.pc:hover .th-lock{display:block}body[data-el=mente] .th-lock{display:none!important}
+@media (max-width:980px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cast{grid-template-columns:1fr}.th{max-height:120px;opacity:1}}
+.suites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.su{padding:20px;background:var(--bg)}
+.su .ty{font:700 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--el)}
+.su b{font:500 24px/1.1 var(--serif);display:block;margin-top:6px}
+.su .mem{display:flex;align-items:center;margin:12px 0}
+.av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;display:block;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--c,var(--line2))}
+.av img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.su .mem .av{margin-right:-6px}
+.su .meter{font-size:12.5px;color:var(--ink3);display:grid;grid-template-columns:70px 1fr;gap:6px 8px;align-items:center}
+@media (max-width:980px){.suites{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.suites{grid-template-columns:1fr}}
 
-/* ===== Footer ===== */
-footer{border-top:1px solid var(--line);background:#050d0b;padding:40px 0 60px;margin-top:20px}
-footer .wrap{display:flex;gap:24px 48px;flex-wrap:wrap;justify-content:space-between;align-items:start}
-footer .logo{font-size:24px}
-footer p{color:var(--ink3);font-size:13.5px;max-width:52ch;margin:10px 0 0}
-.stats{display:flex;gap:28px;flex-wrap:wrap}
-.stats div{font-size:13px;color:var(--ink3)}
-.stats b{display:block;font-family:var(--serif);font-size:30px;color:var(--ink);font-weight:600;line-height:1}
+/* ============ ULTIME + EQUILIBRIO ============ */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);margin-top:44px}
+.lt{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.lt .av{width:48px;height:48px}
+.lt b{font:500 22px/1.15 var(--serif);display:block;transition:color .2s}
+.lt:hover b{color:var(--el);font-style:italic}
+.lt span{font-size:13.5px;color:var(--ink2)}
+.lt time{font:600 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);white-space:nowrap}
+.bal{display:grid;grid-template-columns:120px 1fr 28px;gap:14px;align-items:center;padding:9px 0;font-size:14.5px}
+.bal .b{height:3px;background:rgba(255,255,255,.08)}.bal .b i{display:block;height:100%}
+.bal b{text-align:right;font:500 20px var(--disp)}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
 
-/* ===== Pagine interne ===== */
-.phead{position:relative;padding-block:clamp(44px,6vw,80px) 34px;border-bottom:1px solid var(--line);background:radial-gradient(90% 140% at 85% 0%,rgba(var(--elrgb),.16),transparent 60%),linear-gradient(180deg,#0b1a17,var(--bg));overflow:hidden}
-.crumb{font-size:14px;color:var(--ink2);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);padding:56px 0 90px}
+footer .wrap{display:flex;gap:30px 60px;flex-wrap:wrap;justify-content:space-between}
+footer p{color:var(--ink3);font-size:13.5px;max-width:56ch;margin:14px 0 0}
+.stats{display:flex;gap:34px;flex-wrap:wrap}
+.stats div{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
+.stats b{display:block;font:500 36px/1 var(--disp);letter-spacing:0;color:var(--ink);margin-bottom:6px}
+
+/* ============ PAGINE INTERNE ============ */
+.phead{position:relative;min-height:62vh;display:flex;align-items:flex-end;overflow:hidden;background:#0a1414}
+.phead .ph{position:absolute;inset:0}
+.phead .ph>img{filter:saturate(.65) contrast(1.08) brightness(.6)}
+.phead .shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,rgba(5,10,10,.4) 50%,rgba(5,10,10,.75))}
+.phead .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:50px}
+.crumb{font:600 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .crumb a:hover{color:var(--el)}
-.phead h1{font-size:clamp(44px,6.5vw,84px);font-weight:600}
-.phead .lead{font-family:var(--serif);font-size:clamp(20px,2vw,25px);font-style:italic;color:#d5e3de;max-width:52ch;margin-top:10px;line-height:1.35}
-.book{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-.toc{position:sticky;top:88px;display:grid;gap:2px}
-.toc button{text-align:left;padding:8px 12px;border-radius:10px;color:var(--ink2);font-size:14.5px;font-weight:500;min-height:40px}
-.toc button:hover,.toc button.on{color:var(--ink);background:rgba(var(--elrgb),.1)}
-.chap{padding-block:8px 34px;border-bottom:1px solid var(--line);margin-bottom:34px;max-width:72ch}
-.chap h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:14px}
-.chap p{font-size:17px;color:#d3e0dc}
-.chap .q{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink);border-left:2px solid var(--el);padding-left:18px;margin:18px 0}
-.elgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
-.elc{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--s1);--c:#fff}
-.elc b{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:22px;color:var(--c)}
-.elc span{font-size:14px;color:var(--ink2);line-height:1.45;display:block;margin-top:4px}
-@media (max-width:760px){.elgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:440px){.elgrid{grid-template-columns:1fr}}
-.tl{display:grid;gap:0;margin-top:10px}
-.tl div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
-.tl b{font-family:var(--serif);font-size:19px;color:var(--el)}
-.tl span{font-size:15.5px;color:#d3e0dc}
-.tl div.now{background:linear-gradient(90deg,rgba(var(--elrgb),.1),transparent)}
-@media (max-width:820px){.book{grid-template-columns:1fr}.toc{position:static;display:flex;overflow-x:auto;gap:4px}.toc button{flex:none}}
-@media (max-width:520px){.tl div{grid-template-columns:1fr;gap:2px}}
-
-/* ===== Grimorio ===== */
-.roller{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;overflow:hidden}
-.roller .ctl{padding:24px;display:grid;gap:16px;border-right:1px solid var(--line)}
-.roller .out{padding:24px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(100% 100% at 50% 0%,rgba(var(--elrgb),.08),transparent 70%)}
+.phead h1{font:500 clamp(44px,6.2vw,86px)/1 var(--disp);letter-spacing:.03em;max-width:18ch}
+.phead .lede{margin-top:18px}
+.book{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.toc{position:sticky;top:96px;display:grid;gap:0;border-left:1px solid var(--line)}
+.toc button{text-align:left;padding:8px 16px;color:var(--ink3);font-size:14.5px;min-height:38px;border-left:1px solid transparent;margin-left:-1px}
+.toc button:hover,.toc button.on{color:var(--ink);border-color:var(--el)}
+.chap{padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid var(--line);max-width:70ch}
+.chap h2{font:500 clamp(30px,3.4vw,42px)/1.1 var(--disp);letter-spacing:.03em;margin-bottom:18px}
+.chap p{font:19px/1.65 var(--serif);color:#d9e3df}
+.chap .q{font:italic 500 26px/1.35 var(--serif);color:var(--ink);border-left:1px solid var(--el);padding-left:22px;margin:24px 0}
+.elgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0}
+.elc{padding:18px;background:var(--bg);--c:#fff}
+.elc b{display:flex;align-items:center;gap:8px;font:500 22px var(--serif);color:var(--c)}
+.elc span{font-size:14px;color:var(--ink2);line-height:1.5;display:block;margin-top:6px}
+.tl div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl b{font:italic 500 20px var(--serif);color:var(--el)}
+.tl span{font:18px/1.5 var(--serif);color:#d9e3df}
+.tl div.now b,.tl div.now span{color:var(--ink)}
+@media (max-width:820px){.book{grid-template-columns:1fr}.toc{position:static;display:flex;overflow-x:auto;border:0}.toc button{flex:none;border:1px solid var(--line);margin:0 6px 0 0}.elgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tl div{grid-template-columns:1fr;gap:2px}.elgrid{grid-template-columns:1fr}}
+.gsec{margin-bottom:80px}
+.gsec>h2{font:500 clamp(32px,3.6vw,46px)/1.05 var(--disp);letter-spacing:.03em}
+.gsec>p{font:19px/1.6 var(--serif);color:#d9e3df;max-width:66ch;margin-top:14px}
+.roller{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line2);margin-top:24px;background:linear-gradient(180deg,var(--s1),var(--bg))}
+.roller .ctl{padding:28px;display:grid;gap:18px;border-right:1px solid var(--line)}
+.roller .out{padding:28px;display:flex;flex-direction:column;gap:16px;background:radial-gradient(90% 80% at 50% 0%,rgba(var(--elrgb),.1),transparent 70%)}
 .fld{display:grid;gap:8px}
-.fld>span{font-size:13.5px;font-weight:600;color:var(--ink2)}
+.fld>span{font:700 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);font-weight:600;font-size:15px;color:var(--ink2)}
-.seg button[aria-pressed=true]{background:rgba(var(--elrgb),.16);border-color:var(--el);color:var(--ink)}
-.dice{display:flex;gap:10px;flex-wrap:wrap;min-height:64px}
-.die{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-size:34px;font-weight:700;border:1.5px solid var(--line2);background:var(--s2);color:var(--ink2)}
-.die.top{border-color:var(--el);color:#071210;background:var(--el);box-shadow:0 0 24px rgba(var(--elrgb),.45)}
+.seg button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line2);font-weight:600;font-size:14.5px;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:rgba(var(--elrgb),.14);border-color:var(--el);color:var(--ink)}
+.dice{display:flex;gap:10px;flex-wrap:wrap;min-height:66px}
+.die{width:62px;height:62px;display:grid;place-items:center;font:500 32px var(--disp);border:1px solid var(--line2);color:var(--ink2);background:var(--s1)}
+.die.top{border-color:var(--el);color:#120806;background:var(--el);box-shadow:0 0 30px rgba(var(--elrgb),.45)}
 .die.spin{animation:dz .5s ease-out}
-@keyframes dz{0%{transform:rotate(-30deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
-.res b{font-family:var(--serif);font-size:34px;display:block;line-height:1.05}
-.res p{margin:6px 0 0;color:var(--ink2);font-size:15px}
-.copyline{font-size:13.5px;color:var(--ink2);padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.25);border:1px dashed var(--line2)}
+@keyframes dz{0%{transform:rotate(-40deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.res b{font:italic 500 40px/1.05 var(--serif);display:block}
+.res p{margin:6px 0 0;color:var(--ink2)}
+.copyline{font-size:13.5px;color:var(--ink2);padding:12px 14px;border:1px dashed var(--line2)}
 @media (max-width:760px){.roller{grid-template-columns:1fr}.roller .ctl{border-right:0;border-bottom:1px solid var(--line)}}
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-.acts .card{padding:18px}
-.acts h3{font-size:26px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
-.acts h3 small{font-family:var(--sans);font-size:13px;color:var(--ink3);font-weight:500}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.acts>div{padding:24px;background:var(--bg)}
+.acts h3{font:500 28px var(--disp);letter-spacing:.04em;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.acts h3 small{font:italic 500 17px var(--serif);color:var(--ink3);letter-spacing:0}
 .acts dl{margin:0;display:grid;gap:8px}
-.acts dt{font-weight:700;color:var(--ink);font-size:15px}
-.acts dd{margin:0 0 4px;color:var(--ink2);font-size:14px;line-height:1.45}
+.acts dt{font:500 21px var(--serif);color:var(--ink)}
+.acts dd{margin:0 0 6px;color:var(--ink2);font-size:14px;line-height:1.5}
 @media (max-width:900px){.acts{grid-template-columns:1fr}}
-.vie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.via{padding:18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--s1)),var(--s1) 55%);--c:#fff}
-.via h3{font-size:25px;color:var(--c);display:flex;align-items:center;gap:8px}
-.via .p{font-size:14px;color:var(--ink2);font-style:italic;margin:4px 0 12px}
-.via ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.via li{font-size:14px;color:#cfdcd8;line-height:1.45}
+.vie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.via{padding:24px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--bg)),var(--bg) 60%);--c:#fff}
+.via h3{font:500 26px/1.1 var(--serif);color:var(--c);display:flex;align-items:center;gap:10px}
+.via .p{font:italic 500 17px var(--serif);color:var(--ink2);margin:6px 0 14px}
+.via ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.via li{font-size:14px;color:#cfdcd8;line-height:1.5}
 .via li b{color:var(--ink);display:block;font-size:14.5px}
-.via .x{margin-top:10px;font-size:13px;color:var(--ink3)}
+.via .x{margin:12px 0 0;font-size:13px;color:var(--ink3)}
 @media (max-width:1000px){.vie{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.vie{grid-template-columns:1fr}}
-.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-.rules .card{padding:20px}
-.rules h3{font-size:26px;margin-bottom:8px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.rules>div{padding:26px;background:var(--bg)}
+.rules h3{font:500 26px var(--disp);letter-spacing:.03em;margin-bottom:10px}
 .rules p,.rules li{font-size:15px;color:#cfdcd8}
-.rules ul,.rules ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.rules ul,.rules ol{margin:0;padding-left:20px;display:grid;gap:8px}
 @media (max-width:820px){.rules{grid-template-columns:1fr}}
-.gsec{margin-bottom:56px}
-.gsec>h2{font-size:clamp(30px,3.4vw,42px)}
-.gsec>p{color:var(--ink2);max-width:70ch;margin-top:8px}
-
-/* ===== Sezione e topic ===== */
 .topics{width:100%;border-collapse:collapse}
-.topics th{font-size:13px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
-.topics td{padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14.5px;color:var(--ink2)}
-.topics tr.go{cursor:pointer}
-.topics tr.go:hover td{background:rgba(var(--elrgb),.05)}
-.topics td b{font-family:var(--serif);font-size:21px;color:var(--ink);display:block;line-height:1.15}
-.faces{display:flex}.faces .mini{width:32px;height:32px;margin-right:-8px;border-color:var(--bg)}
-.subs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
-.tbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.tinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 30px}
-.tinfo .card{padding:16px 18px}
-.tinfo small{display:block;font-size:13px;color:var(--ink3);font-weight:600;margin-bottom:4px}
-.tinfo b{font-family:var(--serif);font-size:21px;line-height:1.2}
+.topics th{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:12px;border-bottom:1px solid var(--line2)}
+.topics td{padding:18px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px;color:var(--ink2)}
+.topics tr.go{cursor:pointer}.topics tr.go:hover td{background:rgba(var(--elrgb),.05)}
+.topics td b{font:500 23px/1.15 var(--serif);color:var(--ink);display:block}
+.topics tr.go:hover td b{font-style:italic;color:var(--el)}
+.faces{display:flex}.faces .av{width:32px;height:32px;margin-right:-6px}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.ep{font:700 11.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--el)}
+.tinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 36px}
+.tinfo>div{padding:20px 22px;background:var(--bg)}
+.tinfo small{display:block;font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.tinfo b{font:italic 500 22px/1.25 var(--serif)}
 @media (max-width:760px){.tinfo{grid-template-columns:1fr}}
-.post{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px;background:var(--s1);--c:#8fead9}
-.post aside{padding:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#0b1816),#0a1513);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
-.post aside .por{border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
-.post aside b{font-family:var(--serif);font-size:24px;line-height:1.05}
-.post aside b a:hover{color:var(--c)}
-.post aside .vi{font-size:13.5px;color:var(--c);font-weight:600;display:flex;gap:6px;align-items:center}
-.post aside .vi .sig{width:16px;height:16px}
-.post aside .meta{font-size:13px;color:var(--ink2);display:grid;gap:6px}
+.post{display:grid;grid-template-columns:250px minmax(0,1fr);border:1px solid var(--line);margin-bottom:18px;background:var(--bg);--c:#fff}
+.post aside{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 8%,var(--bg)),var(--bg))}
+.post aside .pt{position:relative;aspect-ratio:4/5;overflow:hidden}
+.post aside .pt img{width:100%;height:100%;object-fit:cover;filter:saturate(.75) contrast(1.05) brightness(.85)}
+.post aside .pt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,10,10,.9)),radial-gradient(70% 40% at 50% 100%,color-mix(in srgb,var(--c) 40%,transparent),transparent)}
+.post aside .who{padding:0 20px 20px;margin-top:-56px;position:relative;z-index:1}
+.post aside b{font:500 27px/1.05 var(--serif);display:block}
+.post aside b a:hover{font-style:italic;color:var(--c)}
+.post aside .vi{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--c);display:flex;gap:6px;align-items:center;margin:6px 0 14px}
+.post aside .vi .sig{width:15px;height:15px}
+.post aside .meta{font-size:12.5px;color:var(--ink3);display:grid;gap:8px}
 .post aside .meta span{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.post article{padding:24px clamp(20px,3vw,36px)}
-.post .when{font-size:13px;color:var(--ink3);margin-bottom:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.post .txt{font-family:var(--serif);font-size:20px;line-height:1.6;color:#dfe9e6;max-width:66ch}
-.post .txt p{margin-bottom:.8em}
-.post .txt q{color:var(--c);quotes:"«" "»"}
-.roll{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.22);font-size:14px;color:var(--ink2)}
+.post .track i{width:10px;height:10px}
+.post article{padding:28px clamp(20px,3.5vw,48px)}
+.post .when{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.post .txt{font:20.5px/1.7 var(--serif);color:#e1e9e6;max-width:64ch}
+.post .txt p{margin-bottom:.85em}
+.post .txt q{color:var(--c);quotes:"«" "»";font-style:italic}
+.roll{margin-top:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line2);background:rgba(255,255,255,.02);font-size:14px;color:var(--ink2)}
 .roll .dice{min-height:0;gap:6px}
-.roll .die{width:34px;height:34px;font-size:20px;border-radius:9px}
+.roll .die{width:36px;height:36px;font-size:19px}
 .roll .die.top{background:var(--c);border-color:var(--c);box-shadow:none}
 .roll b{color:var(--ink);font-weight:700}
-.wit{margin-top:8px;font-size:13.5px;color:var(--ink3);font-style:italic}
-@media (max-width:760px){.post{grid-template-columns:1fr}.post aside{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.post aside .por{width:72px}.post aside .meta{width:100%}}
-.reply{padding:20px;display:grid;gap:12px}
-.reply textarea{width:100%;min-height:150px;resize:vertical;border-radius:12px;border:1px solid var(--line2);background:#07120f;color:var(--ink);padding:14px;font:18px/1.55 var(--serif)}
+.wit{margin-top:10px;font:italic 500 17px var(--serif);color:var(--ink3)}
+@media (max-width:760px){.post{grid-template-columns:1fr}.post aside{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:flex-end}.post aside .pt{width:110px;flex:none}.post aside .who{margin:0;padding:16px}}
+.reply{border:1px solid var(--line2);padding:26px;display:grid;gap:14px}
+.reply h3{font:italic 500 28px var(--serif)}
+.reply textarea{width:100%;min-height:160px;resize:vertical;border:1px solid var(--line2);background:#070f0f;color:var(--ink);padding:16px;font:19px/1.6 var(--serif)}
 .reply .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-select,input[type=text],input[type=search]{min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#07120f;color:var(--ink);padding:0 12px;font:16px var(--sans)}
+select,input[type=text],input[type=search]{min-height:46px;border:1px solid var(--line2);background:#070f0f;color:var(--ink);padding:0 14px;font:16px var(--sans)}
+.sheet{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;--c:#fff}
+.sheet .left{position:sticky;top:96px;display:grid;gap:16px}
+.sheet .pt{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.sheet .pt img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.05) brightness(.9)}
+.sheet .pt::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 40% at 50% 105%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%)}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv span{color:var(--ink3)}.kv b{font-weight:600;text-align:right}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.sgrid>div{padding:20px;background:var(--bg)}
+.sgrid h3{font:500 24px var(--disp);letter-spacing:.04em;margin-bottom:10px}
+.arow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px}
+.blk{margin-top:44px}
+.blk>h3{font:500 30px var(--disp);letter-spacing:.03em;margin-bottom:14px}
+.abil{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.abil div{padding:16px 18px;background:var(--bg);font-size:14.5px;color:var(--ink2)}
+.abil div.own{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,var(--bg)),var(--bg))}
+.abil b{color:var(--ink);font:500 22px var(--serif);display:block}
+.legami div{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.legami i{font-style:normal;font:500 24px var(--disp);text-align:center;line-height:1}
+.legami i.p{color:#9ee6b4}.legami i.m{color:#ff8a8a}
+.legami b{color:var(--ink);display:block;font:500 20px var(--serif)}
+.bio{font:21px/1.65 var(--serif);color:#dde6e2;max-width:64ch}
+@media (max-width:900px){.sheet{grid-template-columns:1fr}.sheet .left{position:static;grid-template-columns:200px 1fr}.sgrid{grid-template-columns:1fr}}
+@media (max-width:520px){.sheet .left{grid-template-columns:1fr}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink3);font-size:12.5px}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
 
-/* ===== Scheda ===== */
-.sheet{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.sheet .left{display:grid;gap:14px;position:sticky;top:88px}
-.sheet .left .por{border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.kv{display:grid;gap:0}
-.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.kv span{color:var(--ink3)}
-.kv b{font-weight:600;text-align:right}
-.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.sgrid .card{padding:16px 18px}
-.sgrid h3{font-size:23px;margin-bottom:8px}
-.arow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:15px}
-.blk{margin-top:16px}
-.blk>h3{font-size:28px;margin-bottom:10px}
-.abil{display:grid;gap:10px}
-.abil div{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--s1);font-size:14.5px;color:var(--ink2)}
-.abil div.own{border-color:color-mix(in srgb,var(--c) 50%,transparent)}
-.abil b{color:var(--ink);font-family:var(--serif);font-size:20px;display:block}
-.legami{display:grid;gap:8px}
-.legami div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14.5px;color:var(--ink2)}
-.legami i{font-style:normal;font-weight:700;font-size:18px;text-align:center}
-.legami i.p{color:#8fe3a8}.legami i.m{color:var(--bad)}
-.legami b{color:var(--ink);display:block}
-@media (max-width:900px){.sheet{grid-template-columns:1fr}.sheet .left{position:static;grid-template-columns:160px 1fr}.sgrid{grid-template-columns:1fr}}
-@media (max-width:480px){.sheet .left{grid-template-columns:1fr}}
-
-/* ===== Pop-up e notifiche (la scrollbar resta sempre al suo posto) ===== */
-.pop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(2,8,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* ============ POP-UP (la scrollbar resta) E NOTIFICHE ============ */
+.pop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(2,6,6,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .pop[hidden]{display:none}
-.popc{width:min(520px,100%);max-height:min(80vh,720px);overflow:auto;overscroll-behavior:contain;border-radius:20px;background:linear-gradient(180deg,#10221e,#0a1714);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.popc header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 16px 12px 22px;background:#10221e;border-bottom:1px solid var(--line);z-index:1}
-.popc header h3{font-size:28px}
-.popb{padding:18px 22px 22px;display:grid;gap:10px}
-.li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-.li .mini{width:40px;height:40px}
-.li b{display:block;font-size:15px}
-.li span{font-size:13.5px;color:var(--ink2)}
-.li time{font-size:12.5px;color:var(--ink3)}
+.popc{width:min(520px,100%);max-height:min(82vh,720px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#0e1c1b,#081110);border:1px solid var(--line2);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.popc header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:16px 14px 14px 24px;background:#0e1c1b;border-bottom:1px solid var(--line)}
+.popc header h3{font:500 24px var(--disp);letter-spacing:.06em}
+.popb{padding:18px 24px 24px;display:grid;gap:10px}
+.li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line)}
+.li .av{width:40px;height:40px}
+.li b{display:block;font-size:15px}.li span{font-size:13.5px;color:var(--ink2)}.li time{font-size:12px;color:var(--ink3)}
+a.li:hover{border-color:rgba(var(--elrgb),.5)}
 .chat{display:grid;gap:8px}
-.msg{padding:10px 14px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.05);font-size:14.5px;max-width:88%}
-.msg b{font-size:13px;color:var(--el);display:block}
-.msg.me{justify-self:end;border-radius:14px 14px 4px 14px;background:rgba(var(--elrgb),.15)}
-.chatin{display:flex;gap:8px;margin-top:6px}
-.chatin input{flex:1}
-.toasts{position:fixed;left:16px;bottom:16px;z-index:70;display:grid;gap:8px;width:min(360px,calc(100vw - 32px))}
-.toast{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:rgba(8,20,18,.94);border:1px solid rgba(var(--elrgb),.4);box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:14px;cursor:pointer;animation:tin .4s ease-out}
+.msg{padding:10px 14px;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,.05);font-size:14.5px;max-width:88%}
+.msg b{font-size:12.5px;color:var(--el);display:block}
+.msg.me{justify-self:end;border-radius:16px 16px 4px 16px;background:rgba(var(--elrgb),.15)}
+.chatin{display:flex;gap:8px;margin-top:8px}.chatin input{flex:1}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:70;display:grid;gap:8px;width:min(360px,calc(100vw - 32px))}
+.toast{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 18px;background:rgba(6,13,13,.95);border:1px solid rgba(var(--elrgb),.35);box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:14px;cursor:pointer;animation:tin .45s ease-out}
 .toast .sig{color:var(--el)}
 .toast small{display:block;color:var(--ink3);font-size:12.5px}
-.toast.out{opacity:0;transform:translateX(-20px);transition:.4s}
+.toast.out{opacity:0;transform:translateY(10px);transition:.4s}
 @keyframes tin{from{opacity:0;transform:translateY(16px)}}
-
-.post .track i{width:10px;height:10px}
-.post .track.fi i.f,.sheet .track.fi i.f,.sheet .dots i.f{background:var(--c);border-color:var(--c)}
-@media (max-width:899px){.hero-ui::before{content:"";position:absolute;inset:0 0 35% 0;background:linear-gradient(180deg,rgba(4,10,9,.75),rgba(4,10,9,.35) 60%,transparent);pointer-events:none}.htitle{position:relative}}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink3);font-size:13px}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
+@media (max-width:700px){.toasts{bottom:70px}}
 </style>
 </head>
-<body data-el="">
+<body data-el="" class="at-home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="s-fuoco" viewBox="0 0 24 24"><path d="M12 2.5c1.2 4 5.5 5.6 5.5 10.6a5.5 5.5 0 0 1-11 0c0-2.8 1.6-3.9 2.2-5.6.6 1.6 1.7 2.4 2.8 2.8C11.2 7.8 11.4 5.3 12 2.5z"/></symbol>
  <symbol id="s-acqua" viewBox="0 0 24 24"><path d="M12 2.8s6.2 7.1 6.2 11.4a6.2 6.2 0 0 1-12.4 0C5.8 9.9 12 2.8 12 2.8z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
@@ -442,261 +461,158 @@ select,input[type=text],input[type=search]{min-height:44px;border-radius:10px;bo
  <symbol id="i-sal" viewBox="0 0 24 24"><path d="M3.5 20.5V9.2L12 3.8l8.5 5.4v11.3z"/><path d="M9 20.5v-5.2h6v5.2"/><path d="M12 9.6v2.4"/></symbol>
 </svg>
 
-<header class="top">
- <div class="wrap">
-  <a class="logo" href="#home" aria-label="Alfea, home"><b></b>ALFEA</a>
+<header class="topbar" id="top">
+ <div class="in">
+  <a class="logo" href="#home" aria-label="Alfea, home"><b>ALFEA</b><span>Fate · GDR</span></a>
   <nav class="nav" aria-label="Principale">
-   <a href="#home" data-nav="home">La mappa</a>
+   <a href="#precedenti" data-nav="precedenti">La storia</a>
+   <a href="#luoghi" data-nav="luoghi">I luoghi</a>
    <a href="#biblioteca" data-nav="biblioteca">Biblioteca</a>
    <a href="#grimorio" data-nav="grimorio">Grimorio</a>
    <a href="#cronaca" data-nav="cronaca">Cronaca</a>
   </nav>
   <div class="tools">
    <button class="tb" data-pop="tag" aria-label="Sala comune (tagboard)"><svg class="ico"><use href="#i-chat"/></svg></button>
-   <button class="tb hide-s" data-pop="mp" aria-label="Messaggi privati"><svg class="ico"><use href="#i-mail"/></svg><span class="badge">2</span></button>
+   <button class="tb hs" data-pop="mp" aria-label="Messaggi privati"><svg class="ico"><use href="#i-mail"/></svg><span class="badge">2</span></button>
    <button class="tb" data-pop="notif" aria-label="Notifiche"><svg class="ico"><use href="#i-bell"/></svg><span class="badge">3</span></button>
    <button class="tb" data-pop="cerca" aria-label="Cerca"><svg class="ico"><use href="#i-search"/></svg></button>
-   <button class="tb hide-s" data-pop="account" aria-label="Account"><svg class="ico"><use href="#i-user"/></svg></button>
    <button class="tb menu-btn" data-pop="menu" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
-   <button class="mybadge" id="mybadge" aria-label="Il tuo elemento"><svg class="sig"><use href="#s-barriera"/></svg><span id="myname">Scegli</span></button>
+   <button class="me" id="me" aria-label="Il tuo elemento"><span class="av"><svg class="sig"><use href="#s-barriera"/></svg></span><span id="myname">Scegli</span></button>
   </div>
  </div>
 </header>
 
-<!-- ===== Soglia ===== -->
+<!-- ============ INGRESSO: IL PRIMO MONDO ============ -->
 <div class="soglia" id="soglia" hidden role="dialog" aria-modal="true" aria-labelledby="sg-t">
+ <div class="ph"><img src="https://images.unsplash.com/photo-1719674572519-234f4051e48c?auto=format&fit=crop&w=2000&q=70" alt="Una mano aperta nel buio, con una luce calda che nasce dal palmo"></div>
+ <div class="glow"></div><div class="shade"></div>
+ <button class="skip" id="skip">Salta</button>
  <div class="in">
-  <h1 id="sg-t">ALFEA</h1>
-  <p class="lead">Oltre questa Barriera c'è un collegio che insegna a non bruciare. Quale magia ti risponde?</p>
-  <h2>Scegli il tuo elemento: cambierà i colori del sito e il modo in cui la tua magia attraversa la nebbia.</h2>
+  <div class="where">Il Primo Mondo · ore 23:47</div>
+  <h1 id="sg-t">La prima volta che è successo, nessuno ti ha creduto.</h1>
+  <div class="q">Quale magia ti ha trovato?</div>
   <div class="els" id="els"></div>
-  <div class="go">
-   <button class="btn" id="cross" disabled>Attraversa la Barriera</button>
-   <button class="btn ghost" id="skip">Entra senza scegliere</button>
-  </div>
+  <div class="pick" id="pick"></div>
+  <div class="go"><button class="btn" id="cross" disabled>Attraversa il Portale</button></div>
  </div>
 </div>
 
 <main>
-<!-- ===================== HOME ===================== -->
+<!-- ======================= HOME ======================= -->
 <section class="view" id="v-home">
- <section class="hero" id="hero" data-mode="map">
-  <div class="scene" id="scene">
-   <svg id="scn" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-     <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030908"/><stop offset=".42" stop-color="#0a1a1b"/><stop offset=".58" stop-color="#173233"/><stop offset=".66" stop-color="#27474a"/></linearGradient>
-     <radialGradient id="g-mg"><stop offset="0" stop-color="#e2f5ee" stop-opacity=".32"/><stop offset=".4" stop-color="#bfe3da" stop-opacity=".1"/><stop offset="1" stop-color="#bfe3da" stop-opacity="0"/></radialGradient>
-     <radialGradient id="g-moon" cx=".62" cy=".38"><stop offset="0" stop-color="#f7fcf9"/><stop offset=".7" stop-color="#dbece6"/><stop offset="1" stop-color="#b9d3cb"/></radialGradient>
-     <linearGradient id="g-mead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14302b"/><stop offset=".5" stop-color="#0c1d1a"/><stop offset="1" stop-color="#060f0d"/></linearGradient>
-     <linearGradient id="g-hill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1916"/><stop offset=".55" stop-color="#11241f"/><stop offset="1" stop-color="#18322c"/></linearGradient>
-     <radialGradient id="g-lake" cx=".5" cy=".45"><stop offset="0" stop-color="#123a3c"/><stop offset=".35" stop-color="#0a1d1e"/><stop offset="1" stop-color="#050c0c"/></radialGradient>
-     <radialGradient id="g-deep"><stop offset="0" stop-color="#8fead9" stop-opacity=".22"/><stop offset="1" stop-color="#8fead9" stop-opacity="0"/></radialGradient>
-     <linearGradient id="g-dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fead9" stop-opacity="0"/><stop offset=".18" stop-color="#8fead9" stop-opacity=".55"/><stop offset=".5" stop-color="#e3fff8" stop-opacity=".85"/><stop offset=".82" stop-color="#b7a6ff" stop-opacity=".55"/><stop offset="1" stop-color="#b7a6ff" stop-opacity="0"/></linearGradient>
-     <pattern id="p-hex" width="30" height="52" patternUnits="userSpaceOnUse"><path d="M15 0l15 8.7v17.3L15 34.7 0 26V8.7zM15 34.7V52" fill="none" stroke="#bff6ea" stroke-width=".7"/></pattern>
-     <clipPath id="c-dome"><path d="M240 700A540 450 0 0 1 1320 700Z"/></clipPath>
-     <radialGradient id="g-port"><stop offset="0" stop-color="#e8fff9" stop-opacity=".95"/><stop offset=".45" stop-color="#7fdcca" stop-opacity=".45"/><stop offset="1" stop-color="#7fdcca" stop-opacity="0"/></radialGradient>
-     <radialGradient id="g-win"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
-     <radialGradient id="g-serra"><stop offset="0" stop-color="#b8f59c" stop-opacity=".45"/><stop offset="1" stop-color="#b8f59c" stop-opacity="0"/></radialGradient>
-     <filter id="f-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
-    </defs>
-    <rect width="1600" height="900" fill="url(#g-sky)"/>
-    <g id="stars"></g>
-    <circle cx="1030" cy="112" r="190" fill="url(#g-mg)"/>
-    <circle cx="1030" cy="112" r="38" fill="url(#g-moon)"/>
-    <circle cx="1018" cy="102" r="7" fill="#c6dcd5" opacity=".5"/><circle cx="1042" cy="128" r="5" fill="#c6dcd5" opacity=".45"/><circle cx="1046" cy="96" r="3.5" fill="#c6dcd5" opacity=".4"/>
-    <path d="M0 482C110 436 210 452 320 418S520 392 640 438 900 404 1040 426 1300 382 1430 428 1560 446 1600 436V600H0Z" fill="#1d3a39" opacity=".85"/>
-    <path d="M0 520C140 490 260 505 380 488S600 470 720 500 960 480 1100 495 1380 470 1600 492V600H0Z" fill="#16302e"/>
-    <path id="road" d="M560 566C470 552 430 528 380 516S318 498 290 494" fill="none" stroke="#3b5a55" stroke-width="2" stroke-dasharray="2 6" opacity=".8"/>
-    <path id="far" fill="#112624"/>
-    <path d="M0 566C300 544 520 562 800 588S1300 560 1600 578V900H0Z" fill="url(#g-mead)"/>
-    <path id="mid" fill="#0c1d1a"/>
-    <path d="M440 604C560 526 650 474 770 464 900 470 990 524 1130 604Z" fill="url(#g-hill)"/>
-    <path d="M770 464C900 470 990 524 1130 604H1090C990 540 900 484 770 468Z" fill="#21413a" opacity=".55"/>
-    <!-- Dormitori -->
-    <g>
-     <rect x="548" y="450" width="96" height="58" fill="#0e1f1c"/><rect x="640" y="450" width="4" height="58" fill="#2e4d47"/>
-     <path d="M541 451L596 416 651 451Z" fill="#0a1715"/><path d="M596 416L651 451H596Z" fill="#1b332e"/>
-     <g id="w-dorm"></g>
-    </g>
-    <!-- Castello -->
-    <g>
-     <rect x="620" y="382" width="28" height="90" fill="#0d1d1a"/><rect x="644" y="382" width="4" height="90" fill="#2a4842"/>
-     <path d="M615 383L634 338 653 383Z" fill="#0a1614"/><path d="M634 338L653 383H634Z" fill="#1d3631"/>
-     <rect x="650" y="318" width="38" height="154" fill="#0f201d"/><rect x="684" y="318" width="4" height="154" fill="#2e4e47"/>
-     <path d="M644 319L669 248 694 319Z" fill="#0a1614"/><path d="M669 248L694 319H669Z" fill="#1f3a34"/>
-     <rect x="688" y="382" width="174" height="92" fill="#10221e"/><rect x="858" y="382" width="4" height="92" fill="#2e4e47"/>
-     <path d="M682 383L775 334 868 383Z" fill="#0b1815"/><path d="M775 334L868 383H775Z" fill="#203b35"/>
-     <rect x="762" y="292" width="26" height="92" fill="#0f201d"/><rect x="785" y="292" width="3" height="92" fill="#2e4e47"/>
-     <path d="M756 293L775 222 794 293Z" fill="#0a1614"/><path d="M775 222L794 293H775Z" fill="#1f3a34"/>
-     <path d="M760 474V452a15 15 0 0 1 30 0v22Z" fill="#06100e"/>
-     <rect x="862" y="404" width="26" height="70" fill="#0d1d1a"/>
-     <rect x="884" y="240" width="42" height="234" fill="#10221e"/><rect x="921" y="240" width="5" height="234" fill="#33554d"/>
-     <path d="M877 241L905 156 933 241Z" fill="#0a1614"/><path d="M905 156L933 241H905Z" fill="#22403a"/>
-     <circle cx="905" cy="262" r="9" fill="#ffcf8a" opacity=".75"/><circle cx="905" cy="262" r="22" fill="url(#g-win)"/>
-     <rect x="926" y="424" width="58" height="56" fill="#0e1f1c"/><path d="M921 425L955 400 989 425Z" fill="#0a1614"/><path d="M955 400L989 425H955Z" fill="#1d3631"/>
-     <g id="w-cast"></g>
-     <path d="M775 222V200M905 156V136" stroke="#4d6f68" stroke-width="2"/><path d="M775 202l12 4-12 4M905 138l12 4-12 4" fill="#6f908a"/>
-    </g>
-    <!-- Serre -->
-    <g>
-     <ellipse cx="420" cy="560" rx="70" ry="28" fill="url(#g-serra)"/>
-     <path d="M376 576Q376 522 418 522T460 576Z" fill="#a9f0d8" fill-opacity=".08" stroke="#b9f0df" stroke-opacity=".55" stroke-width="1.5"/>
-     <path d="M397 576Q397 530 418 524M439 576Q439 530 418 524M380 552H456" fill="none" stroke="#b9f0df" stroke-opacity=".35"/>
-     <path d="M462 578Q462 548 486 548T510 578Z" fill="#a9f0d8" fill-opacity=".07" stroke="#b9f0df" stroke-opacity=".45" stroke-width="1.3"/>
-     <path d="M486 548V578" stroke="#b9f0df" stroke-opacity=".3"/>
-    </g>
-    <!-- Campo -->
-    <g>
-     <ellipse cx="1050" cy="592" rx="80" ry="13" fill="#1c3530"/>
-     <path d="M995 592V572M1022 592V570M1078 592V570M1105 592V572" stroke="#4a6b64" stroke-width="2.5"/>
-     <path d="M992 574h6M1019 572h6M1075 572h6M1102 574h6" stroke="#6b8e86" stroke-width="2"/>
-     <rect x="1118" y="570" width="40" height="22" fill="#0e1f1c"/><path d="M1113 571L1138 556 1163 571Z" fill="#1d3631"/>
-     <rect x="1130" y="578" width="6" height="8" fill="#ffcf8a" opacity=".65"/>
-    </g>
-    <!-- Lago -->
-    <g>
-     <ellipse cx="820" cy="704" rx="246" ry="38" fill="url(#g-lake)"/>
-     <ellipse cx="840" cy="706" rx="90" ry="12" fill="url(#g-deep)"/>
-     <ellipse cx="820" cy="704" rx="246" ry="38" fill="none" stroke="#2f5550" stroke-opacity=".7"/>
-     <path d="M640 686L708 700" stroke="#3d5f58" stroke-width="5" stroke-linecap="round"/>
-     <path d="M652 688v8M670 691v9M690 695v8" stroke="#2a4641" stroke-width="2"/>
-     <path d="M1010 690q6-20 3-34M1018 694q2-18 8-30M1026 694q-1-16 4-26" stroke="#1f3a35" stroke-width="2" fill="none"/>
-    </g>
-    <!-- Barriera -->
-    <g>
-     <rect x="240" y="240" width="1080" height="470" fill="url(#p-hex)" opacity=".07" clip-path="url(#c-dome)"/>
-     <path d="M240 700A540 450 0 0 1 1320 700" fill="none" stroke="#8fead9" stroke-opacity=".08" stroke-width="34"/>
-     <path d="M240 700A540 450 0 0 1 1320 700" fill="none" stroke="url(#g-dome)" stroke-width="2.4"/>
-     <path class="shim" d="M240 700A540 450 0 0 1 1320 700" fill="none" stroke="#e9fffa" stroke-opacity=".75" stroke-width="2" stroke-dasharray="2 18 40 340"/>
-    </g>
-    <!-- Bosco in primo piano -->
-    <path id="fgl" fill="#07110f"/>
-    <path id="fgr" fill="#07110f"/>
-    <!-- Aster Dell -->
-    <g opacity=".9">
-     <path d="M118 712V662h14v50M196 712V650h14v62M150 712V676h12v36" fill="#5c726d"/>
-     <path d="M118 662h14v-6h-14zM196 650h14v-6h-14z" fill="#71877f"/>
-     <path d="M128 712V686a30 30 0 0 1 60 0v26h-10V688a20 20 0 0 0-40 0v24Z" fill="#4c625d"/>
-     <path d="M104 714h120" stroke="#3a4f4a" stroke-width="5"/>
-     <circle cx="168" cy="700" r="4" fill="#ffb36b" opacity=".8"/><circle cx="168" cy="700" r="16" fill="url(#g-win)"/>
-    </g>
-    <!-- Portale -->
-    <g>
-     <ellipse cx="1482" cy="640" rx="44" ry="58" fill="url(#g-port)" opacity=".75"/>
-     <path d="M1452 692V600l10-4v96zM1504 692V600l-10-4v96z" fill="#58706b"/>
-     <path d="M1444 600l38-14 38 14-6 6-32-11-32 11z" fill="#6c847e"/>
-    </g>
-    <path id="fgb" fill="#040a09"/>
-   </svg>
-   <canvas id="fog" aria-hidden="true"></canvas>
-   <canvas id="fx" aria-hidden="true"></canvas>
-   <svg id="ovl" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-    <defs>
-     <radialGradient id="g-lm"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-     <mask id="m-lu" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#000"/><circle id="lc" cx="-600" cy="-600" r="190" fill="url(#g-lm)"/></mask>
-    </defs>
-    <g class="runes" mask="url(#m-lu)" aria-hidden="true">
-     <path id="rn" fill="none" stroke="#ffe7a6" stroke-width="1.6" stroke-linecap="round"/>
-     <text x="820" y="650">Sotto il lago dorme la tredicesima voce</text>
-     <text x="1390" y="700" style="font-size:24px">Sono otto. Domani nove.</text>
-     <text x="190" y="612" style="font-size:24px">La pagina mancante non è in Biblioteca</text>
-    </g>
-    <g class="hs-layer" id="hsl"></g>
-   </svg>
-  </div>
-  <div class="hero-ui">
-   <div class="htitle">
-    <div class="kick"><i></i>Fate: The Winx Saga · GDR su ForumFree</div>
-    <h1>Alfea</h1>
-    <p class="tag">La Barriera canta. Anno accademico 2026/27, personaggi originali, sistema Forgiati nel Fato.</p>
-    <div class="cta"><a class="btn" href="#biblioteca">Leggi l'ambientazione</a><a class="btn ghost" href="#grimorio">Il sistema</a></div>
+ <section class="hero" id="hero">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1765714928910-f6746f35e4b6?auto=format&fit=crop&w=2400&q=75" alt="Un castello grigio ai piedi di una collina boscosa, sulla riva di un lago scuro" fetchpriority="high"></div>
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="runes" aria-hidden="true">Sotto il lago dorme la tredicesima voce.</div>
+  <div class="content">
+   <div>
+    <div class="kick">Fate: The Winx Saga · GDR play by forum</div>
+    <h1>ALFEA</h1>
+    <p class="tag">Quattro anni dopo la Saga, la Barriera ha cominciato a cantare.</p>
+    <div class="cta"><a class="btn" href="#luoghi">Entra nel collegio</a><a class="btn ghost" href="#precedenti">Nelle puntate precedenti</a></div>
    </div>
-   <div class="hint"><i></i><span id="hint">Muovi il cursore sulla valle: la tua magia dirada la nebbia.</span></div>
-   <div class="toggle" role="group" aria-label="Vista delle sezioni di gioco">
-    <button id="t-map" aria-pressed="true">Mappa</button><button id="t-list" aria-pressed="false">Sezioni</button>
+   <a class="onair" href="#topic-lago">
+    <span class="lbl"><i></i>In corso</span>
+    <b>Stagione III · Episodio 1</b>
+    <h3>La Barriera canta</h3>
+    <p>Coprifuoco, otto Muti al margine del Bosco, una studentessa scomparsa nel lago. <span id="ev-line">La Notte più Lunga è vicina.</span></p>
+    <div class="bar"><i></i></div>
+   </a>
+  </div>
+  <div class="scrolly">Scorri<i></i></div>
+ </section>
+
+ <!-- Nelle puntate precedenti -->
+ <section class="band" id="precedenti">
+  <div class="wrap">
+   <div class="kick">Nelle puntate precedenti</div>
+   <h2 class="h2">La storia <em>fin qui</em></h2>
+   <p class="lede">La serie si è fermata dopo due stagioni. Qui comincia la terza: stesso mondo, personaggi tutti nuovi, e una storia che scrivete voi.</p>
+   <div class="prev">
+    <a class="still" href="#sezione-barriera"><img loading="lazy" src="https://images.unsplash.com/photo-1578147063111-9ffec96050cd?auto=format&fit=crop&w=900&q=70" alt="Bosco blu attraversato da raggi di luce"><div class="cap"><div class="ep">23 settembre</div><h3>La Barriera canta</h3><p>La notte dell'equinozio arriva un ronzio basso, come un dito sul bordo di un bicchiere. Lo sentono le matricole e quasi tutti i Changeling.</p></div></a>
+    <a class="still" href="#sezione-bosco"><img loading="lazy" src="https://images.unsplash.com/photo-1630695230041-8909e3204778?auto=format&fit=crop&w=900&q=70" alt="Bosco fitto e buio, in una luce blu"><div class="cap"><div class="ep">Ottobre</div><h3>I Muti</h3><p>Bruciati che non attaccano. Restano al margine del Bosco, rivolti verso il castello, come se ascoltassero.</p></div></a>
+    <a class="still" href="#sezione-lago"><img loading="lazy" src="https://images.unsplash.com/photo-1763084559105-da09d3e33d4c?auto=format&fit=crop&w=900&q=70" alt="Un lago nero di notte con una luce lontana"><div class="cap"><div class="ep">2 dicembre</div><h3>Isla scompare</h3><p>Le impronte bagnate di Isla Merrow, fata dell'Acqua, finiscono sul pontile. Da quella notte il lago non riflette più le stelle.</p></div></a>
+    <a class="still" href="#sezione-regni"><img loading="lazy" src="https://images.unsplash.com/photo-1607675706981-67e3401b2281?auto=format&fit=crop&w=900&q=70" alt="Una villa grigia nella nebbia"><div class="cap"><div class="ep">12 dicembre</div><h3>L'Osservatrice</h3><p>La Corona di Solaria manda Lady Corisande Vey a sorvegliare la Preside. Ufficialmente, per proteggere Alfea.</p></div></a>
    </div>
   </div>
-  <div class="secs" id="secs" aria-label="Sezioni di gioco"></div>
-  <aside class="status" id="status">
-   <div class="pane">
-    <h3>Ora ad Alfea</h3>
-    <div class="now-t" id="now-t">Sabato, 10:24</div>
-    <div class="now-l" id="now-l"></div>
-   </div>
-   <div class="pane">
-    <h3>Crepe nella Barriera <button class="linkish" data-pop="cronaca">Cronaca</button></h3>
-    <div class="bar-clk"><span id="clk-bar"></span><div><b>5 su 12</b><p>A ogni crepa, un Muto in più al margine del Bosco. Stanotte se ne contano otto.</p></div></div>
-   </div>
-   <div class="pane"><div class="mine" id="mine"></div></div>
-  </aside>
  </section>
 
  <!-- Fuori dal gioco -->
- <section class="band" id="fuori">
+ <section class="band" id="fuori" style="padding-top:0">
   <div class="wrap">
-   <div class="head2"><div><h2>Prima di entrare</h2><p>Le sezioni fuori dal gioco: regole, ammissioni, ambientazione e sistema, richieste e chiacchiere.</p></div></div>
+   <div class="kick">Fuori dal gioco</div>
+   <h2 class="h2">Prima di <em>attraversare</em></h2>
    <div class="og">
-    <a class="ogt" href="#fuori" data-toast="Prototipo: qui si apre la sezione Regolamento e annunci."><svg class="ico"><use href="#i-uff"/></svg><b>Ufficio della Preside</b><span>Regolamento, annunci, staff</span><small><span><b>12</b> topic</span><span>ultimo: «Evento: la Notte più Lunga»</span></small></a>
-    <a class="ogt" href="#scheda-rhea" data-toast="Prototipo: qui si aprono le schede in attesa e accettate."><svg class="ico"><use href="#i-amm"/></svg><b>Ammissioni</b><span>Schede, accettazione, prestavolti</span><small><span><b>61</b> schede</span><span>ultima: Ilya Varen</span></small></a>
-    <a class="ogt" href="#biblioteca"><svg class="ico"><use href="#i-bib"/></svg><b>La Biblioteca</b><span>Ambientazione, storia, cronologia</span><small><span><b>13</b> capitoli</span><span>aggiornata: dicembre 2026</span></small></a>
-    <a class="ogt" href="#grimorio"><svg class="ico"><use href="#i-gri"/></svg><b>Il Grimorio</b><span>Sistema Forgiati nel Fato e tiratore</span><small><span><b>8</b> Vie</span><span>4 tipi di Suite</span></small></a>
-    <a class="ogt" href="#fuori" data-toast="Prototipo: qui si apre la sezione Richieste e gruppi."><svg class="ico"><use href="#i-bac"/></svg><b>Bacheca del cortile</b><span>Richieste, suite in cerca di membri, legami</span><small><span><b>34</b> topic</span><span>ultimo: «La Suite del Faro cerca un'Acqua»</span></small></a>
-    <a class="ogt" href="#fuori" data-pop="tag"><svg class="ico"><use href="#i-sal"/></svg><b>Sala comune</b><span>Off-topic, contatti, tagboard</span><small><span><b>7</b> utenti ora</span><span>apri la tagboard</span></small></a>
+    <a class="ogt" href="#fuori" data-toast="Prototipo: qui si apre la sezione Regolamento e annunci."><img loading="lazy" src="https://images.unsplash.com/photo-1529684991332-3e055de04091?auto=format&fit=crop&w=900&q=70" alt=""><small>12 topic</small><b>Ufficio della Preside</b><span>Regolamento, annunci, staff</span><em>Ultimo: «Evento: la Notte più Lunga»</em></a>
+    <a class="ogt" href="#scheda-rhea" data-toast="Prototipo: qui si aprono le schede. Intanto, una scheda di esempio."><img loading="lazy" src="https://images.unsplash.com/photo-1535905313417-483b22cb9d03?auto=format&fit=crop&w=900&q=70" alt=""><small>61 schede</small><b>Ammissioni</b><span>Schede, accettazione, prestavolti</span><em>Ultima ammessa: Noor Haddad</em></a>
+    <a class="ogt" href="#biblioteca"><img loading="lazy" src="https://images.unsplash.com/photo-1663729222408-13f44951492c?auto=format&fit=crop&w=900&q=70" alt=""><small>13 capitoli</small><b>La Biblioteca</b><span>Ambientazione, storia, cronologia</span><em>Aggiornata a dicembre</em></a>
+    <a class="ogt" href="#grimorio"><img loading="lazy" src="https://images.unsplash.com/photo-1719674572373-af26318f86fb?auto=format&fit=crop&w=900&q=70" alt=""><small>8 Vie · 4 Suite</small><b>Il Grimorio</b><span>Il sistema Forgiati nel Fato, con i dadi</span><em>Prova il tiro</em></a>
+    <a class="ogt" href="#fuori" data-toast="Prototipo: qui si apre la sezione Richieste e gruppi."><img loading="lazy" src="https://images.unsplash.com/photo-1769096599848-017d9f9a0110?auto=format&fit=crop&w=900&q=70" alt=""><small>34 topic</small><b>Bacheca del cortile</b><span>Richieste, suite in cerca di membri, legami</span><em>«La Suite del Faro cerca un'Acqua»</em></a>
+    <a class="ogt" href="#fuori" data-pop="tag"><img loading="lazy" src="https://images.unsplash.com/photo-1704903557310-07db072a9f52?auto=format&fit=crop&w=900&q=70" alt=""><small>7 online</small><b>Sala comune</b><span>Off-topic, contatti, tagboard</span><em>Apri la tagboard</em></a>
+   </div>
+  </div>
+ </section>
+
+ <!-- I luoghi -->
+ <section class="band" id="luoghi" style="padding-top:0">
+  <div class="wrap">
+   <div class="kick">Il collegio e oltre</div>
+   <h2 class="h2">I <em>luoghi</em></h2>
+   <p class="lede">Ogni luogo è una sezione del forum. Dentro la Barriera si studia e ci si innamora; fuori, si sopravvive.</p>
+   <div class="places">
+    <div><div class="plist" id="plist" role="tablist" aria-label="Luoghi"></div><div class="plist"><div class="out">Oltre la Barriera da «Il Bosco» in giù</div></div></div>
+    <article class="pcard" id="pcard" aria-live="polite"></article>
    </div>
   </div>
  </section>
 
  <!-- Cronaca -->
- <section class="band" id="cronaca" style="background:linear-gradient(180deg,var(--bg),#0a1715 40%,var(--bg))">
-  <div class="wrap">
-   <div class="head2"><div><h2>La Cronaca di Alfea</h2><p>Dove siamo nella storia, e cosa si muove mentre giocate. Gli Orologi avanzano alla chiusura dei topic.</p></div></div>
+ <section class="band" id="cronaca">
+  <div class="cron-bg"><img loading="lazy" src="https://images.unsplash.com/photo-1476362555312-ab9e108a0b7e?auto=format&fit=crop&w=2000&q=60" alt=""></div>
+  <div class="wrap" style="position:relative">
+   <div class="kick">La Cronaca</div>
+   <h2 class="h2">Gli <em>Orologi</em> di Alfea</h2>
    <div class="cron">
     <div>
-     <div class="story">
-      <p>La notte dell'equinozio d'autunno la Barriera ha cominciato a cantare: un ronzio basso, come un dito sul bordo di un bicchiere. Lo sentono le matricole, lo sentono quasi tutti i Changeling. Gli altri fingono di sentirlo per non restare fuori.</p>
-      <p>A ottobre sono arrivati i Muti, Bruciati che non attaccano. Restano al margine del Bosco, rivolti verso il castello, come se ascoltassero. Il 2 dicembre Isla Merrow, fata dell'Acqua del secondo anno, è sparita dal suo letto: le sue impronte bagnate finivano sul pontile del lago.</p>
-      <p>Da allora c'è il coprifuoco, la Corona di Solaria ha mandato un'Osservatrice e il lago, di notte, non riflette più le stelle.</p>
-     </div>
-     <div class="event"><div class="n" id="ev-n">2<small id="ev-u">giorni</small></div><div><b>La Notte più Lunga</b><p>Evento del forum dal 21 dicembre, solstizio d'inverno. Il Coro dei Dodici proverà a ritessere la Barriera, con o senza il permesso della Preside.</p></div></div>
-     <p class="luce-hint">Le Fate della Luce giurano di vedere frasi scritte sulla nebbia, sopra il lago.</p>
+     <p class="lede" style="margin-top:0">Ogni giocata chiusa sposta qualcosa. Sei forze si muovono attorno ad Alfea, e una non ha ancora un nome.</p>
+     <div class="event"><div class="n" id="ev-n">2<small>giorni</small></div><div><b>La Notte più Lunga</b><p>Evento dal 21 dicembre, solstizio d'inverno. Il Coro dei Dodici proverà a ritessere la Barriera, con o senza il permesso della Preside.</p></div></div>
+     <p class="luce-hint">Le Fate della Luce giurano di vedere frasi scritte nella nebbia, sopra il lago.</p>
     </div>
     <div class="factions" id="factions"></div>
    </div>
   </div>
  </section>
 
- <!-- Nuovi arrivi e suite -->
+ <!-- Nuovi arrivi -->
  <section class="band" id="arrivi">
   <div class="wrap">
-   <div class="head2"><div><h2>Nuovi arrivi</h2><p>Gli ultimi personaggi ammessi ad Alfea. Una Fata della Mente sentirebbe anche cosa pensano.</p></div><a class="btn ghost" href="#scheda-rhea">Apri una scheda</a></div>
+   <div class="kick">Nuovi arrivi</div>
+   <h2 class="h2">Volti <em>nuovi</em> ad Alfea</h2>
+   <p class="lede">Passa sopra un ritratto. Una Fata della Mente sentirebbe anche cosa pensa.</p>
    <div class="cast" id="cast"></div>
    <div class="suites" id="suites"></div>
-   <p class="sample">Personaggi, suite, messaggi e numeri sono di esempio. I ritratti sono segnaposto: nel forum vanno i prestavolti.</p>
+   <p class="sample">Personaggi, suite, messaggi e numeri sono di esempio. Le foto fanno da prestavolto segnaposto.</p>
   </div>
  </section>
 
- <!-- Messaggi ed equilibrio -->
- <section class="band" style="padding-top:0">
-  <div class="wrap two">
-   <div>
-    <div class="head2"><div><h2>Ultimi messaggi</h2></div></div>
-    <div class="latest" id="latest"></div>
-   </div>
-   <div>
-    <div class="head2"><div><h2>Equilibrio degli elementi</h2><p>Quante fate e quanti Specialisti ci sono ad Alfea, per scegliere dove serve una voce in più.</p></div></div>
-    <div class="balance card" style="padding:20px" id="balance"></div>
+ <!-- Ultime -->
+ <section class="band" id="ultime" style="padding-top:0">
+  <div class="wrap">
+   <div class="two">
+    <div><div class="kick">In tempo reale</div><h2 class="h2" style="font-size:clamp(30px,3.4vw,44px)">Ultime dal <em>collegio</em></h2><div id="latest" style="margin-top:24px"></div></div>
+    <div><div class="kick">Equilibrio</div><h2 class="h2" style="font-size:clamp(30px,3.4vw,44px)">Gli <em>elementi</em></h2><div id="balance" style="margin-top:24px"></div></div>
    </div>
   </div>
  </section>
 </section>
 
-<!-- ===================== BIBLIOTECA ===================== -->
+<!-- ======================= BIBLIOTECA ======================= -->
 <section class="view" id="v-biblioteca">
- <div class="phead"><div class="wrap">
-  <div class="crumb"><a href="#home">Alfea</a><span>/</span><span>La Biblioteca</span></div>
-  <h1>La Biblioteca</h1>
-  <p class="lead">Tutto quello che serve sapere per mettere piede ad Alfea. Il resto è sottochiave, nei sotterranei.</p>
- </div></div>
+ <div class="phead"><div class="ph"><img src="https://images.unsplash.com/photo-1663729222408-13f44951492c?auto=format&fit=crop&w=2200&q=70" alt="Una lunga biblioteca con volta a botte e scaffali scuri"></div><div class="shade"></div>
+  <div class="wrap"><div class="crumb"><a href="#home">Alfea</a><span>/</span><span>La Biblioteca</span></div><h1>La Biblioteca</h1><p class="lede">Tutto quello che serve sapere per mettere piede ad Alfea. Il resto è sottochiave, nei sotterranei.</p></div></div>
  <div class="wrap band">
   <div class="book">
    <nav class="toc" id="toc" aria-label="Capitoli"></nav>
@@ -756,23 +672,20 @@ select,input[type=text],input[type=search]{min-height:44px;border-radius:10px;bo
      <p>Alfea è un young adult per adulti: drammi da collegio e lealtà di suite, magia che nasce dalle emozioni, mostri nel bosco, politica di corte. Tutti i personaggi sono originali; i protagonisti della serie sono leggende, non comparse.</p>
      <p>Ogni orientamento e identità è benvenuto. Le corti dell'Oltremondo hanno le loro chiusure (Solaria pretende eredi e matrimoni utili) e il gioco può raccontarle senza mai sposarle.</p>
     </article>
-   </div>
+   
   </div>
  </div>
 </section>
 
-<!-- ===================== GRIMORIO ===================== -->
+<!-- ======================= GRIMORIO ======================= -->
 <section class="view" id="v-grimorio">
- <div class="phead"><div class="wrap">
-  <div class="crumb"><a href="#home">Alfea</a><span>/</span><span>Il Grimorio</span></div>
-  <h1>Forgiati nel Fato</h1>
-  <p class="lead">Il sistema di Alfea: Forged in the Dark riscritto per il forum. Tiri veloci, conseguenze scelte dai giocatori, Orologi che muovono il mondo anche senza un master.</p>
- </div></div>
+ <div class="phead"><div class="ph"><img src="https://images.unsplash.com/photo-1719674572373-af26318f86fb?auto=format&fit=crop&w=2200&q=70" alt="Una fiamma che nasce dal palmo di una mano"></div><div class="shade"></div>
+  <div class="wrap"><div class="crumb"><a href="#home">Alfea</a><span>/</span><span>Il Grimorio</span></div><h1>Forgiati nel Fato</h1><p class="lede">Il sistema di Alfea: Forged in the Dark riscritto per il forum. Magia che nasce dalle emozioni, tiri veloci, Orologi che muovono il mondo anche senza un master.</p></div></div>
  <div class="wrap band">
   <section class="gsec">
    <h2>Il tiro</h2>
-   <p>Tiri tanti d6 quanti i pallini dell'azione e guardi il dado più alto. Con 6 ce la fai, con 4 o 5 ce la fai ma paghi un prezzo, con 1, 2 o 3 le cose vanno male. Due 6 sono un critico. Con zero pallini tiri due dadi e tieni il più basso. Prova qui:</p>
-   <div class="card roller" style="margin-top:18px">
+   <p>Tiri tanti d6 quanti i pallini dell'azione e guardi il dado più alto. Con 6 ce la fai, con 4 o 5 ce la fai ma paghi un prezzo, con 1, 2 o 3 le cose vanno male. Due 6 sono un critico. Con zero pallini tiri due dadi e tieni il più basso.</p>
+   <div class="roller">
     <div class="ctl">
      <div class="fld"><span>Pallini nell'azione</span><div class="seg" id="r-dots"></div></div>
      <div class="fld"><span>Dadi bonus</span><div class="seg" id="r-bon"><button data-b="spinta" aria-pressed="false">Spinta, 2 Stress</button><button data-b="aiuto" aria-pressed="false">Aiuto</button><button data-b="fiamma" aria-pressed="false">Fiamma</button></div></div>
@@ -788,93 +701,60 @@ select,input[type=text],input[type=search]{min-height:44px;border-radius:10px;bo
     </div>
    </div>
   </section>
-
   <section class="gsec">
    <h2>Attributi e azioni</h2>
    <p>Tre attributi, quattro azioni ciascuno. Un personaggio parte con sette pallini da distribuire (massimo due per azione) più quelli della sua Via. Per resistere a una conseguenza tiri l'attributo: un dado per ogni azione che ha almeno un pallino.</p>
    <div class="acts">
-    <div class="card"><h3>Intuito <small>capire</small></h3><dl>
-     <dt>Studiare</dt><dd>Leggere, ricercare, capire un incantesimo o una persona.</dd>
-     <dt>Scrutare</dt><dd>Osservare un luogo, notare dettagli, prevedere cosa succederà.</dd>
-     <dt>Rintracciare</dt><dd>Seguire tracce, cercare qualcuno, cacciare.</dd>
-     <dt>Distillare</dt><dd>Pozioni, erbe, rimedi e sabotaggi alchemici.</dd></dl></div>
-    <div class="card"><h3>Prodezza <small>agire</small></h3><dl>
-     <dt>Combattere</dt><dd>Corpo a corpo, duello, rissa.</dd>
-     <dt>Sgattaiolare</dt><dd>Muoversi non visti, forzare serrature, sfidare il coprifuoco.</dd>
-     <dt>Manovrare</dt><dd>Correre, arrampicarsi, schivare, cavalcare.</dd>
-     <dt>Spezzare</dt><dd>Forza bruta: sfondare, abbattere, demolire.</dd></dl></div>
-    <div class="card"><h3>Animo <small>sentire</small></h3><dl>
-     <dt>Evocare</dt><dd>Incanalare il proprio elemento. Solo le fate.</dd>
-     <dt>Persuadere</dt><dd>Convincere, mentire, sedurre.</dd>
-     <dt>Comandare</dt><dd>Imporsi, guidare un gruppo, intimidire.</dd>
-     <dt>Sintonizzare</dt><dd>Entrare in sintonia con persone, luoghi, magia altrui.</dd></dl></div>
+    <div><h3>Intuito <small>capire</small></h3><dl><dt>Studiare</dt><dd>Leggere, ricercare, capire un incantesimo o una persona.</dd><dt>Scrutare</dt><dd>Osservare un luogo, notare dettagli, prevedere cosa succederà.</dd><dt>Rintracciare</dt><dd>Seguire tracce, cercare qualcuno, cacciare.</dd><dt>Distillare</dt><dd>Pozioni, erbe, rimedi e sabotaggi alchemici.</dd></dl></div>
+    <div><h3>Prodezza <small>agire</small></h3><dl><dt>Combattere</dt><dd>Corpo a corpo, duello, rissa.</dd><dt>Sgattaiolare</dt><dd>Muoversi non visti, forzare serrature, sfidare il coprifuoco.</dd><dt>Manovrare</dt><dd>Correre, arrampicarsi, schivare, cavalcare.</dd><dt>Spezzare</dt><dd>Forza bruta: sfondare, abbattere, demolire.</dd></dl></div>
+    <div><h3>Animo <small>sentire</small></h3><dl><dt>Evocare</dt><dd>Incanalare il proprio elemento. Solo le fate.</dd><dt>Persuadere</dt><dd>Convincere, mentire, sedurre.</dd><dt>Comandare</dt><dd>Imporsi, guidare un gruppo, intimidire.</dd><dt>Sintonizzare</dt><dd>Entrare in sintonia con persone, luoghi, magia altrui.</dd></dl></div>
    </div>
   </section>
-
   <section class="gsec">
    <h2>La Fiamma</h2>
-   <p>La magia delle fate nasce dalle emozioni. Ogni fata sceglie un'Emozione-àncora: Rabbia, Paura, Amore, Dolore, Orgoglio o Speranza.</p>
+   <p>Nella serie la magia delle fate esplode quando le emozioni sono troppo forti. Qui funziona così: ogni fata sceglie un'Emozione-àncora (Rabbia, Paura, Amore, Dolore, Orgoglio o Speranza).</p>
    <div class="rules">
-    <div class="card"><h3>Accendersi</h3><p>Quando Evochi mentre la tua emozione è viva nella scena, prendi un dado in più e segni 1 Fiamma. La Fiamma ha quattro caselle e si svuota solo nel tempo libero, con il Rifugio.</p><span class="track fi"><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
-    <div class="card"><h3>Sovraccarico</h3><p>Quando la quarta casella si riempie, il tuo prossimo incantesimo ha effetto Grande ma sfugge al controllo: chi risponde dopo di te descrive cosa brucia, si allaga o si spezza. Poi la Fiamma si azzera e ottieni un Segno, una cicatrice permanente della magia.</p></div>
+    <div><h3>Accendersi</h3><p>Quando Evochi mentre la tua emozione è viva nella scena, prendi un dado in più e segni 1 Fiamma. La Fiamma ha quattro caselle e si svuota solo nel tempo libero, con il Rifugio.</p><span class="track fi"><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
+    <div><h3>Sovraccarico</h3><p>Quando la quarta casella si riempie, il tuo prossimo incantesimo ha effetto Grande ma sfugge al controllo: chi risponde dopo di te descrive cosa brucia, si allaga o si spezza. Poi la Fiamma si azzera e ottieni un Segno, una cicatrice permanente della magia.</p></div>
    </div>
   </section>
-
   <section class="gsec">
    <h2>Stress, traumi e danni</h2>
    <div class="rules">
-    <div class="card"><h3>Stress</h3><ul>
-     <li>Nove caselle. Spingersi costa 2 Stress: +1 dado, o +1 effetto.</li>
-     <li>Resistere a una conseguenza: tiri l'attributo e segni 6 meno il dado più alto. Con un critico recuperi 1 Stress.</li>
-     <li>Oltre la nona casella: un Trauma e sei fuori dalla scena. Al quarto Trauma il personaggio lascia Alfea.</li>
-     <li>Traumi: Freddo, Ossessionato, Paranoico, Spericolato, Fragile, Instabile.</li></ul></div>
-    <div class="card"><h3>Danni</h3><ul>
-     <li><b>Lieve</b>: effetto ridotto sulle azioni che coinvolge.</li>
-     <li><b>Moderato</b>: un dado in meno.</li>
-     <li><b>Grave</b>: non agisci senza l'aiuto di qualcuno.</li>
-     <li><b>Fatale</b>: si muore, o peggio. Solo con il consenso di chi gioca il personaggio.</li></ul></div>
+    <div><h3>Stress</h3><ul><li>Nove caselle. Spingersi costa 2 Stress: un dado in più, o un effetto migliore.</li><li>Resistere a una conseguenza: tiri l'attributo e segni 6 meno il dado più alto. Con un critico recuperi 1 Stress.</li><li>Oltre la nona casella: un Trauma, e sei fuori dalla scena. Al quarto Trauma il personaggio lascia Alfea.</li><li>Traumi: Freddo, Ossessionato, Paranoico, Spericolato, Fragile, Instabile.</li></ul></div>
+    <div><h3>Danni</h3><ul><li><b>Lieve</b>: effetto ridotto sulle azioni che coinvolge.</li><li><b>Moderato</b>: un dado in meno.</li><li><b>Grave</b>: non agisci senza l'aiuto di qualcuno.</li><li><b>Fatale</b>: si muore, o peggio. Solo con il consenso di chi gioca il personaggio.</li></ul></div>
    </div>
   </section>
-
   <section class="gsec">
    <h2>Le Vie</h2>
-   <p>La Via è il playbook del personaggio: dice che tipo di magia (o di lama) porta ad Alfea. Si parte con una abilità a scelta, se ne guadagna una ogni otto punti esperienza di Via.</p>
+   <p>La Via è il playbook: dice che magia (o che lama) porti ad Alfea. Si parte con un'abilità a scelta e se ne guadagna una ogni otto punti esperienza di Via.</p>
    <div class="vie" id="vie"></div>
   </section>
-
   <section class="gsec">
    <h2>La Suite</h2>
-   <p>Ogni personaggio vive in una suite, e la suite è la squadra. Ha un tipo, una Fama, un Sospetto (nove caselle: alla nona arriva il Richiamo della Preside) e dei Favori da spendere.</p>
+   <p>Come nella serie, si vive in suite, e la suite è la squadra. Ha un tipo, una Fama, un Sospetto (nove caselle: alla nona arriva il Richiamo della Preside) e dei Favori da spendere.</p>
    <div class="rules" id="suitetypes"></div>
   </section>
-
   <section class="gsec">
    <h2>Orologi, tempo libero, esperienza</h2>
    <div class="rules">
-    <div class="card"><h3>Orologi</h3><p>Cerchi divisi in 4, 6, 8 o 12 spicchi. Ogni Orologio è un pericolo o un progetto: quando si riempie, succede. Ogni topic ne ha uno suo; quelli delle fazioni avanzano quando un topic si chiude, quelli maggiori (la Barriera, il Canto) li muove lo staff.</p></div>
-    <div class="card"><h3>Tempo libero</h3><p>Tra un topic e l'altro ogni personaggio fa due azioni: allenarsi, curarsi, un progetto a lungo termine, una lezione privata o il Rifugio, che svuota Stress e Fiamma. Esagerare con il Rifugio fa salire il Sospetto della suite.</p></div>
-    <div class="card"><h3>Esperienza</h3><p>A fine topic segni un punto per ognuna: hai tirato in posizione disperata; hai mostrato la tua Emozione-àncora o il tuo passato; hai messo alla prova un Legame. Otto punti in un attributo danno un pallino, otto nella Via una nuova abilità.</p></div>
-    <div class="card"><h3>Legami</h3><p>Ogni personaggio ha almeno tre Legami con altri personaggi o con le fazioni, positivi o negativi. Quando agisci per (o contro) un Legame puoi chiedere a chi lo gioca un dado di Aiuto, o offrirgli una complicazione.</p></div>
+    <div><h3>Orologi</h3><p>Cerchi divisi in 4, 6, 8 o 12 spicchi. Ogni Orologio è un pericolo o un progetto: quando si riempie, succede. Ogni giocata ne ha uno suo; quelli delle fazioni avanzano quando una giocata si chiude, quelli maggiori (la Barriera, il Canto) li muove lo staff.</p></div>
+    <div><h3>Tempo libero</h3><p>Tra una giocata e l'altra ogni personaggio fa due azioni: allenarsi, curarsi, un progetto a lungo termine, una lezione privata o il Rifugio, che svuota Stress e Fiamma. Esagerare con il Rifugio fa salire il Sospetto della suite.</p></div>
+    <div><h3>Esperienza</h3><p>A fine giocata segni un punto per ognuna: hai tirato in posizione disperata; hai mostrato la tua Emozione-àncora o il tuo passato; hai messo alla prova un Legame. Otto punti in un attributo danno un pallino, otto nella Via una nuova abilità.</p></div>
+    <div><h3>Legami</h3><p>Ogni personaggio ha almeno tre Legami con altri personaggi o con le fazioni. Quando agisci per (o contro) un Legame puoi chiedere a chi lo gioca un dado di Aiuto, o offrirgli una complicazione.</p></div>
    </div>
   </section>
-
-  <section class="gsec">
+  <section class="gsec" style="margin-bottom:0">
    <h2>Giocare senza master</h2>
    <p>Il forum deve funzionare anche quando lo staff dorme. Cinque regole tengono il gioco libero e onesto.</p>
    <div class="rules">
-    <div class="card"><ol>
-     <li><b>Apertura</b>: chi apre il topic dichiara luogo, momento (giorno o coprifuoco), obiettivo e un Orologio di 4 o 6 spicchi.</li>
-     <li><b>Tiri liberi</b>: dichiari azione, posizione ed effetto. Se nessuno obietta nel post successivo, valgono.</li>
-     <li><b>Regola del Testimone</b>: con un successo parziale o un fallimento, è chi risponde dopo di te a scegliere la conseguenza.</li></ol></div>
-    <div class="card"><ol start="4">
-     <li><b>Chiusura</b>: chi chiude il topic compila la scheda di chiusura: esperienza, Fama, Sospetto e una o due tacche sugli Orologi di fazione toccati.</li>
-     <li><b>Eventi</b>: una volta al mese lo staff muove gli Orologi maggiori e apre un evento per tutti, come la Notte più Lunga.</li></ol></div>
+    <div><ol><li><b>Apertura</b>: chi apre la giocata dichiara luogo, momento (giorno o coprifuoco), obiettivo e un Orologio di 4 o 6 spicchi.</li><li><b>Tiri liberi</b>: dichiari azione, posizione ed effetto. Se nessuno obietta nel post successivo, valgono.</li><li><b>Regola del Testimone</b>: con un successo parziale o un fallimento, è chi risponde dopo di te a scegliere la conseguenza.</li></ol></div>
+    <div><ol start="4"><li><b>Chiusura</b>: chi chiude la giocata compila la scheda di chiusura: esperienza, Fama, Sospetto e una o due tacche sugli Orologi di fazione toccati.</li><li><b>Eventi</b>: una volta al mese lo staff muove gli Orologi maggiori e apre un evento per tutti, come la Notte più Lunga.</li></ol></div>
    </div>
   </section>
  </div>
 </section>
 
-<!-- ===================== SEZIONE / TOPIC / SCHEDA ===================== -->
 <section class="view" id="v-sezione"></section>
 <section class="view" id="v-topic"></section>
 <section class="view" id="v-scheda"></section>
@@ -882,11 +762,12 @@ select,input[type=text],input[type=search]{min-height:44px;border-radius:10px;bo
 
 <footer>
  <div class="wrap">
-  <div><a class="logo" href="#home"><b></b>ALFEA</a><p>Fate: The Winx Saga e i suoi elementi appartengono ai rispettivi proprietari. Storia, personaggi e sistema di questo GDR sono originali. Prototipo grafico.</p></div>
+  <div><a class="logo" href="#home"><b>ALFEA</b><span>Fate · GDR</span></a><p>Fate: The Winx Saga e i suoi elementi appartengono ai rispettivi proprietari. Storia, personaggi e sistema di questo GDR sono originali. Foto da Unsplash. Prototipo grafico.</p></div>
   <div class="stats"><div><b>48</b>giocatori</div><div><b>61</b>personaggi</div><div><b>2.340</b>messaggi</div><div><b>7</b>online ora</div></div>
  </div>
 </footer>
 
+<div class="status" id="status" aria-live="off"><i class="dot"></i><b id="st-time">Sabato 11:00</b><i class="sep"></i><span id="st-state">Tempo libero</span><i class="sep opt"></i><span class="opt">Nebbia, −2°</span><i class="sep opt"></i><span class="opt" id="st-moon">Luna</span><i class="sep"></i><span id="st-ev">Notte più Lunga</span></div>
 <div class="pop" id="pop" hidden><div class="popc" role="dialog" aria-modal="true" aria-labelledby="pop-t"><header><h3 id="pop-t">Pop-up</h3><button class="tb" id="pop-x" aria-label="Chiudi"><svg class="ico"><use href="#i-close"/></svg></button></header><div class="popb" id="pop-b"></div></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>
@@ -996,104 +877,91 @@ const AMB=[['La Barriera ha vibrato','Crepe nella Barriera: 5 su 12','cronaca','
 const POSN=['controllata','rischiosa','disperata'],EFFN=['limitato','normale','grande'];
 const DESC={crit:'Ce la fai con un vantaggio in più: effetto aumentato o un dettaglio a tuo favore.',succ:'Ce la fai, senza conseguenze.',part:['Ce la fai, ma con effetto ridotto o una piccola complicazione.','Ce la fai, ma paghi: danno, complicazione o posizione peggiore.','Ce la fai, ma la conseguenza è grave.'],fail:['Non funziona. Puoi riprovare in posizione rischiosa.','Va male: subisci una conseguenza e non ottieni quello che volevi.','Va molto male: conseguenza grave.']};
 
+/* ================= FOTO (Unsplash) ================= */
+const U=(id,w=1200,h=0)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h?`&h=${h}&crop=faces`:''}&q=70`;
+const PIMG={rhea:'1658336842029-b24b44a1e75f',caspian:'1726140871959-89036cd0d6a3',seren:'1674932668403-33398b81c92f',noor:'1529218164294-0d21b06ea831',tobias:'1659093728055-45f8275166d9',ilya:'1618051236338-32cd7d37ee8f'};
+const SIMG={castello:'1733119447611-501a21357d0c',dormitori:'1789265177298-11c0ee3778c9',biblioteca:'1663729222408-13f44951492c',serre:'1781373470544-cd61b2705b65',campo:'1779565505100-c7028e61510e',lago:'1560884615-9b38c5d6a5ed',barriera:'1578147063111-9ffec96050cd',bosco:'1641667838410-b257ca266e38',aster:'1592870948178-1e44989d7f63',portale:'1496156298940-6902fc34e55d',regni:'1785807826851-e611d49ee7da',vespro:'1535905496755-26ae35d0ae54'};
+const ZONE={bosco:'Oltre la Barriera',aster:'Oltre la Barriera',portale:'Oltre la Barriera',regni:'Fuori da Alfea',vespro:'Sezione nascosta'};
+
 /* ================= UTILITÀ ================= */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sget=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const sset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let vespro=sget('alfea-vespro')==='1',pid=0,pending=null,pendingRoll=null,lastFocus=null,demo=null;
+let vespro=sget('alfea-vespro')==='1',pending=null,pendingRoll=null,lastFocus=null,demo=null,curPlace=0;
 const sig=k=>`<svg class="sig"><use href="#s-${k}"/></svg>`;
 const dots=(n,m=4)=>`<span class="dots" aria-label="${n} su ${m}">${Array.from({length:m},(_,i)=>`<i${i<n?' class="f"':''}></i>`).join('')}</span>`;
 const track=(n,m,c='')=>`<span class="track ${c}" aria-label="${n} su ${m}">${Array.from({length:m},(_,i)=>`<i${i<n?' class="f"':''}></i>`).join('')}</span>`;
-function clock(n,f,size){const r=size/2-3,c=size/2;let s='';for(let i=0;i<n;i++){const a0=i/n*Math.PI*2-Math.PI/2,a1=(i+1)/n*Math.PI*2-Math.PI/2;s+=`<path d="M${c} ${c}L${(c+r*Math.cos(a0)).toFixed(2)} ${(c+r*Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(c+r*Math.cos(a1)).toFixed(2)} ${(c+r*Math.sin(a1)).toFixed(2)}Z" style="fill:${i<f?'var(--el)':'transparent'};fill-opacity:${i<f?.8:0}" stroke="rgba(220,240,235,.4)" stroke-width="1.2"/>`}return `<svg class="clk" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="Orologio: ${f} su ${n}">${s}</svg>`}
-function portrait(k){const p=PG[k],e=EL[p.el],i='pt'+(pid++),ini=p.n.split(' ').map(w=>w[0]).join('');
- return `<svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ritratto segnaposto di ${esc(p.n)}"><defs><linearGradient id="${i}a" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${e.c}" stop-opacity=".5"/><stop offset="1" stop-color="#06100e"/></linearGradient><radialGradient id="${i}b" cx=".75" cy=".2" r=".9"><stop offset="0" stop-color="${e.c}" stop-opacity=".45"/><stop offset="1" stop-color="${e.c}" stop-opacity="0"/></radialGradient></defs><rect width="80" height="100" fill="#0a1513"/><rect width="80" height="100" fill="url(#${i}a)"/><rect width="80" height="100" fill="url(#${i}b)"/><path d="M40 21c9.5 0 15 7 15 17s-6 19-15 19-15-9.5-15-19 5.5-17 15-17z" fill="#040b0a"/><path d="M6 100c2-21 15-31 34-32 19 1 32 11 34 32z" fill="#040b0a"/><path d="M50.5 25.5c3.6 3.2 4.8 8 4.3 13-.6 6.4-3.2 12.2-7.8 15.6 3-5 4.5-10.5 4.5-15.8 0-4.4-.4-8.6-1-12.8z" fill="${e.c}" opacity=".75"/><path d="M57 71c9 4 14.5 13.5 15.5 29h-3.4C68 87.5 64 78.4 57 71z" fill="${e.c}" opacity=".55"/><text x="8" y="15" font-family="Manrope,system-ui,sans-serif" font-size="9" font-weight="700" fill="#fff" opacity=".45">${esc(ini)}</text></svg>`}
-const faces=w=>w.split(',').filter(k=>PG[k]).map(k=>`<span class="mini" style="--c:${EL[PG[k].el].c}" title="${esc(PG[k].n)}">${portrait(k)}</span>`).join('');
+const av=k=>`<span class="av" style="--c:${EL[PG[k].el].c}" title="${esc(PG[k].n)}"><img loading="lazy" src="${U(PIMG[k],120,120)}" alt=""></span>`;
+const face=(k,w,h)=>`<img loading="lazy" src="${U(PIMG[k],w,h)}" alt="Prestavolto di ${esc(PG[k].n)}">`;
+const faces=w=>w.split(',').filter(k=>PG[k]).map(av).join('');
+function clock(n,f,size){const r=size/2-2,c=size/2,ri=r*.42;let s='';for(let i=0;i<n;i++){const g=.035,a0=i/n*Math.PI*2-Math.PI/2+g,a1=(i+1)/n*Math.PI*2-Math.PI/2-g,P=(rr,a)=>`${(c+rr*Math.cos(a)).toFixed(2)} ${(c+rr*Math.sin(a)).toFixed(2)}`;s+=`<path d="M${P(ri,a0)}L${P(r,a0)}A${r} ${r} 0 0 1 ${P(r,a1)}L${P(ri,a1)}A${ri} ${ri} 0 0 0 ${P(ri,a0)}Z" style="fill:${i<f?'var(--el)':'rgba(238,242,239,.08)'};fill-opacity:${i<f?.9:1}"/>`}return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="Orologio: ${f} su ${n}">${s}</svg>`}
 function outcome(d,zero){const v=zero?Math.min(...d):Math.max(...d),crit=!zero&&d.filter(x=>x===6).length>1;return {v,crit,k:crit?'crit':v===6?'succ':v>=4?'part':'fail',t:crit?'Critico':v===6?'Successo':v>=4?'Successo parziale':'Fallimento'}}
 function diceHTML(d,zero,cls=''){const o=outcome(d,zero);let m=false;return d.map(x=>{const top=x===o.v&&(o.crit||!m);if(top)m=true;return `<span class="die${top?' top':''}${cls}">${x}</span>`}).join('')}
 const rollHTML=r=>{const o=outcome(r.d,false);return `<div class="roll"><span><b>${esc(r.az)}</b> · ${r.d.length}d</span><span class="dice">${diceHTML(r.d,false)}</span><span><b>${o.t}</b> · posizione ${esc(r.pos)} · effetto ${esc(r.eff)}</span></div>`};
+const phead=(img,crumb,title,lede,ep)=>`<div class="phead"><div class="ph"><img src="${U(img,2200)}" alt=""></div><div class="shade"></div><div class="wrap"><div class="crumb">${crumb}</div>${ep?`<div class="ep" style="margin-bottom:14px">${ep}</div>`:''}<h1>${title}</h1>${lede?`<p class="lede">${lede}</p>`:''}</div></div>`;
 
 /* ================= HOME ================= */
-function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function pine(x,y,h){const w=h*.36,f=n=>n.toFixed(1);return `M${f(x)} ${f(y-h)}L${f(x+w*.3)} ${f(y-h*.62)}L${f(x+w*.16)} ${f(y-h*.6)}L${f(x+w*.48)} ${f(y-h*.3)}L${f(x+w*.3)} ${f(y-h*.29)}L${f(x+w*.5)} ${f(y)}L${f(x-w*.5)} ${f(y)}L${f(x-w*.3)} ${f(y-h*.29)}L${f(x-w*.48)} ${f(y-h*.3)}L${f(x-w*.16)} ${f(y-h*.6)}L${f(x-w*.3)} ${f(y-h*.62)}Z`}
-function drawScene(){const r=rng(7);let d;
- let s='';for(let i=0;i<180;i++){const x=r()*1600,y=r()*r()*470,big=r()<.07,rad=big?1.7:r()*.9+.3;s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rad.toFixed(2)}" fill="#e8f6f1" opacity="${(.25+r()*.7).toFixed(2)}"${r()<.18?` class="tw" style="animation-delay:-${(r()*3).toFixed(1)}s"`:''}/>`}
- $('#stars').innerHTML=s;
- d='';for(let x=-10;x<1610;x+=7+r()*8)d+=pine(x,552+Math.sin(x/90)*6,14+r()*22);$('#far').setAttribute('d',d);
- d='';[[478,548,600],[1100,1200,614],[252,332,612],[600,690,652],[1170,1240,640]].forEach(([a,b,y])=>{for(let x=a;x<b;x+=9+r()*10)d+=pine(x,y+r()*8,26+r()*34)});$('#mid').setAttribute('d',d);
- d='';for(let i=0;i<46;i++){const x=r()*340-10,y=700+r()*220;d+=pine(x,y,150+r()*170+(y-700)*.5)}$('#fgl').setAttribute('d',d);
- d='';for(let i=0;i<48;i++){const x=1290+r()*330,y=690+r()*230;d+=pine(x,y,150+r()*180+(y-690)*.5)}$('#fgr').setAttribute('d',d);
- d='';for(let x=-20;x<1640;x+=20+r()*26){const c=x>540&&x<1100;d+=pine(x,912,c?60+r()*60:90+r()*90)}$('#fgb').setAttribute('d',d);
- const win=(x0,y0,cols,rows,dx,dy,w,h)=>{let o='',g='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const lit=r()<.62,x=x0+i*dx,y=y0+j*dy;o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="${lit?'#ffcf8a':'#07110f'}" opacity="${lit?(.55+r()*.4).toFixed(2):.9}"/>`;if(lit&&r()<.5)g+=`<circle cx="${x+w/2}" cy="${y+h/2}" r="${w*2.4}" fill="url(#g-win)"/>`}return g+o};
- $('#w-cast').innerHTML=win(700,396,9,2,18,30,6,12)+win(659,334,1,4,0,32,6,12)+win(671,334,1,4,0,32,6,12)+win(771,306,1,2,0,30,7,13)+win(898,290,1,6,0,28,7,13)+win(628,398,1,2,0,30,5,10)+win(936,436,3,1,14,0,6,11);
- $('#w-dorm').innerHTML=win(556,458,5,3,18,15,6,9);
- const rn=(x0,y,n)=>{let o='';for(let i=0;i<n;i++){const x=x0+i*17,q=r();o+=`M${x} ${y-11}V${y+11}`;o+=q<.33?`M${x} ${y-11}l8 6M${x} ${y}l8-6`:q<.66?`M${x} ${y-4}l8 8M${x} ${y+4}l8-8`:`M${x-6} ${y-11}l6 6 6-6`}return o};
- $('#rn').setAttribute('d',rn(660,610,20)+rn(1290,660,12)+rn(70,574,14)+rn(560,330,10)+rn(990,300,9));
- $('#hsl').innerHTML=SEZ.map(s=>`<g class="hs" tabindex="0" role="link" aria-label="${esc(s.n)}: ${esc(s.s)}" data-go="sezione-${s.id}" transform="translate(${s.x} ${s.y})"><circle class="ring" r="8"/><circle class="dot" r="6.5"/><text class="lbl" y="-18">${esc(s.n)}</text><text class="sub" y="32">${esc(s.s)}</text></g>`).join('')}
-function renderSecs(){$('#secs').innerHTML=SEZ.map(s=>`<a class="sec" href="#sezione-${s.id}"><b>${esc(s.n)}</b><span>${esc(s.s)}</span><em>${s.t.length} topic · ultimo ${esc(s.t[0][4])}</em></a>`).join('')+(vespro?`<a class="sec vespro" href="#sezione-vespro"><b>${esc(VESPRO.n)}</b><span>Sezione nascosta. Chi la vede è già dentro.</span><em>1 topic</em></a>`:'')}
-function renderFactions(){$('#factions').innerHTML=FAC.map(f=>{const h=f.h&&!vespro;return `<div class="fac${h?' hidden':''}">${clock(f.seg,f.f,64)}<div><b>${h?'Una fazione senza nome':esc(f.n)}</b><span>${h?'Qualcuno disegna una falce di luna rovesciata nei bagni del terzo piano.':esc(f.l)}</span></div><div class="cl">${h?'???':esc(f.c)}<small>${f.f} su ${f.seg}</small></div></div>`}).join('')}
+function renderPlaces(){
+ $('#plist').innerHTML=SEZ.map((s,i)=>`<button role="tab" aria-selected="${i===curPlace}" data-i="${i}"><b>${esc(s.n)}</b><span>${s.t.length} giocate</span></button>`).join('')+(vespro?`<button role="tab" aria-selected="false" data-i="v"><b style="color:#e23a50">${esc(VESPRO.n)}</b><span>nascosta</span></button>`:'');
+ showPlace(curPlace,true)}
+function showPlace(i,now){const s=i==='v'?VESPRO:SEZ[i];if(!s)return;curPlace=i;$$('#plist button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==String(i)));
+ const open=s.t.filter(t=>t[3]!=='Conclusa').length,msgs=s.t.reduce((a,t)=>a+t[5],0);
+ const html=`<div class="ph"><img src="${U(SIMG[s.id],1600)}" alt=""></div><div class="shade"></div><div class="body"><div class="kick">${ZONE[s.id]||'Dentro la Barriera'}</div><h3 style="margin-top:14px">${esc(s.n)}</h3><div class="s">${esc(s.s)}</div><p>${esc(s.d)}</p><div class="subs">${s.sub.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><div class="nums"><div><b>${open}</b><span>giocate aperte</span></div><div><b>${msgs}</b><span>messaggi</span></div><div><b>${esc(s.t[0][4].replace(' fa',''))}</b><span>ultimo</span></div></div><div class="acts"><a class="btn" href="#sezione-${s.id}">Entra</a><button class="btn ghost" data-toast="Prototipo: qui si apre il modulo per una nuova giocata, con luogo, momento, obiettivo e Orologio.">Apri una giocata</button></div></div>`;
+ const c=$('#pcard'),old=$('.ph>img',c);
+ if(old&&!now&&!reduce){old.classList.add('fade');setTimeout(()=>{if(curPlace===i)c.innerHTML=html},220)}else c.innerHTML=html}
+function renderFactions(){$('#factions').innerHTML=FAC.map(f=>{const h=f.h&&!vespro;return `<div class="fac${h?' hidden':''}">${clock(f.seg,f.f,56)}<div><b>${h?'Una fazione senza nome':esc(f.n)}</b><span>${h?'Qualcuno disegna una falce di luna rovesciata nei bagni del terzo piano.':esc(f.l)}</span></div><div class="cl">${h?'???':esc(f.c)}<small>${f.f} su ${f.seg}</small></div></div>`}).join('')}
 function renderHome(){
- $('#clk-bar').innerHTML=clock(12,5,72);
- renderSecs();renderFactions();
- $('#cast').innerHTML=Object.keys(PG).map(k=>{const p=PG[k],e=EL[p.el];return `<a class="pc" href="#scheda-${k}" style="--c:${e.c}"><span class="por">${portrait(k)}</span><div><b>${esc(p.n)}</b><div class="vi">${sig(p.el)}${esc(VIA(p.el).n)} · ${esc(p.a)}</div><div class="or">${esc(p.o)}</div><div class="th">${esc(p.th)}</div><span class="th-lock">Solo una Fata della Mente lo sente.</span></div></a>`}).join('');
- $('#suites').innerHTML=SUITES.map(s=>`<div class="su"><span class="ty">${esc(s.t)}</span><b>${esc(s.n)}</b><div class="mem">${s.m.map(k=>`<a class="mini" href="#scheda-${k}" style="--c:${EL[PG[k].el].c}" aria-label="${esc(PG[k].n)}">${portrait(k)}</a>`).join('')}<span class="small muted" style="margin-left:16px;align-self:center">+${s.x}</span></div><div class="meter"><span>Fama</span>${track(s.fama,6)}<span>Sospetto</span>${track(s.sos,9)}</div></div>`).join('');
- $('#latest').innerHTML=LATEST.map(([k,t,s,w,go])=>`<a class="lt" href="#${go}"><span class="mini" style="--c:${EL[PG[k].el].c}">${portrait(k)}</span><div><b>${esc(t)}</b><span>${esc(PG[k].n)} in ${esc(s)}</span></div><time>${esc(w)}</time></a>`).join('');
+ renderPlaces();renderFactions();
+ $('#cast').innerHTML=Object.keys(PG).map(k=>{const p=PG[k],e=EL[p.el];return `<a class="pc" href="#scheda-${k}" style="--c:${e.c}">${face(k,700,875)}<div class="cap"><div class="vi">${sig(p.el)}${esc(VIA(p.el).n)} · ${esc(p.a)}</div><h3>${esc(p.n)}</h3><div class="or">${esc(p.o)}</div><div class="th">${esc(p.th)}</div><span class="th-lock">Solo una Fata della Mente sente i pensieri.</span></div></a>`}).join('');
+ $('#suites').innerHTML=SUITES.map(s=>`<div class="su"><span class="ty">${esc(s.t)}</span><b>${esc(s.n)}</b><div class="mem">${s.m.map(k=>`<a href="#scheda-${k}" aria-label="${esc(PG[k].n)}">${av(k)}</a>`).join('')}<span class="small muted" style="margin-left:16px">+${s.x}</span></div><div class="meter"><span>Fama</span>${track(s.fama,6)}<span>Sospetto</span>${track(s.sos,9)}</div></div>`).join('');
+ $('#latest').innerHTML=LATEST.map(([k,t,s,w,go])=>`<a class="lt" href="#${go}">${av(k)}<div><b>${esc(t)}</b><span>${esc(PG[k].n)} · ${esc(s)}</span></div><time>${esc(w)}</time></a>`).join('');
  const mx=Math.max(...BAL.map(b=>b[1]));
- $('#balance').innerHTML=BAL.map(([k,n])=>`<div class="bal"><span style="display:flex;gap:8px;align-items:center;color:${EL[k].c}">${sig(k)}${esc(EL[k].n)}</span><span class="b"><i style="width:${(n/mx*100).toFixed(0)}%;background:${EL[k].c}"></i></span><b>${n}</b></div>`).join('')+`<p class="small muted" style="margin:8px 0 0">Servono voci di Luce e di Mente. La Suite del Faro cerca anche una fata dell'Acqua, al posto di Isla.</p>`;
+ $('#balance').innerHTML=BAL.map(([k,n])=>`<div class="bal"><span style="display:flex;gap:10px;align-items:center;color:${EL[k].c}">${sig(k)}${esc(EL[k].n)}</span><span class="b"><i style="width:${(n/mx*100).toFixed(0)}%;background:${EL[k].c}"></i></span><b>${n}</b></div>`).join('')+`<p class="lede" style="font-size:19px;margin-top:20px">Servono voci di Luce e di Mente. E la Suite del Faro cerca una fata dell'Acqua, al posto di Isla.</p>`;
  const now=new Date(),ev=new Date(now.getFullYear(),11,21),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dd=Math.round((ev-today)/864e5);
- $('#ev-n').innerHTML=dd>1?`${dd}<small>giorni</small>`:dd===1?`1<small>giorno</small>`:dd===0?`Oggi<small>dal tramonto</small>`:dd>-8?`Ora<small>in corso</small>`:`21<small>dicembre</small>`;
-}
+ const txt=dd>1?`tra ${dd} giorni`:dd===1?'domani':dd===0?'stanotte':dd>-8?'in corso':'il 21 dicembre';
+ $('#ev-n').innerHTML=dd>1?`${dd}<small>giorni</small>`:dd===1?`1<small>giorno</small>`:dd===0?`Oggi<small>al tramonto</small>`:dd>-8?`Ora<small>in corso</small>`:`21<small>dicembre</small>`;
+ $('#ev-line').textContent=`La Notte più Lunga, ${txt}.`;$('#st-ev').textContent=`Notte più Lunga ${txt}`}
 function moonPhase(d){const lp=2551443,ref=new Date(Date.UTC(1970,0,7,20,35)),ph=(((d-ref)/1000%lp)+lp)%lp/lp;return ['Luna nuova','Luna crescente','Primo quarto','Gibbosa crescente','Luna piena','Gibbosa calante','Ultimo quarto','Luna calante'][Math.floor(ph*8+.5)%8]}
 function tick(){const d=new Date(),h=d.getHours(),w=d.getDay(),days=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
- $('#now-t').textContent=`${days[w]}, ${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
- const st=h>=22||h<6?['Coprifuoco','night']:w>0&&w<6&&h>=8&&h<16?['Lezioni in corso','day']:['Tempo libero','day'];
- $('#now-l').innerHTML=`<span class="chip ${st[1]}">${st[0]}</span><span class="chip">Nebbia fitta, −2°</span><span class="chip">${moonPhase(d)}</span>`}
-function renderMine(){const k=document.body.dataset.el,e=EL[k],m=$('#mine');
- m.innerHTML=e?`${sig(k)}<div><b>Sei ${k==='spec'?'uno Specialista':k==='sangue'?'una Strega di Sangue':'una fata '+(k==='acqua'||k==='aria'?"dell'":k==='luce'?'della ':k==='mente'||k==='terra'?'della ':'del ')+e.n}</b><p>${esc(e.perk)} <button class="linkish" data-open-soglia>Cambia</button></p></div>`:`<svg class="sig"><use href="#s-barriera"/></svg><div><b>Nessun elemento</b><p>Scegli la tua magia: cambia i colori del sito e il modo in cui attraversi la nebbia. <button class="linkish" data-open-soglia>Scegli</button></p></div>`;
- $('#myname').textContent=e?e.n:'Scegli';$('#mybadge use').setAttribute('href','#s-'+(e?k:'barriera'));
- $('#hint').textContent=k==='luce'?'Passa la luce sopra il lago e sul Bosco: qualcuno ha scritto nella nebbia.':k==='mente'?'Muovi il cursore sulla valle. Poi scendi ai Nuovi arrivi: senti i loro pensieri.':'Muovi il cursore sulla valle: la tua magia dirada la nebbia.'}
+ $('#st-time').textContent=`${days[w]} ${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+ $('#st-state').textContent=h>=22||h<6?'Coprifuoco':w>0&&w<6&&h>=8&&h<16?'Lezioni':'Tempo libero';$('#st-moon').textContent=moonPhase(d)}
+function renderMine(){const k=document.body.dataset.el,e=EL[k];$('#myname').textContent=e?e.n:'Scegli';$('#me use').setAttribute('href','#s-'+(e?k:'barriera'))}
 
-/* ================= SOGLIA ================= */
+/* ================= INGRESSO ================= */
 function setEl(k){document.body.dataset.el=k||'';sset('alfea-el',k||'');renderMine()}
 function openSoglia(){const s=$('#soglia');pending=document.body.dataset.el||null;
- $('#els').innerHTML=Object.keys(EL).filter(k=>k!=='sangue').map(k=>`<button class="elb" data-el="${k}" aria-pressed="${k===pending}" style="--c:${EL[k].c}"><svg class="sig"><use href="#s-${k}"/></svg><b>${esc(EL[k].n)}</b><span>${esc(VIA(k).p)}</span></button>`).join('')+`<button class="elb" data-el="caso" aria-pressed="false"><svg class="sig"><use href="#s-barriera"/></svg><b>Non lo so</b><span>Lascia scegliere la Barriera.</span></button>`;
- $('#cross').disabled=!pending;lastFocus=document.activeElement;s.hidden=false;s.classList.remove('cross');setTimeout(()=>$('.elb',s).focus(),50)}
-function closeSoglia(){const s=$('#soglia');sset('alfea-seen','1');s.classList.add('cross');setTimeout(()=>{s.hidden=true;s.classList.remove('cross');if(location.hash===''||location.hash==='#home')demo={t0:performance.now()}},reduce?0:1000);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+ $('#els').innerHTML=Object.keys(EL).filter(k=>k!=='sangue').map(k=>`<button class="elb" data-el="${k}" aria-pressed="${k===pending}" style="--c:${EL[k].c}">${sig(k)}${esc(EL[k].n)}</button>`).join('')+`<button class="elb" data-el="caso" aria-pressed="false" style="--c:#8fead9">${sig('barriera')}Non lo so</button>`;
+ $('#pick').textContent=pending&&EL[pending]?VIA(pending).p:'';$('#cross').disabled=!pending;
+ lastFocus=document.activeElement;s.hidden=false;s.classList.remove('cross');setTimeout(()=>$('.elb',s)&&$('.elb',s).focus({preventScroll:true}),60)}
+function closeSoglia(){const s=$('#soglia');if(s.hidden)return;sset('alfea-seen','1');s.classList.add('cross');setTimeout(()=>{s.hidden=true;s.classList.remove('cross');if(location.hash==='#soglia')history.replaceState(null,'','#home');if($('#v-home').classList.contains('on')){scrollTo(0,0);demo={t0:performance.now()}}},reduce?0:1250)}
 $('#els').addEventListener('click',e=>{const b=e.target.closest('.elb');if(!b)return;let k=b.dataset.el;
- if(k==='caso'){const ks=Object.keys(EL).filter(x=>x!=='sangue');k=ks[Math.floor(Math.random()*ks.length)];b.querySelector('span').textContent='La Barriera ha scelto: '+EL[k].n+'.'}
- pending=k;$$('.elb').forEach(x=>x.setAttribute('aria-pressed',x===b||x.dataset.el===k));setEl(k);$('#cross').disabled=false});
+ if(k==='caso'){const ks=Object.keys(EL).filter(x=>x!=='sangue');k=ks[Math.floor(Math.random()*ks.length)]}
+ pending=k;$$('.elb').forEach(x=>x.setAttribute('aria-pressed',x.dataset.el===k));setEl(k);
+ $('#pick').textContent=(b.dataset.el==='caso'?`La Barriera ha scelto: ${EL[k].n}. `:'')+VIA(k).p;$('#cross').disabled=false});
 $('#cross').onclick=()=>{setEl(pending);closeSoglia()};
-$('#skip').onclick=closeSoglia;
-$('#mybadge').onclick=openSoglia;
+$('#skip').onclick=closeSoglia;$('#me').onclick=openSoglia;
 
-/* ================= NEBBIA E MAGIA ================= */
-const scene=$('#scene'),fog=$('#fog'),fx=$('#fx'),fc=fog.getContext('2d'),xc=fx.getContext('2d'),ovl=$('#ovl'),lc=$('#lc');
-const blobs=Array.from({length:20},(_,i)=>({x:Math.random()*1.4-.2,y:i<5?.25+Math.random()*.25:.5+Math.random()*.55,r:.1+Math.random()*.2,v:(.08+Math.random()*.35)/1000*(Math.random()<.5?-1:1),a:.2+Math.random()*.25}));
-const trail=[],parts=[];let W=0,H=0,FW=1,FH=1,running=false,mc=0;const ptr={x:0,y:0,on:false};
+/* ================= NEBBIA, BARRIERA E MAGIA ================= */
+const hero=$('#hero'),fog=$('#fog'),fx=$('#fx'),fc=fog.getContext('2d'),xc=fx.getContext('2d'),veil=$('#veil'),runes=$('.runes');
+const blobs=Array.from({length:18},(_,i)=>({x:Math.random()*1.4-.2,y:i<4?.3+Math.random()*.2:.55+Math.random()*.5,r:.12+Math.random()*.2,v:(.06+Math.random()*.25)/1000*(Math.random()<.5?-1:1),a:.1+Math.random()*.14}));
+const trail=[],parts=[],ptr={x:0,y:0,on:false};let W=0,H=0,FW=1,FH=1,running=false,heroVis=true,veilT=0;
 const RAD={fuoco:150,acqua:125,terra:115,aria:175,mente:130,luce:145,spec:95,sangue:125};
-function size(){const r=scene.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;const dpr=Math.min(devicePixelRatio||1,1.5);FW=Math.ceil(W/5);FH=Math.ceil(H/5);fog.width=FW;fog.height=FH;fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr);xc.setTransform(dpr,0,0,dpr,0,0)}
+function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;const dpr=Math.min(devicePixelRatio||1,1.5);FW=Math.ceil(W/5);FH=Math.ceil(H/5);fog.width=FW;fog.height=FH;fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr);xc.setTransform(dpr,0,0,dpr,0,0)}
 const rnd=(a,b)=>a+Math.random()*(b-a);
-const SPAWN={
- fuoco:()=>({vx:rnd(-.4,.4),vy:rnd(-1.6,-.6),r:rnd(1,2.6),d:rnd(.012,.022),c:Math.random()<.5?'255,140,60':'255,205,110',k:'dot'}),
- acqua:()=>({vx:rnd(-.3,.3),vy:rnd(.5,1.4),r:rnd(1,2),d:.016,c:'130,205,255',k:'dot'}),
- terra:()=>({vx:rnd(-.8,.8),vy:rnd(.3,.9),r:rnd(2,3.4),d:.01,c:Math.random()<.6?'150,215,115':'215,200,115',k:'leaf',a:rnd(0,6),va:rnd(-.08,.08)}),
- aria:()=>({vx:rnd(1.8,3.6),vy:rnd(-.3,.3),r:rnd(8,20),d:.022,c:'205,232,255',k:'line'}),
- mente:()=>({vx:0,vy:0,r:3,d:.016,c:'205,170,255',k:'ring',g:rnd(1.1,1.8)}),
- luce:()=>({vx:rnd(-.6,.6),vy:rnd(-.6,.6),r:rnd(1.4,3),d:.02,c:'255,228,140',k:'star'}),
- sangue:()=>({vx:rnd(-.2,.2),vy:rnd(.6,1.5),r:rnd(1.2,2),d:.012,c:'225,45,65',k:'dot'})};
+const SPAWN={fuoco:()=>({vx:rnd(-.4,.4),vy:rnd(-1.6,-.6),r:rnd(1,2.6),d:rnd(.012,.022),c:Math.random()<.5?'255,140,60':'255,205,110',k:'dot'}),acqua:()=>({vx:rnd(-.3,.3),vy:rnd(.5,1.4),r:rnd(1,2),d:.016,c:'140,210,255',k:'dot'}),terra:()=>({vx:rnd(-.8,.8),vy:rnd(.3,.9),r:rnd(2,3.4),d:.01,c:Math.random()<.6?'160,215,120':'220,205,120',k:'leaf',a:rnd(0,6),va:rnd(-.08,.08)}),aria:()=>({vx:rnd(1.8,3.6),vy:rnd(-.3,.3),r:rnd(8,20),d:.022,c:'210,235,255',k:'line'}),mente:()=>({vx:0,vy:0,r:3,d:.016,c:'210,175,255',k:'ring',g:rnd(1.1,1.8)}),luce:()=>({vx:rnd(-.6,.6),vy:rnd(-.6,.6),r:rnd(1.4,3),d:.02,c:'255,228,140',k:'star'}),sangue:()=>({vx:rnd(-.2,.2),vy:rnd(.6,1.5),r:rnd(1.2,2),d:.012,c:'226,50,70',k:'dot'})};
 const RATE={fuoco:2,acqua:1,terra:.5,aria:.7,mente:.12,luce:1.5,spec:0,sangue:1};
 function emit(x,y){const k=document.body.dataset.el;if(reduce||!SPAWN[k])return;let n=RATE[k];if(n<1)n=Math.random()<n?1:0;for(let i=0;i<n;i++){const p=SPAWN[k]();p.x=x+rnd(-8,8);p.y=y+rnd(-8,8);p.l=1;parts.push(p)}if(parts.length>240)parts.splice(0,parts.length-240)}
 function frame(t){if(!running)return;
- const k=document.body.dataset.el,R=RAD[k]||110,col=EL[k]?(k==='spec'?'255,207,138':EL[k].rgb):'143,234,217';
- if(demo){const q=(t-demo.t0)/2600;if(q>1)demo=null;else{const x=W*(.22+.58*q),y=H*(.72+.05*Math.sin(q*10));trail.push({x,y,l:1});emit(x,y);ptr.x=x;ptr.y=y;ptr.on=true;if(q>.97)ptr.on=false}}
+ const k=document.body.dataset.el,R=RAD[k]||120,col=EL[k]?(k==='spec'?'255,207,138':EL[k].rgb):'255,170,110';
+ if(demo){const q=(t-demo.t0)/2600;if(q>1){demo=null;ptr.on=false}else{const x=W*(.18+.6*q),y=H*(.62+.05*Math.sin(q*10));trail.push({x,y,l:1});emit(x,y);ptr.x=x;ptr.y=y;ptr.on=true}}
  fc.globalCompositeOperation='source-over';fc.clearRect(0,0,FW,FH);
- const g=fc.createLinearGradient(0,FH*.3,0,FH);g.addColorStop(0,'rgba(165,198,192,0)');g.addColorStop(.6,'rgba(165,198,192,.16)');g.addColorStop(1,'rgba(165,198,192,.3)');fc.fillStyle=g;fc.fillRect(0,0,FW,FH);
- for(const b of blobs){if(!reduce){b.x+=b.v;if(b.x<-.35)b.x=1.35;if(b.x>1.35)b.x=-.35}const x=b.x*FW,y=b.y*FH,r=b.r*FW,rg=fc.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,`rgba(178,208,202,${b.a})`);rg.addColorStop(1,'rgba(178,208,202,0)');fc.fillStyle=rg;fc.fillRect(x-r,y-r,r*2,r*2)}
+ for(const b of blobs){if(!reduce){b.x+=b.v;if(b.x<-.35)b.x=1.35;if(b.x>1.35)b.x=-.35}const x=b.x*FW,y=b.y*FH,r=b.r*FW,g=fc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(196,218,213,${b.a})`);g.addColorStop(1,'rgba(196,218,213,0)');fc.fillStyle=g;fc.fillRect(x-r,y-r,r*2,r*2)}
  fc.globalCompositeOperation='destination-out';
- for(let i=trail.length-1;i>=0;i--){const p=trail[i];p.l-=.0065;if(p.l<=0){trail.splice(i,1);continue}const x=p.x/5,y=p.y/5,r=R/5,rg=fc.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,`rgba(0,0,0,${(p.l*.92).toFixed(3)})`);rg.addColorStop(1,'rgba(0,0,0,0)');fc.fillStyle=rg;fc.fillRect(x-r,y-r,r*2,r*2)}
+ for(let i=trail.length-1;i>=0;i--){const p=trail[i];p.l-=.0065;if(p.l<=0){trail.splice(i,1);continue}const x=p.x/5,y=p.y/5,r=R/5,g=fc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(0,0,0,${(p.l*.95).toFixed(3)})`);g.addColorStop(1,'rgba(0,0,0,0)');fc.fillStyle=g;fc.fillRect(x-r,y-r,r*2,r*2)}
  xc.clearRect(0,0,W,H);xc.globalCompositeOperation='lighter';
- if(ptr.on){const rg=xc.createRadialGradient(ptr.x,ptr.y,0,ptr.x,ptr.y,R);rg.addColorStop(0,`rgba(${col},.2)`);rg.addColorStop(1,`rgba(${col},0)`);xc.fillStyle=rg;xc.fillRect(ptr.x-R,ptr.y-R,R*2,R*2)}
+ if(ptr.on){const g=xc.createRadialGradient(ptr.x,ptr.y,0,ptr.x,ptr.y,R);g.addColorStop(0,`rgba(${col},.22)`);g.addColorStop(1,`rgba(${col},0)`);xc.fillStyle=g;xc.fillRect(ptr.x-R,ptr.y-R,R*2,R*2)}
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l<=0){parts.splice(i,1);continue}
   xc.fillStyle=xc.strokeStyle=`rgba(${p.c},${p.l.toFixed(3)})`;
   if(p.k==='dot'){xc.beginPath();xc.arc(p.x,p.y,p.r,0,7);xc.fill()}
@@ -1103,15 +971,13 @@ function frame(t){if(!running)return;
   else{const s=p.r*(1+Math.sin(p.l*14)*.45);xc.beginPath();xc.moveTo(p.x,p.y-s*2.2);xc.lineTo(p.x+s*.4,p.y-s*.4);xc.lineTo(p.x+s*2.2,p.y);xc.lineTo(p.x+s*.4,p.y+s*.4);xc.lineTo(p.x,p.y+s*2.2);xc.lineTo(p.x-s*.4,p.y+s*.4);xc.lineTo(p.x-s*2.2,p.y);xc.lineTo(p.x-s*.4,p.y-s*.4);xc.closePath();xc.fill()}}
  requestAnimationFrame(frame)}
 function fxRun(on){const want=on&&heroVis;if(want&&!running){running=true;size();requestAnimationFrame(frame)}else if(!want)running=false}
-let heroVis=true;
-const heroObs=new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;fxRun($('#v-home').classList.contains('on'))});heroObs.observe(scene);
-const sceneRO=new ResizeObserver(()=>size());sceneRO.observe(scene);
-scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.on=true;demo=null;trail.push({x:ptr.x,y:ptr.y,l:1});if(trail.length>80)trail.shift();emit(ptr.x,ptr.y);
- if(document.body.dataset.el==='luce'){const m=ovl.getScreenCTM();if(m){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());lc.setAttribute('cx',p.x.toFixed(0));lc.setAttribute('cy',p.y.toFixed(0))}}});
-scene.addEventListener('pointerleave',()=>{ptr.on=false;lc.setAttribute('cx',-600)});
-const hero=$('#hero');
-const setMode=m=>{hero.dataset.mode=m;$('#t-map').setAttribute('aria-pressed',m==='map');$('#t-list').setAttribute('aria-pressed',m==='list')};
-$('#t-map').onclick=()=>setMode('map');$('#t-list').onclick=()=>setMode('list');
+const heroObs=new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;fxRun($('#v-home').classList.contains('on'))});heroObs.observe(hero);
+const heroRO=new ResizeObserver(()=>size());heroRO.observe(hero);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.on=true;demo=null;trail.push({x:ptr.x,y:ptr.y,l:1});if(trail.length>80)trail.shift();emit(ptr.x,ptr.y);
+ hero.style.setProperty('--mx',ptr.x+'px');hero.style.setProperty('--my',ptr.y+'px');hero.classList.add('touch');clearTimeout(veilT);veilT=setTimeout(()=>hero.classList.remove('touch'),900);
+ if(document.body.dataset.el==='luce'){const q=runes.getBoundingClientRect();runes.style.setProperty('--rx',(e.clientX-q.left)+'px');runes.style.setProperty('--ry',(e.clientY-q.top)+'px')}});
+hero.addEventListener('pointerleave',()=>{ptr.on=false;hero.classList.remove('touch')});
+const topbar=$('#top');addEventListener('scroll',()=>topbar.classList.toggle('solid',scrollY>40),{passive:true});
 
 /* ================= BIBLIOTECA E GRIMORIO ================= */
 function renderBook(){
@@ -1121,7 +987,7 @@ function renderBook(){
  $('#toc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.getElementById(b.dataset.ch).scrollIntoView({behavior:reduce?'auto':'smooth'})});
  const tocObs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$('#toc button').forEach(b=>b.classList.toggle('on',b.dataset.ch===x.target.id))}),{rootMargin:'-30% 0px -60% 0px'});ch.forEach(c=>tocObs.observe(c));
  $('#vie').innerHTML=VIE.map(v=>`<div class="via" style="--c:${EL[v.id].c}"><h3>${sig(v.id)}${esc(v.n)}</h3><p class="p">${esc(v.p)}</p><ul>${v.a.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul>${v.x?`<p class="x">${esc(v.x)}</p>`:''}</div>`).join('');
- $('#suitetypes').innerHTML=STYPES.map(([n,d])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('');
+ $('#suitetypes').innerHTML=STYPES.map(([n,d])=>`<div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('');
  $('#r-dots').innerHTML=[0,1,2,3,4].map(n=>`<button data-n="${n}" aria-pressed="${n===2}">${n}</button>`).join('')}
 const segPick=(id,cb)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',$(id)).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b,[...$(id).children].indexOf(b))});
 let rDots=2,rPos=1,rEff=1,rLine='';const rBon=new Set();
@@ -1135,62 +1001,59 @@ function initRoller(){
   rLine=`Tiro: ${n}d${zero?' (zero pallini, tengo il più basso)':''} → ${d.join(', ')} · ${o.t} · posizione ${POSN[rPos]} · effetto ${EFFN[rEff]}${rBon.size?' · bonus: '+[...rBon].join(', '):''}`;$('#r-line').textContent=rLine};
  $('#r-copy').onclick=()=>{if(!rLine){toast('Prima tira i dadi');return}try{navigator.clipboard.writeText(rLine).then(()=>toast('Tiro copiato','Incollalo nel tuo post')).catch(()=>toast('Copia non riuscita','Seleziona il testo a mano'))}catch(e){toast('Copia non riuscita','Seleziona il testo a mano')}}}
 
-/* ================= SEZIONE, TOPIC, SCHEDA ================= */
+/* ================= SEZIONE, GIOCATA, SCHEDA ================= */
 function renderSez(id){const s=SEZ.find(x=>x.id===id)||(id==='vespro'&&vespro?VESPRO:null);if(!s){location.hash='home';return}
- const rows=s.t.map((t,i)=>{const lk=s.id==='lago'&&i===0,at=lk?'data-go="topic-lago"':'data-toast="Topic di esempio: nel prototipo è aperto solo «Il lago non riflette le stelle», nella sezione Il Lago."';
-  return `<tr class="go" ${at} tabindex="0"><td><b>${esc(t[0])}</b>${t[5]} risposte</td><td data-l="Partecipanti"><span class="faces">${faces(t[1])||'<span class="muted">anonimi</span>'}</span></td><td data-l="Momento"><span class="chip ${t[2]==='Coprifuoco'?'night':'day'}">${esc(t[2])}</span></td><td data-l="Stato"><span class="chip${t[3]==='In corso'?' on':''}">${esc(t[3])}</span></td><td data-l="Ultimo">${esc(t[4])}</td></tr>`}).join('');
- $('#v-sezione').innerHTML=`<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Alfea</a><span>/</span><a href="#home">La mappa</a><span>/</span><span>${esc(s.n)}</span></div><h1>${esc(s.n)}</h1><p class="lead">${esc(s.d)}</p></div></div>
- <div class="wrap band" style="padding-top:28px"><div class="tbar"><div class="subs" style="margin:0">${s.sub.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><button class="btn" data-toast="Prototipo: qui si apre il modulo di apertura, con luogo, momento, obiettivo e Orologio del topic.">Apri un topic</button></div>
- <div style="overflow-x:auto;margin-top:18px"><table class="topics stack"><thead><tr><th>Topic</th><th>Partecipanti</th><th>Momento</th><th>Stato</th><th>Ultimo</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+ const rows=s.t.map((t,i)=>{const lk=s.id==='lago'&&i===0,at=lk?'data-go="topic-lago"':'data-toast="Giocata di esempio: nel prototipo è aperta solo «Il lago non riflette le stelle», al Lago."';
+  return `<tr class="go" ${at} tabindex="0"><td><b>${esc(t[0])}</b>${t[5]} risposte</td><td data-l="Personaggi"><span class="faces">${faces(t[1])||'<span class="muted">anonimi</span>'}</span></td><td data-l="Momento"><span class="chip ${t[2]==='Coprifuoco'?'night':'day'}">${esc(t[2])}</span></td><td data-l="Stato"><span class="chip${t[3]==='In corso'?' on':''}">${esc(t[3])}</span></td><td data-l="Ultimo">${esc(t[4])}</td></tr>`}).join('');
+ $('#v-sezione').innerHTML=phead(SIMG[s.id],`<a href="#home">Alfea</a><span>/</span><a href="#luoghi">I luoghi</a><span>/</span><span>${esc(s.n)}</span>`,esc(s.n),esc(s.d),ZONE[s.id]||'Dentro la Barriera')+
+ `<div class="wrap band" style="padding-top:40px"><div class="tbar"><div style="display:flex;gap:8px;flex-wrap:wrap">${s.sub.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><button class="btn" data-toast="Prototipo: qui si apre il modulo per una nuova giocata, con luogo, momento, obiettivo e Orologio.">Apri una giocata</button></div><div style="overflow-x:auto;margin-top:26px"><table class="topics stack"><thead><tr><th>Giocata</th><th>Personaggi</th><th>Momento</th><th>Stato</th><th>Ultimo</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
 function postHTML(p,i){const g=PG[p.pg],e=EL[g.el],su=SUITES.find(s=>s.id===g.suite);
- return `<div class="post" style="--c:${e.c}"><aside><span class="por">${portrait(p.pg)}</span><b><a href="#scheda-${p.pg}">${esc(g.n)}</a></b><span class="vi">${sig(g.el)}${esc(VIA(g.el).n)} · ${esc(g.a)}</span><div class="meta"><span>Stress ${track(g.st,9)}</span>${g.el!=='spec'?`<span>Fiamma ${track(g.fi,4,'fi')}</span>`:''}<span>Suite <b style="font:inherit;color:var(--ink);font-weight:600">${esc(su.n)}</b></span></div></aside><article><div class="when"><span>${esc(p.t)}</span><span>#${i+1}</span></div><div class="txt">${p.txt.map(x=>`<p>${p.raw?esc(x):x}</p>`).join('')}</div>${p.roll?rollHTML(p.roll):''}${p.wit?`<p class="wit">${esc(p.wit)}</p>`:''}</article></div>`}
+ return `<div class="post" style="--c:${e.c}"><aside><div class="pt">${face(p.pg,500,625)}</div><div class="who"><b><a href="#scheda-${p.pg}">${esc(g.n)}</a></b><span class="vi">${sig(g.el)}${esc(VIA(g.el).n)} · ${esc(g.a)}</span><div class="meta"><span>Stress ${track(g.st,9)}</span>${g.el!=='spec'?`<span>Fiamma ${track(g.fi,4,'fi')}</span>`:''}<span>Suite <b style="font:600 13px var(--sans);color:var(--ink)">${esc(su.n)}</b></span></div></div></aside><article><div class="when"><span>${esc(p.t)}</span><span>#${i+1}</span></div><div class="txt">${p.txt.map(x=>`<p>${p.raw?esc(x):x}</p>`).join('')}</div>${p.roll?rollHTML(p.roll):''}${p.wit?`<p class="wit">${esc(p.wit)}</p>`:''}</article></div>`}
 function renderTopic(){
- $('#v-topic').innerHTML=`<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Alfea</a><span>/</span><a href="#sezione-lago">Il Lago</a><span>/</span><span>Topic</span></div><h1>Il lago non riflette le stelle</h1><p class="lead">Coprifuoco, notte tra il 18 e il 19 dicembre. Il pontile, il canneto, l'acqua nera.</p></div></div>
- <div class="wrap band" style="padding-top:8px">
- <div class="tinfo"><div class="card"><small>Obiettivo</small><b>Trovare il punto in cui la Barriera canta più forte e capire cosa è successo a Isla.</b></div><div class="card" style="display:flex;gap:14px;align-items:center">${clock(4,1,56)}<div><small>Orologio del topic</small><b>Siamo stati visti</b></div></div><div class="card"><small>Partecipanti</small><div class="faces" style="margin-top:8px">${faces('rhea,caspian,noor')}</div></div></div>
+ $('#v-topic').innerHTML=phead(SIMG.lago,`<a href="#home">Alfea</a><span>/</span><a href="#sezione-lago">Il Lago</a><span>/</span><span>Giocata</span>`,'Il lago non riflette le stelle','Coprifuoco, notte tra il 18 e il 19 dicembre. Il pontile, il canneto, l\'acqua nera.','Stagione III · Episodio 1')+
+ `<div class="wrap band" style="padding-top:40px"><div class="tinfo"><div><small>Obiettivo</small><b>Trovare il punto in cui la Barriera canta più forte, e capire cosa è successo a Isla.</b></div><div style="display:flex;gap:16px;align-items:center">${clock(4,1,54)}<div><small>Orologio della giocata</small><b>Siamo stati visti</b></div></div><div><small>Personaggi</small><div class="faces" style="margin-top:8px">${faces('rhea,caspian,noor')}</div></div></div>
  <div id="posts">${POSTS.map(postHTML).join('')}</div>
- <div class="card reply"><h3 style="font-size:28px">Rispondi come Rhea Calloway</h3>
- <textarea id="qr-txt" placeholder="Scrivi la tua azione. Il tiro di Noor è un critico: niente conseguenze da scegliere, stavolta."></textarea>
+ <div class="reply"><h3>Rispondi come Rhea Calloway</h3><textarea id="qr-txt" placeholder="Scrivi la tua azione. Il tiro di Noor è un critico: stavolta niente conseguenze da scegliere."></textarea>
  <div class="row"><select id="qr-az" aria-label="Azione">${Object.entries(PG.rhea.az).map(([a,n])=>`<option value="${a}">${a} (${n})</option>`).join('')}</select><select id="qr-pos" aria-label="Posizione">${POSN.map((p,i)=>`<option value="${p}"${i===1?' selected':''}>Posizione ${p}</option>`).join('')}</select><button class="btn ghost" id="qr-roll">Tira</button><span id="qr-prev" class="small muted"></span><button class="btn" id="qr-send" style="margin-left:auto">Invia</button></div>
- <p class="small muted" style="margin:0">Prototipo: il messaggio compare nel topic ma non viene salvato.</p></div></div>`;
+ <p class="small muted" style="margin:0">Prototipo: il messaggio compare nella giocata ma non viene salvato.</p></div></div>`;
  pendingRoll=null;
- $('#qr-roll').onclick=()=>{const az=$('#qr-az').value,n=PG.rhea.az[az],zero=n===0,d=Array.from({length:zero?2:n},()=>1+Math.floor(Math.random()*6)),o=outcome(zero?[Math.min(...d)]:d,false);
+ $('#qr-roll').onclick=()=>{const az=$('#qr-az').value,n=PG.rhea.az[az],zero=n===0,d=Array.from({length:zero?2:n},()=>1+Math.floor(Math.random()*6)),o=outcome(d,zero);
   pendingRoll={az,d,pos:$('#qr-pos').value,eff:'normale'};$('#qr-prev').innerHTML=`${esc(az)}: <b style="color:var(--ink)">${d.join(', ')}</b> · ${o.t}`};
  $('#qr-send').onclick=()=>{const v=$('#qr-txt').value.trim();if(!v){toast('Scrivi qualcosa prima di inviare');return}
   const p={pg:'rhea',t:'Adesso',raw:1,txt:v.split(/\n+/),roll:pendingRoll};POSTS.push(p);$('#posts').insertAdjacentHTML('beforeend',postHTML(p,POSTS.length-1));$('#qr-txt').value='';$('#qr-prev').textContent='';pendingRoll=null;toast('Messaggio inviato','Il Lago · Il lago non riflette le stelle',null,'fuoco')}}
 function renderScheda(k){const p=PG[k];if(!p){location.hash='home';return}const e=EL[p.el],v=VIA(p.el),su=SUITES.find(s=>s.id===p.suite);
  const G=[['Intuito',['Studiare','Scrutare','Rintracciare','Distillare']],['Prodezza',['Combattere','Sgattaiolare','Manovrare','Spezzare']],['Animo',['Evocare','Persuadere','Comandare','Sintonizzare']]];
- $('#v-scheda').innerHTML=`<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Alfea</a><span>/</span><a href="#arrivi">Personaggi</a><span>/</span><span>${esc(p.n)}</span></div><h1>${esc(p.n)}</h1><p class="lead">${esc(v.n)}, ${esc(p.a)}. ${esc(p.o)}.</p></div></div>
- <div class="wrap band" style="padding-top:32px"><div class="sheet" style="--c:${e.c}">
- <div class="left"><span class="por">${portrait(k)}</span><div class="card" style="padding:6px 18px"><div class="kv"><div><span>Via</span><b style="color:${e.c}">${esc(v.n)}</b></div><div><span>Anno</span><b>${esc(p.a)}</b></div><div><span>Origine</span><b>${esc(p.o)}</b></div><div><span>Emozione-àncora</span><b>${esc(p.e)}</b></div><div><span>Suite</span><b>${esc(su.n)}</b></div><div><span>Prestavolto</span><b>da scegliere</b></div></div></div></div>
+ $('#v-scheda').innerHTML=phead(SIMG.dormitori,`<a href="#home">Alfea</a><span>/</span><a href="#arrivi">Personaggi</a><span>/</span><span>${esc(p.n)}</span>`,esc(p.n),`${esc(v.n)}, ${esc(p.a)}. ${esc(p.o)}.`,'Scheda personaggio')+
+ `<div class="wrap band" style="padding-top:40px"><div class="sheet" style="--c:${e.c}">
+ <div class="left"><div class="pt">${face(k,700,875)}</div><div class="kv"><div><span>Via</span><b style="color:${e.c}">${esc(v.n)}</b></div><div><span>Anno</span><b>${esc(p.a)}</b></div><div><span>Origine</span><b>${esc(p.o)}</b></div><div><span>Emozione-àncora</span><b>${esc(p.e)}</b></div><div><span>Suite</span><b>${esc(su.n)}</b></div><div><span>Prestavolto</span><b>foto segnaposto</b></div></div></div>
  <div>
- <div class="sgrid">${G.map(([g,as])=>`<div class="card"><h3>${g}</h3>${as.map(a=>`<div class="arow"><span>${a}</span>${dots(p.az[a])}</div>`).join('')}</div>`).join('')}</div>
- <div class="sgrid" style="margin-top:12px"><div class="card"><h3>Stress</h3>${track(p.st,9)}<p class="small muted" style="margin:8px 0 0">${p.st} su 9</p></div><div class="card"><h3>Fiamma</h3>${p.el==='spec'?'<p class="small muted" style="margin:0">Gli Specialisti non hanno Fiamma.</p>':track(p.fi,4,'fi')+`<p class="small muted" style="margin:8px 0 0">${p.fi} su 4 · ${esc(p.e)}</p>`}</div><div class="card"><h3>Traumi</h3><p class="small muted" style="margin:0">Nessuno, per ora.</p></div></div>
+ <div class="sgrid">${G.map(([g,as])=>`<div><h3>${g}</h3>${as.map(a=>`<div class="arow"><span>${a}</span>${dots(p.az[a])}</div>`).join('')}</div>`).join('')}</div>
+ <div class="sgrid" style="margin-top:14px"><div><h3>Stress</h3>${track(p.st,9)}<p class="small muted" style="margin:10px 0 0">${p.st} su 9</p></div><div><h3>Fiamma</h3>${p.el==='spec'?'<p class="small muted" style="margin:0">Gli Specialisti non hanno Fiamma.</p>':track(p.fi,4,'fi')+`<p class="small muted" style="margin:10px 0 0">${p.fi} su 4 · ${esc(p.e)}</p>`}</div><div><h3>Traumi</h3><p class="small muted" style="margin:0">Nessuno, per ora.</p></div></div>
+ <div class="blk"><h3>Storia</h3><p class="bio">${esc(p.bio)}</p></div>
  <div class="blk"><h3>Abilità della Via</h3><div class="abil">${v.a.map(([t,d],i)=>{const own=p.ab.includes(i);return `<div class="${own?'own':''}"><b>${esc(t)}${own?'':' <span class="small muted" style="font-family:var(--sans)">da sbloccare</span>'}</b>${esc(d)}</div>`}).join('')}</div></div>
- <div class="blk"><h3>Legami</h3><div class="legami card" style="padding:16px 18px">${p.lg.map(([n,s,d])=>`<div><i class="${s==='+'?'p':'m'}">${s==='+'?'+':'−'}</i><div><b>${esc(n)}</b>${esc(d)}</div></div>`).join('')}</div></div>
- <div class="blk"><h3>Rifugio</h3><p class="muted" style="max-width:66ch">${esc(p.rif)}</p></div>
- <div class="blk"><h3>Storia</h3><p style="font-family:var(--serif);font-size:20px;line-height:1.55;color:#dbe7e3;max-width:66ch">${esc(p.bio)}</p></div>
+ <div class="blk"><h3>Legami</h3><div class="legami">${p.lg.map(([n,s,d])=>`<div><i class="${s==='+'?'p':'m'}">${s==='+'?'+':'−'}</i><div><b>${esc(n)}</b>${esc(d)}</div></div>`).join('')}</div></div>
+ <div class="blk"><h3>Rifugio</h3><p class="bio" style="font-size:19px">${esc(p.rif)}</p></div>
  </div></div></div>`}
 
 /* ================= POP-UP E NOTIFICHE ================= */
-const liRow=(k,b,s,t,go)=>`<a class="li" href="${go?'#'+go:'#home'}" data-close>${k?`<span class="mini" style="--c:${EL[PG[k].el].c}">${portrait(k)}</span>`:`<span class="mini" style="display:grid;place-items:center;color:var(--el)">${sig('barriera')}</span>`}<div><b>${esc(b)}</b>${s?`<span>${esc(s)}</span>`:''}</div><time>${esc(t)}</time></a>`;
+const liRow=(k,b,s,t,go)=>`<a class="li" href="${go?'#'+go:'#home'}" data-close>${k?av(k):`<span class="av" style="display:grid;place-items:center;color:var(--el)">${sig('barriera')}</span>`}<div><b>${esc(b)}</b>${s?`<span>${esc(s)}</span>`:''}</div><time>${esc(t)}</time></a>`;
 const POPS={
  tag:['Sala comune',()=>`<div class="chat" id="chat">${CHAT.map(m=>`<div class="msg"><b>${esc(m[0])}</b>${esc(m[1])}</div>`).join('')}</div><form class="chatin" id="chatf"><input type="text" id="tag-in" placeholder="Scrivi in tagboard" aria-label="Messaggio in tagboard" autocomplete="off"><button class="btn" type="submit">Invia</button></form>`],
  mp:['Messaggi',()=>MP.map(m=>liRow(m[0],m[1],m[2],m[3])).join('')],
  notif:['Notifiche',()=>NOTIF.map(n=>liRow(n[0],n[1],'',n[2],n[3])).join('')],
- cerca:['Cerca',()=>`<input type="search" id="q" placeholder="Sezioni, personaggi, topic, capitoli" aria-label="Cerca nel forum" style="width:100%"><div id="qres" style="display:grid;gap:8px"><p class="small muted" style="margin:0">Prova «lago», «Muti» o «Seren».</p></div>`],
- account:['Account',()=>`<p class="muted" style="margin:0">Stai navigando come ospite.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-toast="Prototipo: qui si apre l'accesso di ForumFree.">Accedi</button><button class="btn ghost" data-toast="Prototipo: qui si apre la registrazione di ForumFree.">Registrati</button></div><p class="small muted" style="margin:0">Nel forum questa icona apre il menu di ForumFree: profilo, impostazioni, uscita.</p>`],
- menu:['Menu',()=>[['home','La mappa'],['biblioteca','Biblioteca'],['grimorio','Grimorio'],['cronaca','Cronaca'],['fuori','Fuori dal gioco'],['arrivi','Nuovi arrivi']].map(([h,t])=>`<a class="li" style="grid-template-columns:1fr" href="#${h}" data-close><b style="font-family:var(--serif);font-size:23px;font-weight:600">${t}</b></a>`).join('')],
- cronaca:['Cronaca della Barriera',()=>BLOG.map(([d,t,s])=>`<div class="li" style="grid-template-columns:64px 1fr"><time style="font-size:13.5px;color:var(--el);font-weight:700">${esc(d)}</time><div><b>${esc(t)}</b><span>${esc(s)}</span></div></div>`).join('')]};
+ cerca:['Cerca',()=>`<input type="search" id="q" placeholder="Luoghi, personaggi, giocate, capitoli" aria-label="Cerca nel forum" style="width:100%"><div id="qres" style="display:grid;gap:8px"><p class="small muted" style="margin:0">Prova «lago», «Muti» o «Seren».</p></div>`],
+ account:['Account',()=>`<p class="muted" style="margin:0">Stai navigando come ospite.</p>`],
+ menu:['Menu',()=>[['precedenti','La storia'],['luoghi','I luoghi'],['biblioteca','Biblioteca'],['grimorio','Grimorio'],['cronaca','Cronaca'],['arrivi','Nuovi arrivi'],['soglia','Torna al Primo Mondo']].map(([h,t])=>`<a class="li" style="grid-template-columns:1fr" href="#${h}" data-close><b style="font:500 24px var(--serif)">${t}</b></a>`).join('')],
+ cronaca:['Cronaca della Barriera',()=>BLOG.map(([d,t,s])=>`<div class="li" style="grid-template-columns:64px 1fr"><time style="font-size:13px;color:var(--el);font-weight:700">${esc(d)}</time><div><b>${esc(t)}</b><span>${esc(s)}</span></div></div>`).join('')]};
 function openPop(k){const P=POPS[k];if(!P)return;lastFocus=document.activeElement;$('#pop-t').textContent=P[0];$('#pop-b').innerHTML=P[1]();$('#pop').hidden=false;
  if(k==='tag'){const c=$('#chat');$('#chatf').onsubmit=e=>{e.preventDefault();const i=$('#tag-in'),v=i.value.trim();if(!v)return;CHAT.push(['Tu',v,1]);c.insertAdjacentHTML('beforeend',`<div class="msg me"><b>Tu</b>${esc(v)}</div>`);i.value='';c.lastElementChild.scrollIntoView({block:'nearest'})};setTimeout(()=>$('#tag-in').focus(),30)}
  else if(k==='cerca'){const q=$('#q');q.oninput=()=>{$('#qres').innerHTML=search(q.value)};setTimeout(()=>q.focus(),30)}
  else setTimeout(()=>$('#pop-x').focus(),30)}
-function closePop(){if($('#pop').hidden)return;$('#pop').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function closePop(){if($('#pop').hidden)return;$('#pop').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 $('#pop-x').onclick=closePop;$('#pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});
 function search(raw){const q=raw.trim().toLowerCase();if(q.length<2)return '<p class="small muted" style="margin:0">Scrivi almeno due lettere.</p>';const r=[];
- SEZ.forEach(s=>{if((s.n+' '+s.s+' '+s.d).toLowerCase().includes(q))r.push(['sezione-'+s.id,s.n,'Sezione']);s.t.forEach((t,i)=>{if(t[0].toLowerCase().includes(q))r.push([s.id==='lago'&&i===0?'topic-lago':'sezione-'+s.id,t[0],'Topic · '+s.n])})});
- Object.keys(PG).forEach(k=>{const p=PG[k];if((p.n+' '+p.o+' '+p.bio).toLowerCase().includes(q))r.push(['scheda-'+k,p.n,'Personaggio']) });
+ SEZ.forEach(s=>{if((s.n+' '+s.s+' '+s.d).toLowerCase().includes(q))r.push(['sezione-'+s.id,s.n,'Luogo']);s.t.forEach((t,i)=>{if(t[0].toLowerCase().includes(q))r.push([s.id==='lago'&&i===0?'topic-lago':'sezione-'+s.id,t[0],'Giocata · '+s.n])})});
+ Object.keys(PG).forEach(k=>{const p=PG[k];if((p.n+' '+p.o+' '+p.bio).toLowerCase().includes(q))r.push(['scheda-'+k,p.n,'Personaggio'])});
  $$('.chap').forEach(c=>{if(c.textContent.toLowerCase().includes(q))r.push(['biblioteca',c.querySelector('h2').textContent,'Biblioteca'])});
  return r.slice(0,12).map(([h,t,k])=>`<a class="li" style="grid-template-columns:1fr auto" href="#${h}" data-close><b>${esc(t)}</b><span>${esc(k)}</span></a>`).join('')||'<p class="muted" style="margin:0">Nessun risultato.</p>'}
 function toast(txt,sub,go,icon){const box=$('#toasts'),t=document.createElement('div');t.className='toast';t.setAttribute('role','status');
@@ -1199,39 +1062,42 @@ function toast(txt,sub,go,icon){const box=$('#toasts'),t=document.createElement(
  t.onclick=()=>{if(go){if(go.startsWith('pop:'))openPop(go.slice(4));else location.hash=go}rm()};
  box.append(t);setTimeout(rm,7000);while(box.children.length>3)box.firstElementChild.remove()}
 let ai=0;
-function ambient(){if(document.visibilityState==='visible'&&$('#soglia').hidden&&$('#pop').hidden){const a=AMB[ai++%AMB.length];toast(a[0],a[1],a[2],a[3])}setTimeout(ambient,28000)}
+function ambient(){if(document.visibilityState==='visible'&&$('#soglia').hidden&&$('#pop').hidden){const a=AMB[ai++%AMB.length];toast(a[0],a[1],a[2],a[3])}setTimeout(ambient,30000)}
 
 /* ================= NAVIGAZIONE ================= */
-function show(v,arg){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
+const HOMEIDS=['precedenti','fuori','luoghi','cronaca','arrivi','ultime'];
+function show(v,arg){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.body.classList.toggle('at-home',v==='home');$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
  if(v==='sezione')renderSez(arg);if(v==='topic')renderTopic(arg);if(v==='scheda')renderScheda(arg);fxRun(v==='home')}
 function route(){const h=decodeURIComponent(location.hash.slice(1));let v='home',arg='';
+ closePop();
+ if(h==='soglia'){show('home');scrollTo(0,0);openSoglia();return}
  if(h==='biblioteca'||h==='grimorio')v=h;else if(h.startsWith('sezione-')){v='sezione';arg=h.slice(8)}else if(h.startsWith('topic-')){v='topic';arg=h.slice(6)}else if(h.startsWith('scheda-')){v='scheda';arg=h.slice(7)}
- closePop();if(h==='soglia'){show('home');scrollTo(0,0);openSoglia();return}show(v,arg);
- const el=v==='home'&&h&&h!=='home'?document.getElementById(h):null;
- if(el){$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===h));el.scrollIntoView()}else scrollTo(0,0)}
+ show(v,arg);
+ if(v==='home'&&HOMEIDS.includes(h)){$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===h));document.getElementById(h).scrollIntoView()}else scrollTo(0,0)}
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const t=e.target.closest('[data-toast],[data-go],[data-pop],[data-close],[data-open-soglia]');if(!t)return;
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPlace(b.dataset.i==='v'?'v':+b.dataset.i)});
+$('#plist').addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b&&matchMedia('(hover:hover)').matches){const i=b.dataset.i==='v'?'v':+b.dataset.i;if(i!==curPlace)showPlace(i)}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast],[data-go],[data-pop],[data-close]');if(!t)return;
  if(t.dataset.pop){e.preventDefault();openPop(t.dataset.pop);return}
- if(t.hasAttribute('data-open-soglia')){openSoglia();return}
  if(t.dataset.toast)toast(t.dataset.toast);
  if(t.dataset.go){if(location.hash==='#'+t.dataset.go)route();else location.hash=t.dataset.go}
  if(t.hasAttribute('data-close')){if(t.getAttribute('href')===location.hash)route();closePop()}});
 let kb='';
 addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(!$('#pop').hidden)closePop();else if(!$('#soglia').hidden)closeSoglia();return}
- if((e.key==='Enter'||e.key===' ')&&e.target.matches('.hs,tr[tabindex]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr[tabindex]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
  if(e.target.matches('input,textarea,select')||e.key.length!==1)return;
  kb=(kb+e.key.toLowerCase()).slice(-6);
- if(kb==='sangue'&&!vespro){vespro=true;sset('alfea-vespro','1');setEl('sangue');renderFactions();renderSecs();setMode('list');toast('Hai pronunciato la parola proibita','La Congrega del Vespro ti ha notato. Guarda tra le Sezioni.','sezione-vespro','sangue')}});
+ if(kb==='sangue'&&!vespro){vespro=true;sset('alfea-vespro','1');setEl('sangue');renderFactions();renderPlaces();toast('Hai pronunciato la parola proibita','La Congrega del Vespro ti ha notato. Cercala tra i luoghi.','luoghi','sangue')}});
 
 /* ================= AVVIO ================= */
-drawScene();renderHome();renderBook();initRoller();
+renderHome();renderBook();initRoller();
 const saved=sget('alfea-el');if(saved&&EL[saved]&&(saved!=='sangue'||vespro))document.body.dataset.el=saved;
 renderMine();tick();setInterval(tick,30000);
-if(innerWidth<900)setMode('list');
 route();
-if(!sget('alfea-seen'))openSoglia();else if(!location.hash||location.hash==='#home')demo={t0:performance.now()};
-setTimeout(ambient,9000);
+if(!sget('alfea-seen')&&location.hash!=='#soglia')openSoglia();else if(!location.hash||location.hash==='#home')demo={t0:performance.now()};
+setTimeout(ambient,12000);
+(window.requestIdleCallback||setTimeout)(()=>SEZ.forEach(s=>{const i=new Image();i.src=U(SIMG[s.id],1600)}));
 }
 </script>
 </body>
