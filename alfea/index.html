@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfea GDR</title>
+<meta name="claude:search" content="Prototipo di sito per un GDR play-by-forum ispirato a Fate: The Winx Saga, ambientato ad Alfea con personaggi e storia originali. Si sceglie un elemento magico, si dirada la nebbia sulla mappa notturna del collegio e si naviga tra sezioni, ambientazione, sistema Forged in the Dark con tiratore di dadi, topic e schede personaggio. Look notturno da bosco nebbioso, verde-acqua scuro con la luce iridescente della Barriera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Base: palette notturna del bosco, accento = elemento scelto ===== */
+:root{color-scheme:dark;--bg:#07110f;--s1:#0c1a18;--s2:#11231f;--s3:#183029;--line:rgba(190,232,220,.13);--line2:rgba(190,232,220,.24);--ink:#e8f1ee;--ink2:#a6bcb6;--ink3:#728d86;--bar:#8fead9;--el:#8fead9;--elrgb:143,234,217;--warm:#ffcf8a;--bad:#ff7a7a;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+body[data-el=fuoco]{--el:#ff7d47;--elrgb:255,125,71}
+body[data-el=acqua]{--el:#4fbcf0;--elrgb:79,188,240}
+body[data-el=terra]{--el:#8acb6c;--elrgb:138,203,108}
+body[data-el=aria]{--el:#b4dcff;--elrgb:180,220,255}
+body[data-el=mente]{--el:#c6a0ff;--elrgb:198,160,255}
+body[data-el=luce]{--el:#ffd873;--elrgb:255,216,115}
+body[data-el=spec]{--el:#d5dee1;--elrgb:213,222,225}
+body[data-el=sangue]{--el:#e2394f;--elrgb:226,57,79}
+*{box-sizing:border-box;min-width:0}
+html{overflow-y:scroll;scrollbar-gutter:stable;scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0;letter-spacing:.005em}
+p{margin:0 0 .9em}
+:focus-visible{outline:2px solid var(--el);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(44px,6vw,84px)}
+.view{display:none}.view.on{display:block}
+.muted{color:var(--ink2)}.small{font-size:13.5px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sig{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--el);color:#071210;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(var(--elrgb),.35)}
+.btn.ghost{background:rgba(8,20,18,.55);color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--el);box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:13px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.chip.on{color:var(--el);border-color:rgba(var(--elrgb),.5);background:rgba(var(--elrgb),.08)}
+.chip.night{color:#b9c7ff;border-color:rgba(185,199,255,.35)}
+.chip.day{color:var(--warm);border-color:rgba(255,207,138,.35)}
+.head2{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head2 h2{font-size:clamp(32px,4.2vw,50px)}
+.head2 p{margin:6px 0 0;color:var(--ink2);max-width:60ch}
+.card{background:linear-gradient(180deg,var(--s1),var(--s2));border:1px solid var(--line);border-radius:16px}
+.dots{display:inline-flex;gap:4px}.dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--line2)}.dots i.f{background:var(--el);border-color:var(--el)}
+.track{display:inline-flex;gap:3px;flex:none}.track i{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--line2)}.track i.f{background:var(--ink2);border-color:var(--ink2)}.track.fi i{border-radius:50%;transform:rotate(45deg);border-radius:2px}.track.fi i.f{background:var(--el);border-color:var(--el)}
+.clk path{transition:fill-opacity .3s}
+.sample{font-size:13px;color:var(--ink3);margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Barra in alto ===== */
+.top{position:sticky;top:0;z-index:40;height:64px;background:rgba(6,15,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{height:100%;display:flex;align-items:center;gap:22px;max-width:none}
+.logo{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.22em;padding-left:.1em;display:flex;align-items:center;gap:10px}
+.logo b{flex:none;display:block;width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--el);box-shadow:0 0 12px rgba(var(--elrgb),.7)}
+.nav{display:flex;gap:4px}
+.nav a{padding:8px 14px;border-radius:999px;color:var(--ink2);font-weight:600;font-size:15px}
+.nav a:hover,.nav a.on{color:var(--ink);background:rgba(var(--elrgb),.1)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:2px}
+.tb{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--ink2)}
+.tb:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.tb .badge{position:absolute;top:8px;right:8px;min-width:16px;height:16px;border-radius:8px;background:var(--el);color:#071210;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.mybadge{margin-left:8px;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 10px;border-radius:999px;border:1px solid rgba(var(--elrgb),.45);color:var(--el);font-weight:700;font-size:14px;background:rgba(var(--elrgb),.07)}
+.menu-btn{display:none}
+@media (max-width:860px){.nav{display:none}.menu-btn{display:grid}.mybadge span{display:none}.mybadge{padding:0 10px}.logo{font-size:23px}}
+@media (max-width:420px){.tb.hide-s{display:none}}
+
+/* ===== Soglia (scelta dell'elemento) ===== */
+.soglia{position:fixed;inset:0;z-index:90;display:grid;place-items:center;overflow-y:auto;overscroll-behavior:contain;padding:28px 16px;background:radial-gradient(120% 80% at 50% 110%,#16352f 0%,#0a1816 45%,#050c0b 100%)}
+.soglia[hidden]{display:none}
+.soglia::before{content:"";position:fixed;inset:-10% 46% -10% 46%;background:repeating-linear-gradient(180deg,rgba(143,234,217,0) 0 14px,rgba(143,234,217,.22) 14px 15px),linear-gradient(90deg,transparent,rgba(var(--elrgb),.28),transparent);background-size:100% 600px,100% 100%;animation:veil 7s linear infinite;filter:blur(.5px);pointer-events:none}
+@keyframes veil{to{background-position:0 600px,0 0}}
+.soglia .in{position:relative;max-width:880px;text-align:center;transition:opacity .6s,transform .9s}
+.soglia.cross .in{opacity:0;transform:scale(1.08)}
+.soglia.cross{transition:opacity .9s .3s;opacity:0}
+.soglia h1{font-size:clamp(64px,11vw,128px);letter-spacing:.16em;padding-left:.16em;font-weight:600}
+.soglia .lead{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.4vw,27px);color:var(--ink2);margin:8px auto 30px;max-width:34ch;line-height:1.3}
+.soglia h2{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:14px}
+.els{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:left}
+.elb{display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(10,24,21,.72);transition:border-color .2s,transform .2s,background .2s;--c:#8fead9}
+.elb .sig{width:28px;height:28px;color:var(--c)}
+.elb b{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1}
+.elb span{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.elb:hover{border-color:var(--c);transform:translateY(-2px)}
+.elb[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#0a1815);box-shadow:0 0 0 1px var(--c),0 10px 40px -10px var(--c)}
+.soglia .go{margin-top:26px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.soglia .go .btn[disabled]{opacity:.35;pointer-events:none}
+@media (max-width:720px){.els{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Hero: la mappa notturna di Alfea ===== */
+.hero{position:relative;height:calc(100svh - 64px);min-height:600px;max-height:980px;overflow:hidden;background:#06100e}
+.scene,.scene svg,.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.scene canvas{pointer-events:none}
+#fog{image-rendering:auto}
+.hs{cursor:pointer}
+.hs .dot{fill:var(--el)}
+.hs .ring{fill:none;stroke:var(--el);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
+.hs .lbl{font:600 23px var(--serif);fill:#f2f7f5;text-anchor:middle;paint-order:stroke;stroke:rgba(4,12,10,.85);stroke-width:5px;stroke-linejoin:round}
+.hs .sub{font:500 14px var(--sans);fill:#cfe0db;text-anchor:middle;paint-order:stroke;stroke:rgba(4,12,10,.9);stroke-width:4px;opacity:0;transition:opacity .2s}
+.hs:hover .sub,.hs:focus .sub{opacity:1}
+.hs:hover .lbl{fill:var(--el)}
+.hs:focus{outline:none}.hs:focus-visible .ring{stroke-width:4}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.runes{display:none}
+body[data-el=luce] .runes{display:inline}
+.runes text{font:italic 600 30px var(--serif);fill:#fff1c4;text-anchor:middle}
+.runes .rr{font:400 22px var(--serif);letter-spacing:.4em;fill:#ffe39a}
+.hero-ui{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto 1fr auto;gap:18px;padding:clamp(20px,3.2vw,44px)}
+.hero-ui>*{pointer-events:auto}
+.htitle{grid-column:1;grid-row:1;max-width:560px;pointer-events:none}
+.htitle .kick{font-size:14px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.htitle .kick i{width:22px;height:1px;background:var(--el)}
+.htitle h1{font-size:clamp(78px,10vw,140px);font-weight:600;letter-spacing:.06em;margin:6px 0 4px;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.htitle .tag{font-family:var(--serif);font-size:clamp(20px,2vw,25px);font-style:italic;line-height:1.3;color:#d8e6e2;max-width:30ch;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.htitle .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;pointer-events:auto}
+.status{position:absolute;top:clamp(20px,3.2vw,44px);right:clamp(20px,3.2vw,44px);width:340px;display:flex;flex-direction:column;gap:10px;z-index:2}
+.pane{background:rgba(6,16,14,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.pane h3{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--ink2);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.now-t{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1}
+.now-l{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.bar-clk{display:flex;gap:14px;align-items:center}
+.bar-clk b{font-family:var(--serif);font-size:24px;font-weight:600;display:block;line-height:1.05}
+.bar-clk p{margin:4px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.4}
+.linkish{color:var(--el);font-weight:600;font-size:13.5px}
+.mine{display:flex;gap:12px;align-items:flex-start}
+.mine .sig{width:30px;height:30px;color:var(--el);margin-top:2px}
+.mine b{font-family:var(--serif);font-size:22px;display:block;line-height:1.1}
+.mine p{margin:3px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.4}
+.hint{grid-column:1;grid-row:3;align-self:end;font-size:13.5px;color:#c4d6d1;display:flex;align-items:center;gap:8px;text-shadow:0 1px 8px #000;pointer-events:none}
+.hint i{width:8px;height:8px;border-radius:50%;background:var(--el);box-shadow:0 0 10px var(--el)}
+.toggle{grid-column:2;grid-row:3;justify-self:end;align-self:end;display:flex;padding:4px;border-radius:999px;background:rgba(6,16,14,.8);border:1px solid var(--line2)}
+.toggle button{min-height:38px;padding:0 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink2)}
+.toggle button[aria-pressed=true]{background:var(--el);color:#071210}
+.secs{position:absolute;left:0;right:0;bottom:84px;display:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px clamp(20px,3.2vw,44px) 10px;scrollbar-width:thin}
+.hero[data-mode=list] .secs{display:flex}
+.hero[data-mode=list] .hs-layer{display:none}
+.sec{scroll-snap-align:start;flex:0 0 230px;display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:14px;background:rgba(6,16,14,.82);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s}
+.sec:hover{border-color:var(--el)}
+.sec b{font-family:var(--serif);font-size:24px;line-height:1.05}
+.sec span{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.sec em{font-style:normal;font-size:13px;color:var(--el);margin-top:auto;padding-top:8px}
+.sec.vespro{border-color:rgba(226,57,79,.6);background:rgba(40,6,12,.85)}
+@media (max-width:899px){
+ .hero{height:auto;min-height:0;max-height:none;overflow:visible}
+ .scene{position:relative;height:74svh;min-height:520px;overflow:hidden}
+ .hero-ui{position:absolute;inset:0;bottom:auto;height:74svh;min-height:520px;grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .toggle,.hint{display:none}
+ .hs-layer{display:none}
+ .secs{display:flex;bottom:auto;top:calc(max(74svh,520px) - 150px)}
+ .status{position:static;width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));padding:16px max(16px,4vw) 0}
+ .pane{background:var(--s1)}
+}
+#stars .tw{animation:tw 3.2s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.12}}
+.shim{animation:shim 10s linear infinite}
+@keyframes shim{to{stroke-dashoffset:-400}}
+
+/* ===== Fuori dal gioco ===== */
+.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ogt{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:22px;border-radius:16px;background:linear-gradient(160deg,var(--s2),var(--s1) 60%);border:1px solid var(--line);transition:border-color .2s,transform .2s;overflow:hidden}
+.ogt::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(var(--elrgb),.12),transparent 70%);transition:opacity .3s;opacity:0}
+.ogt:hover{border-color:rgba(var(--elrgb),.55);transform:translateY(-2px)}
+.ogt:hover::after{opacity:1}
+.ogt .ico{grid-row:1/4;width:40px;height:40px;color:var(--el);stroke-width:1.3;margin-top:2px}
+.ogt b{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.05}
+.ogt span{color:var(--ink2);font-size:14.5px}
+.ogt small{font-size:13px;color:var(--ink3);display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.ogt small b{font:inherit;color:var(--ink2);font-weight:700}
+@media (max-width:900px){.og{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.og{grid-template-columns:1fr}}
+
+/* ===== Cronaca ===== */
+.cron{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.story{font-family:var(--serif);font-size:clamp(20px,1.8vw,23px);line-height:1.5;color:#dbe7e3}
+.story p:first-child::first-letter{float:left;font-size:4.1em;line-height:.8;padding:6px 10px 0 0;color:var(--el);font-weight:700}
+.event{margin-top:22px;display:flex;gap:18px;align-items:center;padding:18px 20px;border-radius:16px;border:1px solid rgba(var(--elrgb),.4);background:linear-gradient(110deg,rgba(var(--elrgb),.12),transparent 70%)}
+.event .n{font-family:var(--serif);font-size:58px;font-weight:700;line-height:.9;color:var(--el);text-align:center;min-width:64px}
+.event .n small{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:4px}
+.event b{font-family:var(--serif);font-size:25px;display:block;line-height:1.1}
+.event p{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
+.factions{display:grid;gap:10px}
+.fac{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:14px 18px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
+.fac b{font-family:var(--serif);font-size:22px;display:block;line-height:1.1}
+.fac span{font-size:13.5px;color:var(--ink2);display:block}
+.fac .cl{font-size:14px;color:var(--ink);text-align:right;font-weight:600}
+.fac .cl small{display:block;font-weight:500;color:var(--ink3);font-size:13px}
+.fac.hidden b{color:var(--ink3);font-style:italic}
+.luce-hint{font-size:13.5px;color:var(--ink3);margin-top:14px;font-style:italic}
+@media (max-width:900px){.cron{grid-template-columns:1fr}}
+@media (max-width:480px){.fac{grid-template-columns:52px 1fr}.fac .cl{grid-column:2;text-align:left}}
+
+/* ===== Nuovi arrivi, suite, messaggi ===== */
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);transition:border-color .2s;--c:#8fead9}
+.pc:hover{border-color:var(--c)}
+.por{display:block;width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#0b1715}
+.por svg{display:block;width:100%;height:100%}
+.pc b{font-family:var(--serif);font-size:24px;line-height:1.05;display:block}
+.pc .vi{font-size:13.5px;color:var(--c);font-weight:600;display:flex;align-items:center;gap:6px;margin:4px 0 2px}
+.pc .vi .sig{width:16px;height:16px}
+.pc .or{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.th{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.3;color:#e3d8ff;filter:blur(4.5px);user-select:none}
+.th-lock{font-size:12.5px;color:var(--ink3);margin-top:4px;display:block}
+body[data-el=mente] .th{filter:none;user-select:auto}
+body[data-el=mente] .th-lock{display:none}
+@media (max-width:1000px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.latest{display:grid}
+.lt{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line)}
+.lt:hover b{color:var(--el)}
+.mini{width:44px;height:44px;border-radius:50%;overflow:hidden;display:block;border:1.5px solid var(--c,#8fead9)}
+.mini svg{width:100%;height:100%;display:block}
+.lt b{font-family:var(--serif);font-size:20px;line-height:1.15;display:block;transition:color .2s}
+.lt span{font-size:13.5px;color:var(--ink2)}
+.lt time{font-size:13px;color:var(--ink3);white-space:nowrap}
+.balance{display:grid;gap:10px}
+.bal{display:grid;grid-template-columns:110px 1fr 30px;gap:12px;align-items:center;font-size:14.5px}
+.bal .b{height:10px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
+.bal .b i{display:block;height:100%;border-radius:5px}
+.bal b{text-align:right;font-weight:700}
+.suites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.su{padding:16px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
+.su b{font-family:var(--serif);font-size:22px;display:block;line-height:1.1}
+.su .ty{font-size:13px;color:var(--el);font-weight:600}
+.su .mem{display:flex;margin:10px 0}
+.su .mem .mini{width:32px;height:32px;margin-right:-8px;border-color:var(--s1)}
+.su .meter{font-size:13px;color:var(--ink2);display:grid;grid-template-columns:70px 1fr;gap:4px 8px;align-items:center}
+@media (max-width:1000px){.suites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.suites{grid-template-columns:1fr}}
+
+/* ===== Footer ===== */
+footer{border-top:1px solid var(--line);background:#050d0b;padding:40px 0 60px;margin-top:20px}
+footer .wrap{display:flex;gap:24px 48px;flex-wrap:wrap;justify-content:space-between;align-items:start}
+footer .logo{font-size:24px}
+footer p{color:var(--ink3);font-size:13.5px;max-width:52ch;margin:10px 0 0}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--ink3)}
+.stats b{display:block;font-family:var(--serif);font-size:30px;color:var(--ink);font-weight:600;line-height:1}
+
+/* ===== Pagine interne ===== */
+.phead{position:relative;padding-block:clamp(44px,6vw,80px) 34px;border-bottom:1px solid var(--line);background:radial-gradient(90% 140% at 85% 0%,rgba(var(--elrgb),.16),transparent 60%),linear-gradient(180deg,#0b1a17,var(--bg));overflow:hidden}
+.crumb{font-size:14px;color:var(--ink2);display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.crumb a:hover{color:var(--el)}
+.phead h1{font-size:clamp(44px,6.5vw,84px);font-weight:600}
+.phead .lead{font-family:var(--serif);font-size:clamp(20px,2vw,25px);font-style:italic;color:#d5e3de;max-width:52ch;margin-top:10px;line-height:1.35}
+.book{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.toc{position:sticky;top:88px;display:grid;gap:2px}
+.toc button{text-align:left;padding:8px 12px;border-radius:10px;color:var(--ink2);font-size:14.5px;font-weight:500;min-height:40px}
+.toc button:hover,.toc button.on{color:var(--ink);background:rgba(var(--elrgb),.1)}
+.chap{padding-block:8px 34px;border-bottom:1px solid var(--line);margin-bottom:34px;max-width:72ch}
+.chap h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:14px}
+.chap p{font-size:17px;color:#d3e0dc}
+.chap .q{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--ink);border-left:2px solid var(--el);padding-left:18px;margin:18px 0}
+.elgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.elc{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--s1);--c:#fff}
+.elc b{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:22px;color:var(--c)}
+.elc span{font-size:14px;color:var(--ink2);line-height:1.45;display:block;margin-top:4px}
+@media (max-width:760px){.elgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.elgrid{grid-template-columns:1fr}}
+.tl{display:grid;gap:0;margin-top:10px}
+.tl div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl b{font-family:var(--serif);font-size:19px;color:var(--el)}
+.tl span{font-size:15.5px;color:#d3e0dc}
+.tl div.now{background:linear-gradient(90deg,rgba(var(--elrgb),.1),transparent)}
+@media (max-width:820px){.book{grid-template-columns:1fr}.toc{position:static;display:flex;overflow-x:auto;gap:4px}.toc button{flex:none}}
+@media (max-width:520px){.tl div{grid-template-columns:1fr;gap:2px}}
+
+/* ===== Grimorio ===== */
+.roller{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;overflow:hidden}
+.roller .ctl{padding:24px;display:grid;gap:16px;border-right:1px solid var(--line)}
+.roller .out{padding:24px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(100% 100% at 50% 0%,rgba(var(--elrgb),.08),transparent 70%)}
+.fld{display:grid;gap:8px}
+.fld>span{font-size:13.5px;font-weight:600;color:var(--ink2)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);font-weight:600;font-size:15px;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:rgba(var(--elrgb),.16);border-color:var(--el);color:var(--ink)}
+.dice{display:flex;gap:10px;flex-wrap:wrap;min-height:64px}
+.die{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-size:34px;font-weight:700;border:1.5px solid var(--line2);background:var(--s2);color:var(--ink2)}
+.die.top{border-color:var(--el);color:#071210;background:var(--el);box-shadow:0 0 24px rgba(var(--elrgb),.45)}
+.die.spin{animation:dz .5s ease-out}
+@keyframes dz{0%{transform:rotate(-30deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.res b{font-family:var(--serif);font-size:34px;display:block;line-height:1.05}
+.res p{margin:6px 0 0;color:var(--ink2);font-size:15px}
+.copyline{font-size:13.5px;color:var(--ink2);padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.25);border:1px dashed var(--line2)}
+@media (max-width:760px){.roller{grid-template-columns:1fr}.roller .ctl{border-right:0;border-bottom:1px solid var(--line)}}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.acts .card{padding:18px}
+.acts h3{font-size:26px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.acts h3 small{font-family:var(--sans);font-size:13px;color:var(--ink3);font-weight:500}
+.acts dl{margin:0;display:grid;gap:8px}
+.acts dt{font-weight:700;color:var(--ink);font-size:15px}
+.acts dd{margin:0 0 4px;color:var(--ink2);font-size:14px;line-height:1.45}
+@media (max-width:900px){.acts{grid-template-columns:1fr}}
+.vie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.via{padding:18px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--s1)),var(--s1) 55%);--c:#fff}
+.via h3{font-size:25px;color:var(--c);display:flex;align-items:center;gap:8px}
+.via .p{font-size:14px;color:var(--ink2);font-style:italic;margin:4px 0 12px}
+.via ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.via li{font-size:14px;color:#cfdcd8;line-height:1.45}
+.via li b{color:var(--ink);display:block;font-size:14.5px}
+.via .x{margin-top:10px;font-size:13px;color:var(--ink3)}
+@media (max-width:1000px){.vie{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.vie{grid-template-columns:1fr}}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.rules .card{padding:20px}
+.rules h3{font-size:26px;margin-bottom:8px}
+.rules p,.rules li{font-size:15px;color:#cfdcd8}
+.rules ul,.rules ol{margin:0;padding-left:20px;display:grid;gap:6px}
+@media (max-width:820px){.rules{grid-template-columns:1fr}}
+.gsec{margin-bottom:56px}
+.gsec>h2{font-size:clamp(30px,3.4vw,42px)}
+.gsec>p{color:var(--ink2);max-width:70ch;margin-top:8px}
+
+/* ===== Sezione e topic ===== */
+.topics{width:100%;border-collapse:collapse}
+.topics th{font-size:13px;font-weight:600;color:var(--ink3);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.topics td{padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14.5px;color:var(--ink2)}
+.topics tr.go{cursor:pointer}
+.topics tr.go:hover td{background:rgba(var(--elrgb),.05)}
+.topics td b{font-family:var(--serif);font-size:21px;color:var(--ink);display:block;line-height:1.15}
+.faces{display:flex}.faces .mini{width:32px;height:32px;margin-right:-8px;border-color:var(--bg)}
+.subs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.tinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 30px}
+.tinfo .card{padding:16px 18px}
+.tinfo small{display:block;font-size:13px;color:var(--ink3);font-weight:600;margin-bottom:4px}
+.tinfo b{font-family:var(--serif);font-size:21px;line-height:1.2}
+@media (max-width:760px){.tinfo{grid-template-columns:1fr}}
+.post{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px;background:var(--s1);--c:#8fead9}
+.post aside{padding:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,#0b1816),#0a1513);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.post aside .por{border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.post aside b{font-family:var(--serif);font-size:24px;line-height:1.05}
+.post aside b a:hover{color:var(--c)}
+.post aside .vi{font-size:13.5px;color:var(--c);font-weight:600;display:flex;gap:6px;align-items:center}
+.post aside .vi .sig{width:16px;height:16px}
+.post aside .meta{font-size:13px;color:var(--ink2);display:grid;gap:6px}
+.post aside .meta span{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.post article{padding:24px clamp(20px,3vw,36px)}
+.post .when{font-size:13px;color:var(--ink3);margin-bottom:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.post .txt{font-family:var(--serif);font-size:20px;line-height:1.6;color:#dfe9e6;max-width:66ch}
+.post .txt p{margin-bottom:.8em}
+.post .txt q{color:var(--c);quotes:"«" "»"}
+.roll{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.22);font-size:14px;color:var(--ink2)}
+.roll .dice{min-height:0;gap:6px}
+.roll .die{width:34px;height:34px;font-size:20px;border-radius:9px}
+.roll .die.top{background:var(--c);border-color:var(--c);box-shadow:none}
+.roll b{color:var(--ink);font-weight:700}
+.wit{margin-top:8px;font-size:13.5px;color:var(--ink3);font-style:italic}
+@media (max-width:760px){.post{grid-template-columns:1fr}.post aside{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.post aside .por{width:72px}.post aside .meta{width:100%}}
+.reply{padding:20px;display:grid;gap:12px}
+.reply textarea{width:100%;min-height:150px;resize:vertical;border-radius:12px;border:1px solid var(--line2);background:#07120f;color:var(--ink);padding:14px;font:18px/1.55 var(--serif)}
+.reply .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select,input[type=text],input[type=search]{min-height:44px;border-radius:10px;border:1px solid var(--line2);background:#07120f;color:var(--ink);padding:0 12px;font:16px var(--sans)}
+
+/* ===== Scheda ===== */
+.sheet{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.sheet .left{display:grid;gap:14px;position:sticky;top:88px}
+.sheet .left .por{border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.kv{display:grid;gap:0}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv span{color:var(--ink3)}
+.kv b{font-weight:600;text-align:right}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sgrid .card{padding:16px 18px}
+.sgrid h3{font-size:23px;margin-bottom:8px}
+.arow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:15px}
+.blk{margin-top:16px}
+.blk>h3{font-size:28px;margin-bottom:10px}
+.abil{display:grid;gap:10px}
+.abil div{padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--s1);font-size:14.5px;color:var(--ink2)}
+.abil div.own{border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.abil b{color:var(--ink);font-family:var(--serif);font-size:20px;display:block}
+.legami{display:grid;gap:8px}
+.legami div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:14.5px;color:var(--ink2)}
+.legami i{font-style:normal;font-weight:700;font-size:18px;text-align:center}
+.legami i.p{color:#8fe3a8}.legami i.m{color:var(--bad)}
+.legami b{color:var(--ink);display:block}
+@media (max-width:900px){.sheet{grid-template-columns:1fr}.sheet .left{position:static;grid-template-columns:160px 1fr}.sgrid{grid-template-columns:1fr}}
+@media (max-width:480px){.sheet .left{grid-template-columns:1fr}}
+
+/* ===== Pop-up e notifiche (la scrollbar resta sempre al suo posto) ===== */
+.pop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(2,8,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pop[hidden]{display:none}
+.popc{width:min(520px,100%);max-height:min(80vh,720px);overflow:auto;overscroll-behavior:contain;border-radius:20px;background:linear-gradient(180deg,#10221e,#0a1714);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.popc header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 16px 12px 22px;background:#10221e;border-bottom:1px solid var(--line);z-index:1}
+.popc header h3{font-size:28px}
+.popb{padding:18px 22px 22px;display:grid;gap:10px}
+.li{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.li .mini{width:40px;height:40px}
+.li b{display:block;font-size:15px}
+.li span{font-size:13.5px;color:var(--ink2)}
+.li time{font-size:12.5px;color:var(--ink3)}
+.chat{display:grid;gap:8px}
+.msg{padding:10px 14px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.05);font-size:14.5px;max-width:88%}
+.msg b{font-size:13px;color:var(--el);display:block}
+.msg.me{justify-self:end;border-radius:14px 14px 4px 14px;background:rgba(var(--elrgb),.15)}
+.chatin{display:flex;gap:8px;margin-top:6px}
+.chatin input{flex:1}
+.toasts{position:fixed;left:16px;bottom:16px;z-index:70;display:grid;gap:8px;width:min(360px,calc(100vw - 32px))}
+.toast{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:rgba(8,20,18,.94);border:1px solid rgba(var(--elrgb),.4);box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:14px;cursor:pointer;animation:tin .4s ease-out}
+.toast .sig{color:var(--el)}
+.toast small{display:block;color:var(--ink3);font-size:12.5px}
+.toast.out{opacity:0;transform:translateX(-20px);transition:.4s}
+@keyframes tin{from{opacity:0;transform:translateY(16px)}}
+
+.post .track i{width:10px;height:10px}
+.post .track.fi i.f,.sheet .track.fi i.f,.sheet .dots i.f{background:var(--c);border-color:var(--c)}
+@media (max-width:899px){.hero-ui::before{content:"";position:absolute;inset:0 0 35% 0;background:linear-gradient(180deg,rgba(4,10,9,.75),rgba(4,10,9,.35) 60%,transparent);pointer-events:none}.htitle{position:relative}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink3);font-size:13px}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
+</style>
+</head>
+<body data-el="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="s-fuoco" viewBox="0 0 24 24"><path d="M12 2.5c1.2 4 5.5 5.6 5.5 10.6a5.5 5.5 0 0 1-11 0c0-2.8 1.6-3.9 2.2-5.6.6 1.6 1.7 2.4 2.8 2.8C11.2 7.8 11.4 5.3 12 2.5z"/></symbol>
+ <symbol id="s-acqua" viewBox="0 0 24 24"><path d="M12 2.8s6.2 7.1 6.2 11.4a6.2 6.2 0 0 1-12.4 0C5.8 9.9 12 2.8 12 2.8z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+ <symbol id="s-terra" viewBox="0 0 24 24"><path d="M5 19.5c0-8.4 6.1-14.5 14.5-14.5 0 8.4-6.1 14.5-14.5 14.5z"/><path d="M5 19.5l8.5-8.5"/></symbol>
+ <symbol id="s-aria" viewBox="0 0 24 24"><path d="M3 8.5h10a3 3 0 1 0-3-3M3 13h14.5a3 3 0 1 1-3 3M3 17.5h6.5"/></symbol>
+ <symbol id="s-mente" viewBox="0 0 24 24"><path d="M2.5 12s3.8-6.2 9.5-6.2 9.5 6.2 9.5 6.2-3.8 6.2-9.5 6.2S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+ <symbol id="s-luce" viewBox="0 0 24 24"><path d="M12 2.5l2 7 7.2 2.5-7.2 2.5-2 7-2-7L2.8 12 10 9.5z"/></symbol>
+ <symbol id="s-spec" viewBox="0 0 24 24"><path d="M14.5 3.5L20.5 3.4 20.4 9.4 9.6 20.2 3.7 14.3z"/><path d="M3.5 20.5l2.8-2.8M6.2 13.2l4.6 4.6"/></symbol>
+ <symbol id="s-sangue" viewBox="0 0 24 24"><path d="M12 2.8s6.2 7.1 6.2 11.4a6.2 6.2 0 0 1-12.4 0C5.8 9.9 12 2.8 12 2.8z"/><path d="M14.6 11.2a4 4 0 1 1-4.3 5.6 3.2 3.2 0 0 0 4.3-5.6z"/></symbol>
+ <symbol id="s-barriera" viewBox="0 0 24 24"><path d="M3 19a9 10 0 0 1 18 0"/><path d="M7 19a5 6 0 0 1 10 0"/><path d="M2 19h20"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 20v-4H4z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17z"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z"/><path d="M10 21h4"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.6 4.6-6.6 8-6.6s7 2 8 6.6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-uff" viewBox="0 0 24 24"><path d="M6 3h9l3.5 3.5V21H6z"/><path d="M9 9.5h6.5M9 13h6.5M9 16.5h4"/></symbol>
+ <symbol id="i-amm" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 12.2l2.6 2.6 4.6-5.4"/></symbol>
+ <symbol id="i-bib" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="M16.2 5.2l3.8 1-3.4 13.6-3.8-1"/></symbol>
+ <symbol id="i-gri" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 2h12v-4"/><path d="M12 6.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"/></symbol>
+ <symbol id="i-bac" viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/><path d="M8.5 17l-2 4M15.5 17l2 4M8 9h4M8 12.5h7.5"/></symbol>
+ <symbol id="i-sal" viewBox="0 0 24 24"><path d="M3.5 20.5V9.2L12 3.8l8.5 5.4v11.3z"/><path d="M9 20.5v-5.2h6v5.2"/><path d="M12 9.6v2.4"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#home" aria-label="Alfea, home"><b></b>ALFEA</a>
+  <nav class="nav" aria-label="Principale">
+   <a href="#home" data-nav="home">La mappa</a>
+   <a href="#biblioteca" data-nav="biblioteca">Biblioteca</a>
+   <a href="#grimorio" data-nav="grimorio">Grimorio</a>
+   <a href="#cronaca" data-nav="cronaca">Cronaca</a>
+  </nav>
+  <div class="tools">
+   <button class="tb" data-pop="tag" aria-label="Sala comune (tagboard)"><svg class="ico"><use href="#i-chat"/></svg></button>
+   <button class="tb hide-s" data-pop="mp" aria-label="Messaggi privati"><svg class="ico"><use href="#i-mail"/></svg><span class="badge">2</span></button>
+   <button class="tb" data-pop="notif" aria-label="Notifiche"><svg class="ico"><use href="#i-bell"/></svg><span class="badge">3</span></button>
+   <button class="tb" data-pop="cerca" aria-label="Cerca"><svg class="ico"><use href="#i-search"/></svg></button>
+   <button class="tb hide-s" data-pop="account" aria-label="Account"><svg class="ico"><use href="#i-user"/></svg></button>
+   <button class="tb menu-btn" data-pop="menu" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+   <button class="mybadge" id="mybadge" aria-label="Il tuo elemento"><svg class="sig"><use href="#s-barriera"/></svg><span id="myname">Scegli</span></button>
+  </div>
+ </div>
+</header>
+
+<!-- ===== Soglia ===== -->
+<div class="soglia" id="soglia" hidden role="dialog" aria-modal="true" aria-labelledby="sg-t">
+ <div class="in">
+  <h1 id="sg-t">ALFEA</h1>
+  <p class="lead">Oltre questa Barriera c'è un collegio che insegna a non bruciare. Quale magia ti risponde?</p>
+  <h2>Scegli il tuo elemento: cambierà i colori del sito e il modo in cui la tua magia attraversa la nebbia.</h2>
+  <div class="els" id="els"></div>
+  <div class="go">
+   <button class="btn" id="cross" disabled>Attraversa la Barriera</button>
+   <button class="btn ghost" id="skip">Entra senza scegliere</button>
+  </div>
+ </div>
+</div>
+
+<main>
+<!-- ===================== HOME ===================== -->
+<section class="view" id="v-home">
+ <section class="hero" id="hero" data-mode="map">
+  <div class="scene" id="scene">
+   <svg id="scn" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030908"/><stop offset=".42" stop-color="#0a1a1b"/><stop offset=".58" stop-color="#173233"/><stop offset=".66" stop-color="#27474a"/></linearGradient>
+     <radialGradient id="g-mg"><stop offset="0" stop-color="#e2f5ee" stop-opacity=".32"/><stop offset=".4" stop-color="#bfe3da" stop-opacity=".1"/><stop offset="1" stop-color="#bfe3da" stop-opacity="0"/></radialGradient>
+     <radialGradient id="g-moon" cx=".62" cy=".38"><stop offset="0" stop-color="#f7fcf9"/><stop offset=".7" stop-color="#dbece6"/><stop offset="1" stop-color="#b9d3cb"/></radialGradient>
+     <linearGradient id="g-mead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14302b"/><stop offset=".5" stop-color="#0c1d1a"/><stop offset="1" stop-color="#060f0d"/></linearGradient>
+     <linearGradient id="g-hill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1916"/><stop offset=".55" stop-color="#11241f"/><stop offset="1" stop-color="#18322c"/></linearGradient>
+     <radialGradient id="g-lake" cx=".5" cy=".45"><stop offset="0" stop-color="#123a3c"/><stop offset=".35" stop-color="#0a1d1e"/><stop offset="1" stop-color="#050c0c"/></radialGradient>
+     <radialGradient id="g-deep"><stop offset="0" stop-color="#8fead9" stop-opacity=".22"/><stop offset="1" stop-color="#8fead9" stop-opacity="0"/></radialGradient>
+     <linearGradient id="g-dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fead9" stop-opacity="0"/><stop offset=".18" stop-color="#8fead9" stop-opacity=".55"/><stop offset=".5" stop-color="#e3fff8" stop-opacity=".85"/><stop offset=".82" stop-color="#b7a6ff" stop-opacity=".55"/><stop offset="1" stop-color="#b7a6ff" stop-opacity="0"/></linearGradient>
+     <pattern id="p-hex" width="30" height="52" patternUnits="userSpaceOnUse"><path d="M15 0l15 8.7v17.3L15 34.7 0 26V8.7zM15 34.7V52" fill="none" stroke="#bff6ea" stroke-width=".7"/></pattern>
+     <clipPath id="c-dome"><path d="M240 700A540 450 0 0 1 1320 700Z"/></clipPath>
+     <radialGradient id="g-port"><stop offset="0" stop-color="#e8fff9" stop-opacity=".95"/><stop offset=".45" stop-color="#7fdcca" stop-opacity=".45"/><stop offset="1" stop-color="#7fdcca" stop-opacity="0"/></radialGradient>
+     <radialGradient id="g-win"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+     <radialGradient id="g-serra"><stop offset="0" stop-color="#b8f59c" stop-opacity=".45"/><stop offset="1" stop-color="#b8f59c" stop-opacity="0"/></radialGradient>
+     <filter id="f-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+    <rect width="1600" height="900" fill="url(#g-sky)"/>
+    <g id="stars"></g>
+    <circle cx="1030" cy="112" r="190" fill="url(#g-mg)"/>
+    <circle cx="1030" cy="112" r="38" fill="url(#g-moon)"/>
+    <circle cx="1018" cy="102" r="7" fill="#c6dcd5" opacity=".5"/><circle cx="1042" cy="128" r="5" fill="#c6dcd5" opacity=".45"/><circle cx="1046" cy="96" r="3.5" fill="#c6dcd5" opacity=".4"/>
+    <path d="M0 482C110 436 210 452 320 418S520 392 640 438 900 404 1040 426 1300 382 1430 428 1560 446 1600 436V600H0Z" fill="#1d3a39" opacity=".85"/>
+    <path d="M0 520C140 490 260 505 380 488S600 470 720 500 960 480 1100 495 1380 470 1600 492V600H0Z" fill="#16302e"/>
+    <path id="road" d="M560 566C470 552 430 528 380 516S318 498 290 494" fill="none" stroke="#3b5a55" stroke-width="2" stroke-dasharray="2 6" opacity=".8"/>
+    <path id="far" fill="#112624"/>
+    <path d="M0 566C300 544 520 562 800 588S1300 560 1600 578V900H0Z" fill="url(#g-mead)"/>
+    <path id="mid" fill="#0c1d1a"/>
+    <path d="M440 604C560 526 650 474 770 464 900 470 990 524 1130 604Z" fill="url(#g-hill)"/>
+    <path d="M770 464C900 470 990 524 1130 604H1090C990 540 900 484 770 468Z" fill="#21413a" opacity=".55"/>
+    <!-- Dormitori -->
+    <g>
+     <rect x="548" y="450" width="96" height="58" fill="#0e1f1c"/><rect x="640" y="450" width="4" height="58" fill="#2e4d47"/>
+     <path d="M541 451L596 416 651 451Z" fill="#0a1715"/><path d="M596 416L651 451H596Z" fill="#1b332e"/>
+     <g id="w-dorm"></g>
+    </g>
+    <!-- Castello -->
+    <g>
+     <rect x="620" y="382" width="28" height="90" fill="#0d1d1a"/><rect x="644" y="382" width="4" height="90" fill="#2a4842"/>
+     <path d="M615 383L634 338 653 383Z" fill="#0a1614"/><path d="M634 338L653 383H634Z" fill="#1d3631"/>
+     <rect x="650" y="318" width="38" height="154" fill="#0f201d"/><rect x="684" y="318" width="4" height="154" fill="#2e4e47"/>
+     <path d="M644 319L669 248 694 319Z" fill="#0a1614"/><path d="M669 248L694 319H669Z" fill="#1f3a34"/>
+     <rect x="688" y="382" width="174" height="92" fill="#10221e"/><rect x="858" y="382" width="4" height="92" fill="#2e4e47"/>
+     <path d="M682 383L775 334 868 383Z" fill="#0b1815"/><path d="M775 334L868 383H775Z" fill="#203b35"/>
+     <rect x="762" y="292" width="26" height="92" fill="#0f201d"/><rect x="785" y="292" width="3" height="92" fill="#2e4e47"/>
+     <path d="M756 293L775 222 794 293Z" fill="#0a1614"/><path d="M775 222L794 293H775Z" fill="#1f3a34"/>
+     <path d="M760 474V452a15 15 0 0 1 30 0v22Z" fill="#06100e"/>
+     <rect x="862" y="404" width="26" height="70" fill="#0d1d1a"/>
+     <rect x="884" y="240" width="42" height="234" fill="#10221e"/><rect x="921" y="240" width="5" height="234" fill="#33554d"/>
+     <path d="M877 241L905 156 933 241Z" fill="#0a1614"/><path d="M905 156L933 241H905Z" fill="#22403a"/>
+     <circle cx="905" cy="262" r="9" fill="#ffcf8a" opacity=".75"/><circle cx="905" cy="262" r="22" fill="url(#g-win)"/>
+     <rect x="926" y="424" width="58" height="56" fill="#0e1f1c"/><path d="M921 425L955 400 989 425Z" fill="#0a1614"/><path d="M955 400L989 425H955Z" fill="#1d3631"/>
+     <g id="w-cast"></g>
+     <path d="M775 222V200M905 156V136" stroke="#4d6f68" stroke-width="2"/><path d="M775 202l12 4-12 4M905 138l12 4-12 4" fill="#6f908a"/>
+    </g>
+    <!-- Serre -->
+    <g>
+     <ellipse cx="420" cy="560" rx="70" ry="28" fill="url(#g-serra)"/>
+     <path d="M376 576Q376 522 418 522T460 576Z" fill="#a9f0d8" fill-opacity=".08" stroke="#b9f0df" stroke-opacity=".55" stroke-width="1.5"/>
+     <path d="M397 576Q397 530 418 524M439 576Q439 530 418 524M380 552H456" fill="none" stroke="#b9f0df" stroke-opacity=".35"/>
+     <path d="M462 578Q462 548 486 548T510 578Z" fill="#a9f0d8" fill-opacity=".07" stroke="#b9f0df" stroke-opacity=".45" stroke-width="1.3"/>
+     <path d="M486 548V578" stroke="#b9f0df" stroke-opacity=".3"/>
+    </g>
+    <!-- Campo -->
+    <g>
+     <ellipse cx="1050" cy="592" rx="80" ry="13" fill="#1c3530"/>
+     <path d="M995 592V572M1022 592V570M1078 592V570M1105 592V572" stroke="#4a6b64" stroke-width="2.5"/>
+     <path d="M992 574h6M1019 572h6M1075 572h6M1102 574h6" stroke="#6b8e86" stroke-width="2"/>
+     <rect x="1118" y="570" width="40" height="22" fill="#0e1f1c"/><path d="M1113 571L1138 556 1163 571Z" fill="#1d3631"/>
+     <rect x="1130" y="578" width="6" height="8" fill="#ffcf8a" opacity=".65"/>
+    </g>
+    <!-- Lago -->
+    <g>
+     <ellipse cx="820" cy="704" rx="246" ry="38" fill="url(#g-lake)"/>
+     <ellipse cx="840" cy="706" rx="90" ry="12" fill="url(#g-deep)"/>
+     <ellipse cx="820" cy="704" rx="246" ry="38" fill="none" stroke="#2f5550" stroke-opacity=".7"/>
+     <path d="M640 686L708 700" stroke="#3d5f58" stroke-width="5" stroke-linecap="round"/>
+     <path d="M652 688v8M670 691v9M690 695v8" stroke="#2a4641" stroke-width="2"/>
+     <path d="M1010 690q6-20 3-34M1018 694q2-18 8-30M1026 694q-1-16 4-26" stroke="#1f3a35" stroke-width="2" fill="none"/>
+    </g>
+    <!-- Barriera -->
+    <g>
+     <rect x="240" y="240" width="1080" height="470" fill="url(#p-hex)" opacity=".07" clip-path="url(#c-dome)"/>
+     <path d="M240 700A540 450 0 0 1 1320 700" fill="none" stroke="#8fead9" stroke-opacity=".08" stroke-width="34"/>
+     <path d="M240 700A540 450 0 0 1 1320 700" fill="none" stroke="url(#g-dome)" stroke-width="2.4"/>
+     <path class="shim" d="M240 700A540 450 0 0 1 1320 700" fill="none" stroke="#e9fffa" stroke-opacity=".75" stroke-width="2" stroke-dasharray="2 18 40 340"/>
+    </g>
+    <!-- Bosco in primo piano -->
+    <path id="fgl" fill="#07110f"/>
+    <path id="fgr" fill="#07110f"/>
+    <!-- Aster Dell -->
+    <g opacity=".9">
+     <path d="M118 712V662h14v50M196 712V650h14v62M150 712V676h12v36" fill="#5c726d"/>
+     <path d="M118 662h14v-6h-14zM196 650h14v-6h-14z" fill="#71877f"/>
+     <path d="M128 712V686a30 30 0 0 1 60 0v26h-10V688a20 20 0 0 0-40 0v24Z" fill="#4c625d"/>
+     <path d="M104 714h120" stroke="#3a4f4a" stroke-width="5"/>
+     <circle cx="168" cy="700" r="4" fill="#ffb36b" opacity=".8"/><circle cx="168" cy="700" r="16" fill="url(#g-win)"/>
+    </g>
+    <!-- Portale -->
+    <g>
+     <ellipse cx="1482" cy="640" rx="44" ry="58" fill="url(#g-port)" opacity=".75"/>
+     <path d="M1452 692V600l10-4v96zM1504 692V600l-10-4v96z" fill="#58706b"/>
+     <path d="M1444 600l38-14 38 14-6 6-32-11-32 11z" fill="#6c847e"/>
+    </g>
+    <path id="fgb" fill="#040a09"/>
+   </svg>
+   <canvas id="fog" aria-hidden="true"></canvas>
+   <canvas id="fx" aria-hidden="true"></canvas>
+   <svg id="ovl" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+     <radialGradient id="g-lm"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+     <mask id="m-lu" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#000"/><circle id="lc" cx="-600" cy="-600" r="190" fill="url(#g-lm)"/></mask>
+    </defs>
+    <g class="runes" mask="url(#m-lu)" aria-hidden="true">
+     <path id="rn" fill="none" stroke="#ffe7a6" stroke-width="1.6" stroke-linecap="round"/>
+     <text x="820" y="650">Sotto il lago dorme la tredicesima voce</text>
+     <text x="1390" y="700" style="font-size:24px">Sono otto. Domani nove.</text>
+     <text x="190" y="612" style="font-size:24px">La pagina mancante non è in Biblioteca</text>
+    </g>
+    <g class="hs-layer" id="hsl"></g>
+   </svg>
+  </div>
+  <div class="hero-ui">
+   <div class="htitle">
+    <div class="kick"><i></i>Fate: The Winx Saga · GDR su ForumFree</div>
+    <h1>Alfea</h1>
+    <p class="tag">La Barriera canta. Anno accademico 2026/27, personaggi originali, sistema Forgiati nel Fato.</p>
+    <div class="cta"><a class="btn" href="#biblioteca">Leggi l'ambientazione</a><a class="btn ghost" href="#grimorio">Il sistema</a></div>
+   </div>
+   <div class="hint"><i></i><span id="hint">Muovi il cursore sulla valle: la tua magia dirada la nebbia.</span></div>
+   <div class="toggle" role="group" aria-label="Vista delle sezioni di gioco">
+    <button id="t-map" aria-pressed="true">Mappa</button><button id="t-list" aria-pressed="false">Sezioni</button>
+   </div>
+  </div>
+  <div class="secs" id="secs" aria-label="Sezioni di gioco"></div>
+  <aside class="status" id="status">
+   <div class="pane">
+    <h3>Ora ad Alfea</h3>
+    <div class="now-t" id="now-t">Sabato, 10:24</div>
+    <div class="now-l" id="now-l"></div>
+   </div>
+   <div class="pane">
+    <h3>Crepe nella Barriera <button class="linkish" data-pop="cronaca">Cronaca</button></h3>
+    <div class="bar-clk"><span id="clk-bar"></span><div><b>5 su 12</b><p>A ogni crepa, un Muto in più al margine del Bosco. Stanotte se ne contano otto.</p></div></div>
+   </div>
+   <div class="pane"><div class="mine" id="mine"></div></div>
+  </aside>
+ </section>
+
+ <!-- Fuori dal gioco -->
+ <section class="band" id="fuori">
+  <div class="wrap">
+   <div class="head2"><div><h2>Prima di entrare</h2><p>Le sezioni fuori dal gioco: regole, ammissioni, ambientazione e sistema, richieste e chiacchiere.</p></div></div>
+   <div class="og">
+    <a class="ogt" href="#fuori" data-toast="Prototipo: qui si apre la sezione Regolamento e annunci."><svg class="ico"><use href="#i-uff"/></svg><b>Ufficio della Preside</b><span>Regolamento, annunci, staff</span><small><span><b>12</b> topic</span><span>ultimo: «Evento: la Notte più Lunga»</span></small></a>
+    <a class="ogt" href="#scheda-rhea" data-toast="Prototipo: qui si aprono le schede in attesa e accettate."><svg class="ico"><use href="#i-amm"/></svg><b>Ammissioni</b><span>Schede, accettazione, prestavolti</span><small><span><b>61</b> schede</span><span>ultima: Ilya Varen</span></small></a>
+    <a class="ogt" href="#biblioteca"><svg class="ico"><use href="#i-bib"/></svg><b>La Biblioteca</b><span>Ambientazione, storia, cronologia</span><small><span><b>13</b> capitoli</span><span>aggiornata: dicembre 2026</span></small></a>
+    <a class="ogt" href="#grimorio"><svg class="ico"><use href="#i-gri"/></svg><b>Il Grimorio</b><span>Sistema Forgiati nel Fato e tiratore</span><small><span><b>8</b> Vie</span><span>4 tipi di Suite</span></small></a>
+    <a class="ogt" href="#fuori" data-toast="Prototipo: qui si apre la sezione Richieste e gruppi."><svg class="ico"><use href="#i-bac"/></svg><b>Bacheca del cortile</b><span>Richieste, suite in cerca di membri, legami</span><small><span><b>34</b> topic</span><span>ultimo: «La Suite del Faro cerca un'Acqua»</span></small></a>
+    <a class="ogt" href="#fuori" data-pop="tag"><svg class="ico"><use href="#i-sal"/></svg><b>Sala comune</b><span>Off-topic, contatti, tagboard</span><small><span><b>7</b> utenti ora</span><span>apri la tagboard</span></small></a>
+   </div>
+  </div>
+ </section>
+
+ <!-- Cronaca -->
+ <section class="band" id="cronaca" style="background:linear-gradient(180deg,var(--bg),#0a1715 40%,var(--bg))">
+  <div class="wrap">
+   <div class="head2"><div><h2>La Cronaca di Alfea</h2><p>Dove siamo nella storia, e cosa si muove mentre giocate. Gli Orologi avanzano alla chiusura dei topic.</p></div></div>
+   <div class="cron">
+    <div>
+     <div class="story">
+      <p>La notte dell'equinozio d'autunno la Barriera ha cominciato a cantare: un ronzio basso, come un dito sul bordo di un bicchiere. Lo sentono le matricole, lo sentono quasi tutti i Changeling. Gli altri fingono di sentirlo per non restare fuori.</p>
+      <p>A ottobre sono arrivati i Muti, Bruciati che non attaccano. Restano al margine del Bosco, rivolti verso il castello, come se ascoltassero. Il 2 dicembre Isla Merrow, fata dell'Acqua del secondo anno, è sparita dal suo letto: le sue impronte bagnate finivano sul pontile del lago.</p>
+      <p>Da allora c'è il coprifuoco, la Corona di Solaria ha mandato un'Osservatrice e il lago, di notte, non riflette più le stelle.</p>
+     </div>
+     <div class="event"><div class="n" id="ev-n">2<small id="ev-u">giorni</small></div><div><b>La Notte più Lunga</b><p>Evento del forum dal 21 dicembre, solstizio d'inverno. Il Coro dei Dodici proverà a ritessere la Barriera, con o senza il permesso della Preside.</p></div></div>
+     <p class="luce-hint">Le Fate della Luce giurano di vedere frasi scritte sulla nebbia, sopra il lago.</p>
+    </div>
+    <div class="factions" id="factions"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Nuovi arrivi e suite -->
+ <section class="band" id="arrivi">
+  <div class="wrap">
+   <div class="head2"><div><h2>Nuovi arrivi</h2><p>Gli ultimi personaggi ammessi ad Alfea. Una Fata della Mente sentirebbe anche cosa pensano.</p></div><a class="btn ghost" href="#scheda-rhea">Apri una scheda</a></div>
+   <div class="cast" id="cast"></div>
+   <div class="suites" id="suites"></div>
+   <p class="sample">Personaggi, suite, messaggi e numeri sono di esempio. I ritratti sono segnaposto: nel forum vanno i prestavolti.</p>
+  </div>
+ </section>
+
+ <!-- Messaggi ed equilibrio -->
+ <section class="band" style="padding-top:0">
+  <div class="wrap two">
+   <div>
+    <div class="head2"><div><h2>Ultimi messaggi</h2></div></div>
+    <div class="latest" id="latest"></div>
+   </div>
+   <div>
+    <div class="head2"><div><h2>Equilibrio degli elementi</h2><p>Quante fate e quanti Specialisti ci sono ad Alfea, per scegliere dove serve una voce in più.</p></div></div>
+    <div class="balance card" style="padding:20px" id="balance"></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ===================== BIBLIOTECA ===================== -->
+<section class="view" id="v-biblioteca">
+ <div class="phead"><div class="wrap">
+  <div class="crumb"><a href="#home">Alfea</a><span>/</span><span>La Biblioteca</span></div>
+  <h1>La Biblioteca</h1>
+  <p class="lead">Tutto quello che serve sapere per mettere piede ad Alfea. Il resto è sottochiave, nei sotterranei.</p>
+ </div></div>
+ <div class="wrap band">
+  <div class="book">
+   <nav class="toc" id="toc" aria-label="Capitoli"></nav>
+   <div id="chaps">
+    <article class="chap" id="c-premessa"><h2>La Barriera canta</h2>
+     <p>Anno accademico 2026/27. Quattro anni dopo gli eventi che ad Alfea tutti chiamano soltanto «la Saga», il collegio ha ripreso a vivere: lezioni, rivalità tra suite, feste clandestine al lago, il campo degli Specialisti che risuona di lame all'alba.</p>
+     <p>Poi, la notte dell'equinozio d'autunno, la Barriera ha cominciato a cantare. Pochi giorni dopo, ai margini del Bosco, sono comparsi i Muti. Il 2 dicembre Isla Merrow è scomparsa, e sua madre è una delle nove superstiti del Coro che ha tessuto la Barriera.</p>
+     <p class="q">Il gioco parte da qui: una scuola che finge di essere normale, un mistero che sta sotto il lago e una notte, il 21 dicembre, in cui tutto può rompersi.</p>
+    </article>
+    <article class="chap" id="c-mondi"><h2>L'Oltremondo e il Primo Mondo</h2>
+     <p>L'Oltremondo è il mondo della magia: regni, corti, foreste antiche e creature che nel Primo Mondo, il nostro, sopravvivono solo nelle fiabe. I due mondi si toccano attraverso pochi portali, sorvegliati e spesso instabili.</p>
+     <p>La tecnologia del Primo Mondo arriva a pezzi. Ad Alfea i telefoni funzionano e la musica pure, ma il segnale muore vicino alla Barriera e nessun incantesimo ha mai riparato uno schermo rotto.</p>
+    </article>
+    <article class="chap" id="c-alfea"><h2>Alfea</h2>
+     <p>Il collegio di Alfea sorge nel regno di Solaria, su un colle circondato da boschi e da un lago. Ci studiano fate dei sei elementi e Specialisti, combattenti senza magia addestrati a proteggerle e a combattere al loro fianco. Si entra a diciotto anni, si resta per tre.</p>
+     <p>Le fate vivono in suite da quattro a sei nei dormitori dell'ala ovest; gli Specialisti nella loro Sala, oltre il cortile. Le giornate sono fatte di lezioni di controllo, storia dell'Oltremondo, erbe e pozioni, allenamenti e, da dicembre, coprifuoco: dalle 22 alle 6 nessuno esce dal castello.</p>
+     <p>Alfea è guidata da Maren Ashcombe, fata della Mente, terza preside in cinque anni. È rispettata, temuta e, dicono, sente le bugie prima che vengano dette. Al suo fianco il Capitano Corvin Hale, a capo degli Specialisti, e Ottilie Wren, bibliotecaria e fata della Luce, che non ha mai ammesso l'esistenza dei sotterranei.</p>
+    </article>
+    <article class="chap" id="c-barriera"><h2>La Barriera e il Coro dei Dodici</h2>
+     <p>La Barriera è la cupola di magia che protegge Alfea dal Bosco. Crollata e ricostruita più di una volta, nel 2023 è stata ritessuta da dodici fate, due per ogni elemento: il Coro dei Dodici. Ognuna ha lasciato nella trama un filo della propria voce.</p>
+     <p>Del Coro ne restano nove. Tre sono morte negli ultimi due anni, tutte d'inverno, tutte nel sonno. Cordelia Merrow, la madre di Isla, è una delle nove.</p>
+     <p class="q">Alcuni studenti sostengono che il canto della Barriera abbia dodici voci. Altri giurano che siano tredici.</p>
+    </article>
+    <article class="chap" id="c-elementi"><h2>I sei elementi</h2>
+     <p>La magia delle fate nasce dalle emozioni e passa attraverso un elemento. Ogni fata ne ha uno: lo scopre di solito tra i dodici e i diciassette anni, e ad Alfea impara a non farsi bruciare da lui.</p>
+     <div class="elgrid" id="elgrid"></div>
+     <p>Le fate rare (Ombra, Metallo, elementi doppi) esistono solo nei libri, e la Biblioteca tiene quei libri sottochiave.</p>
+    </article>
+    <article class="chap" id="c-spec"><h2>Gli Specialisti</h2>
+     <p>Ragazze e ragazzi senza magia, addestrati alla spada, all'arco, alla lancia e alla strategia. Vivono nella Sala degli Specialisti e rispondono al Capitano Hale.</p>
+     <p>Da quando sono comparsi i Muti pattugliano il margine della Barriera ogni notte, spesso in coppia con una fata. Nessuno lo dice ad alta voce, ma è così che nasce metà delle storie d'amore di Alfea.</p>
+    </article>
+    <article class="chap" id="c-bruciati"><h2>I Bruciati e i Muti</h2>
+     <p>I Bruciati sono creature dalla pelle carbonizzata che portano via magia e vita. L'Oltremondo li ha creduti scomparsi per sedici anni, finché la Saga non li ha riportati nel Bosco.</p>
+     <p>I Muti sono qualcosa di nuovo. Hanno l'aspetto dei Bruciati ma non attaccano, non fuggono, non rispondono alla luce. Stanno al margine del Bosco, di notte, e guardano il castello. Ogni volta che la Barriera si incrina se ne conta uno in più.</p>
+    </article>
+    <article class="chap" id="c-streghe"><h2>Le Streghe di Sangue</h2>
+     <p>Le Streghe di Sangue praticano la magia che prende invece di creare: la sottraggono ad altre fate, al sangue, alla terra. Dopo la Saga sono state disperse e il loro nome è diventato un insulto da corridoio.</p>
+     <p>Eppure nei bagni del terzo piano qualcuno continua a disegnare una falce di luna rovesciata.</p>
+    </article>
+    <article class="chap" id="c-changeling"><h2>Changeling</h2>
+     <p>Fate nate nell'Oltremondo e cresciute nel Primo Mondo, scambiate da neonate con bambini umani. Scoprono la magia tardi, di solito nel peggiore dei modi.</p>
+     <p>Quest'anno Alfea ne ha accolti quattordici, un record. Nessuno sa spiegare perché, e quasi tutti sentono il canto della Barriera. La Corona di Solaria vuole sapere il perché, e ha mandato qualcuno a scoprirlo.</p>
+    </article>
+    <article class="chap" id="c-regni"><h2>I Regni</h2>
+     <p>Solaria, il regno del sole, ospita Alfea e da sempre pretende di dirigerla: la sua corte è splendida, rigida e ossessionata dalle successioni. Eraklyon, il regno dei guerrieri, manda ad Alfea i suoi migliori Specialisti.</p>
+     <p>Nel 2024 i due regni hanno firmato il Trattato dei Due Regni, che affida Alfea a un Consiglio misto. Da allora ogni decisione della Preside passa da due corti che non si fidano l'una dell'altra. Oltre a loro ci sono le corti minori: regni di costa, di montagna e di palude, ognuno con i suoi rancori.</p>
+    </article>
+    <article class="chap" id="c-crono"><h2>Cronologia</h2>
+     <div class="tl" id="tl"></div>
+    </article>
+    <article class="chap" id="c-fazioni"><h2>Le fazioni</h2>
+     <p>Sei forze si muovono attorno ad Alfea, ognuna con un Orologio che avanza mentre giocate: la Presidenza, la Corona di Solaria, gli Specialisti, il Coro dei Dodici, i Muti e una sesta che nessuno ha ancora nominato.</p>
+     <p><a class="linkish" href="#cronaca">Vedi gli Orologi nella Cronaca</a></p>
+    </article>
+    <article class="chap" id="c-tono"><h2>Tono e temi</h2>
+     <p>Alfea è un young adult per adulti: drammi da collegio e lealtà di suite, magia che nasce dalle emozioni, mostri nel bosco, politica di corte. Tutti i personaggi sono originali; i protagonisti della serie sono leggende, non comparse.</p>
+     <p>Ogni orientamento e identità è benvenuto. Le corti dell'Oltremondo hanno le loro chiusure (Solaria pretende eredi e matrimoni utili) e il gioco può raccontarle senza mai sposarle.</p>
+    </article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== GRIMORIO ===================== -->
+<section class="view" id="v-grimorio">
+ <div class="phead"><div class="wrap">
+  <div class="crumb"><a href="#home">Alfea</a><span>/</span><span>Il Grimorio</span></div>
+  <h1>Forgiati nel Fato</h1>
+  <p class="lead">Il sistema di Alfea: Forged in the Dark riscritto per il forum. Tiri veloci, conseguenze scelte dai giocatori, Orologi che muovono il mondo anche senza un master.</p>
+ </div></div>
+ <div class="wrap band">
+  <section class="gsec">
+   <h2>Il tiro</h2>
+   <p>Tiri tanti d6 quanti i pallini dell'azione e guardi il dado più alto. Con 6 ce la fai, con 4 o 5 ce la fai ma paghi un prezzo, con 1, 2 o 3 le cose vanno male. Due 6 sono un critico. Con zero pallini tiri due dadi e tieni il più basso. Prova qui:</p>
+   <div class="card roller" style="margin-top:18px">
+    <div class="ctl">
+     <div class="fld"><span>Pallini nell'azione</span><div class="seg" id="r-dots"></div></div>
+     <div class="fld"><span>Dadi bonus</span><div class="seg" id="r-bon"><button data-b="spinta" aria-pressed="false">Spinta, 2 Stress</button><button data-b="aiuto" aria-pressed="false">Aiuto</button><button data-b="fiamma" aria-pressed="false">Fiamma</button></div></div>
+     <div class="fld"><span>Posizione</span><div class="seg" id="r-pos"><button aria-pressed="false">Controllata</button><button aria-pressed="true">Rischiosa</button><button aria-pressed="false">Disperata</button></div></div>
+     <div class="fld"><span>Effetto</span><div class="seg" id="r-eff"><button aria-pressed="false">Limitato</button><button aria-pressed="true">Normale</button><button aria-pressed="false">Grande</button></div></div>
+     <button class="btn" id="r-go" style="justify-self:start">Tira i dadi</button>
+    </div>
+    <div class="out">
+     <div class="dice" id="r-dice"></div>
+     <div class="res" id="r-res"><b>Pronto a tirare</b><p>Scegli i pallini, i bonus, la posizione e l'effetto.</p></div>
+     <div class="copyline" id="r-line">Il risultato apparirà qui, pronto da incollare nel post.</div>
+     <button class="btn ghost" id="r-copy" style="align-self:start">Copia per il post</button>
+    </div>
+   </div>
+  </section>
+
+  <section class="gsec">
+   <h2>Attributi e azioni</h2>
+   <p>Tre attributi, quattro azioni ciascuno. Un personaggio parte con sette pallini da distribuire (massimo due per azione) più quelli della sua Via. Per resistere a una conseguenza tiri l'attributo: un dado per ogni azione che ha almeno un pallino.</p>
+   <div class="acts">
+    <div class="card"><h3>Intuito <small>capire</small></h3><dl>
+     <dt>Studiare</dt><dd>Leggere, ricercare, capire un incantesimo o una persona.</dd>
+     <dt>Scrutare</dt><dd>Osservare un luogo, notare dettagli, prevedere cosa succederà.</dd>
+     <dt>Rintracciare</dt><dd>Seguire tracce, cercare qualcuno, cacciare.</dd>
+     <dt>Distillare</dt><dd>Pozioni, erbe, rimedi e sabotaggi alchemici.</dd></dl></div>
+    <div class="card"><h3>Prodezza <small>agire</small></h3><dl>
+     <dt>Combattere</dt><dd>Corpo a corpo, duello, rissa.</dd>
+     <dt>Sgattaiolare</dt><dd>Muoversi non visti, forzare serrature, sfidare il coprifuoco.</dd>
+     <dt>Manovrare</dt><dd>Correre, arrampicarsi, schivare, cavalcare.</dd>
+     <dt>Spezzare</dt><dd>Forza bruta: sfondare, abbattere, demolire.</dd></dl></div>
+    <div class="card"><h3>Animo <small>sentire</small></h3><dl>
+     <dt>Evocare</dt><dd>Incanalare il proprio elemento. Solo le fate.</dd>
+     <dt>Persuadere</dt><dd>Convincere, mentire, sedurre.</dd>
+     <dt>Comandare</dt><dd>Imporsi, guidare un gruppo, intimidire.</dd>
+     <dt>Sintonizzare</dt><dd>Entrare in sintonia con persone, luoghi, magia altrui.</dd></dl></div>
+   </div>
+  </section>
+
+  <section class="gsec">
+   <h2>La Fiamma</h2>
+   <p>La magia delle fate nasce dalle emozioni. Ogni fata sceglie un'Emozione-àncora: Rabbia, Paura, Amore, Dolore, Orgoglio o Speranza.</p>
+   <div class="rules">
+    <div class="card"><h3>Accendersi</h3><p>Quando Evochi mentre la tua emozione è viva nella scena, prendi un dado in più e segni 1 Fiamma. La Fiamma ha quattro caselle e si svuota solo nel tempo libero, con il Rifugio.</p><span class="track fi"><i class="f"></i><i class="f"></i><i></i><i></i></span></div>
+    <div class="card"><h3>Sovraccarico</h3><p>Quando la quarta casella si riempie, il tuo prossimo incantesimo ha effetto Grande ma sfugge al controllo: chi risponde dopo di te descrive cosa brucia, si allaga o si spezza. Poi la Fiamma si azzera e ottieni un Segno, una cicatrice permanente della magia.</p></div>
+   </div>
+  </section>
+
+  <section class="gsec">
+   <h2>Stress, traumi e danni</h2>
+   <div class="rules">
+    <div class="card"><h3>Stress</h3><ul>
+     <li>Nove caselle. Spingersi costa 2 Stress: +1 dado, o +1 effetto.</li>
+     <li>Resistere a una conseguenza: tiri l'attributo e segni 6 meno il dado più alto. Con un critico recuperi 1 Stress.</li>
+     <li>Oltre la nona casella: un Trauma e sei fuori dalla scena. Al quarto Trauma il personaggio lascia Alfea.</li>
+     <li>Traumi: Freddo, Ossessionato, Paranoico, Spericolato, Fragile, Instabile.</li></ul></div>
+    <div class="card"><h3>Danni</h3><ul>
+     <li><b>Lieve</b>: effetto ridotto sulle azioni che coinvolge.</li>
+     <li><b>Moderato</b>: un dado in meno.</li>
+     <li><b>Grave</b>: non agisci senza l'aiuto di qualcuno.</li>
+     <li><b>Fatale</b>: si muore, o peggio. Solo con il consenso di chi gioca il personaggio.</li></ul></div>
+   </div>
+  </section>
+
+  <section class="gsec">
+   <h2>Le Vie</h2>
+   <p>La Via è il playbook del personaggio: dice che tipo di magia (o di lama) porta ad Alfea. Si parte con una abilità a scelta, se ne guadagna una ogni otto punti esperienza di Via.</p>
+   <div class="vie" id="vie"></div>
+  </section>
+
+  <section class="gsec">
+   <h2>La Suite</h2>
+   <p>Ogni personaggio vive in una suite, e la suite è la squadra. Ha un tipo, una Fama, un Sospetto (nove caselle: alla nona arriva il Richiamo della Preside) e dei Favori da spendere.</p>
+   <div class="rules" id="suitetypes"></div>
+  </section>
+
+  <section class="gsec">
+   <h2>Orologi, tempo libero, esperienza</h2>
+   <div class="rules">
+    <div class="card"><h3>Orologi</h3><p>Cerchi divisi in 4, 6, 8 o 12 spicchi. Ogni Orologio è un pericolo o un progetto: quando si riempie, succede. Ogni topic ne ha uno suo; quelli delle fazioni avanzano quando un topic si chiude, quelli maggiori (la Barriera, il Canto) li muove lo staff.</p></div>
+    <div class="card"><h3>Tempo libero</h3><p>Tra un topic e l'altro ogni personaggio fa due azioni: allenarsi, curarsi, un progetto a lungo termine, una lezione privata o il Rifugio, che svuota Stress e Fiamma. Esagerare con il Rifugio fa salire il Sospetto della suite.</p></div>
+    <div class="card"><h3>Esperienza</h3><p>A fine topic segni un punto per ognuna: hai tirato in posizione disperata; hai mostrato la tua Emozione-àncora o il tuo passato; hai messo alla prova un Legame. Otto punti in un attributo danno un pallino, otto nella Via una nuova abilità.</p></div>
+    <div class="card"><h3>Legami</h3><p>Ogni personaggio ha almeno tre Legami con altri personaggi o con le fazioni, positivi o negativi. Quando agisci per (o contro) un Legame puoi chiedere a chi lo gioca un dado di Aiuto, o offrirgli una complicazione.</p></div>
+   </div>
+  </section>
+
+  <section class="gsec">
+   <h2>Giocare senza master</h2>
+   <p>Il forum deve funzionare anche quando lo staff dorme. Cinque regole tengono il gioco libero e onesto.</p>
+   <div class="rules">
+    <div class="card"><ol>
+     <li><b>Apertura</b>: chi apre il topic dichiara luogo, momento (giorno o coprifuoco), obiettivo e un Orologio di 4 o 6 spicchi.</li>
+     <li><b>Tiri liberi</b>: dichiari azione, posizione ed effetto. Se nessuno obietta nel post successivo, valgono.</li>
+     <li><b>Regola del Testimone</b>: con un successo parziale o un fallimento, è chi risponde dopo di te a scegliere la conseguenza.</li></ol></div>
+    <div class="card"><ol start="4">
+     <li><b>Chiusura</b>: chi chiude il topic compila la scheda di chiusura: esperienza, Fama, Sospetto e una o due tacche sugli Orologi di fazione toccati.</li>
+     <li><b>Eventi</b>: una volta al mese lo staff muove gli Orologi maggiori e apre un evento per tutti, come la Notte più Lunga.</li></ol></div>
+   </div>
+  </section>
+ </div>
+</section>
+
+<!-- ===================== SEZIONE / TOPIC / SCHEDA ===================== -->
+<section class="view" id="v-sezione"></section>
+<section class="view" id="v-topic"></section>
+<section class="view" id="v-scheda"></section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><a class="logo" href="#home"><b></b>ALFEA</a><p>Fate: The Winx Saga e i suoi elementi appartengono ai rispettivi proprietari. Storia, personaggi e sistema di questo GDR sono originali. Prototipo grafico.</p></div>
+  <div class="stats"><div><b>48</b>giocatori</div><div><b>61</b>personaggi</div><div><b>2.340</b>messaggi</div><div><b>7</b>online ora</div></div>
+ </div>
+</footer>
+
+<div class="pop" id="pop" hidden><div class="popc" role="dialog" aria-modal="true" aria-labelledby="pop-t"><header><h3 id="pop-t">Pop-up</h3><button class="tb" id="pop-x" aria-label="Chiudi"><svg class="ico"><use href="#i-close"/></svg></button></header><div class="popb" id="pop-b"></div></div></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+{
+/* ================= DATI ================= */
+const EL={
+ fuoco:{n:'Fuoco',c:'#ff7d47',rgb:'255,125,71',d:'Calore, fiamma, combustione. La magia più istintiva e la più difficile da trattenere.',perk:'La nebbia si dirada al tuo passaggio e lascia braci.'},
+ acqua:{n:'Acqua',c:'#4fbcf0',rgb:'79,188,240',d:'Fluidi, maree, il sangue nelle vene. Guarisce e annega con lo stesso gesto.',perk:'Lasci gocce nella nebbia. Sul lago senti qualcosa respirare.'},
+ terra:{n:'Terra',c:'#8acb6c',rgb:'138,203,108',d:'Piante, pietra, crescita. La magia più paziente, quella che ricorda.',perk:'Dove passi cadono foglie. Le serre fioriscono anche a dicembre.'},
+ aria:{n:'Aria',c:'#b4dcff',rgb:'180,220,255',d:'Vento, suono, respiro. Porta le voci lontano, e le toglie.',perk:'Il tuo vento spazza la nebbia più lontano di tutti.'},
+ mente:{n:'Mente',c:'#c6a0ff',rgb:'198,160,255',d:'Emozioni, pensieri, ricordi. Sente ciò che gli altri nascondono.',perk:'Nei Nuovi arrivi senti cosa pensano i personaggi.'},
+ luce:{n:'Luce',c:'#ffd873',rgb:'255,216,115',d:'Luce, riflesso, illusione. Rivela e acceca.',perk:'Sopra il lago, nel Bosco e ad Aster Dell ci sono frasi scritte nella nebbia. Cercale.'},
+ spec:{n:'Specialista',c:'#d5dee1',rgb:'213,222,225',d:'Nessuna magia: spada, arco, strategia e sangue freddo.',perk:'Niente magia: porti una lanterna e cammini dove le fate non guardano.'},
+ sangue:{n:'Sangue',c:'#e2394f',rgb:'226,57,79',d:'La magia che prende invece di creare.',perk:'Hai pronunciato la parola proibita. La Congrega del Vespro ti ha notato.'}
+};
+const VIE=[
+ {id:'fuoco',n:'Fata del Fuoco',p:'Per chi brucia prima di pensare.',a:[['Fiamma viva','Quando Evochi per distruggere o incendiare, puoi segnare 1 Fiamma per avere effetto Grande.'],['Brace','Il freddo e l\'acqua non ti feriscono come gli altri: riduci di 1 i danni che ti causano.'],['Furia lucida','Se la tua Rabbia è accesa, +1 dado a Combattere e Comandare.']]},
+ {id:'acqua',n:'Fata dell\'Acqua',p:'Per chi tiene insieme gli altri.',a:[['Corrente','Evochi sui liquidi, anche nel corpo: curi 1 livello di danno a chi tocchi, segnando 1 Stress.'],['Sotto la superficie','Respiri sott\'acqua e senti tutto ciò che l\'acqua tocca.'],['Risacca','Quando resisti a un colpo fisico, +1 dado.']]},
+ {id:'terra',n:'Fata della Terra',p:'Per chi resta quando gli altri scappano.',a:[['Verde','Le piante ti obbediscono: crescono, legano, nascondono.'],['Erborista','+1 dado a Distillare. Nel tempo libero prepari un rimedio gratis.'],['Radice','Nessuno ti sposta né ti atterra contro la tua volontà. 1 armatura speciale.']]},
+ {id:'aria',n:'Fata dell\'Aria',p:'Per chi non sta mai fermo.',a:[['Corrente ascensionale','Salti, plani, spingi via cose e persone con il vento.'],['Messaggera','Porti voci e suoni lontano, o li fai sparire da una stanza.'],['Senza fiato','Togli l\'aria a un nemico. Effetto Grande, ma segni 2 Fiamma.']]},
+ {id:'mente',n:'Fata della Mente',p:'Per chi sente troppo.',a:[['Empatia','Senti le emozioni di chi ti sta vicino: +1 dado a Sintonizzare e Persuadere.'],['Voce interiore','Parli nella mente dei membri della tua Suite, a qualsiasi distanza dentro la Barriera.'],['Muro','+1 dado per resistere a intrusioni, paura e controllo mentale.']]},
+ {id:'luce',n:'Fata della Luce',p:'Per chi vuole vedere la verità, e farla vedere.',a:[['Lume','La tua luce rivela illusioni, inchiostri nascosti e rune.'],['Abbaglio','Accechi chi hai davanti. Contro i Bruciati, effetto Grande.'],['Prisma','Pieghi la luce e sparisci per un momento: segni 1 Fiamma.']]},
+ {id:'spec',n:'Specialista',p:'Per chi combatte senza magia, e non per questo vale meno.',a:[['Addestramento di Alfea','Hai 1 armatura in più e una casella di Stress extra.'],['Arsenale','Scegli un\'arma d\'eccellenza (spada, arco, lancia, scudo): +1 effetto quando la usi.'],['Al tuo fianco','Quando proteggi una fata della tua Suite, riduci di 1 il danno che subisce.']],x:'Non possono Evocare e non hanno Fiamma: in cambio partono con un pallino in più.'},
+ {id:'sangue',n:'Strega di Sangue',p:'Via proibita: si sblocca solo su richiesta allo staff.',a:[['Prendere','Toccando una fata le sottrai magia: +1 dado al tuo prossimo tiro, lei segna 2 Stress e la tua Suite 1 Sospetto.'],['Patto','Una volta per topic paghi con un Danno invece che con lo Stress.'],['Falce rovesciata','Riconosci i segni della Congrega e chi li porta.']]}
+];
+const VIA=k=>VIE.find(v=>v.id===k)||{n:(EL[k]||{}).n||'',p:'',a:[]};
+const STYPES=[['Sentinelle','Pattugliano la Barriera e il Bosco. +1 dado a Rintracciare durante le pattuglie; guadagnano Fama tornando con delle prove.'],['Custodi','Inseguono segreti: la Biblioteca, Aster Dell, il Coro. Un indizio in più ogni volta che la Suite studia insieme.'],['Corte','Giocano alla politica dei Regni dentro Alfea. Partono con un Legame in più con una fazione.'],['Ribelli','Feste al lago, contrabbando dal Primo Mondo, il coprifuoco come sport. Il Sospetto sale di uno in meno.']];
+const SUITES=[
+ {id:'faro',n:'Suite del Faro',t:'Sentinelle',m:['rhea','caspian','noor'],x:1,fama:3,sos:4},
+ {id:'oro',n:'Suite d\'Oro',t:'Corte',m:['seren'],x:3,fama:5,sos:1},
+ {id:'pagina',n:'I Custodi della Pagina',t:'Custodi',m:['tobias'],x:2,fama:2,sos:3},
+ {id:'ventitre',n:'Suite Ventitré',t:'Ribelli',m:['ilya'],x:4,fama:4,sos:7}
+];
+const PG={
+ rhea:{n:'Rhea Calloway',el:'fuoco',a:'II anno',o:'Changeling, cresciuta a Genova',e:'Rabbia',suite:'faro',
+  az:{Studiare:1,Scrutare:1,Rintracciare:2,Distillare:0,Combattere:2,Sgattaiolare:1,Manovrare:1,Spezzare:1,Evocare:3,Persuadere:0,Comandare:1,Sintonizzare:0},st:4,fi:1,ab:[0,2],
+  rif:'Correre lungo il lago all\'alba con le cuffie a tutto volume, finché il fuoco non si calma.',
+  lg:[['Caspian Thorne','+','Le copre le spalle. Lei non gliel\'ha mai chiesto.'],['Seren Aldaine','-','Principessina di corte. Forse.'],['Isla Merrow','+','Le ha insegnato a respirare quando bruciava.']],
+  bio:'Cresciuta a Genova da due genitori che non erano i suoi, Rhea ha scoperto il fuoco a diciassette anni incendiando per sbaglio la cucina di un ristorante sul porto. Ad Alfea è arrivata arrabbiata e ci è rimasta per testardaggine. È l\'unica della sua suite a capire le parole nel canto della Barriera, e non l\'ha detto a nessuno.',
+  th:'Se la Barriera canta, perché io capisco le parole?'},
+ caspian:{n:'Caspian Thorne',el:'spec',a:'III anno',o:'Eraklyon, figlio di un ufficiale della Guardia',e:'Nessuna, è uno Specialista',suite:'faro',
+  az:{Studiare:1,Scrutare:2,Rintracciare:1,Distillare:0,Combattere:3,Sgattaiolare:1,Manovrare:2,Spezzare:1,Evocare:0,Persuadere:0,Comandare:1,Sintonizzare:0},st:2,fi:0,ab:[0,2],
+  rif:'Lucidare la spada di suo padre, sempre la stessa lama, sempre alle tre di notte.',
+  lg:[['Rhea Calloway','+','Brucia troppo in fretta. Qualcuno deve restarle accanto.'],['Capitano Corvin Hale','+','Il suo modello. Il suo incubo.'],['Seren Aldaine','-','Solaria si è già comprata mezza Eraklyon. Lui non è in vendita.']],
+  bio:'Terzo figlio di un ufficiale della Guardia di Eraklyon, Caspian è arrivato ad Alfea perché i primi due erano già impegnati a deludere il padre. È il miglior spadaccino del terzo anno e il peggiore a mentire. Non sa nuotare: è l\'unica cosa che lo spaventa più dei Muti.',
+  th:'Non dirle che ho paura del lago.'},
+ seren:{n:'Seren Aldaine',el:'luce',a:'II anno',o:'Solaria, figlia di una dama di corte',e:'Orgoglio',suite:'oro',
+  az:{Studiare:1,Scrutare:2,Rintracciare:0,Distillare:0,Combattere:0,Sgattaiolare:1,Manovrare:1,Spezzare:0,Evocare:2,Persuadere:2,Comandare:1,Sintonizzare:1},st:1,fi:0,ab:[0,2],
+  rif:'Le terme del castello, da sola, con una lettera di sua madre che non ha il coraggio di aprire.',
+  lg:[['Lady Corisande Vey','+','Madrina, Osservatrice, la persona che le ha chiesto di spiare la Preside.'],['Rhea Calloway','-','Una Changeling che si crede più brava di lei. Forse lo è.'],['Ilya Varen','+','L\'unico che la fa ridere senza volere niente in cambio.']],
+  bio:'Nata a corte e cresciuta tra gli specchi, Seren è arrivata ad Alfea con sei bauli e un incarico segreto: riferire a Lady Vey ogni passo della Preside. Brillante e gelida in pubblico, disastrosa in privato. Quando si arrabbia la sua luce rivela cose che nessuno le ha chiesto di vedere.',
+  th:'Mia madre mi ha mandata qui a spiare la Preside. Non lo farò. Forse.'},
+ noor:{n:'Noor Haddad',el:'mente',a:'I anno',o:'Changeling, cresciuta a Marsiglia',e:'Paura',suite:'faro',
+  az:{Studiare:2,Scrutare:1,Rintracciare:0,Distillare:1,Combattere:0,Sgattaiolare:1,Manovrare:0,Spezzare:0,Evocare:1,Persuadere:1,Comandare:0,Sintonizzare:1},st:3,fi:2,ab:[0],
+  rif:'Disegnare le facce di chi sente, per ricordarsi che sono persone e non rumore.',
+  lg:[['Rhea Calloway','+','La prima che non l\'ha guardata come una stranezza.'],['Preside Maren Ashcombe','-','Anche lei è della Mente. Noor non riesce a sentirla, e questo la terrorizza.'],['Isla Merrow','+','Non l\'ha mai conosciuta. Ma la sente sognare.']],
+  bio:'Fino a settembre Noor pensava di avere un disturbo d\'ansia. Poi ha sentito il cuore della sua coinquilina fermarsi un secondo prima che svenisse, ed è arrivata la lettera di Alfea. Sente tutto: battiti, paure, desideri. Da tre notti sente anche qualcosa sotto il lago.',
+  th:'Sento ventuno battiti in questa stanza. Siamo in venti.'},
+ tobias:{n:'Tobias Fenn',el:'terra',a:'III anno',o:'Solaria del nord, valle di Kerrow',e:'Speranza',suite:'pagina',
+  az:{Studiare:2,Scrutare:1,Rintracciare:1,Distillare:2,Combattere:1,Sgattaiolare:0,Manovrare:0,Spezzare:1,Evocare:2,Persuadere:1,Comandare:0,Sintonizzare:1},st:0,fi:1,ab:[1,0],
+  rif:'Le serre di notte, a parlare con le piante come faceva sua nonna.',
+  lg:[['Ilya Varen','+','Il suo coinquilino. Un disastro. Il suo disastro.'],['Ottilie Wren','+','La bibliotecaria gli ha prestato un libro che non dovrebbe esistere.'],['Lady Corisande Vey','-','La sua famiglia ha perso la terra per un decreto di Solaria.']],
+  bio:'Figlio di contadini della valle di Kerrow, Tobias è il primo della famiglia a studiare ad Alfea. Calmo, grande, con le mani sempre sporche di terra. Da due settimane le piante delle serre fioriscono fuori stagione e crescono tutte nella stessa direzione: verso il lago.',
+  th:'Le serre fioriscono a dicembre. Non è normale. Non è nemmeno brutto.'},
+ ilya:{n:'Ilya Varen',el:'aria',a:'I anno',o:'Eraklyon, porto di Vessa',e:'Amore',suite:'ventitre',
+  az:{Studiare:0,Scrutare:1,Rintracciare:1,Distillare:0,Combattere:1,Sgattaiolare:2,Manovrare:2,Spezzare:0,Evocare:2,Persuadere:2,Comandare:0,Sintonizzare:0},st:5,fi:1,ab:[1,0],
+  rif:'Il tetto della torre est, dove il segnale del telefono arriva per tre minuti a notte.',
+  lg:[['Tobias Fenn','+','Coinquilino, alibi, cuscino.'],['Seren Aldaine','+','La fa ridere. Lei finge di no.'],['Capitano Corvin Hale','-','Lo ha sorpreso due volte fuori dopo il coprifuoco. La terza sarà un Richiamo.']],
+  bio:'Figlio di pescatori del porto di Vessa, Ilya ha scoperto l\'Aria saltando da una scogliera per una scommessa: non è mai atterrato. Ad Alfea da tre mesi, conosce già ogni passaggio segreto, ogni guardia e ogni modo di sparire. Ha rubato la chiave della Biblioteca per una ragione che non dice a nessuno.',
+  th:'Ho rubato la chiave della Biblioteca. Domani la rimetto. Forse.'}
+};
+const FAC=[
+ {n:'La Presidenza',l:'Preside Maren Ashcombe',c:'Il coprifuoco di ferro',seg:6,f:4},
+ {n:'La Corona di Solaria',l:'Lady Corisande Vey, l\'Osservatrice',c:'Commissariare Alfea',seg:8,f:4},
+ {n:'Gli Specialisti',l:'Capitano Corvin Hale',c:'Pattuglie oltre la Barriera',seg:6,f:2},
+ {n:'Il Coro dei Dodici',l:'Nove superstiti, tra cui Cordelia Merrow',c:'Ritessere la Barriera',seg:8,f:1},
+ {n:'I Muti',l:'Nessuno sa chi li guida',c:'Il Canto',seg:8,f:5},
+ {n:'La Congrega del Vespro',l:'Streghe di Sangue tra gli studenti',c:'Il Rito della Notte più Lunga',seg:8,f:5,h:1}
+];
+const SEZ=[
+ {id:'castello',n:'Il Castello',s:'Aule, corridoi, Sala Grande',x:775,y:420,d:'Il cuore di Alfea: aule di controllo e di storia, la Sala Grande dove si mangia e si litiga, corridoi che di notte sembrano più lunghi. L\'Ufficio della Preside è in cima alla scala nord.',sub:['Aule','Sala Grande','Corridoi','Ufficio della Preside'],t:[['Lezione di controllo: niente fiamme, per favore','seren,rhea','Giorno','In corso','3 ore fa',14],['Convocato dalla Preside','ilya','Giorno','Conclusa','ieri',22]]},
+ {id:'dormitori',n:'I Dormitori',s:'Le suite, la Sala degli Specialisti',x:596,y:478,d:'Le suite delle fate nell\'ala ovest, da quattro o sei letti, ognuna con la sua sala comune. Di fronte, oltre il cortile, la Sala degli Specialisti. I muri sono sottili: tutti sanno tutto, nessuno lo ammette.',sub:['Suite','Sala degli Specialisti','Cortile'],t:[['Ventitré regole della Suite Ventitré','ilya,tobias','Coprifuoco','In corso','40 min fa',9],['Chi ha lasciato la finestra aperta?','noor,rhea','Coprifuoco','Conclusa','2 giorni fa',11]]},
+ {id:'biblioteca',n:'La Biblioteca',s:'Sale di lettura e sotterranei sigillati',x:905,y:300,d:'Tre piani di scaffali nella torre est e, sotto, i sotterranei che la bibliotecaria Ottilie Wren giura non esistano. Dal Registro di Aster Dell manca una pagina.',sub:['Sala di lettura','Archivio','Sotterranei'],t:[['La pagina mancante','tobias,seren','Giorno','In corso','1 ora fa',7],['Studiare il Coro','noor','Giorno','Aperta','5 ore fa',2]]},
+ {id:'serre',n:'Le Serre',s:'Erbe, pozioni, fiori fuori stagione',x:420,y:550,d:'Le serre di vetro dove si coltivano erbe per pozioni e rimedi. Da due settimane tutto fiorisce, a dicembre, e ogni pianta si piega nella stessa direzione: verso il lago.',sub:['Serra grande','Serra delle radici','Laboratorio'],t:[['Fiori a dicembre','tobias,ilya','Giorno','In corso','20 min fa',6],['Lezione di erbe: antidoti','tobias,seren','Giorno','Conclusa','3 giorni fa',12]]},
+ {id:'campo',n:'Il Campo',s:'Addestramento degli Specialisti',x:1050,y:576,d:'Sabbia battuta, manichini, rastrelliere d\'armi e il Capitano Hale che non è mai soddisfatto. All\'alba allenamento obbligatorio; al tramonto duelli che ufficialmente non esistono.',sub:['Campo','Armeria','Torretta di guardia'],t:[['Duello al tramonto','caspian,seren','Giorno','Conclusa','ieri',18],['Turni di guardia di dicembre','caspian','Giorno','Aperta','3 ore fa',4]]},
+ {id:'lago',n:'Il Lago',s:'Il pontile, il canneto, l\'acqua senza stelle',x:820,y:704,d:'Il pontile delle feste clandestine, il canneto, l\'isolotto con il salice. Dal 2 dicembre è chiuso agli studenti. Di notte l\'acqua non riflette le stelle.',sub:['Pontile','Canneto','Isolotto del salice'],t:[['Il lago non riflette le stelle','rhea,caspian,noor','Coprifuoco','In corso','12 min fa',3],['Festa al pontile (prima del divieto)','ilya,seren,tobias','Coprifuoco','Conclusa','3 settimane fa',31]]},
+ {id:'barriera',n:'La Barriera',s:'Il confine che canta',x:1060,y:315,d:'La cupola che protegge Alfea. Da vicino si vede: un filo iridescente nell\'aria, che vibra. Le pattuglie camminano lungo il margine dalle 22 alle 6. Chi la tocca dice che è calda.',sub:['Margine nord','Margine sud','Porta degli Specialisti'],t:[['Pattuglia, notte del 17','caspian,rhea','Coprifuoco','Conclusa','2 giorni fa',15],['Il punto in cui canta più forte','noor','Coprifuoco','Aperta','6 ore fa',1]]},
+ {id:'bosco',n:'Il Bosco',s:'Oltre la Barriera: Bruciati e Muti',x:1400,y:776,d:'Querce, abeti, nebbia. Oltre la Barriera il Bosco è dei Bruciati e, da ottobre, dei Muti. Gli studenti non possono entrarci senza permesso. Ci entrano lo stesso.',sub:['Sentiero dei cacciatori','La radura','Il margine dei Muti'],t:[['Contare i Muti','caspian,ilya','Coprifuoco','In corso','2 ore fa',8]]},
+ {id:'aster',n:'Aster Dell',s:'Le rovine',x:168,y:690,d:'Le rovine del villaggio di Aster Dell, a un\'ora di cammino nel Bosco: la ferita più vecchia dell\'Oltremondo. Qualcuno ha riacceso i bracieri del tempio.',sub:['Il tempio','Il pozzo','Le case bruciate'],t:[['Bracieri accesi','seren,tobias','Coprifuoco','Aperta','ieri',3]]},
+ {id:'portale',n:'Il Portale',s:'Verso il Primo Mondo',x:1482,y:632,d:'Due pietre e un architrave nel Bosco: il passaggio più vicino verso il Primo Mondo. I Changeling lo attraversano a settembre e a Natale. Quest\'anno la Preside ha sospeso i permessi.',sub:['Il Portale','Primo Mondo'],t:[['Natale a Genova (forse)','rhea','Giorno','Aperta','4 ore fa',2]]},
+ {id:'regni',n:'I Regni',s:'Solaria, Eraklyon e le corti',x:300,y:486,d:'La strada reale esce dalla valle e porta a Solaria, la capitale del sole, e oltre le montagne a Eraklyon. Qui i topic fuori da Alfea: corti, famiglie, missioni diplomatiche.',sub:['Solaria','Eraklyon','Corti minori'],t:[['Lettera da Solaria','seren','Giorno','In corso','5 ore fa',5]]}
+];
+const VESPRO={id:'vespro',n:'La Congrega del Vespro',s:'Sezione nascosta',d:'Non esiste. Non l\'hai vista. Se la stai leggendo, qualcuno ti ha già scelto.',sub:['Bagni del terzo piano','La falce rovesciata'],t:[['La prima riunione','','Coprifuoco','Aperta','ieri',1]]};
+const LATEST=[['noor','Il lago non riflette le stelle','Il Lago','12 min fa','topic-lago'],['tobias','Fiori a dicembre','Le Serre','20 min fa','sezione-serre'],['ilya','Ventitré regole della Suite Ventitré','I Dormitori','40 min fa','sezione-dormitori'],['seren','La pagina mancante','La Biblioteca','1 ora fa','sezione-biblioteca'],['caspian','Contare i Muti','Il Bosco','2 ore fa','sezione-bosco'],['rhea','Natale a Genova (forse)','Il Portale','4 ore fa','sezione-portale']];
+const BAL=[['fuoco',9],['acqua',12],['terra',8],['aria',7],['mente',6],['luce',5],['spec',14]];
+const TL=[['Sedici anni prima della Saga','Aster Dell. La tragedia di cui nessuno vuole parlare.'],['La Saga','Il ritorno dei Bruciati, le Streghe di Sangue, Alfea che resiste. Storia da manuale, ormai.'],['2023','Il Coro dei Dodici ritesse la Barriera.'],['2024','Il Trattato dei Due Regni affida Alfea a un Consiglio di Solaria ed Eraklyon.'],['2025','L\'Estate Muta: un anno senza un solo Bruciato. Le pattuglie vengono dimezzate.'],['Settembre 2026','Si apre l\'anno accademico. Quattordici Changeling, un record.'],['23 settembre 2026','Equinozio. La Barriera canta per la prima volta.'],['Ottobre 2026','I primi Muti al margine del Bosco.'],['2 dicembre 2026','Isla Merrow scompare. Inizia il coprifuoco.'],['12 dicembre 2026','Arriva l\'Osservatrice di Solaria.'],['21 dicembre 2026','La Notte più Lunga.',1]];
+const POSTS=[
+ {pg:'rhea',t:'18 dicembre, 23:41',txt:[`Il pontile scricchiolava sotto gli stivali come se volesse avvisare qualcuno. Rhea si fermò all'ultima asse e guardò giù.`,`Il lago era liscio, nero, perfetto. E vuoto. Sopra di lei il cielo di dicembre era pieno di stelle, ma nell'acqua non ce n'era nemmeno una.`,`<q>Non riflette</q> disse, a nessuno in particolare. Poi, più piano: <q>Caspian, dimmi che lo vedi anche tu.</q>`,`Si inginocchiò. Le impronte di Isla erano sparite da due settimane, lavate dalla pioggia e dai passi delle pattuglie, ma lei non cercava impronte. Cercava il punto in cui il canto della Barriera diventava più forte. Lì, sotto le assi, il ronzio le entrava nei denti.`,`Aprì la mano. Una fiammella le si accese sul palmo, piccola e obbediente. Per ora.`],roll:{az:'Rintracciare',d:[5,2],pos:'rischiosa',eff:'normale'},wit:'Conseguenza scelta da Caspian, per la Regola del Testimone: qualcosa vi ha sentiti. Orologio «Siamo stati visti» a 1 su 4.'},
+ {pg:'caspian',t:'18 dicembre, 23:58',txt:[`<q>Lo vedo.</q> Caspian non si avvicinò al bordo. Restò due passi indietro, la mano sull'elsa, gli occhi sul canneto. Se il Capitano Hale gli aveva insegnato una cosa, era che chi guarda l'acqua non si guarda le spalle.`,`<q>E vedo anche quello.</q>`,`Oltre il filo iridescente della Barriera, al margine del Bosco, c'era una sagoma. Alta, nera, ferma. Un Muto. La settimana prima ne avevano contati sette. Caspian li contò di nuovo, due volte, perché la prima volta il numero gli era sembrato sbagliato.`,`Otto.`,`<q>Rhea. Spegni la fiamma.</q> Il Muto non si mosse. Ma il canto, per un istante, si interruppe, come qualcuno che trattiene il fiato.`],roll:{az:'Scrutare',d:[6,3],pos:'controllata',eff:'normale'}},
+ {pg:'noor',t:'19 dicembre, 00:12',txt:[`Noor non avrebbe dovuto essere lì. Lo sapeva lei, lo sapeva il coprifuoco, lo sapeva il nodo che aveva nello stomaco da quando era uscita dalla finestra del bagno.`,`Si fermò all'inizio del pontile, le dita premute sulle tempie. Due battiti, veloci e caldi: Rhea, che fingeva di non avere paura. Uno lento e regolare: Caspian, che la paura la teneva al guinzaglio. E poi un altro.`,`Freddo. Sotto l'acqua. Lentissimo, come un cuore che dorme.`,`<q>Non è vuoto</q> disse, e la voce le uscì più alta di quanto volesse. <q>C'è qualcuno sotto il lago. E credo che stia sognando.</q>`],roll:{az:'Sintonizzare + Fiamma (Paura)',d:[6,6],pos:'rischiosa',eff:'grande'},wit:'Critico: Noor sente chi dorme sotto il lago. Fiamma a 2 su 4.'}
+];
+const CHAT=[['Staff','Il 21 parte la Notte più Lunga: le iscrizioni alle suite chiudono il 20 a mezzanotte.'],['Seren · lunadimiele','Chi c\'è per una role alle serre domani sera?'],['Tobias · orsobruno','Io! Ma prima chiudo «Fiori a dicembre».'],['Ilya · vessa','qualcuno ha capito chi è la tredicesima voce??'],['Noor · ventuno','non dico niente. leggete il topic al lago.']];
+const MP=[['caspian','Caspian Thorne','«Il 21 sei di pattuglia con me. Niente domande, porta la torcia.»','23:58'],['seren','Seren Aldaine','«Ho bisogno di un favore. Non dirlo alla tua suite.»','ieri'],[null,'Staff di Alfea','Benvenuto ad Alfea! La tua scheda è in revisione.','3 giorni fa']];
+const NOTIF=[['noor','Noor Haddad ha risposto in «Il lago non riflette le stelle»','12 min fa','topic-lago'],['tobias','Tobias Fenn ti ha citato in «Fiori a dicembre»','20 min fa','sezione-serre'],[null,'L\'Orologio «Il Canto» è avanzato: 5 su 8','1 ora fa','cronaca']];
+const BLOG=[['19 dic','Il lago non riflette le stelle','Una Fata della Mente sente un cuore sotto l\'acqua. Il Canto avanza a 5 su 8.'],['17 dic','Pattuglia, notte del 17','Caspian Thorne e Rhea Calloway contano sette Muti. Crepe nella Barriera: 5 su 12.'],['12 dic','Lettera da Solaria','L\'Osservatrice arriva ad Alfea. Commissariare Alfea: 4 su 8.'],['2 dic','Isla Merrow scompare','Inizia il coprifuoco. Il coprifuoco di ferro: 2 su 6.'],['23 set','Equinozio','La Barriera canta per la prima volta.']];
+const AMB=[['La Barriera ha vibrato','Crepe nella Barriera: 5 su 12','cronaca','barriera'],['Nuova risposta di Noor Haddad','Il Lago · Il lago non riflette le stelle','topic-lago','mente'],['Tobias Fenn ha aperto un topic','Le Serre · Fiori a dicembre','sezione-serre','terra'],['Un Muto in più al margine del Bosco','Stanotte se ne contano otto','sezione-bosco','barriera'],['Seren Aldaine è in Sala comune','«Chi c\'è per una role alle serre?»','pop:tag','luce']];
+const POSN=['controllata','rischiosa','disperata'],EFFN=['limitato','normale','grande'];
+const DESC={crit:'Ce la fai con un vantaggio in più: effetto aumentato o un dettaglio a tuo favore.',succ:'Ce la fai, senza conseguenze.',part:['Ce la fai, ma con effetto ridotto o una piccola complicazione.','Ce la fai, ma paghi: danno, complicazione o posizione peggiore.','Ce la fai, ma la conseguenza è grave.'],fail:['Non funziona. Puoi riprovare in posizione rischiosa.','Va male: subisci una conseguenza e non ottieni quello che volevi.','Va molto male: conseguenza grave.']};
+
+/* ================= UTILITÀ ================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sget=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const sset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let vespro=sget('alfea-vespro')==='1',pid=0,pending=null,pendingRoll=null,lastFocus=null,demo=null;
+const sig=k=>`<svg class="sig"><use href="#s-${k}"/></svg>`;
+const dots=(n,m=4)=>`<span class="dots" aria-label="${n} su ${m}">${Array.from({length:m},(_,i)=>`<i${i<n?' class="f"':''}></i>`).join('')}</span>`;
+const track=(n,m,c='')=>`<span class="track ${c}" aria-label="${n} su ${m}">${Array.from({length:m},(_,i)=>`<i${i<n?' class="f"':''}></i>`).join('')}</span>`;
+function clock(n,f,size){const r=size/2-3,c=size/2;let s='';for(let i=0;i<n;i++){const a0=i/n*Math.PI*2-Math.PI/2,a1=(i+1)/n*Math.PI*2-Math.PI/2;s+=`<path d="M${c} ${c}L${(c+r*Math.cos(a0)).toFixed(2)} ${(c+r*Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(c+r*Math.cos(a1)).toFixed(2)} ${(c+r*Math.sin(a1)).toFixed(2)}Z" style="fill:${i<f?'var(--el)':'transparent'};fill-opacity:${i<f?.8:0}" stroke="rgba(220,240,235,.4)" stroke-width="1.2"/>`}return `<svg class="clk" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="Orologio: ${f} su ${n}">${s}</svg>`}
+function portrait(k){const p=PG[k],e=EL[p.el],i='pt'+(pid++),ini=p.n.split(' ').map(w=>w[0]).join('');
+ return `<svg viewBox="0 0 80 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ritratto segnaposto di ${esc(p.n)}"><defs><linearGradient id="${i}a" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${e.c}" stop-opacity=".5"/><stop offset="1" stop-color="#06100e"/></linearGradient><radialGradient id="${i}b" cx=".75" cy=".2" r=".9"><stop offset="0" stop-color="${e.c}" stop-opacity=".45"/><stop offset="1" stop-color="${e.c}" stop-opacity="0"/></radialGradient></defs><rect width="80" height="100" fill="#0a1513"/><rect width="80" height="100" fill="url(#${i}a)"/><rect width="80" height="100" fill="url(#${i}b)"/><path d="M40 21c9.5 0 15 7 15 17s-6 19-15 19-15-9.5-15-19 5.5-17 15-17z" fill="#040b0a"/><path d="M6 100c2-21 15-31 34-32 19 1 32 11 34 32z" fill="#040b0a"/><path d="M50.5 25.5c3.6 3.2 4.8 8 4.3 13-.6 6.4-3.2 12.2-7.8 15.6 3-5 4.5-10.5 4.5-15.8 0-4.4-.4-8.6-1-12.8z" fill="${e.c}" opacity=".75"/><path d="M57 71c9 4 14.5 13.5 15.5 29h-3.4C68 87.5 64 78.4 57 71z" fill="${e.c}" opacity=".55"/><text x="8" y="15" font-family="Manrope,system-ui,sans-serif" font-size="9" font-weight="700" fill="#fff" opacity=".45">${esc(ini)}</text></svg>`}
+const faces=w=>w.split(',').filter(k=>PG[k]).map(k=>`<span class="mini" style="--c:${EL[PG[k].el].c}" title="${esc(PG[k].n)}">${portrait(k)}</span>`).join('');
+function outcome(d,zero){const v=zero?Math.min(...d):Math.max(...d),crit=!zero&&d.filter(x=>x===6).length>1;return {v,crit,k:crit?'crit':v===6?'succ':v>=4?'part':'fail',t:crit?'Critico':v===6?'Successo':v>=4?'Successo parziale':'Fallimento'}}
+function diceHTML(d,zero,cls=''){const o=outcome(d,zero);let m=false;return d.map(x=>{const top=x===o.v&&(o.crit||!m);if(top)m=true;return `<span class="die${top?' top':''}${cls}">${x}</span>`}).join('')}
+const rollHTML=r=>{const o=outcome(r.d,false);return `<div class="roll"><span><b>${esc(r.az)}</b> · ${r.d.length}d</span><span class="dice">${diceHTML(r.d,false)}</span><span><b>${o.t}</b> · posizione ${esc(r.pos)} · effetto ${esc(r.eff)}</span></div>`};
+
+/* ================= HOME ================= */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pine(x,y,h){const w=h*.36,f=n=>n.toFixed(1);return `M${f(x)} ${f(y-h)}L${f(x+w*.3)} ${f(y-h*.62)}L${f(x+w*.16)} ${f(y-h*.6)}L${f(x+w*.48)} ${f(y-h*.3)}L${f(x+w*.3)} ${f(y-h*.29)}L${f(x+w*.5)} ${f(y)}L${f(x-w*.5)} ${f(y)}L${f(x-w*.3)} ${f(y-h*.29)}L${f(x-w*.48)} ${f(y-h*.3)}L${f(x-w*.16)} ${f(y-h*.6)}L${f(x-w*.3)} ${f(y-h*.62)}Z`}
+function drawScene(){const r=rng(7);let d;
+ let s='';for(let i=0;i<180;i++){const x=r()*1600,y=r()*r()*470,big=r()<.07,rad=big?1.7:r()*.9+.3;s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rad.toFixed(2)}" fill="#e8f6f1" opacity="${(.25+r()*.7).toFixed(2)}"${r()<.18?` class="tw" style="animation-delay:-${(r()*3).toFixed(1)}s"`:''}/>`}
+ $('#stars').innerHTML=s;
+ d='';for(let x=-10;x<1610;x+=7+r()*8)d+=pine(x,552+Math.sin(x/90)*6,14+r()*22);$('#far').setAttribute('d',d);
+ d='';[[478,548,600],[1100,1200,614],[252,332,612],[600,690,652],[1170,1240,640]].forEach(([a,b,y])=>{for(let x=a;x<b;x+=9+r()*10)d+=pine(x,y+r()*8,26+r()*34)});$('#mid').setAttribute('d',d);
+ d='';for(let i=0;i<46;i++){const x=r()*340-10,y=700+r()*220;d+=pine(x,y,150+r()*170+(y-700)*.5)}$('#fgl').setAttribute('d',d);
+ d='';for(let i=0;i<48;i++){const x=1290+r()*330,y=690+r()*230;d+=pine(x,y,150+r()*180+(y-690)*.5)}$('#fgr').setAttribute('d',d);
+ d='';for(let x=-20;x<1640;x+=20+r()*26){const c=x>540&&x<1100;d+=pine(x,912,c?60+r()*60:90+r()*90)}$('#fgb').setAttribute('d',d);
+ const win=(x0,y0,cols,rows,dx,dy,w,h)=>{let o='',g='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const lit=r()<.62,x=x0+i*dx,y=y0+j*dy;o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="${lit?'#ffcf8a':'#07110f'}" opacity="${lit?(.55+r()*.4).toFixed(2):.9}"/>`;if(lit&&r()<.5)g+=`<circle cx="${x+w/2}" cy="${y+h/2}" r="${w*2.4}" fill="url(#g-win)"/>`}return g+o};
+ $('#w-cast').innerHTML=win(700,396,9,2,18,30,6,12)+win(659,334,1,4,0,32,6,12)+win(671,334,1,4,0,32,6,12)+win(771,306,1,2,0,30,7,13)+win(898,290,1,6,0,28,7,13)+win(628,398,1,2,0,30,5,10)+win(936,436,3,1,14,0,6,11);
+ $('#w-dorm').innerHTML=win(556,458,5,3,18,15,6,9);
+ const rn=(x0,y,n)=>{let o='';for(let i=0;i<n;i++){const x=x0+i*17,q=r();o+=`M${x} ${y-11}V${y+11}`;o+=q<.33?`M${x} ${y-11}l8 6M${x} ${y}l8-6`:q<.66?`M${x} ${y-4}l8 8M${x} ${y+4}l8-8`:`M${x-6} ${y-11}l6 6 6-6`}return o};
+ $('#rn').setAttribute('d',rn(660,610,20)+rn(1290,660,12)+rn(70,574,14)+rn(560,330,10)+rn(990,300,9));
+ $('#hsl').innerHTML=SEZ.map(s=>`<g class="hs" tabindex="0" role="link" aria-label="${esc(s.n)}: ${esc(s.s)}" data-go="sezione-${s.id}" transform="translate(${s.x} ${s.y})"><circle class="ring" r="8"/><circle class="dot" r="6.5"/><text class="lbl" y="-18">${esc(s.n)}</text><text class="sub" y="32">${esc(s.s)}</text></g>`).join('')}
+function renderSecs(){$('#secs').innerHTML=SEZ.map(s=>`<a class="sec" href="#sezione-${s.id}"><b>${esc(s.n)}</b><span>${esc(s.s)}</span><em>${s.t.length} topic · ultimo ${esc(s.t[0][4])}</em></a>`).join('')+(vespro?`<a class="sec vespro" href="#sezione-vespro"><b>${esc(VESPRO.n)}</b><span>Sezione nascosta. Chi la vede è già dentro.</span><em>1 topic</em></a>`:'')}
+function renderFactions(){$('#factions').innerHTML=FAC.map(f=>{const h=f.h&&!vespro;return `<div class="fac${h?' hidden':''}">${clock(f.seg,f.f,64)}<div><b>${h?'Una fazione senza nome':esc(f.n)}</b><span>${h?'Qualcuno disegna una falce di luna rovesciata nei bagni del terzo piano.':esc(f.l)}</span></div><div class="cl">${h?'???':esc(f.c)}<small>${f.f} su ${f.seg}</small></div></div>`}).join('')}
+function renderHome(){
+ $('#clk-bar').innerHTML=clock(12,5,72);
+ renderSecs();renderFactions();
+ $('#cast').innerHTML=Object.keys(PG).map(k=>{const p=PG[k],e=EL[p.el];return `<a class="pc" href="#scheda-${k}" style="--c:${e.c}"><span class="por">${portrait(k)}</span><div><b>${esc(p.n)}</b><div class="vi">${sig(p.el)}${esc(VIA(p.el).n)} · ${esc(p.a)}</div><div class="or">${esc(p.o)}</div><div class="th">${esc(p.th)}</div><span class="th-lock">Solo una Fata della Mente lo sente.</span></div></a>`}).join('');
+ $('#suites').innerHTML=SUITES.map(s=>`<div class="su"><span class="ty">${esc(s.t)}</span><b>${esc(s.n)}</b><div class="mem">${s.m.map(k=>`<a class="mini" href="#scheda-${k}" style="--c:${EL[PG[k].el].c}" aria-label="${esc(PG[k].n)}">${portrait(k)}</a>`).join('')}<span class="small muted" style="margin-left:16px;align-self:center">+${s.x}</span></div><div class="meter"><span>Fama</span>${track(s.fama,6)}<span>Sospetto</span>${track(s.sos,9)}</div></div>`).join('');
+ $('#latest').innerHTML=LATEST.map(([k,t,s,w,go])=>`<a class="lt" href="#${go}"><span class="mini" style="--c:${EL[PG[k].el].c}">${portrait(k)}</span><div><b>${esc(t)}</b><span>${esc(PG[k].n)} in ${esc(s)}</span></div><time>${esc(w)}</time></a>`).join('');
+ const mx=Math.max(...BAL.map(b=>b[1]));
+ $('#balance').innerHTML=BAL.map(([k,n])=>`<div class="bal"><span style="display:flex;gap:8px;align-items:center;color:${EL[k].c}">${sig(k)}${esc(EL[k].n)}</span><span class="b"><i style="width:${(n/mx*100).toFixed(0)}%;background:${EL[k].c}"></i></span><b>${n}</b></div>`).join('')+`<p class="small muted" style="margin:8px 0 0">Servono voci di Luce e di Mente. La Suite del Faro cerca anche una fata dell'Acqua, al posto di Isla.</p>`;
+ const now=new Date(),ev=new Date(now.getFullYear(),11,21),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dd=Math.round((ev-today)/864e5);
+ $('#ev-n').innerHTML=dd>1?`${dd}<small>giorni</small>`:dd===1?`1<small>giorno</small>`:dd===0?`Oggi<small>dal tramonto</small>`:dd>-8?`Ora<small>in corso</small>`:`21<small>dicembre</small>`;
+}
+function moonPhase(d){const lp=2551443,ref=new Date(Date.UTC(1970,0,7,20,35)),ph=(((d-ref)/1000%lp)+lp)%lp/lp;return ['Luna nuova','Luna crescente','Primo quarto','Gibbosa crescente','Luna piena','Gibbosa calante','Ultimo quarto','Luna calante'][Math.floor(ph*8+.5)%8]}
+function tick(){const d=new Date(),h=d.getHours(),w=d.getDay(),days=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+ $('#now-t').textContent=`${days[w]}, ${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+ const st=h>=22||h<6?['Coprifuoco','night']:w>0&&w<6&&h>=8&&h<16?['Lezioni in corso','day']:['Tempo libero','day'];
+ $('#now-l').innerHTML=`<span class="chip ${st[1]}">${st[0]}</span><span class="chip">Nebbia fitta, −2°</span><span class="chip">${moonPhase(d)}</span>`}
+function renderMine(){const k=document.body.dataset.el,e=EL[k],m=$('#mine');
+ m.innerHTML=e?`${sig(k)}<div><b>Sei ${k==='spec'?'uno Specialista':k==='sangue'?'una Strega di Sangue':'una fata '+(k==='acqua'||k==='aria'?"dell'":k==='luce'?'della ':k==='mente'||k==='terra'?'della ':'del ')+e.n}</b><p>${esc(e.perk)} <button class="linkish" data-open-soglia>Cambia</button></p></div>`:`<svg class="sig"><use href="#s-barriera"/></svg><div><b>Nessun elemento</b><p>Scegli la tua magia: cambia i colori del sito e il modo in cui attraversi la nebbia. <button class="linkish" data-open-soglia>Scegli</button></p></div>`;
+ $('#myname').textContent=e?e.n:'Scegli';$('#mybadge use').setAttribute('href','#s-'+(e?k:'barriera'));
+ $('#hint').textContent=k==='luce'?'Passa la luce sopra il lago e sul Bosco: qualcuno ha scritto nella nebbia.':k==='mente'?'Muovi il cursore sulla valle. Poi scendi ai Nuovi arrivi: senti i loro pensieri.':'Muovi il cursore sulla valle: la tua magia dirada la nebbia.'}
+
+/* ================= SOGLIA ================= */
+function setEl(k){document.body.dataset.el=k||'';sset('alfea-el',k||'');renderMine()}
+function openSoglia(){const s=$('#soglia');pending=document.body.dataset.el||null;
+ $('#els').innerHTML=Object.keys(EL).filter(k=>k!=='sangue').map(k=>`<button class="elb" data-el="${k}" aria-pressed="${k===pending}" style="--c:${EL[k].c}"><svg class="sig"><use href="#s-${k}"/></svg><b>${esc(EL[k].n)}</b><span>${esc(VIA(k).p)}</span></button>`).join('')+`<button class="elb" data-el="caso" aria-pressed="false"><svg class="sig"><use href="#s-barriera"/></svg><b>Non lo so</b><span>Lascia scegliere la Barriera.</span></button>`;
+ $('#cross').disabled=!pending;lastFocus=document.activeElement;s.hidden=false;s.classList.remove('cross');setTimeout(()=>$('.elb',s).focus(),50)}
+function closeSoglia(){const s=$('#soglia');sset('alfea-seen','1');s.classList.add('cross');setTimeout(()=>{s.hidden=true;s.classList.remove('cross');if(location.hash===''||location.hash==='#home')demo={t0:performance.now()}},reduce?0:1000);if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#els').addEventListener('click',e=>{const b=e.target.closest('.elb');if(!b)return;let k=b.dataset.el;
+ if(k==='caso'){const ks=Object.keys(EL).filter(x=>x!=='sangue');k=ks[Math.floor(Math.random()*ks.length)];b.querySelector('span').textContent='La Barriera ha scelto: '+EL[k].n+'.'}
+ pending=k;$$('.elb').forEach(x=>x.setAttribute('aria-pressed',x===b||x.dataset.el===k));setEl(k);$('#cross').disabled=false});
+$('#cross').onclick=()=>{setEl(pending);closeSoglia()};
+$('#skip').onclick=closeSoglia;
+$('#mybadge').onclick=openSoglia;
+
+/* ================= NEBBIA E MAGIA ================= */
+const scene=$('#scene'),fog=$('#fog'),fx=$('#fx'),fc=fog.getContext('2d'),xc=fx.getContext('2d'),ovl=$('#ovl'),lc=$('#lc');
+const blobs=Array.from({length:20},(_,i)=>({x:Math.random()*1.4-.2,y:i<5?.25+Math.random()*.25:.5+Math.random()*.55,r:.1+Math.random()*.2,v:(.08+Math.random()*.35)/1000*(Math.random()<.5?-1:1),a:.2+Math.random()*.25}));
+const trail=[],parts=[];let W=0,H=0,FW=1,FH=1,running=false,mc=0;const ptr={x:0,y:0,on:false};
+const RAD={fuoco:150,acqua:125,terra:115,aria:175,mente:130,luce:145,spec:95,sangue:125};
+function size(){const r=scene.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;const dpr=Math.min(devicePixelRatio||1,1.5);FW=Math.ceil(W/5);FH=Math.ceil(H/5);fog.width=FW;fog.height=FH;fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr);xc.setTransform(dpr,0,0,dpr,0,0)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const SPAWN={
+ fuoco:()=>({vx:rnd(-.4,.4),vy:rnd(-1.6,-.6),r:rnd(1,2.6),d:rnd(.012,.022),c:Math.random()<.5?'255,140,60':'255,205,110',k:'dot'}),
+ acqua:()=>({vx:rnd(-.3,.3),vy:rnd(.5,1.4),r:rnd(1,2),d:.016,c:'130,205,255',k:'dot'}),
+ terra:()=>({vx:rnd(-.8,.8),vy:rnd(.3,.9),r:rnd(2,3.4),d:.01,c:Math.random()<.6?'150,215,115':'215,200,115',k:'leaf',a:rnd(0,6),va:rnd(-.08,.08)}),
+ aria:()=>({vx:rnd(1.8,3.6),vy:rnd(-.3,.3),r:rnd(8,20),d:.022,c:'205,232,255',k:'line'}),
+ mente:()=>({vx:0,vy:0,r:3,d:.016,c:'205,170,255',k:'ring',g:rnd(1.1,1.8)}),
+ luce:()=>({vx:rnd(-.6,.6),vy:rnd(-.6,.6),r:rnd(1.4,3),d:.02,c:'255,228,140',k:'star'}),
+ sangue:()=>({vx:rnd(-.2,.2),vy:rnd(.6,1.5),r:rnd(1.2,2),d:.012,c:'225,45,65',k:'dot'})};
+const RATE={fuoco:2,acqua:1,terra:.5,aria:.7,mente:.12,luce:1.5,spec:0,sangue:1};
+function emit(x,y){const k=document.body.dataset.el;if(reduce||!SPAWN[k])return;let n=RATE[k];if(n<1)n=Math.random()<n?1:0;for(let i=0;i<n;i++){const p=SPAWN[k]();p.x=x+rnd(-8,8);p.y=y+rnd(-8,8);p.l=1;parts.push(p)}if(parts.length>240)parts.splice(0,parts.length-240)}
+function frame(t){if(!running)return;
+ const k=document.body.dataset.el,R=RAD[k]||110,col=EL[k]?(k==='spec'?'255,207,138':EL[k].rgb):'143,234,217';
+ if(demo){const q=(t-demo.t0)/2600;if(q>1)demo=null;else{const x=W*(.22+.58*q),y=H*(.72+.05*Math.sin(q*10));trail.push({x,y,l:1});emit(x,y);ptr.x=x;ptr.y=y;ptr.on=true;if(q>.97)ptr.on=false}}
+ fc.globalCompositeOperation='source-over';fc.clearRect(0,0,FW,FH);
+ const g=fc.createLinearGradient(0,FH*.3,0,FH);g.addColorStop(0,'rgba(165,198,192,0)');g.addColorStop(.6,'rgba(165,198,192,.16)');g.addColorStop(1,'rgba(165,198,192,.3)');fc.fillStyle=g;fc.fillRect(0,0,FW,FH);
+ for(const b of blobs){if(!reduce){b.x+=b.v;if(b.x<-.35)b.x=1.35;if(b.x>1.35)b.x=-.35}const x=b.x*FW,y=b.y*FH,r=b.r*FW,rg=fc.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,`rgba(178,208,202,${b.a})`);rg.addColorStop(1,'rgba(178,208,202,0)');fc.fillStyle=rg;fc.fillRect(x-r,y-r,r*2,r*2)}
+ fc.globalCompositeOperation='destination-out';
+ for(let i=trail.length-1;i>=0;i--){const p=trail[i];p.l-=.0065;if(p.l<=0){trail.splice(i,1);continue}const x=p.x/5,y=p.y/5,r=R/5,rg=fc.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,`rgba(0,0,0,${(p.l*.92).toFixed(3)})`);rg.addColorStop(1,'rgba(0,0,0,0)');fc.fillStyle=rg;fc.fillRect(x-r,y-r,r*2,r*2)}
+ xc.clearRect(0,0,W,H);xc.globalCompositeOperation='lighter';
+ if(ptr.on){const rg=xc.createRadialGradient(ptr.x,ptr.y,0,ptr.x,ptr.y,R);rg.addColorStop(0,`rgba(${col},.2)`);rg.addColorStop(1,`rgba(${col},0)`);xc.fillStyle=rg;xc.fillRect(ptr.x-R,ptr.y-R,R*2,R*2)}
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l<=0){parts.splice(i,1);continue}
+  xc.fillStyle=xc.strokeStyle=`rgba(${p.c},${p.l.toFixed(3)})`;
+  if(p.k==='dot'){xc.beginPath();xc.arc(p.x,p.y,p.r,0,7);xc.fill()}
+  else if(p.k==='leaf'){p.a+=p.va;xc.save();xc.translate(p.x,p.y);xc.rotate(p.a);xc.beginPath();xc.ellipse(0,0,p.r*1.7,p.r*.7,0,0,7);xc.fill();xc.restore()}
+  else if(p.k==='line'){xc.lineWidth=1.2;xc.beginPath();xc.moveTo(p.x,p.y);xc.quadraticCurveTo(p.x-p.r*.5,p.y-4,p.x-p.r,p.y);xc.stroke()}
+  else if(p.k==='ring'){p.r+=p.g;xc.lineWidth=1.3;xc.beginPath();xc.arc(p.x,p.y,p.r,0,7);xc.stroke()}
+  else{const s=p.r*(1+Math.sin(p.l*14)*.45);xc.beginPath();xc.moveTo(p.x,p.y-s*2.2);xc.lineTo(p.x+s*.4,p.y-s*.4);xc.lineTo(p.x+s*2.2,p.y);xc.lineTo(p.x+s*.4,p.y+s*.4);xc.lineTo(p.x,p.y+s*2.2);xc.lineTo(p.x-s*.4,p.y+s*.4);xc.lineTo(p.x-s*2.2,p.y);xc.lineTo(p.x-s*.4,p.y-s*.4);xc.closePath();xc.fill()}}
+ requestAnimationFrame(frame)}
+function fxRun(on){const want=on&&heroVis;if(want&&!running){running=true;size();requestAnimationFrame(frame)}else if(!want)running=false}
+let heroVis=true;
+const heroObs=new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;fxRun($('#v-home').classList.contains('on'))});heroObs.observe(scene);
+const sceneRO=new ResizeObserver(()=>size());sceneRO.observe(scene);
+scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;ptr.on=true;demo=null;trail.push({x:ptr.x,y:ptr.y,l:1});if(trail.length>80)trail.shift();emit(ptr.x,ptr.y);
+ if(document.body.dataset.el==='luce'){const m=ovl.getScreenCTM();if(m){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());lc.setAttribute('cx',p.x.toFixed(0));lc.setAttribute('cy',p.y.toFixed(0))}}});
+scene.addEventListener('pointerleave',()=>{ptr.on=false;lc.setAttribute('cx',-600)});
+const hero=$('#hero');
+const setMode=m=>{hero.dataset.mode=m;$('#t-map').setAttribute('aria-pressed',m==='map');$('#t-list').setAttribute('aria-pressed',m==='list')};
+$('#t-map').onclick=()=>setMode('map');$('#t-list').onclick=()=>setMode('list');
+
+/* ================= BIBLIOTECA E GRIMORIO ================= */
+function renderBook(){
+ $('#elgrid').innerHTML=['fuoco','acqua','terra','aria','mente','luce'].map(k=>`<div class="elc" style="--c:${EL[k].c}"><b>${sig(k)}${esc(EL[k].n)}</b><span>${esc(EL[k].d)}</span></div>`).join('');
+ $('#tl').innerHTML=TL.map(([a,b,n])=>`<div${n?' class="now"':''}><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+ const ch=$$('.chap');$('#toc').innerHTML=ch.map(c=>`<button data-ch="${c.id}">${esc(c.querySelector('h2').textContent)}</button>`).join('');
+ $('#toc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)document.getElementById(b.dataset.ch).scrollIntoView({behavior:reduce?'auto':'smooth'})});
+ const tocObs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$('#toc button').forEach(b=>b.classList.toggle('on',b.dataset.ch===x.target.id))}),{rootMargin:'-30% 0px -60% 0px'});ch.forEach(c=>tocObs.observe(c));
+ $('#vie').innerHTML=VIE.map(v=>`<div class="via" style="--c:${EL[v.id].c}"><h3>${sig(v.id)}${esc(v.n)}</h3><p class="p">${esc(v.p)}</p><ul>${v.a.map(([t,d])=>`<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul>${v.x?`<p class="x">${esc(v.x)}</p>`:''}</div>`).join('');
+ $('#suitetypes').innerHTML=STYPES.map(([n,d])=>`<div class="card"><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('');
+ $('#r-dots').innerHTML=[0,1,2,3,4].map(n=>`<button data-n="${n}" aria-pressed="${n===2}">${n}</button>`).join('')}
+const segPick=(id,cb)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',$(id)).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b,[...$(id).children].indexOf(b))});
+let rDots=2,rPos=1,rEff=1,rLine='';const rBon=new Set();
+function initRoller(){
+ segPick('#r-dots',b=>rDots=+b.dataset.n);segPick('#r-pos',(b,i)=>rPos=i);segPick('#r-eff',(b,i)=>rEff=i);
+ $('#r-bon').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?rBon.add(b.dataset.b):rBon.delete(b.dataset.b)});
+ $('#r-go').onclick=()=>{let n=rDots+rBon.size;const zero=n===0;if(zero)n=2;const d=Array.from({length:n},()=>1+Math.floor(Math.random()*6)),o=outcome(d,zero);
+  $('#r-dice').innerHTML=diceHTML(d,zero,reduce?'':' spin');
+  const desc=o.k==='crit'?DESC.crit:o.k==='succ'?DESC.succ:DESC[o.k][rPos]+' Chi risponde dopo di te sceglie la conseguenza.';
+  $('#r-res').innerHTML=`<b>${o.t}</b><p>${desc}</p>`;
+  rLine=`Tiro: ${n}d${zero?' (zero pallini, tengo il più basso)':''} → ${d.join(', ')} · ${o.t} · posizione ${POSN[rPos]} · effetto ${EFFN[rEff]}${rBon.size?' · bonus: '+[...rBon].join(', '):''}`;$('#r-line').textContent=rLine};
+ $('#r-copy').onclick=()=>{if(!rLine){toast('Prima tira i dadi');return}try{navigator.clipboard.writeText(rLine).then(()=>toast('Tiro copiato','Incollalo nel tuo post')).catch(()=>toast('Copia non riuscita','Seleziona il testo a mano'))}catch(e){toast('Copia non riuscita','Seleziona il testo a mano')}}}
+
+/* ================= SEZIONE, TOPIC, SCHEDA ================= */
+function renderSez(id){const s=SEZ.find(x=>x.id===id)||(id==='vespro'&&vespro?VESPRO:null);if(!s){location.hash='home';return}
+ const rows=s.t.map((t,i)=>{const lk=s.id==='lago'&&i===0,at=lk?'data-go="topic-lago"':'data-toast="Topic di esempio: nel prototipo è aperto solo «Il lago non riflette le stelle», nella sezione Il Lago."';
+  return `<tr class="go" ${at} tabindex="0"><td><b>${esc(t[0])}</b>${t[5]} risposte</td><td data-l="Partecipanti"><span class="faces">${faces(t[1])||'<span class="muted">anonimi</span>'}</span></td><td data-l="Momento"><span class="chip ${t[2]==='Coprifuoco'?'night':'day'}">${esc(t[2])}</span></td><td data-l="Stato"><span class="chip${t[3]==='In corso'?' on':''}">${esc(t[3])}</span></td><td data-l="Ultimo">${esc(t[4])}</td></tr>`}).join('');
+ $('#v-sezione').innerHTML=`<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Alfea</a><span>/</span><a href="#home">La mappa</a><span>/</span><span>${esc(s.n)}</span></div><h1>${esc(s.n)}</h1><p class="lead">${esc(s.d)}</p></div></div>
+ <div class="wrap band" style="padding-top:28px"><div class="tbar"><div class="subs" style="margin:0">${s.sub.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div><button class="btn" data-toast="Prototipo: qui si apre il modulo di apertura, con luogo, momento, obiettivo e Orologio del topic.">Apri un topic</button></div>
+ <div style="overflow-x:auto;margin-top:18px"><table class="topics stack"><thead><tr><th>Topic</th><th>Partecipanti</th><th>Momento</th><th>Stato</th><th>Ultimo</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+function postHTML(p,i){const g=PG[p.pg],e=EL[g.el],su=SUITES.find(s=>s.id===g.suite);
+ return `<div class="post" style="--c:${e.c}"><aside><span class="por">${portrait(p.pg)}</span><b><a href="#scheda-${p.pg}">${esc(g.n)}</a></b><span class="vi">${sig(g.el)}${esc(VIA(g.el).n)} · ${esc(g.a)}</span><div class="meta"><span>Stress ${track(g.st,9)}</span>${g.el!=='spec'?`<span>Fiamma ${track(g.fi,4,'fi')}</span>`:''}<span>Suite <b style="font:inherit;color:var(--ink);font-weight:600">${esc(su.n)}</b></span></div></aside><article><div class="when"><span>${esc(p.t)}</span><span>#${i+1}</span></div><div class="txt">${p.txt.map(x=>`<p>${p.raw?esc(x):x}</p>`).join('')}</div>${p.roll?rollHTML(p.roll):''}${p.wit?`<p class="wit">${esc(p.wit)}</p>`:''}</article></div>`}
+function renderTopic(){
+ $('#v-topic').innerHTML=`<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Alfea</a><span>/</span><a href="#sezione-lago">Il Lago</a><span>/</span><span>Topic</span></div><h1>Il lago non riflette le stelle</h1><p class="lead">Coprifuoco, notte tra il 18 e il 19 dicembre. Il pontile, il canneto, l'acqua nera.</p></div></div>
+ <div class="wrap band" style="padding-top:8px">
+ <div class="tinfo"><div class="card"><small>Obiettivo</small><b>Trovare il punto in cui la Barriera canta più forte e capire cosa è successo a Isla.</b></div><div class="card" style="display:flex;gap:14px;align-items:center">${clock(4,1,56)}<div><small>Orologio del topic</small><b>Siamo stati visti</b></div></div><div class="card"><small>Partecipanti</small><div class="faces" style="margin-top:8px">${faces('rhea,caspian,noor')}</div></div></div>
+ <div id="posts">${POSTS.map(postHTML).join('')}</div>
+ <div class="card reply"><h3 style="font-size:28px">Rispondi come Rhea Calloway</h3>
+ <textarea id="qr-txt" placeholder="Scrivi la tua azione. Il tiro di Noor è un critico: niente conseguenze da scegliere, stavolta."></textarea>
+ <div class="row"><select id="qr-az" aria-label="Azione">${Object.entries(PG.rhea.az).map(([a,n])=>`<option value="${a}">${a} (${n})</option>`).join('')}</select><select id="qr-pos" aria-label="Posizione">${POSN.map((p,i)=>`<option value="${p}"${i===1?' selected':''}>Posizione ${p}</option>`).join('')}</select><button class="btn ghost" id="qr-roll">Tira</button><span id="qr-prev" class="small muted"></span><button class="btn" id="qr-send" style="margin-left:auto">Invia</button></div>
+ <p class="small muted" style="margin:0">Prototipo: il messaggio compare nel topic ma non viene salvato.</p></div></div>`;
+ pendingRoll=null;
+ $('#qr-roll').onclick=()=>{const az=$('#qr-az').value,n=PG.rhea.az[az],zero=n===0,d=Array.from({length:zero?2:n},()=>1+Math.floor(Math.random()*6)),o=outcome(zero?[Math.min(...d)]:d,false);
+  pendingRoll={az,d,pos:$('#qr-pos').value,eff:'normale'};$('#qr-prev').innerHTML=`${esc(az)}: <b style="color:var(--ink)">${d.join(', ')}</b> · ${o.t}`};
+ $('#qr-send').onclick=()=>{const v=$('#qr-txt').value.trim();if(!v){toast('Scrivi qualcosa prima di inviare');return}
+  const p={pg:'rhea',t:'Adesso',raw:1,txt:v.split(/\n+/),roll:pendingRoll};POSTS.push(p);$('#posts').insertAdjacentHTML('beforeend',postHTML(p,POSTS.length-1));$('#qr-txt').value='';$('#qr-prev').textContent='';pendingRoll=null;toast('Messaggio inviato','Il Lago · Il lago non riflette le stelle',null,'fuoco')}}
+function renderScheda(k){const p=PG[k];if(!p){location.hash='home';return}const e=EL[p.el],v=VIA(p.el),su=SUITES.find(s=>s.id===p.suite);
+ const G=[['Intuito',['Studiare','Scrutare','Rintracciare','Distillare']],['Prodezza',['Combattere','Sgattaiolare','Manovrare','Spezzare']],['Animo',['Evocare','Persuadere','Comandare','Sintonizzare']]];
+ $('#v-scheda').innerHTML=`<div class="phead"><div class="wrap"><div class="crumb"><a href="#home">Alfea</a><span>/</span><a href="#arrivi">Personaggi</a><span>/</span><span>${esc(p.n)}</span></div><h1>${esc(p.n)}</h1><p class="lead">${esc(v.n)}, ${esc(p.a)}. ${esc(p.o)}.</p></div></div>
+ <div class="wrap band" style="padding-top:32px"><div class="sheet" style="--c:${e.c}">
+ <div class="left"><span class="por">${portrait(k)}</span><div class="card" style="padding:6px 18px"><div class="kv"><div><span>Via</span><b style="color:${e.c}">${esc(v.n)}</b></div><div><span>Anno</span><b>${esc(p.a)}</b></div><div><span>Origine</span><b>${esc(p.o)}</b></div><div><span>Emozione-àncora</span><b>${esc(p.e)}</b></div><div><span>Suite</span><b>${esc(su.n)}</b></div><div><span>Prestavolto</span><b>da scegliere</b></div></div></div></div>
+ <div>
+ <div class="sgrid">${G.map(([g,as])=>`<div class="card"><h3>${g}</h3>${as.map(a=>`<div class="arow"><span>${a}</span>${dots(p.az[a])}</div>`).join('')}</div>`).join('')}</div>
+ <div class="sgrid" style="margin-top:12px"><div class="card"><h3>Stress</h3>${track(p.st,9)}<p class="small muted" style="margin:8px 0 0">${p.st} su 9</p></div><div class="card"><h3>Fiamma</h3>${p.el==='spec'?'<p class="small muted" style="margin:0">Gli Specialisti non hanno Fiamma.</p>':track(p.fi,4,'fi')+`<p class="small muted" style="margin:8px 0 0">${p.fi} su 4 · ${esc(p.e)}</p>`}</div><div class="card"><h3>Traumi</h3><p class="small muted" style="margin:0">Nessuno, per ora.</p></div></div>
+ <div class="blk"><h3>Abilità della Via</h3><div class="abil">${v.a.map(([t,d],i)=>{const own=p.ab.includes(i);return `<div class="${own?'own':''}"><b>${esc(t)}${own?'':' <span class="small muted" style="font-family:var(--sans)">da sbloccare</span>'}</b>${esc(d)}</div>`}).join('')}</div></div>
+ <div class="blk"><h3>Legami</h3><div class="legami card" style="padding:16px 18px">${p.lg.map(([n,s,d])=>`<div><i class="${s==='+'?'p':'m'}">${s==='+'?'+':'−'}</i><div><b>${esc(n)}</b>${esc(d)}</div></div>`).join('')}</div></div>
+ <div class="blk"><h3>Rifugio</h3><p class="muted" style="max-width:66ch">${esc(p.rif)}</p></div>
+ <div class="blk"><h3>Storia</h3><p style="font-family:var(--serif);font-size:20px;line-height:1.55;color:#dbe7e3;max-width:66ch">${esc(p.bio)}</p></div>
+ </div></div></div>`}
+
+/* ================= POP-UP E NOTIFICHE ================= */
+const liRow=(k,b,s,t,go)=>`<a class="li" href="${go?'#'+go:'#home'}" data-close>${k?`<span class="mini" style="--c:${EL[PG[k].el].c}">${portrait(k)}</span>`:`<span class="mini" style="display:grid;place-items:center;color:var(--el)">${sig('barriera')}</span>`}<div><b>${esc(b)}</b>${s?`<span>${esc(s)}</span>`:''}</div><time>${esc(t)}</time></a>`;
+const POPS={
+ tag:['Sala comune',()=>`<div class="chat" id="chat">${CHAT.map(m=>`<div class="msg"><b>${esc(m[0])}</b>${esc(m[1])}</div>`).join('')}</div><form class="chatin" id="chatf"><input type="text" id="tag-in" placeholder="Scrivi in tagboard" aria-label="Messaggio in tagboard" autocomplete="off"><button class="btn" type="submit">Invia</button></form>`],
+ mp:['Messaggi',()=>MP.map(m=>liRow(m[0],m[1],m[2],m[3])).join('')],
+ notif:['Notifiche',()=>NOTIF.map(n=>liRow(n[0],n[1],'',n[2],n[3])).join('')],
+ cerca:['Cerca',()=>`<input type="search" id="q" placeholder="Sezioni, personaggi, topic, capitoli" aria-label="Cerca nel forum" style="width:100%"><div id="qres" style="display:grid;gap:8px"><p class="small muted" style="margin:0">Prova «lago», «Muti» o «Seren».</p></div>`],
+ account:['Account',()=>`<p class="muted" style="margin:0">Stai navigando come ospite.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-toast="Prototipo: qui si apre l'accesso di ForumFree.">Accedi</button><button class="btn ghost" data-toast="Prototipo: qui si apre la registrazione di ForumFree.">Registrati</button></div><p class="small muted" style="margin:0">Nel forum questa icona apre il menu di ForumFree: profilo, impostazioni, uscita.</p>`],
+ menu:['Menu',()=>[['home','La mappa'],['biblioteca','Biblioteca'],['grimorio','Grimorio'],['cronaca','Cronaca'],['fuori','Fuori dal gioco'],['arrivi','Nuovi arrivi']].map(([h,t])=>`<a class="li" style="grid-template-columns:1fr" href="#${h}" data-close><b style="font-family:var(--serif);font-size:23px;font-weight:600">${t}</b></a>`).join('')],
+ cronaca:['Cronaca della Barriera',()=>BLOG.map(([d,t,s])=>`<div class="li" style="grid-template-columns:64px 1fr"><time style="font-size:13.5px;color:var(--el);font-weight:700">${esc(d)}</time><div><b>${esc(t)}</b><span>${esc(s)}</span></div></div>`).join('')]};
+function openPop(k){const P=POPS[k];if(!P)return;lastFocus=document.activeElement;$('#pop-t').textContent=P[0];$('#pop-b').innerHTML=P[1]();$('#pop').hidden=false;
+ if(k==='tag'){const c=$('#chat');$('#chatf').onsubmit=e=>{e.preventDefault();const i=$('#tag-in'),v=i.value.trim();if(!v)return;CHAT.push(['Tu',v,1]);c.insertAdjacentHTML('beforeend',`<div class="msg me"><b>Tu</b>${esc(v)}</div>`);i.value='';c.lastElementChild.scrollIntoView({block:'nearest'})};setTimeout(()=>$('#tag-in').focus(),30)}
+ else if(k==='cerca'){const q=$('#q');q.oninput=()=>{$('#qres').innerHTML=search(q.value)};setTimeout(()=>q.focus(),30)}
+ else setTimeout(()=>$('#pop-x').focus(),30)}
+function closePop(){if($('#pop').hidden)return;$('#pop').hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#pop-x').onclick=closePop;$('#pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});
+function search(raw){const q=raw.trim().toLowerCase();if(q.length<2)return '<p class="small muted" style="margin:0">Scrivi almeno due lettere.</p>';const r=[];
+ SEZ.forEach(s=>{if((s.n+' '+s.s+' '+s.d).toLowerCase().includes(q))r.push(['sezione-'+s.id,s.n,'Sezione']);s.t.forEach((t,i)=>{if(t[0].toLowerCase().includes(q))r.push([s.id==='lago'&&i===0?'topic-lago':'sezione-'+s.id,t[0],'Topic · '+s.n])})});
+ Object.keys(PG).forEach(k=>{const p=PG[k];if((p.n+' '+p.o+' '+p.bio).toLowerCase().includes(q))r.push(['scheda-'+k,p.n,'Personaggio']) });
+ $$('.chap').forEach(c=>{if(c.textContent.toLowerCase().includes(q))r.push(['biblioteca',c.querySelector('h2').textContent,'Biblioteca'])});
+ return r.slice(0,12).map(([h,t,k])=>`<a class="li" style="grid-template-columns:1fr auto" href="#${h}" data-close><b>${esc(t)}</b><span>${esc(k)}</span></a>`).join('')||'<p class="muted" style="margin:0">Nessun risultato.</p>'}
+function toast(txt,sub,go,icon){const box=$('#toasts'),t=document.createElement('div');t.className='toast';t.setAttribute('role','status');
+ t.innerHTML=`${sig(icon||document.body.dataset.el||'barriera')}<div>${esc(txt)}${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+ const rm=()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)};
+ t.onclick=()=>{if(go){if(go.startsWith('pop:'))openPop(go.slice(4));else location.hash=go}rm()};
+ box.append(t);setTimeout(rm,7000);while(box.children.length>3)box.firstElementChild.remove()}
+let ai=0;
+function ambient(){if(document.visibilityState==='visible'&&$('#soglia').hidden&&$('#pop').hidden){const a=AMB[ai++%AMB.length];toast(a[0],a[1],a[2],a[3])}setTimeout(ambient,28000)}
+
+/* ================= NAVIGAZIONE ================= */
+function show(v,arg){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
+ if(v==='sezione')renderSez(arg);if(v==='topic')renderTopic(arg);if(v==='scheda')renderScheda(arg);fxRun(v==='home')}
+function route(){const h=decodeURIComponent(location.hash.slice(1));let v='home',arg='';
+ if(h==='biblioteca'||h==='grimorio')v=h;else if(h.startsWith('sezione-')){v='sezione';arg=h.slice(8)}else if(h.startsWith('topic-')){v='topic';arg=h.slice(6)}else if(h.startsWith('scheda-')){v='scheda';arg=h.slice(7)}
+ closePop();show(v,arg);
+ const el=v==='home'&&h&&h!=='home'?document.getElementById(h):null;
+ if(el){$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===h));el.scrollIntoView()}else scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast],[data-go],[data-pop],[data-close],[data-open-soglia]');if(!t)return;
+ if(t.dataset.pop){e.preventDefault();openPop(t.dataset.pop);return}
+ if(t.hasAttribute('data-open-soglia')){openSoglia();return}
+ if(t.dataset.toast)toast(t.dataset.toast);
+ if(t.dataset.go){if(location.hash==='#'+t.dataset.go)route();else location.hash=t.dataset.go}
+ if(t.hasAttribute('data-close')){if(t.getAttribute('href')===location.hash)route();closePop()}});
+let kb='';
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(!$('#pop').hidden)closePop();else if(!$('#soglia').hidden)closeSoglia();return}
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.hs,tr[tabindex]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
+ if(e.target.matches('input,textarea,select')||e.key.length!==1)return;
+ kb=(kb+e.key.toLowerCase()).slice(-6);
+ if(kb==='sangue'&&!vespro){vespro=true;sset('alfea-vespro','1');setEl('sangue');renderFactions();renderSecs();setMode('list');toast('Hai pronunciato la parola proibita','La Congrega del Vespro ti ha notato. Guarda tra le Sezioni.','sezione-vespro','sangue')}});
+
+/* ================= AVVIO ================= */
+drawScene();renderHome();renderBook();initRoller();
+const saved=sget('alfea-el');if(saved&&EL[saved]&&(saved!=='sangue'||vespro))document.body.dataset.el=saved;
+renderMine();tick();setInterval(tick,30000);
+if(innerWidth<900)setMode('list');
+route();
+if(!sget('alfea-seen'))openSoglia();else if(!location.hash||location.hash==='#home')demo={t0:performance.now()};
+setTimeout(ambient,9000);
+}
+</script>
+</body>
+</html>
