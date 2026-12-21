@@ -796,6 +796,8 @@ body.onsoglia #top{opacity:0;pointer-events:none}
  .dream-top p{font-size:16px}
 }
 @media (max-width:620px){.who>button span{display:none}.who>button{padding:3px}#top{gap:10px;padding:0 12px}.brand b{font-size:21px}}
+.pc .by-pl img,.pc .by-pl .av{width:22px;height:22px;flex:none;object-fit:cover}
+.dream{min-height:780px}
 
 </style>
 </head>
@@ -819,7 +821,7 @@ const PH = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?w=${w}&q=6
 const SATIN = PH("1686175600613-2093947b8639", 900);
 
 const PLAYERS = {
-  skylark: { nick: "Skylark", av: "https://uploads.forumfree.it/av-13171140-1795552080.png", ruolo: "Amministrazione" },
+  skylark: { nick: "Skylark", ruolo: "Amministrazione" },
   nebbiolina: { nick: "nebbiolina", ruolo: "Player" },
   kryptonite: { nick: "kryptonite e caffè", ruolo: "Player" },
   vespertina: { nick: "Vespertina", ruolo: "Player" },
@@ -1479,7 +1481,7 @@ function nightSky(el) {
     cl.forEach(c => { c.x += .12 * c.z; if (c.x > W + 200) c.x = -500; g.globalAlpha = day ? .55 : .35; g.drawImage(c.s, c.x, c.y, 420 * c.z, 200 * c.z); });
     g.globalAlpha = 1;
     /* la Torre di Guardia attraversa il cielo */
-    const u = ((t / 70) % 1), tx2 = 1.05 - u * 1.1, ty2 = .14 - Math.sin(u * Math.PI) * .07;
+    const u = ((t / 70) % 1), tx2 = 1.05 - u * 1.1, ty2 = .2 - Math.sin(u * Math.PI) * .08;
     if (tower) { tower.style.left = (tx2 * 100) + "%"; tower.style.top = (ty2 * 100) + "%"; tower.style.opacity = Math.max(0, Math.min(1, (tx2 - .3) / .1)); tower.style.pointerEvents = tx2 < .32 ? "none" : ""; }
     if (dream) dream.style.opacity = .55 + .45 * Math.abs(Math.sin(t * .9));
     raf = requestAnimationFrame(frame);
