@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jujutsu Kaisen GDR · prototipo Il Velo</title>
+<meta name="description" content="Prototipo di un GDR di Jujutsu Kaisen su ForumFree: Tokyo, dicembre 2026, otto anni dopo Shinjuku. Strappa il sigillo, prendi la Yamanote, scendi sotto il velo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@500;700;800&family=Yuji+Syuku&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>/* ===== Jujutsu Kaisen GDR · prototipo «Il Velo» ===== */
+:root{--bg:#09090A;--bg2:#121214;--bg3:#1A1A1D;--fg:#EEEBE5;--mut:#8F8B86;--line:rgba(238,235,229,.13);--line2:rgba(238,235,229,.28);--red:#E5202B;--red2:#B01622;--pap:#F2EEE6;--ink:#0A0A0B;--tal:#EFE4CC;
+--disp:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;--ui:"Zen Kaku Gothic New",system-ui,sans-serif;--ser:"Shippori Mincho","Noto Serif JP",Georgia,serif;--brush:"Yuji Syuku","Shippori Mincho",serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--imgf:grayscale(1) contrast(1.12) brightness(.82);--tonec:rgba(0,0,0,.55)}
+html.carta{--bg:#F1EFEA;--bg2:#E8E4DC;--bg3:#DDD8CE;--fg:#111112;--mut:#5E5A55;--line:rgba(17,17,18,.14);--line2:rgba(17,17,18,.32);--red:#D61B26;--red2:#A3121C;--imgf:grayscale(1) contrast(1.06) brightness(1.02);--tonec:rgba(0,0,0,.28)}
+*{box-sizing:border-box}
+html{overflow-y:scroll;scrollbar-gutter:stable;background:var(--bg);color-scheme:dark}
+html.carta{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--ui);-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+::selection{background:var(--red);color:#fff}
+.wrap{width:min(1240px,calc(100% - 48px));margin:0 auto}
+.kk{margin:0 0 8px;font:700 12px/1.3 var(--ui);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.kk b{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:10px;background:var(--red);color:#fff;font:400 13px/1 var(--ser);letter-spacing:0;vertical-align:-6px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* immagini: in bianco e nero, retino */
+.tone{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,var(--tonec) .9px,transparent 1.3px) 0 0/4px 4px;mix-blend-mode:multiply;opacity:.55}
+.btn{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 22px;border:2px solid var(--fg);font:700 14px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;transition:transform .2s,background .2s,color .2s,box-shadow .2s;position:relative}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:4px 4px 0 var(--fg)}
+.btn.red:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--fg)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+.btn.sm{height:38px;padding:0 16px;font-size:12px}
+.fcs{display:inline-flex}
+.fcs .fc+.fc{margin-left:-7px}
+.fc{position:relative;display:inline-block;width:30px;height:30px;flex:none;border:2px solid var(--c);background:var(--bg3);overflow:hidden;vertical-align:middle}
+.fc img{width:100%;height:100%;object-fit:cover}
+.fc i{display:grid;place-items:center;height:100%;font:400 13px/1 var(--ser);font-style:normal;color:var(--fg)}
+.fc.xs{width:22px;height:22px;border-width:1.5px}
+.fc.md{width:44px;height:44px}
+/* il sigillo dei turni */
+.tal{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 8px 0 0;background:var(--tal);color:var(--red2);border:1px solid rgba(0,0,0,.25);box-shadow:inset 0 0 0 2px var(--tal),inset 0 0 0 3px rgba(176,22,34,.5);flex:none}
+.tal>b{display:grid;place-items:center;width:26px;height:100%;background:var(--red2);color:var(--tal);font:400 14px/1 var(--brush)}
+.tal>span{display:flex;gap:3px}
+.tal>span i{width:3px;height:12px;border-radius:2px;background:rgba(176,22,34,.2)}
+.tal>span i.on{background:var(--red);box-shadow:0 0 6px rgba(229,32,43,.4)}
+.tal.xs{height:20px;gap:4px}
+.tal.xs>b{width:20px;font-size:11px}
+.tal.xs>span i{width:2px;height:9px}
+.tal.lg{height:38px;gap:8px;padding-right:12px}
+.tal.lg>b{width:38px;font-size:20px}
+.tal.lg>span{gap:5px}
+.tal.lg>span i{width:4px;height:20px}
+.dots{display:inline-flex;gap:4px}
+.dots i{width:11px;height:11px;transform:rotate(45deg);border:1.5px solid var(--line2)}
+.dots i.on{background:var(--c,var(--red));border-color:var(--c,var(--red))}
+.enb{display:inline-flex;gap:2px}
+.enb i{width:6px;height:14px;background:var(--line);transform:skewX(-14deg)}
+.enb i.on{background:var(--red)}
+.enb.tiny i{width:4px;height:10px}
+.enb.big{gap:4px}
+.enb.big i{width:20px;height:52px}
+.enb.none{font-size:12px;color:var(--mut);font-style:italic}
+.eyes{display:inline-flex;gap:4px}
+.eyes i{width:16px;height:9px;border-radius:50%;border:1.5px solid var(--line2);position:relative}
+.eyes i.on{border-color:var(--red);background:radial-gradient(circle,var(--red) 0 2px,transparent 2.5px)}
+.grs{display:inline-grid;place-items:center;width:52px;height:52px;border:2px solid var(--fg);background:var(--bg);color:var(--fg);transform:rotate(-6deg);line-height:1;flex:none}
+.grs small{font:700 8px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.grs b{font:400 20px/1 var(--disp);margin-top:-6px}
+.grs.red,.grs.spec{border-color:var(--red);color:var(--red)}
+.grs.spec{background:var(--red);color:#fff}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* ===== il sigillo d'ingresso ===== */
+body.gated{overflow-y:scroll}
+.gate{position:fixed;inset:0;z-index:100;background:#050506;color:#F2EEE6;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;overflow:hidden;--p:0}
+.gate[hidden]{display:none}
+.gt-bg{position:absolute;inset:-3%}
+.gt-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.42);transform:scale(calc(1.04 + var(--p)*.06))}
+.gt-tone{position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.6) 1px,transparent 1.4px) 0 0/4px 4px;opacity:.7}
+.gt-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(229,32,43,calc(var(--p)*.28)),transparent 45%),radial-gradient(ellipse at center,transparent 30%,#000 92%)}
+.gt-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.gt-top{position:relative;z-index:2;text-align:center;padding:clamp(24px,5vh,52px) 20px 10px}
+.gt-k{margin:0 0 10px;font:700 11px/1.4 var(--ui);letter-spacing:.3em;text-transform:uppercase;color:rgba(242,238,230,.6)}
+.gt-t{margin:0;font:400 clamp(30px,5vw,58px)/1 var(--disp);letter-spacing:.02em}
+.gt-t em{font-style:normal;color:var(--red)}
+.gt-s{margin:12px 0 0;font:500 15px/1.5 var(--ui);color:rgba(242,238,230,.75);min-height:1.5em}
+.gt-ofu{position:relative;z-index:2;align-self:center;height:min(52vh,500px);aspect-ratio:200/560;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7))}
+.gt-ofu:active{cursor:grabbing}
+.ofu{position:absolute;inset:0;background:linear-gradient(180deg,#F3E9D2,#E9DCBF 60%,#E2D2B0);color:#141010;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7% 0 6%;border:3px double #9E1A22;transition:transform .9s cubic-bezier(.5,0,.75,0),opacity .9s}
+.ofu:before{content:"";position:absolute;inset:5px;border:1px solid rgba(158,26,34,.5);pointer-events:none}
+.gt-ofu{container-type:size}
+.ofu-top,.ofu-mid,.ofu-bot,.ofu-big{writing-mode:vertical-rl;white-space:nowrap;font-family:var(--brush);line-height:1}
+.ofu-top{font-size:3.1cqh;letter-spacing:.08em;color:#2A1612}
+.ofu-big{font-size:9.6cqh;color:#B3121D;letter-spacing:.04em;text-shadow:0 0 1px rgba(0,0,0,.3)}
+.ofu-mid{font-size:3.7cqh;letter-spacing:.2em;color:#2A1612}
+.ofu-circ{display:grid;place-items:center;width:44%;aspect-ratio:1;border:2px solid #B3121D;border-radius:50%;box-shadow:inset 0 0 0 4px #EDE1C6,inset 0 0 0 5px #B3121D}
+.ofu-circ i{font:400 6.4cqh/1 var(--brush);font-style:normal;color:#B3121D}
+.ofu-bot{font-size:2cqh;letter-spacing:.1em;color:#6B4A3E}
+.ofu-tear{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ofu-tear path{fill:none;stroke:#E5202B;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 4px #E5202B) drop-shadow(0 0 10px rgba(229,32,43,.7));vector-effect:non-scaling-stroke}
+.ofu-hand{position:absolute;left:50%;top:-38px;width:34px;height:34px;margin-left:-17px;display:grid;place-items:center;color:#F2EEE6;border:1.5px solid rgba(242,238,230,.6);border-radius:50%;animation:hand 1.6s ease-in-out infinite}
+@keyframes hand{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(10px);opacity:1}}
+.gt-bot{position:relative;z-index:2;width:min(460px,calc(100% - 40px));padding:12px 0 clamp(22px,5vh,46px);display:grid;gap:16px;justify-items:center}
+.gt-pr{width:100%;height:3px;background:rgba(242,238,230,.16)}
+.gt-pr i{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 10px var(--red)}
+.gt-a{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.gate .btn.red{box-shadow:4px 4px 0 #F2EEE6}
+.gt-skip{font:700 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,230,.7);border-bottom:1px solid rgba(242,238,230,.35);padding-bottom:4px}
+.gt-skip:hover{color:#fff}
+.gt-dom{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none;opacity:0;padding:20px}
+.gt-dom b{font:400 clamp(54px,12vw,170px)/1 var(--brush);color:#F2EEE6;text-shadow:0 0 30px rgba(229,32,43,.8),4px 4px 0 var(--red);transform:scale(1.5);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.gt-dom span{margin-top:12px;font:700 13px/1 var(--ui);letter-spacing:.5em;text-transform:uppercase;color:var(--red)}
+.gt-dom p{max-width:560px;margin:22px 0 0;font:500 clamp(16px,2vw,22px)/1.55 var(--ser);color:rgba(242,238,230,.9);min-height:3.2em}
+.gate.ripped .ofu.l{transform:translate(-70%,30%) rotate(-24deg)!important;opacity:0}
+.gate.ripped .ofu.r{transform:translate(70%,40%) rotate(28deg)!important;opacity:0}
+.gate.ripped .ofu-hand{display:none}
+.gate.ripped .ofu-tear{opacity:0;transition:opacity .5s .2s}
+.gate.ripped .gt-top,.gate.ripped .gt-bot{opacity:0;transition:opacity .4s}
+.gate.dom .gt-dom{opacity:1}
+.gate.dom .gt-dom b{transform:none;opacity:1}
+.gate.dom .gt-bg img{filter:grayscale(1) contrast(1.3) brightness(.22)}
+.gate.out{opacity:0;transform:scale(1.04);transition:opacity .8s,transform .8s}
+/* ===== barra in alto ===== */
+#tb{position:fixed;top:0;left:0;right:0;z-index:50;height:64px;display:flex;align-items:center;gap:22px;padding:0 max(20px,calc((100% - 1320px)/2));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.v-home #tb{color:#F2EEE6}
+#tb.solid,body:not(.v-home) #tb{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line);color:var(--fg)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.br-s{display:grid;place-items:center;width:36px;height:36px;background:var(--red);color:#fff;font:400 22px/1 var(--brush);transform:rotate(-4deg)}
+.brand b{display:block;font:400 18px/1 var(--disp);letter-spacing:.04em}
+.brand small{display:block;margin-top:3px;font:700 9px/1 var(--ui);letter-spacing:.3em;text-transform:uppercase;opacity:.65}
+.tb-n{display:flex;gap:2px;margin:0 auto;overflow:hidden}
+.tb-n a{position:relative;padding:8px 10px;font:700 12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;opacity:.78;transition:opacity .2s}
+.tb-n a:hover,.tb-n a.on{opacity:1}
+.tb-n a.on:after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;background:var(--red)}
+.tb-r{display:flex;align-items:center;gap:8px;flex:none}
+.tb-turn{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border:1px solid currentColor;border-color:rgba(127,127,127,.4)}
+.tb-turn small{display:block;font:700 9px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+.tb-turn b{display:block;font:700 13px/1.2 var(--ui)}
+.tb-ic{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(127,127,127,.4);transition:background .2s,color .2s}
+.tb-ic:hover{background:var(--red);border-color:var(--red);color:#fff}
+.tb-dot{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;display:grid;place-items:center;background:var(--red);color:#fff;font:700 10px/1 var(--ui);font-style:normal;border:2px solid var(--bg)}
+/* ===== account: una tavola intera ===== */
+.acc{position:fixed;inset:0;z-index:80;background:rgba(4,4,5,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .4s;overflow-y:auto}
+.acc.on{opacity:1}
+.acc-in{position:relative;width:min(1060px,100%)}
+.acc-x{position:absolute;top:-10px;right:-6px;z-index:2;width:46px;height:46px;display:grid;place-items:center;background:var(--red);color:#fff;transform:rotate(-5deg)}
+.acc-g{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:minmax(92px,auto);gap:10px}
+.ap{position:relative;overflow:hidden;background:var(--bg);color:var(--fg);border:3px solid var(--fg);padding:20px 22px;text-align:left;opacity:0;transform:translateY(24px) rotate(var(--r,0deg));transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),background .2s}
+.acc.on .ap{opacity:1;transform:rotate(var(--r,0deg))}
+.ap:nth-child(1){transition-delay:.05s;--r:-.6deg}.ap:nth-child(2){transition-delay:.1s}.ap:nth-child(3){transition-delay:.15s;--r:.5deg}.ap:nth-child(4){transition-delay:.2s}.ap:nth-child(5){transition-delay:.24s}.ap:nth-child(6){transition-delay:.28s;--r:-.4deg}.ap:nth-child(7){transition-delay:.32s}.ap:nth-child(8){transition-delay:.36s;--r:.4deg}
+.ap-k{position:absolute;right:-6px;bottom:-30px;font:400 150px/1 var(--brush);color:var(--red);opacity:.13;pointer-events:none}
+.ap h2{margin:2px 0 4px;font:400 40px/1.05 var(--disp)}
+.ap-me{grid-row:span 2;background:var(--red);color:#fff;border-color:var(--fg);display:flex;flex-direction:column;justify-content:flex-end}
+.ap-me .kk{color:rgba(255,255,255,.8)}
+.ap-me .ap-k{color:#000;opacity:.18;font-size:230px;top:-30px;bottom:auto}
+.ap-me .btn{align-self:flex-start;margin-top:16px;background:#000;border-color:#000;box-shadow:4px 4px 0 #fff}
+.ap-s{margin:0;font-size:14px;opacity:.9}
+.ap-pg,.ap-turn{grid-row:span 2}
+.ap-pg>div,.ap-turn>div{display:grid;gap:8px;position:relative}
+.ap-pg a,.ap-turn a{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);transition:border-color .2s,background .2s}
+.ap-pg a:hover,.ap-turn a:hover{border-color:var(--red);background:var(--bg2)}
+.ap-pg a b,.ap-turn a b{display:block;font:700 14px/1.25 var(--ui)}
+.ap-pg a small,.ap-turn a small{display:block;font-size:12px;color:var(--mut)}
+.ap-more{display:inline-flex!important;border:0!important;padding:10px 0 0!important;font:700 12px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.ap-sm{display:flex;align-items:center;gap:14px;cursor:pointer;min-height:92px}
+.ap-sm:hover{background:var(--bg2)}
+.ap-sm svg{flex:none;color:var(--red)}
+.ap-sm span b{display:block;font:700 15px/1.2 var(--ui)}
+.ap-sm span small{display:block;font-size:12px;color:var(--mut)}
+.ap-sm em{margin-left:auto;min-width:26px;height:26px;display:grid;place-items:center;background:var(--red);color:#fff;font:700 12px/1 var(--ui);font-style:normal}
+.ap-sm .ap-k{font-size:96px;bottom:-18px}
+.ap-out:hover{background:var(--red);color:#fff}
+.ap-out:hover svg{color:#fff}
+/* ===== la città: la tavola d'apertura ===== */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#000;color:#F2EEE6;isolation:isolate}
+.hp{position:absolute;inset:0}
+.pn{position:absolute;inset:0;overflow:hidden;animation:pnin 1.1s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.pn img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.18) brightness(.62);animation:kb 26s ease-in-out infinite alternate}
+.pn .tone{mix-blend-mode:normal;background:radial-gradient(circle,rgba(0,0,0,.55) .9px,transparent 1.3px) 0 0/4px 4px;opacity:.6}
+.p0{clip-path:polygon(0 0,41.5% 0,37.4% 50.9%,0 55.4%)}
+.p1{clip-path:polygon(42.5% 0,71.5% 0,74.3% 46.4%,38.4% 50.8%)}
+.p2{clip-path:polygon(72.5% 0,100% 0,100% 43.4%,75.3% 46.3%)}
+.p3{clip-path:polygon(0 56.6%,37.3% 52.1%,33.4% 100%,0 100%)}
+.p4{clip-path:polygon(38.4% 52%,74.3% 47.6%,77.5% 100%,34.5% 100%)}
+.p5{clip-path:polygon(75.3% 47.5%,100% 44.6%,100% 100%,78.5% 100%)}
+.p1 img{object-position:50% 70%}
+.p4 img{object-position:50% 30%}
+@keyframes pnin{from{opacity:0;transform:translate(var(--tx,0),var(--ty,30px)) scale(1.06)}to{opacity:1;transform:none}}
+.p0,.p3{--tx:-40px;--ty:0}.p2,.p5{--tx:40px;--ty:0}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35) 46%,transparent 70%),linear-gradient(0deg,rgba(0,0,0,.75),transparent 40%)}
+.h-ink{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.h-kan{position:absolute;z-index:2;right:2vw;top:50%;transform:translateY(-52%);font:400 min(62vh,44vw)/1 var(--brush);color:var(--red);opacity:.86;mix-blend-mode:screen;text-shadow:0 0 60px rgba(229,32,43,.4);pointer-events:none;animation:kan 1.6s cubic-bezier(.2,.8,.2,1) .4s both}
+@keyframes kan{from{opacity:0;transform:translateY(-52%) scale(1.3);filter:blur(10px)}to{opacity:.86;transform:translateY(-52%);filter:none}}
+.h-sfx{position:absolute;z-index:4;right:4vw;bottom:24vh;font:400 clamp(28px,4vw,54px)/.95 var(--disp);color:#fff;-webkit-text-stroke:2px #000;paint-order:stroke;transform:rotate(9deg);text-shadow:4px 4px 0 var(--red);animation:sfx 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes sfx{0%,100%{transform:rotate(9deg) translate(0)}25%{transform:rotate(8deg) translate(1px,-1px)}50%{transform:rotate(10deg) translate(-1px,1px)}}
+.h-bub{position:absolute;z-index:4;right:max(24px,4vw);top:94px;width:196px;padding:20px 18px;background:#fff;color:#0A0A0B;border:3px solid #000;border-radius:50%;text-align:center}
+.h-bub:after{content:"";position:absolute;left:24px;bottom:-24px;border:14px solid transparent;border-top:22px solid #000;transform:rotate(18deg)}
+.h-bub:before{content:"";position:absolute;left:28px;bottom:-15px;z-index:1;border:10px solid transparent;border-top:16px solid #fff;transform:rotate(18deg)}
+.h-bub p{margin:0;font:700 15px/1.25 var(--ui)}
+.h-bub b{font-weight:900;color:var(--red)}
+.h-box{position:relative;z-index:4;height:100%;display:flex;flex-direction:column;justify-content:center;padding:84px max(24px,calc((100% - 1240px)/2)) 150px;max-width:calc(820px + max(24px,(100% - 1240px)/2))}
+.h-k{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;font:700 12px/1 var(--ui);letter-spacing:.24em;text-transform:uppercase;color:rgba(242,238,230,.8)}
+.h-k i{width:18px;height:2px;background:var(--red)}
+.h-t{margin:0;font:400 clamp(58px,11vw,168px)/.86 var(--disp);letter-spacing:-.01em;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.h-t span{display:block}
+.h-t2{font-size:.42em;letter-spacing:.14em;margin-top:.25em;-webkit-text-stroke:1.5px #F2EEE6;color:transparent}
+.h-t2 em{font-style:normal;color:var(--red);-webkit-text-stroke:0}
+.h-d{max-width:540px;margin:26px 0 0;padding:16px 20px;background:#F2EEE6;color:#0A0A0B;border:3px solid #000;box-shadow:6px 6px 0 var(--red);font:500 15.5px/1.6 var(--ui)}
+.h-a{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .btn.ghost{border-color:#F2EEE6;color:#F2EEE6}
+.hero .btn.ghost:hover{background:#F2EEE6;color:#0A0A0B}
+.hero .btn.red{box-shadow:4px 4px 0 #F2EEE6}
+.h-st{position:absolute;z-index:4;right:max(24px,calc((100% - 1240px)/2));bottom:42px;display:flex;gap:0;border:2px solid #F2EEE6;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.h-st>*{padding:12px 18px;font:700 10px/1.35 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,230,.75)}
+.h-st>*+*{border-left:1px solid rgba(242,238,230,.3)}
+.h-st b{display:block;font:400 30px/1 var(--disp);letter-spacing:0;color:#fff;margin-bottom:4px}
+.h-st a:hover{background:var(--red);color:#fff}
+.h-down{position:absolute;z-index:4;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:700 11px/1 var(--ui);letter-spacing:.3em;text-transform:uppercase}
+.h-down i{display:grid;place-items:center;width:46px;height:46px;border:2px solid #F2EEE6;border-radius:50%;animation:bob 2s ease-in-out infinite;transition:background .2s}
+.h-down:hover i{background:var(--red);border-color:var(--red)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.hero.hit .hp{animation:shake .4s}
+.hero.hit:before{content:"";position:absolute;inset:0;z-index:5;background:var(--red);mix-blend-mode:multiply;animation:flash .45s forwards;pointer-events:none}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+@keyframes flash{from{opacity:.8}to{opacity:0}}
+/* ===== sezioni ===== */
+.sec{position:relative;padding:clamp(70px,9vw,120px) 0}
+.sh h2{margin:0;font:400 clamp(34px,5vw,64px)/1.02 var(--disp);letter-spacing:-.005em}
+.sh h2 em{font-style:normal;color:var(--red)}
+.sh h1{margin:0;font:400 clamp(44px,7vw,96px)/1 var(--disp)}
+.sh h1 em{font-style:normal;color:var(--red)}
+.sh p{color:var(--mut);max-width:560px;margin:14px 0 0}
+.sh.row{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.sh.row p{margin:0 0 6px}
+.sh.ctr{text-align:center;margin:0 auto 48px;max-width:780px}
+.sh.ctr p{margin:14px auto 0}
+.sh-se{display:inline-grid;place-items:center;width:58px;height:58px;margin-bottom:20px;background:var(--red);color:#fff;font:400 32px/1 var(--brush);transform:rotate(-5deg)}
+/* la linea */
+.linea{background:var(--bg2);border-top:3px solid var(--fg);border-bottom:3px solid var(--fg)}
+.ln{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.ln-map{position:relative;border:3px solid var(--fg);background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px,var(--bg);overflow:hidden;display:flex;align-items:center;padding:20px 0 34px}
+.lm{display:block;width:100%;height:auto;font-family:var(--ui)}
+.lm-river{fill:none;stroke:var(--line2);stroke-width:10;stroke-linecap:round;opacity:.5}
+.lm-rt{font:400 15px var(--ser);fill:var(--mut);writing-mode:vertical-rl}
+.lm-out{stroke:var(--mut);stroke-width:2;stroke-dasharray:3 7;fill:none}
+.lm-bed{fill:none;stroke:var(--fg);stroke-width:18}
+.lm-line{fill:none;stroke:var(--bg);stroke-width:12}
+.lm-tie{fill:none;stroke:var(--red);stroke-width:4;stroke-dasharray:14 10;opacity:.85}
+.lm-train rect{fill:var(--red);stroke:var(--fg);stroke-width:2}
+.lm-train rect.w{fill:var(--pap);stroke:none}
+.lm-n{cursor:pointer;outline:none}
+.lm .hit{fill:transparent;stroke:none}
+.lm-s .st{fill:var(--bg);stroke:var(--fg);stroke-width:4;transition:fill .25s,r .25s}
+.lm-s .sti{fill:var(--fg);transition:fill .25s}
+.lm-s:hover .st,.lm-s:focus-visible .st{fill:var(--red)}
+.lm-s.on .st{fill:var(--red);stroke:var(--fg)}
+.lm-s.on .sti{fill:#fff}
+.lm-s .sk{font:700 22px var(--ser);fill:var(--fg)}
+.lm .sk,.lm .sn,.lm .ok,.lm .vn,.lm-rt{paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.lm-n .sn{font:700 11px var(--ui);letter-spacing:.16em;fill:var(--mut)}
+.lm-n.on .sn,.lm-n:hover .sn{fill:var(--red)}
+.veil path{fill:#000;stroke:var(--red);stroke-width:2;animation:veil 2.6s ease-in-out infinite;transform-origin:0 -8px}
+.veil path.d2{opacity:.55;animation-delay:.4s}
+html.carta .veil path{fill:#111}
+@keyframes veil{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}50%{transform:scale(1.12);filter:drop-shadow(0 0 8px rgba(229,32,43,.8))}}
+.lm-o rect{fill:var(--bg);stroke:var(--fg);stroke-width:3;transition:fill .25s}
+.lm-o .ok{font:700 22px var(--ser);fill:var(--fg);text-anchor:middle}
+.lm-o:hover rect,.lm-o.on rect{fill:var(--red)}
+.lm-o.on .ok,.lm-o:hover .ok{fill:#fff}
+.lm-o .veil path{transform-origin:0 -26px}
+.lm-v circle{fill:none;stroke:var(--red)}
+.lm-v .vr1{fill:#000;stroke-width:2.5}
+.lm-v .vr2{stroke-width:1.5;stroke-dasharray:4 6;animation:spin 30s linear infinite;transform-origin:0 0;opacity:.7}
+.lm-v .vr3{stroke-width:1;opacity:.35;animation:pulse 3s ease-in-out infinite;transform-origin:0 0}
+.lm-v .vk{font:400 40px var(--brush);fill:var(--red);text-anchor:middle}
+.lm-v .vn{font:700 10px var(--ui);letter-spacing:.24em;fill:var(--red);text-anchor:middle}
+.lm-v.on .vr1,.lm-v:hover .vr1{fill:var(--red)}
+.lm-v.on .vk,.lm-v:hover .vk{fill:#000}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.15);opacity:.1}}
+.ln-h{position:absolute;left:14px;bottom:10px;margin:0;display:flex;gap:16px;flex-wrap:wrap;font:700 10px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.ln-h span{display:flex;align-items:center;gap:6px}
+.ln-h i{width:12px;height:12px;border:2px solid var(--fg);border-radius:50%}
+.ln-h i.k2{border-radius:12px 12px 0 0;height:7px;background:#000;border-color:var(--red)}
+.ln-h i.k3{border-radius:0}
+.ln-p{border:3px solid var(--fg);background:var(--bg);display:flex;flex-direction:column;min-height:100%}
+.ln-p.in{animation:lpin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes lpin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.lp-ph{position:relative;height:190px;overflow:hidden;border-bottom:3px solid var(--fg);flex:none}
+.lp-ph img{width:100%;height:100%;object-fit:cover;filter:var(--imgf)}
+.lp-ja{position:absolute;right:14px;bottom:-14px;font:400 84px/1 var(--brush);color:var(--c);text-shadow:3px 3px 0 #000}
+.lp-b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.lp-b .kk{margin:0}
+.lp-b h3{margin:0;font:400 32px/1.05 var(--disp)}
+.lp-b>p{margin:0;font-size:14.5px;color:var(--mut)}
+.lp-m{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.lp-m span{background:var(--bg);padding:8px 10px;font-size:13px}
+.lp-m small{display:block;font:700 9px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.lp-m b{font-weight:700}
+.lp-s{display:grid;gap:6px}
+.lp-s a{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 12px;border:1px solid var(--line);border-left:4px solid var(--c);transition:background .2s}
+.lp-s a:hover{background:var(--bg2)}
+.lp-s b{font-size:14px}
+.lp-s em{grid-row:2;font-size:12px;font-style:normal;color:var(--mut)}
+.lp-s i{grid-row:span 2;align-self:center;font:400 22px/1 var(--disp);font-style:normal;color:var(--c)}
+.lp-l{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;color:var(--mut)}
+.lp-b .btn{align-self:flex-start;margin-top:auto}
+/* le giocate */
+.gio-seen{display:flex;gap:18px;align-items:center;margin-bottom:26px;padding:14px 18px;border:2px solid var(--fg);background:var(--bg2)}
+.gio-seen .kk{margin:0;flex:none;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.2em;font-size:10px}
+.gio-seen>div{display:flex;gap:16px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.gio-seen a{display:flex;align-items:center;gap:10px;flex:none;padding-right:14px;border-right:1px solid var(--line)}
+.gio-seen a b{display:block;font-size:14px}
+.gio-seen a small{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.tav{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:240px;gap:12px}
+.tv{position:relative;overflow:hidden;border:3px solid var(--fg);background:#000;color:#F2EEE6;display:block;grid-column:span 2}
+.tv0{grid-column:span 4;grid-row:span 2}
+.tv-ph{position:absolute;inset:0}
+.tv-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.55);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .5s}
+.tv:hover .tv-ph img{transform:scale(1.07);filter:grayscale(1) contrast(1.2) brightness(.7)}
+.tv:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent 55%);pointer-events:none}
+.tv-cap{position:absolute;z-index:2;left:-3px;top:-3px;padding:8px 12px;background:#F2EEE6;color:#0A0A0B;border:3px solid #000;max-width:70%}
+.tv-cap small{display:block;font:700 10px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase}
+.tv-cap em{display:block;font:500 12px/1.3 var(--ser);font-style:normal;color:#4a4642}
+.tv-bub{position:absolute;z-index:2;right:16px;top:52px;max-width:min(330px,58%);padding:14px 16px;background:#fff;color:#0A0A0B;border:2.5px solid #000;border-radius:22px;font:500 13px/1.45 var(--ser);opacity:0;transform:scale(.85) translateY(8px);transform-origin:100% 0;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.tv0 .tv-bub{opacity:1;transform:none;font-size:15px;top:64px;max-width:min(400px,62%)}
+.tv:hover .tv-bub,.tv:focus-visible .tv-bub{opacity:1;transform:none}
+.tv-bub:after{content:"";position:absolute;right:34px;bottom:-15px;border:8px solid transparent;border-top:14px solid #000}
+.tv-b{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:end}
+.tv-b>b{grid-column:1/-1;font:400 clamp(20px,2vw,26px)/1.1 var(--disp)}
+.tv0 .tv-b>b{font-size:clamp(30px,3.4vw,48px)}
+.tv-w{display:flex;align-items:center;gap:10px;font:700 11px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,238,230,.8)}
+.tv .fc{border-color:var(--pap)}
+.tv:hover{border-color:var(--red)}
+.gio-ev{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;margin-top:26px}
+.gio-ev .kk{margin:0}
+.gio-ev>div{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gio-ev a{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border:2px solid var(--line2);transition:border-color .2s}
+.gio-ev a:hover{border-color:var(--red)}
+.gio-ev a>b{display:grid;place-items:center;width:40px;height:40px;background:var(--fg);color:var(--bg);font:400 18px/1 var(--disp)}
+.gio-ev a.ev>b{background:var(--red);color:#fff}
+.gio-ev a span{font-size:13px;line-height:1.3}
+.gio-ev a small{display:block;font:700 10px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+/* gli stregoni */
+.str{background:var(--bg2);border-top:3px solid var(--fg);overflow:hidden}
+.sf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.sf button{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:2px solid var(--line2);font:700 12px/1 var(--ui);letter-spacing:.06em;transition:border-color .2s,background .2s,color .2s}
+.sf button i{font:400 15px/1 var(--ser);font-style:normal;color:var(--c,var(--red))}
+.sf button:hover{border-color:var(--fg)}
+.sf button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.skr{display:flex;gap:8px;height:min(72vh,640px);min-height:460px;padding:0 max(24px,calc((100% - 1240px)/2))}
+.sp{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border:3px solid var(--fg);background:#000;color:#F2EEE6;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1),border-color .3s;transform:skewX(-4deg)}
+.sp[hidden]{display:none}
+.sp-in{position:absolute;inset:0 -30px;transform:skewX(4deg)}
+.skr.has .sp.open{flex-grow:4.2;border-color:var(--c)}
+.sp-ph{position:absolute;inset:0}
+.sp-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.1) brightness(.6);transition:filter .6s,transform 1s}
+.sp.open .sp-ph img{filter:none;transform:scale(1.03)}
+.sp-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent 55%);pointer-events:none}
+.sp-v{position:absolute;z-index:2;left:50%;bottom:24px;transform:translateX(-50%);writing-mode:vertical-rl;font:400 22px/1 var(--disp);white-space:nowrap;transition:opacity .3s}
+.sp-ja{position:absolute;z-index:2;left:50%;top:18px;transform:translateX(-50%);writing-mode:vertical-rl;font:700 18px/1 var(--ser);color:var(--c);letter-spacing:.2em;text-shadow:0 2px 10px #000;transition:opacity .3s}
+.sp .grs{position:absolute;z-index:2;right:42px;top:16px;opacity:0;transition:opacity .4s .2s;border-color:#F2EEE6;color:#F2EEE6;background:rgba(0,0,0,.6)}
+.sp .grs.spec{background:var(--red);border-color:var(--red)}
+.sp-x{position:absolute;z-index:2;left:52px;right:52px;bottom:26px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sp-x small{font:700 11px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.sp-x b{font:400 clamp(28px,3vw,44px)/1 var(--disp)}
+.sp-x em{font:500 16px/1.4 var(--ser);font-style:normal;color:rgba(242,238,230,.85)}
+.sp-t{display:flex;align-items:center;gap:10px;margin-top:6px;font:700 13px/1.2 var(--ui)}
+.sp-t i{font:400 13px/1 var(--ser);font-style:normal;padding:5px 8px;border:1px solid rgba(242,238,230,.5)}
+.sp-d{font:700 11px/1.3 var(--ui);letter-spacing:.1em;color:var(--red)}
+.sp-go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:700 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase}
+.skr.has .sp.open .sp-x{opacity:1;transform:none;transition-delay:.25s}
+.skr.has .sp.open .grs{opacity:1}
+.skr.has .sp.open .sp-v,.skr.has .sp.open .sp-ja{opacity:0}
+.lad{margin-top:40px;border:3px solid var(--fg);padding:18px 20px;background:var(--bg2)}
+.lad .kk{margin-bottom:14px}
+.lad-r{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;gap:6px}
+.lad-s{position:relative;padding:10px;border:1px solid var(--line2);display:flex;flex-direction:column;gap:4px;justify-content:flex-end;height:calc(74px + var(--i)*12px)}
+.lad-s .fcs{position:absolute;right:8px;top:8px}
+.lad-s b{font:400 24px/1 var(--disp)}
+.lad-s small{font-size:11px;color:var(--mut);line-height:1.2}
+.lad-s.has{border-color:var(--fg);background:var(--bg)}
+.lad-s.spec{background:var(--red);border-color:var(--red);color:#fff}
+.lad-s.spec small{color:rgba(255,255,255,.85)}
+/* le maledizioni */
+.male{background:#050506;color:#EEEBE5;border-top:3px solid var(--fg)}
+html.carta .male{background:#121214}
+.male .sh p{color:#9b9792}
+.male .kk{color:#9b9792}
+.cu-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cu{position:relative;height:420px;perspective:1400px;text-align:left;color:inherit}
+.cu-f,.cu-k{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #EEEBE5;transition:transform .8s cubic-bezier(.3,.8,.2,1);overflow:hidden}
+.cu-f{background:#000}
+.cu-k{transform:rotateY(180deg);background:#F2EEE6;color:#0A0A0B;padding:26px;display:flex;flex-direction:column;gap:12px;border-color:var(--red)}
+.cu.flip .cu-f{transform:rotateY(-180deg)}
+.cu.flip .cu-k{transform:none}
+.cu-ph{position:absolute;inset:0}
+.cu-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.4)}
+.cu-eyes{position:absolute;inset:8% 6% 30%;width:88%;height:62%;overflow:visible}
+.ey .eo{fill:#000;stroke:#E5202B;stroke-width:1.2}
+.ey .ei{fill:#E5202B;filter:drop-shadow(0 0 3px #E5202B)}
+.ey{animation:blink 5s var(--e) infinite}
+@keyframes blink{0%,46%,54%,100%{opacity:1}50%{opacity:.1}}
+.cu:hover .ey .ei{animation:look 1.2s ease-in-out infinite alternate}
+@keyframes look{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+.cu-st{position:absolute;z-index:2;right:16px;top:16px}
+.cu-st .grs{background:rgba(0,0,0,.6)}
+.cu-b{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(0deg,#000 30%,transparent)}
+.cu-b small{display:block;font:600 11px/1.3 var(--mono);letter-spacing:.06em;color:#9b9792}
+.cu-b b{display:block;margin:6px 0;font:400 25px/1.08 var(--disp)}
+.cu-b em{display:inline-block;padding:3px 8px;border:1px solid var(--red);font:600 11px/1.2 var(--mono);font-style:normal;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.cu-ex{position:absolute;z-index:3;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-14deg);padding:8px 18px;border:4px double var(--red);color:var(--red);font:400 22px/1 var(--disp);letter-spacing:.1em;white-space:nowrap;background:rgba(0,0,0,.4)}
+.cu.ex .ey{opacity:.15;animation:none}
+.cu-k small{font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red2)}
+.cu-k b{font:400 26px/1.15 var(--disp)}
+.cu-k p{margin:0;font:500 15px/1.6 var(--ser);color:#33302c}
+.cu-dg{margin-top:auto;display:flex;align-items:center;gap:12px}
+.cu-dg .eyes i{border-color:rgba(0,0,0,.3)}
+.cu-k:before{content:"呪";position:absolute;right:-10px;bottom:-40px;font:400 180px/1 var(--brush);color:var(--red);opacity:.08}
+/* l'archivio */
+.ar-g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.3fr;gap:12px}
+.ar{margin:0;border:3px solid var(--fg);background:var(--bg2);display:flex;flex-direction:column}
+.ar:nth-child(even){margin-top:40px}
+.ar-ph{position:relative;aspect-ratio:580/315;overflow:hidden;border-bottom:3px solid var(--fg);background:#fff}
+.ar-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:transform 1s}
+.ar:hover .ar-ph img{transform:scale(1.06)}
+.ar figcaption{padding:16px 18px 18px}
+.ar figcaption small{display:block;font:600 11px/1.3 var(--mono);color:var(--red);letter-spacing:.06em}
+.ar figcaption b{display:block;margin:6px 0;font:400 24px/1.1 var(--disp)}
+.ar figcaption em{display:block;font:500 14px/1.55 var(--ser);font-style:normal;color:var(--mut)}
+.ar-n{margin:22px 0 0;text-align:center;font:500 12px/1.4 var(--mono);color:var(--mut)}
+/* fuori dal gioco */
+.fuori{background:var(--bg2);border-top:3px solid var(--fg)}
+.fg-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fgc{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 18px;border:2px solid var(--fg);background:var(--bg);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.fgc:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--red)}
+.fgc-n{position:absolute;right:14px;top:6px;font:800 54px/1 var(--ser);color:var(--red);opacity:.2}
+.fgc>b{font:400 24px/1.1 var(--disp)}
+.fgc>em{font-style:normal;font-size:14px;color:var(--mut)}
+.fgc-l{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.fgc-l b{display:block;font-size:13px}
+.fgc-l small{display:block;font-size:11.5px;color:var(--mut)}
+.fgc-l.none{color:var(--mut);font-style:italic}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;margin-top:34px;border:2px solid var(--fg);background:var(--bg)}
+.stats span{flex:1;min-width:140px;padding:16px 18px;text-align:center;font:700 11px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.stats span+span{border-left:1px solid var(--line)}
+.stats b{display:block;font:400 34px/1 var(--disp);letter-spacing:0;color:var(--fg);margin-bottom:6px}
+.stats .on i{display:inline-block;vertical-align:1px;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:6px;box-shadow:0 0 8px #3ddc84}
+.ft{padding:70px 0 40px;background:#000;color:#EEEBE5;text-align:center}
+.ft-s{display:block;font:400 90px/1 var(--brush);color:var(--red)}
+.ft-w{margin:10px 0 4px;font:400 26px/1 var(--disp);letter-spacing:.06em}
+.ft-k{margin:0;font:700 11px/1.5 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#9b9792}
+.ft-n{max-width:640px;margin:20px auto;font-size:12.5px;color:#7d7974}
+.ft nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.ft nav a{font:700 12px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #555;padding-bottom:4px}
+.ft nav a:hover{color:var(--red);border-color:var(--red)}
+/* ===== pagine interne ===== */
+#other{min-height:100vh}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;font:700 11px/1.4 var(--ui);letter-spacing:.14em;text-transform:uppercase}
+.crumbs a{opacity:.7}
+.crumbs a:hover{opacity:1;color:var(--red)}
+.crumbs i{font-style:normal;opacity:.4}
+.bn{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;overflow:hidden;background:#000;color:#F2EEE6;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%);padding:120px 0 80px}
+.bn-bg{position:absolute;inset:0}
+.bn-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.18) brightness(.5);animation:kb 30s ease-in-out infinite alternate}
+.bn-bg .tone{mix-blend-mode:normal;background:radial-gradient(circle,rgba(0,0,0,.55) .9px,transparent 1.3px) 0 0/4px 4px}
+.bn-v{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.2) 70%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 60%)}
+.bn-sl{position:absolute;right:-10%;top:0;bottom:0;width:38%;background:var(--c);opacity:.14;transform:skewX(-14deg);mix-blend-mode:screen}
+.bn-g{position:absolute;right:4vw;top:50%;transform:translateY(-50%);font:400 min(48vh,30vw)/1 var(--brush);color:transparent;-webkit-text-stroke:2px var(--c);opacity:.7;pointer-events:none;white-space:nowrap}
+.bn-in{position:relative;z-index:2}
+.bn-k{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:700 12px/1.3 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,230,.8)}
+.bn-n{display:grid;place-items:center;min-width:40px;height:40px;padding:0 6px;background:var(--c);color:#000;font:700 18px/1 var(--ser);letter-spacing:0}
+.bn h1{margin:0;max-width:900px;font:400 clamp(42px,7vw,96px)/1 var(--disp);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.bn-s{max-width:640px;margin:18px 0 0;font:500 16.5px/1.6 var(--ser);color:rgba(242,238,230,.85)}
+.bn-st{display:flex;flex-wrap:wrap;gap:0;margin:24px 0 0;border:2px solid rgba(242,238,230,.7);width:max-content;max-width:100%;background:rgba(0,0,0,.45)}
+.bn-st span{padding:10px 16px;font:700 10px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,230,.75)}
+.bn-st span+span{border-left:1px solid rgba(242,238,230,.3)}
+.bn-st b{display:block;font:400 22px/1 var(--disp);letter-spacing:0;color:#fff;margin-bottom:3px}
+.pg{padding:56px 0 100px}
+.lv-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:56px}
+.lvc{position:relative;min-height:360px;border:3px solid var(--fg);overflow:hidden;background:#000;color:#F2EEE6;display:flex;align-items:flex-end}
+.lvc-ph{position:absolute;inset:0}
+.lvc-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.55);transition:transform 1.2s,filter .5s}
+.lvc:hover .lvc-ph img{transform:scale(1.06);filter:grayscale(1) contrast(1.2) brightness(.7)}
+.lvc:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent 60%)}
+.lvc-n{position:absolute;z-index:2;left:-3px;top:-3px;display:grid;place-items:center;width:50px;height:50px;background:var(--c);color:#000;font:800 24px/1 var(--ser);border:3px solid #000}
+.lvc-b{position:relative;z-index:2;padding:22px;display:flex;flex-direction:column;gap:8px}
+.lvc-b>b{font:400 28px/1.05 var(--disp)}
+.lvc-b>em{font:500 14.5px/1.5 var(--ser);font-style:normal;color:rgba(242,238,230,.8)}
+.lvc-f{display:flex;gap:16px;font:700 11px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:rgba(242,238,230,.7)}
+.lvc-f b{color:#fff;font-size:14px}
+.lvc-l{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(242,238,230,.75)}
+.lvc:hover{border-color:var(--c)}
+.tl-h{display:flex;align-items:baseline;gap:14px;margin:0 0 16px;padding-bottom:12px;border-bottom:3px solid var(--fg);flex-wrap:wrap}
+.tl-h h2{margin:0;font:400 30px/1 var(--disp)}
+.tl-h span{font:700 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tl-h .btn{margin-left:auto}
+.tl{display:grid;gap:8px;margin-bottom:56px}
+.tl-e{color:var(--mut);font-style:italic}
+.tr{display:grid;grid-template-columns:auto 1fr auto 70px 130px;gap:18px;align-items:center;padding:14px 18px;border:2px solid var(--line2);border-left:6px solid var(--c);background:var(--bg);transition:border-color .2s,transform .2s,background .2s}
+.tr:hover{border-color:var(--fg);border-left-color:var(--c);transform:translateX(4px);background:var(--bg2)}
+.tr.pin{background:var(--bg2)}
+.tr-x{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--fg);font:700 18px/1 var(--ser);font-style:normal}
+.tr-t small{display:block;font:700 10px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.tr-t small.s-live{color:var(--red)}
+.tr-t small.s-soon{color:#E8A33D}
+.tr-t b{display:block;font:700 17px/1.3 var(--ui)}
+.tr-t em{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13px;font-style:normal;color:var(--mut)}
+.tr-n{text-align:center;font:700 10px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tr-n b{display:block;font:400 22px/1 var(--disp);color:var(--fg);letter-spacing:0}
+.tr-h{font-size:12.5px;line-height:1.35}
+.tr-h small{display:block;font:700 10px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tr-h b{display:block}
+.tr-h em{display:block;font-style:normal;color:var(--mut)}
+.cx-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin-bottom:56px}
+.cx{display:grid;grid-template-columns:150px 1fr;border:3px solid var(--fg);background:var(--bg2)}
+.cx-ph{position:relative;overflow:hidden;background:#000;border-right:3px solid var(--fg)}
+.cx-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.4)}
+.cx-ph .cu-eyes{inset:10%;width:80%;height:80%}
+.cx>div{padding:18px 20px}
+.cx p.kk{font:700 10.5px/1.4 var(--ui);letter-spacing:.16em;color:var(--red);margin-bottom:4px}
+.cx h3{margin:0 0 6px;font:400 22px/1.1 var(--disp)}
+.cx p{margin:0 0 8px;font:500 14px/1.55 var(--ser);color:var(--mut)}
+.cx em{display:block;font-style:normal;font-size:13px}
+.cx.ex{opacity:.6}
+.lv-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lv-nav a{position:relative;min-height:150px;padding:22px;border:3px solid var(--fg);overflow:hidden;background:#000;color:#F2EEE6;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.lv-nav a>span{position:absolute;inset:0}
+.lv-nav a>span img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.4);transition:transform 1s}
+.lv-nav a:hover>span img{transform:scale(1.07)}
+.lv-nav small,.lv-nav b{position:relative;z-index:2}
+.lv-nav small{display:flex;align-items:center;gap:6px;font:700 11px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.lv-nav b{font:400 26px/1.1 var(--disp)}
+.lv-nav i{position:absolute;z-index:2;right:16px;top:6px;font:400 64px/1 var(--brush);font-style:normal;color:var(--c);opacity:.8}
+.lv-nav a.dn{text-align:right;align-items:flex-end}
+.lv-nav a.dn i{right:auto;left:16px}
+.sz-g{display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:start}
+.sz-side{position:sticky;top:84px;display:grid;gap:14px}
+.box{border:2px solid var(--fg);padding:16px;background:var(--bg2)}
+.who{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.who:last-child{border:0}
+.who b{display:block;font-size:14px}
+.who small{display:block;font-size:12px;color:var(--mut)}
+.mini{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.mini em{font-style:normal;color:var(--red);font-weight:700}
+.mini.up{border:0;color:var(--mut)}
+.mini.up b{display:flex;align-items:center;gap:6px;font-size:13px}
+.none{color:var(--mut);font-style:italic;margin:0}
+/* la giocata */
+.gi-w{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0 0}
+.gi-w a{display:flex;align-items:center;gap:8px;font:700 13px/1 var(--ui)}
+.gi-w a:hover{color:var(--red)}
+.gi-h{display:flex;align-items:center;gap:14px;margin:20px 0 0}
+.gi-h small{display:block;font:700 10px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:rgba(242,238,230,.7)}
+.gi-h b{display:block;font:700 16px/1.3 var(--ui)}
+.gi-h.lit .tal{animation:lit 1s cubic-bezier(.2,1.6,.4,1)}
+@keyframes lit{0%{transform:scale(.6) rotate(-8deg);box-shadow:0 0 0 0 var(--red)}60%{transform:scale(1.15) rotate(2deg);box-shadow:0 0 30px 6px rgba(229,32,43,.6)}100%{transform:none}}
+.posts{display:grid;gap:26px;max-width:1040px}
+.soon{padding:18px 22px;border:2px dashed var(--line2);color:var(--mut)}
+.po{display:grid;grid-template-columns:190px 1fr;border:3px solid var(--fg);background:var(--bg)}
+.po-a{position:relative;padding:16px;border-right:3px solid var(--fg);background:var(--bg2);display:flex;flex-direction:column;gap:8px}
+.po-av{display:block;aspect-ratio:3/4;overflow:hidden;border:2px solid var(--pc);background:#000}
+.po-av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .8s}
+.po-av:hover img{transform:scale(1.05)}
+.po-a .grs{position:absolute;right:6px;top:8px;width:44px;height:44px}
+.po-a .grs b{font-size:16px}
+.po-a>b{font:400 18px/1.15 var(--disp)}
+.po-a>small{font-size:12px;color:var(--mut);line-height:1.3}
+.po-st small{display:block;font:700 9px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.po-pl{margin:auto 0 0;font-size:12px;color:var(--mut)}
+.po-pl b{color:var(--fg)}
+.wd{display:inline-flex;gap:5px}
+.wd i{width:14px;height:4px;background:var(--line2);transform:rotate(-30deg)}
+.wd i.on{background:var(--red)}
+.po-b{padding:22px 26px 16px;min-width:0}
+.po-m{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line);font:600 11px/1.3 var(--mono);color:var(--mut)}
+.po-m span:first-child{color:var(--red)}
+.po-t{font:500 17px/1.8 var(--ser)}
+.po-t p{margin:0 0 14px}
+.po-t q{quotes:none;font-weight:800;color:var(--fg)}
+.po-af{margin-top:16px}
+.po-f{display:flex;gap:16px;justify-content:flex-end;margin:10px 0 0;font:700 11px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.po-f a:hover{color:var(--red)}
+.po.narr{display:block;background:var(--pap);color:#0A0A0B;border-color:#000;padding:22px 30px;box-shadow:8px 8px 0 var(--red);max-width:860px;justify-self:center;width:100%}
+.po.narr .po-m{border-color:rgba(0,0,0,.15);color:#6d6863}
+.po.narr .po-t{font-size:16.5px}
+.po.narr .po-t q{color:#000}
+.po.fresh{animation:fresh 1.4s ease-out}
+@keyframes fresh{from{box-shadow:0 0 0 6px var(--red)}to{box-shadow:0 0 0 0 transparent}}
+.pr{display:flex;align-items:center;gap:18px;margin:6px 0 4px;padding:14px 16px;border:2px solid var(--fg);background:var(--bg2)}
+.pr-d{display:flex;gap:6px;align-items:center;flex:none}
+.pr-d .die{width:34px;height:34px;padding:5px;gap:2px}
+.pr-d em{font:400 22px/1 var(--brush);font-style:normal;color:var(--red);margin-left:6px}
+.pr-x small{display:block;font:600 10.5px/1.3 var(--mono);color:var(--mut)}
+.pr-x b{display:block;font:700 14px/1.4 var(--ui)}
+.pr.ok{border-color:var(--fg)}
+.pr.mid{border-style:dashed}
+.pr.ko{opacity:.85}
+.pr.crit{background:#000;color:#fff;border-color:var(--red);box-shadow:inset 0 0 30px rgba(229,32,43,.35)}
+.pr.crit .pr-x small{color:#bbb}
+.die{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:58px;height:58px;padding:9px;gap:3px;background:#F2EEE6;border:2px solid #000;border-radius:8px;flex:none}
+.die i{border-radius:50%}
+.die i.on{background:#0A0A0B}
+.die.best{background:var(--red);border-color:#000}
+.die.best i.on{background:#fff}
+.riep{border:3px solid var(--fg);padding:18px 20px;background:var(--bg2)}
+.riep>div{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.riep span{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:start;align-content:start}
+.riep span svg,.riep span .fc{grid-row:span 2;color:var(--red)}
+.riep small{font:700 10px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.riep b{font-size:14px}
+.rp{border:3px solid var(--fg);padding:22px;background:var(--bg)}
+.rp-h{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.rp-h .kk{margin:0;margin-right:auto}
+.rp label{display:flex;flex-direction:column;gap:4px;font:700 10px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.rp label.who{flex-direction:row;align-items:center;gap:10px;border:0;padding:0}
+.rp select{height:38px;padding:0 10px;background:var(--bg2);border:2px solid var(--line2);font:700 14px/1 var(--ui);letter-spacing:0;text-transform:none;color:var(--fg)}
+.rp label b{font:700 15px/38px var(--ui);letter-spacing:0;text-transform:none;color:var(--fg);height:38px;display:flex;align-items:center}
+.rp-g{display:grid;grid-template-columns:1fr auto 1.6fr auto;gap:14px;align-items:end;margin-bottom:12px}
+.rp-tq{flex-direction:row!important;align-items:center!important;gap:8px!important;height:38px;padding:0 12px;border:2px solid var(--line2);text-transform:none!important;letter-spacing:0!important;font:600 13px/1.2 var(--ui)!important;color:var(--fg)!important;cursor:pointer}
+.rp-tq input{accent-color:var(--red);width:16px;height:16px}
+.rp-n{grid-column:1/-1;margin:0;font-size:13px;color:var(--mut)}
+.rp-n b{color:var(--fg)}
+.rp textarea{width:100%;padding:14px 16px;background:var(--bg2);border:2px solid var(--line2);font:500 16px/1.7 var(--ser);resize:vertical;color:var(--fg)}
+.rp textarea:focus{border-color:var(--fg);outline:none}
+.rp-a{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+.rp-o{flex:1;font-size:13px;color:var(--mut)}
+.rp-o.ok b,.rp-o.crit b{color:var(--red)}
+/* il tiro */
+.roll-o{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(3,3,4,.86);opacity:0;transition:opacity .35s;padding:20px}
+.roll-o.on{opacity:1}
+.ro-cv{position:absolute;inset:0;width:100%;height:100%}
+.ro-in{position:relative;z-index:2;text-align:center;color:#F2EEE6;max-width:620px}
+.ro-k{margin:0 0 26px;font:700 12px/1.5 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:rgba(242,238,230,.75)}
+.ro-d{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.die.roll{width:84px;height:84px;padding:14px;gap:5px;animation:tumble .8s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+.die.roll.best{box-shadow:0 0 0 4px #F2EEE6,0 0 40px rgba(229,32,43,.7)}
+@keyframes tumble{0%{transform:translateY(-120px) rotate(-200deg) scale(.6);opacity:0}70%{transform:translateY(8px) rotate(10deg) scale(1.05);opacity:1}100%{transform:none}}
+.ro-t{margin:0 0 22px;font:500 16px/1.5 var(--ser);opacity:0;animation:fade .5s .8s forwards}
+.ro-t b{display:block;font:400 clamp(30px,5vw,46px)/1.1 var(--disp);margin-bottom:6px}
+.ro-t.ok b,.ro-t.crit b{color:var(--red)}
+.ro-t.mid b{color:#F2EEE6}
+.ro-t.ko b{color:#8F8B86}
+.ro-in .btn.ghost{border-color:#F2EEE6;color:#F2EEE6}
+@keyframes fade{to{opacity:1}}
+.bf{position:absolute;inset:0;z-index:3;background:#000;display:grid;place-content:center;justify-items:center;animation:bfin .25s}
+.bf svg{position:absolute;inset:0;width:100%;height:100%}
+.bf path{fill:none;stroke:#E5202B;stroke-width:.6;stroke-dasharray:200;stroke-dashoffset:200;animation:bolt .5s var(--d) forwards;filter:drop-shadow(0 0 1px #E5202B) drop-shadow(0 0 3px #ff4a52);vector-effect:non-scaling-stroke}
+.bf path{stroke-width:3}
+.bf b{position:relative;font:400 clamp(90px,20vw,240px)/1 var(--brush);color:#fff;text-shadow:-6px 0 0 #E5202B,6px 0 0 #3a0a0d,0 0 50px rgba(229,32,43,.9);animation:glitch .18s steps(2) 4}
+.bf span{position:relative;font:400 clamp(20px,3vw,32px)/1 var(--disp);letter-spacing:.4em;color:#E5202B;margin-top:8px}
+.bf.gone{opacity:0;transition:opacity .6s}
+@keyframes bfin{from{background:#fff}to{background:#000}}
+@keyframes bolt{to{stroke-dashoffset:0}}
+@keyframes glitch{0%{transform:translate(0)}50%{transform:translate(-5px,3px) skewX(-6deg)}100%{transform:translate(4px,-2px)}}
+/* la scheda */
+.cs{padding-bottom:80px}
+.cs-ros{position:sticky;top:64px;z-index:20;display:flex;gap:6px;justify-content:center;padding:10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.cs-ros a{position:relative;width:44px;height:44px;border:2px solid var(--line2);overflow:hidden;transition:border-color .2s,transform .2s;background:#000}
+.cs-ros a img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.cs-ros a i{position:absolute;right:0;bottom:0;padding:1px 3px;background:var(--c);color:#000;font:700 9px/1 var(--ser);font-style:normal}
+.cs-ros a:hover,.cs-ros a.on{border-color:var(--c);transform:translateY(-2px)}
+.cs-ros a.on img,.cs-ros a:hover img{filter:none}
+.cs-hero{position:relative;padding:60px 0 50px;overflow:hidden;border-bottom:3px solid var(--fg)}
+.cs-ch{position:absolute;left:-2vw;top:50%;transform:translateY(-50%);font:400 min(60vh,40vw)/1 var(--brush);color:var(--c);opacity:.09;pointer-events:none;white-space:nowrap}
+.cs-hg{position:relative;display:grid;grid-template-columns:1.2fr .9fr;gap:50px;align-items:center}
+.cs-gl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;font:700 12px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.cs-rk{display:grid;place-items:center;width:34px;height:34px;background:var(--c);color:#000;font:700 18px/1 var(--ser);letter-spacing:0}
+.cs-gl i{width:16px;height:2px;background:var(--red)}
+.cs-info h1{margin:0;font:400 clamp(44px,6.5vw,88px)/.98 var(--disp)}
+.cs-info h1 small{display:block;margin-top:10px;font:700 clamp(18px,2vw,24px)/1 var(--ser);color:var(--c);letter-spacing:.3em}
+.cs-n{margin:18px 0 0;font:500 20px/1.4 var(--ser)}
+.cs-info blockquote{margin:20px 0 0;padding:16px 20px;background:var(--pap);color:#0A0A0B;border:3px solid #000;box-shadow:6px 6px 0 var(--c);font:700 17px/1.5 var(--ui);max-width:560px;position:relative}
+.cs-d{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:28px 0 0;background:var(--line);border:1px solid var(--line)}
+.cs-d div{background:var(--bg);padding:10px 14px}
+.cs-d dt{font:700 9.5px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.cs-d dd{margin:3px 0 0;font:700 14.5px/1.3 var(--ui)}
+.cs-d dd a{color:var(--red)}
+.cs-por{position:relative}
+.cs-fw{position:relative;display:block;aspect-ratio:3/4.4;max-height:640px;border:4px solid var(--fg);overflow:hidden;background:#000;transform:rotate(1.5deg);box-shadow:-14px 14px 0 var(--c)}
+.cs-fw img{width:100%;height:100%;object-fit:cover}
+.cs-fw .tone{opacity:.25}
+.cs-gr{position:absolute;left:14px;top:14px;background:rgba(0,0,0,.65);border-color:#F2EEE6;color:#F2EEE6;width:66px;height:66px}
+.cs-gr b{font-size:26px}
+.cs-gr.spec{background:var(--red);border-color:var(--red)}
+.cs-cap{margin:22px 0 0;font:500 14.5px/1.5 var(--ser);color:var(--mut)}
+.cs-cap small{display:block;font:700 10px/1.3 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
+.cs-s{padding-top:60px}
+.cs-s h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 22px;font:400 clamp(28px,3.4vw,42px)/1.05 var(--disp)}
+.cs-s h2 small{width:100%;font:700 11px/1.3 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.cs-s h2 em{font:500 15px/1.3 var(--ser);font-style:normal;color:var(--mut)}
+.cs-act{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ag{border:3px solid var(--fg);background:var(--bg2)}
+.ag>p{display:flex;align-items:center;gap:12px;margin:0;padding:12px 16px;border-bottom:3px solid var(--fg);font:400 22px/1 var(--disp);background:var(--bg)}
+.ag>p b{display:grid;place-items:center;width:38px;height:38px;background:var(--red);color:#fff;font:400 22px/1 var(--brush)}
+.ag button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);transition:background .2s}
+.ag button:last-child{border:0}
+.ag button:hover{background:var(--bg3)}
+.ag button b{display:block;font:700 16px/1.2 var(--ui)}
+.ag button small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+.ag button:hover .dots i:not(.on){border-color:var(--red)}
+.ag .dots i.on{background:var(--red);border-color:var(--red)}
+.en-w{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding:20px 22px;border:3px solid var(--fg);background:var(--bg2)}
+.en-a{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.en-a button{height:38px;padding:0 14px;border:2px solid var(--fg);font:700 12px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase}
+.en-a button:hover{background:var(--red);border-color:var(--red);color:#fff}
+.en-a span{font:400 26px/1 var(--disp)}
+.en-w .enb.none{font-size:14px}
+.cs-tip{margin:12px 0 0;font-size:13px;color:var(--mut)}
+.tq-h{display:flex;gap:22px;align-items:center;margin-bottom:16px}
+.tq-h b{display:grid;place-items:center;width:92px;height:92px;flex:none;background:var(--fg);color:var(--bg);font:400 54px/1 var(--brush)}
+.tq-h p{margin:0;font:500 17px/1.6 var(--ser);max-width:720px}
+.tq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tq-c{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px;border:2px solid var(--fg);background:var(--bg);text-align:left;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.tq-c:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--c)}
+.tq-c>span{position:absolute;right:12px;top:4px;font:800 42px/1 var(--ser);color:var(--c);opacity:.25}
+.tq-c b{font:400 21px/1.1 var(--disp)}
+.tq-c em{font-style:normal;font-size:14px;color:var(--mut)}
+.tq-c small{margin-top:auto;font:600 11px/1.3 var(--mono);color:var(--red)}
+.tq-c.cast{animation:cast .6s}
+@keyframes cast{30%{background:var(--red);color:#fff}}
+.dx{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;padding:28px 30px;border:3px solid var(--fg);background:radial-gradient(ellipse at 0 50%,color-mix(in srgb,var(--dc) 30%,transparent),transparent 60%),#050506;color:#EEEBE5;overflow:hidden}
+.dx-k{writing-mode:vertical-rl;font:400 36px/1 var(--brush);color:var(--dc);text-shadow:0 0 20px var(--dc)}
+.dx small{font:700 11px/1.3 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#9b9792}
+.dx h3{margin:4px 0 8px;font:400 30px/1.1 var(--disp)}
+.dx h3 em{font:700 18px/1 var(--ser);font-style:normal;color:var(--dc);margin-left:8px}
+.dx p{margin:0;font:500 15px/1.6 var(--ser);color:#c8c4be;max-width:640px}
+.dx.none{background:var(--bg2);color:var(--fg)}
+.dx.none .dx-k{color:var(--mut);text-shadow:none;opacity:.5}
+.dx.none p{color:var(--mut)}
+.dx .btn.red{box-shadow:4px 4px 0 #EEEBE5}
+.vw{display:grid;gap:10px}
+.vw p{display:flex;align-items:center;gap:16px;margin:0;padding:14px 18px;border:2px solid var(--fg);background:var(--bg2);font:500 16px/1.5 var(--ser)}
+.vw p b{display:grid;place-items:center;width:36px;height:36px;flex:none;border:2px solid var(--red);color:var(--red);font:700 17px/1 var(--ser);transform:rotate(-6deg)}
+.lg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.lg2 a{display:flex;align-items:center;gap:14px;padding:14px;border:2px solid var(--line2);border-left:5px solid var(--c);transition:background .2s,border-color .2s}
+.lg2 a:hover{background:var(--bg2);border-color:var(--fg);border-left-color:var(--c)}
+.lg2 b{display:block;font-size:15px}
+.lg2 em{display:block;font:500 14px/1.45 var(--ser);font-style:normal;color:var(--mut)}
+.cs-bio{margin:0;max-width:820px;font:500 18px/1.8 var(--ser)}
+.cs-amb{margin:20px 0 0;padding:14px 18px;border-left:5px solid var(--red);background:var(--bg2);font:500 16px/1.5 var(--ser);max-width:820px}
+.cs-amb small{display:block;font:700 10px/1.3 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.cs .tl{margin:0}
+/* espansione del dominio */
+.dmx{position:fixed;inset:0;z-index:95;background:radial-gradient(ellipse at var(--x) var(--y),color-mix(in srgb,var(--dc) 40%,#000),#000 70%);color:#F2EEE6;clip-path:circle(0 at var(--x) var(--y));transition:clip-path 1.1s cubic-bezier(.7,0,.2,1);display:grid;grid-template-columns:1fr 1.1fr;align-items:center;overflow:hidden}
+.dmx.on{clip-path:circle(150% at var(--x) var(--y))}
+.dmx.off{clip-path:circle(0 at var(--x) var(--y));transition-duration:.7s}
+.dmx-cv{position:absolute;inset:0;width:100%;height:100%}
+.dmx-ph{position:relative;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent);mask-image:linear-gradient(90deg,#000 50%,transparent)}
+.dmx-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.2) brightness(.7);mix-blend-mode:luminosity;opacity:0;transform:scale(1.15);transition:opacity 1.2s .5s,transform 2.4s .5s}
+.dmx.on .dmx-ph img{opacity:.85;transform:none}
+.dmx-in{position:relative;z-index:2;padding:40px 6vw 40px 0;max-width:640px}
+.dmx-k{margin:0 0 12px;font:700 12px/1.3 var(--ui);letter-spacing:.3em;text-transform:uppercase;color:var(--dc)}
+.dmx-in h2{margin:0;font:400 clamp(40px,5.6vw,80px)/1 var(--disp);opacity:0;transform:translateY(20px);transition:opacity .8s .6s,transform .8s .6s}
+.dmx.on .dmx-in h2{opacity:1;transform:none}
+.dmx-ja{display:block;margin-top:8px;font:400 clamp(30px,4vw,54px)/1 var(--brush);color:var(--dc);text-shadow:0 0 30px var(--dc)}
+.dmx-ch{min-height:3.4em;margin:26px 0 0;padding-left:18px;border-left:3px solid var(--dc);font:500 clamp(18px,2vw,24px)/1.5 var(--ser);font-style:italic}
+.dmx-d{margin:18px 0 0;font:500 16px/1.6 var(--ser);color:rgba(242,238,230,.8)}
+.dmx-w{margin:18px 0 22px;font:600 12px/1.3 var(--mono);color:rgba(242,238,230,.6)}
+.dmx .btn.ghost{border-color:#F2EEE6;color:#F2EEE6}
+.dmx .btn.ghost:hover{background:#F2EEE6;color:#000}
+/* galleria, manuale, fuori dal gioco */
+.pghd{position:relative;padding:130px 0 60px;border-bottom:3px solid var(--fg);overflow:hidden;background:var(--bg2)}
+.pghd-g{position:absolute;right:3vw;top:50%;transform:translateY(-46%);font:400 min(40vh,28vw)/1 var(--brush);color:var(--red);opacity:.14;pointer-events:none}
+.pghd .sh{position:relative}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cc{position:relative;border:3px solid var(--fg);background:var(--bg2);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.cc:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--c)}
+.cc-a{position:relative;aspect-ratio:3/4;overflow:hidden;border-bottom:3px solid var(--fg);background:#000}
+.cc-a img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.1);transition:filter .5s,transform 1s}
+.cc:hover .cc-a img{filter:none;transform:scale(1.04)}
+.cc-a .tone{opacity:.3}
+.cc-a .grs{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);border-color:#F2EEE6;color:#F2EEE6}
+.cc-a .grs.spec{background:var(--red);border-color:var(--red)}
+.cc-g{position:absolute;left:-3px;top:-3px;display:grid;place-items:center;width:44px;height:44px;background:var(--c);color:#000;font:700 20px/1 var(--ser);border:3px solid #000;z-index:2}
+.cc-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.cc-b small{font:700 10px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.cc-b b{font:400 22px/1.1 var(--disp)}
+.cc-b em{font:500 14px/1.45 var(--ser);font-style:normal;color:var(--mut)}
+.cc[hidden]{display:none}
+.tabs{display:flex;gap:0;flex-wrap:wrap;margin-bottom:28px;border:3px solid var(--fg);width:max-content;max-width:100%}
+.tabs button{height:46px;padding:0 18px;font:700 13px/1 var(--ui);letter-spacing:.06em;transition:background .2s,color .2s}
+.tabs button+button{border-left:1px solid var(--line2)}
+.tabs button:hover{background:var(--bg2)}
+.tabs button.on{background:var(--red);color:#fff}
+.gt-i{max-width:760px;margin:0 0 24px;font:500 18px/1.6 var(--ser)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{position:relative;padding:22px;border:2px solid var(--fg);background:var(--bg2)}
+.card small{font:600 11px/1 var(--mono);color:var(--red)}
+.card b{display:block;margin:8px 0 6px;font:400 21px/1.15 var(--disp)}
+.card p{margin:0;font:500 15px/1.6 var(--ser);color:var(--mut)}
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;border:3px solid var(--fg)}
+.ladder span{padding:18px;font:700 12px/1.3 var(--ui);letter-spacing:.1em;text-transform:uppercase}
+.ladder span+span{border-left:2px solid var(--fg)}
+.ladder b{display:block;font:400 26px/1 var(--disp);letter-spacing:0;margin-bottom:6px}
+.ladder .ko{color:var(--mut)}
+.ladder .ok{background:var(--fg);color:var(--bg)}
+.ladder .crit{background:#000;color:#fff}
+.ladder .crit b{color:var(--red)}
+.gl7{display:grid;gap:8px}
+.gl7>div{display:grid;grid-template-columns:70px 1fr auto;gap:16px;align-items:center;padding:12px 16px;border:2px solid var(--line2);background:var(--bg)}
+.gl7>div>b{font:400 28px/1 var(--disp);text-align:center}
+.gl7 strong{display:block;font:700 16px/1.3 var(--ui)}
+.gl7 span{font:500 14.5px/1.5 var(--ser);color:var(--mut)}
+.gl7>div.spec{border-color:var(--red);background:var(--red);color:#fff}
+.gl7>div.spec span{color:rgba(255,255,255,.85)}
+.glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1px;margin:0;background:var(--line);border:2px solid var(--fg)}
+.glos div{background:var(--bg);padding:16px 18px}
+.glos dt{font:400 18px/1.2 var(--disp)}
+.glos dd{margin:4px 0 0;font:500 15px/1.55 var(--ser);color:var(--mut)}
+.fg-body{max-width:780px;margin-bottom:50px;font:500 17px/1.75 var(--ser)}
+.fg-body p{margin:0 0 16px}
+.fg-nav{display:flex;flex-wrap:wrap;gap:8px}
+.fg-nav a{padding:8px 14px;border:2px solid var(--line2);font:700 12px/1 var(--ui);letter-spacing:.06em}
+.fg-nav a:hover{border-color:var(--fg)}
+.fg-nav a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+/* transizione e avvisi */
+.wipe{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.wipe i{position:absolute;top:-10%;bottom:-10%;left:-30%;width:160%;background:var(--ink);border-left:10px solid var(--red);border-right:10px solid var(--red);transform:translateX(-110%) skewX(-16deg)}
+.wipe b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);font:400 160px/1 var(--brush);color:var(--red);opacity:0}
+.wipe.in i{transform:translateX(-10%) skewX(-16deg);transition:transform .48s cubic-bezier(.7,0,.3,1)}
+.wipe.in b{opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .3s .2s,transform .4s .2s}
+.wipe.out i{transform:translateX(110%) skewX(-16deg);transition:transform .6s cubic-bezier(.7,0,.3,1)}
+.wipe.out b{opacity:0;transition:opacity .2s}
+#toast{position:fixed;left:20px;bottom:20px;z-index:99;display:grid;gap:8px;max-width:min(400px,calc(100% - 40px));pointer-events:none}
+#toast div{padding:12px 16px;background:var(--pap);color:#0A0A0B;border:3px solid #000;box-shadow:5px 5px 0 var(--red);font:500 14px/1.45 var(--ui);animation:tin .45s cubic-bezier(.2,1.4,.4,1)}
+#toast div b{font-weight:900}
+#toast div.out{opacity:0;transform:translateX(-20px);transition:.4s}
+@keyframes tin{from{opacity:0;transform:translateY(16px) rotate(-2deg)}to{opacity:1;transform:none}}
+/* ===== schermi medi e piccoli ===== */
+@media (max-width:1180px){.tb-n a{padding:8px 7px;font-size:11px;letter-spacing:.04em}.tb-turn span{display:none}.tb-turn{padding:5px}}
+@media (max-width:1020px){
+.tb-n{display:none}#tb{justify-content:space-between}
+.ln{grid-template-columns:1fr}
+.ln-p{min-height:0}
+.sh.row{grid-template-columns:1fr;gap:16px}
+.cu-g{grid-template-columns:repeat(2,1fr)}
+.ar-g{grid-template-columns:repeat(2,1fr)}
+.ar:nth-child(even){margin-top:0}
+.fg-g{grid-template-columns:repeat(2,1fr)}
+.cs-hg{grid-template-columns:1fr;gap:34px}
+.cs-por{max-width:440px}
+.cs-act{grid-template-columns:1fr}
+.tq{grid-template-columns:1fr}
+.sz-g{grid-template-columns:1fr}
+.sz-side{position:static}
+.acc-g{grid-template-columns:1fr 1fr}
+.ap-me{grid-column:1/-1;grid-row:auto;min-height:180px}
+.h-bub{display:none}
+.tav{grid-template-columns:repeat(2,1fr);grid-auto-rows:260px}
+.tv,.tv3,.tv4{grid-column:span 1}
+.tv0{grid-column:span 2;grid-row:span 1;min-height:340px}
+.lad-r{grid-template-columns:repeat(4,1fr)}
+.gio-ev{grid-template-columns:1fr;gap:14px}
+.gio-ev>div{grid-template-columns:repeat(2,1fr)}
+.gio-ev .btn{justify-self:start}
+.dmx{grid-template-columns:1fr}
+.dmx-ph{position:absolute;inset:0;opacity:.5;-webkit-mask-image:linear-gradient(0deg,transparent,#000 60%);mask-image:linear-gradient(0deg,transparent,#000 60%)}
+.dmx-in{padding:40px 28px}
+.tr{grid-template-columns:auto 1fr auto 110px}
+.tr-n{display:none}
+}
+@media (max-width:760px){
+.wrap{width:calc(100% - 32px)}
+#tb{padding:0 14px;height:58px}
+.brand small{display:none}
+.tb-turn{display:none}
+.hero{min-height:640px}
+.p0{clip-path:polygon(0 0,100% 0,100% 24%,0 28%)}
+.p1{clip-path:polygon(0 29%,100% 25%,100% 48%,0 52%)}
+.p2{clip-path:polygon(0 53%,58% 50.6%,52% 100%,0 100%)}
+.p3{clip-path:polygon(59% 50.5%,100% 49%,100% 100%,53% 100%)}
+.p4,.p5{display:none}
+.hero:after{background:linear-gradient(0deg,rgba(0,0,0,.92) 25%,rgba(0,0,0,.4) 60%,rgba(0,0,0,.25))}
+.h-kan{font-size:62vw;right:-6vw;top:30%}
+.h-sfx{top:10vh;right:6vw;font-size:28px}
+.h-box{justify-content:flex-end;padding:80px 18px 170px}
+.h-t{font-size:clamp(44px,13.4vw,90px)}
+.h-d{font-size:14px;padding:12px 14px;margin-top:18px}
+.h-a{margin-top:18px}
+.h-a .btn{height:40px;padding:0 14px;font-size:12px}
+.h-st{left:16px;right:16px;bottom:96px}
+.h-st>*{flex:1;padding:8px 10px;font-size:9px}
+.h-st b{font-size:22px}
+.h-down{bottom:20px}
+.h-down span{display:none}
+.lm .sn{font-size:13px}
+.lp-m{grid-template-columns:1fr 1fr}
+.lp-m span:last-child{grid-column:1/-1}
+.gio-seen{flex-direction:column;align-items:flex-start}
+.gio-seen .kk{writing-mode:horizontal-tb;transform:none}
+.gio-seen>div{max-width:100%}
+.gio-ev>div{grid-template-columns:1fr}
+.tav{grid-template-columns:1fr;grid-auto-rows:300px}
+.tv0{grid-column:span 1;min-height:0}
+.tv-bub{opacity:1;transform:none;left:14px;right:14px;max-width:none;top:auto;bottom:118px;font-size:12.5px}
+.tv0 .tv-bub{top:auto;max-width:none;font-size:13px}
+.tv-bub:after{right:auto;left:30px}
+.tv-bub>span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tv0 .tv-b>b{font-size:28px}
+.skr{height:auto;min-height:0;flex-direction:column;gap:10px;padding:0 16px}
+.sp{transform:none;flex:none;height:120px;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.sp-in{inset:0;transform:none}
+.skr.has .sp.open{height:430px}
+.sp-v{writing-mode:horizontal-tb;left:18px;transform:none;bottom:18px;font-size:22px}
+.sp-ja{writing-mode:horizontal-tb;left:auto;right:16px;transform:none;top:auto;bottom:22px;font-size:15px}
+.sp-x{left:18px;right:18px;bottom:18px}
+.sp .grs{right:14px;top:14px}
+.lad-r{grid-template-columns:repeat(2,1fr)}
+.lad-s{min-height:0!important}
+.cu-g{grid-template-columns:1fr}
+.cu{height:380px}
+.ar-g{grid-template-columns:1fr}
+.fg-g{grid-template-columns:1fr}
+.stats span{min-width:50%}
+.stats span:nth-child(3){border-left:0}
+.stats span:nth-child(n+3){border-top:1px solid var(--line)}
+.bn{padding:100px 0 64px;min-height:440px}
+.bn-g{font-size:50vw;right:-4vw;opacity:.35}
+.bn-st span{padding:8px 10px}
+.bn-st b{font-size:18px}
+.lv-nav{grid-template-columns:1fr}
+.cx{grid-template-columns:1fr}
+.cx-ph{height:160px;border-right:0;border-bottom:3px solid var(--fg)}
+.cx-g{grid-template-columns:1fr}
+.tr{grid-template-columns:auto 1fr;gap:12px;padding:12px}
+.tr-w,.tr-h{grid-column:2}
+.tr-w{display:none}
+.tr-h{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.po{grid-template-columns:1fr}
+.po-a{border-right:0;border-bottom:3px solid var(--fg);display:grid;grid-template-columns:76px 1fr;gap:4px 14px;align-items:center}
+.po-av{grid-row:span 4;aspect-ratio:3/4}
+.po-a .grs{width:40px;height:40px;right:10px;top:10px}
+.po-a .po-pl{grid-column:2;margin:0}
+.po-b{padding:18px}
+.po-t{font-size:16px}
+.po.narr{padding:18px;box-shadow:5px 5px 0 var(--red)}
+.riep>div{grid-template-columns:1fr 1fr}
+.rp-g{grid-template-columns:1fr 1fr}
+.rp-tq{grid-column:1/-1;height:auto;padding:10px 12px}
+.pr{flex-direction:column;align-items:flex-start;gap:10px}
+.cs-ros{justify-content:flex-start;overflow-x:auto;top:58px}
+.cs-ros a{flex:none}
+.cs-d{grid-template-columns:1fr 1fr}
+.cs-fw{box-shadow:-8px 8px 0 var(--c)}
+.dx{grid-template-columns:1fr;gap:14px;padding:22px}
+.dx-k{writing-mode:horizontal-tb;font-size:26px}
+.dx .btn{justify-self:start}
+.tq-h{flex-direction:column;align-items:flex-start}
+.enb.big i{width:12px;height:40px}
+.acc{padding:14px;place-items:start center}
+.acc-g{grid-template-columns:1fr;gap:8px}
+.ap-pg,.ap-turn{grid-row:auto}
+.ap-sm{min-height:72px}
+.ap h2{font-size:32px}
+.ladder{grid-template-columns:1fr 1fr}
+.ladder span:nth-child(3){border-left:0}
+.ladder span:nth-child(n+3){border-top:2px solid var(--fg)}
+.gl7>div{grid-template-columns:50px 1fr}
+.gl7 .fcs{grid-column:2}
+.tabs{width:100%}
+.tabs button{flex:1 1 auto;padding:0 12px;font-size:12px}
+.pghd{padding:100px 0 44px}
+.gate .gt-t{font-size:30px}
+.gt-ofu{height:min(48vh,420px)}
+.dmx-in{padding:30px 20px}
+.die.roll{width:66px;height:66px;padding:11px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="v-home">
+<div id="gate" class="gate" hidden></div>
+<header id="tb"></header>
+<main><div id="home"></div><div id="other" hidden></div></main>
+<div class="wipe" id="wipe"><i></i><b>呪</b></div><div id="toast" aria-live="polite"></div>
+<script>window.JJ={"I":{"city_night":"b1QKvWj.png","street_sakura":"lMpu09J.png","station":"G78hohU.png","shop_street":"yYWcs4i.png","office":"EdsLrWD.png","school":"RoxgbNG.png","temple_yard":"Y2syN76.png","canal_night":"v9xTsAN.png","river_city":"fTBgEbr.png","torii":"NqJByEc.png","city_valley":"pNF9D8K.png","forest":"ptKegBg.png","lantern_street":"IAYcLed.png","temple":"b47d4ke.png","park":"2cUzzL8.png","old_street":"V0pyt2h.png","village":"9uKU5z4.png","cliff":"c9S31mV.png","river":"bme1q5y.png","sea":"sXCe7Et.png","harbour":"9brBvpU.png","snow_house":"fJj87Mi.png","fuji":"KT7UgE0.png","fields":"3K2tPdY.png","mountain":"X4uTHYq.png","river_snow":"N55xryd.png","p_shibuya":"leyJxjx.png","p_culling":"92MNg17.png","p_shinjuku":"eU3Rm3i.png","p_dopo":"D3Vjiv3.png","r_ren":"Rb7dH8l.png","r_haru":"x2DSyD4.png","r_reiko":"sN8a5gb.png","r_daigo":"2fMY9uA.png","r_jin":"ZLJ6sWW.png","r_sayo":"cZwJpB6.png","r_soma":"JqxRPcf.jpeg","r_toru":"dD8eHNm.png"},"GR":[["Grado 4","4"],["Grado 3","3"],["Semi-grado 2","S2"],["Grado 2","2"],["Semi-grado 1","S1"],["Grado 1","1"],["Grado speciale","SP"]],"ROLES":{"tokyo":["Studente · Tokyo","東","#E5202B","Iscritti all'Istituto di Tokyo: lezioni la mattina, missioni la notte."],"kyoto":["Studente · Kyoto","京","#8C7CF6","L'altra scuola, più antica e più rigida. Arrivano a Tokyo quando serve una mano, o un rivale."],"stregone":["Stregone","術","#4FB0C6","Professionisti col grado sul tesserino: missioni assegnate, rapporti, straordinari mai pagati."],"super":["Supervisore","監","#8E96A3","Vedono le maledizioni, non le combattono: calano i veli, guidano l'auto, scrivono i rapporti."],"libero":["Libero professionista","浪","#E8A33D","Stregoni senza scuola né Consiglio: lavorano su commissione, e il prezzo lo fanno loro."],"util":["Utilizzatore di maledizioni","呪","#B01622","Chi usa l'energia maledetta fuori dalle regole. Non tutti sono nemici; nessuno è innocuo."]},"ACT":[["Corpo","体",[["Colpire","Corpo a corpo, armi, colpi rinforzati."],["Muoversi","Correre, saltare, schivare, arrivare prima."],["Resistere","Incassare, reggere, restare in piedi."]]],["Mente","心",[["Osservare","Notare, cercare, leggere una persona."],["Ingannare","Mentire, distrarre, trattare."],["Studiare","Capire una tecnica, un sigillo, un rapporto."]]],["Energia","呪",[["Canalizzare","Usare la tecnica innata."],["Rinforzare","Coprirsi di energia, colpire più forte, proteggersi."],["Percepire","Sentire il residuo, contare le maledizioni, trovare il velo."]]]],"ANAMES":["Colpire","Muoversi","Resistere","Osservare","Ingannare","Studiare","Canalizzare","Rinforzare","Percepire"],"CH":[{"k":"ren","n":"Ren Kurosaki","ja":"黒崎 蓮","role":"tokyo","gr":3,"age":17,"yr":"2º anno","img":"Rb7dH8l.png","tech":{"n":"Inchiostro Vincolato","ja":"墨縛術","d":"Quello che disegna con l'energia maledetta diventa vero finché l'inchiostro non si asciuga: una catena, un muro, una porta chiusa.","cost":2,"moves":[["Tratto rapido","Un segno solo, una cosa sola: una corda, uno scudo, un gancio.",1],["Tavola piena","Una scena intera disegnata in aria: dura un respiro.",3],["Firma","Scrive il nome di una maledizione sul suo corpo: finché resta, non può scappare.",2]]},"dom":{"n":"Biblioteca senza Fondo","ja":"無底書庫","col":"#E5202B","chant":"Una pagina bianca. Un nome scritto due volte. Il terzo lo scrivi tu.","d":"Scaffali che salgono oltre il buio. Tutto ciò che entra nel dominio è già stato disegnato da Ren: ogni suo tratto colpisce senza bisogno di mirare."},"vows":["Non disegna con la mano destra: +1d a Canalizzare quando usa la sinistra.","Non legge mai il rapporto prima della missione."],"dots":[1,1,0,2,0,1,2,1,1],"en":10,"used":3,"tag":"Disegna più veloce di quanto pensa.","q":"Se lo vedo, lo posso disegnare. Se lo disegno, lo posso chiudere.","look":"Divisa scura con le maniche macchiate d'inchiostro, un pennello dietro l'orecchio.","pl":"Skylark","lv":"shibuya","conn":[["haru","Compagna di banco: l'unica che capisce i suoi schizzi."],["reiko","La sua insegnante. Gli ha insegnato a chiudere, non a colpire."]],"bio":"Figlio di un illustratore di Nakano, ha visto la sua prima maledizione a sei anni: l'ha disegnata, e la maledizione è rimasta sul foglio. Per anni ha creduto fosse normale. All'Istituto lo chiamano «il ragazzo che chiude le porte»: non vince quasi mai uno scontro, ma nessuna maledizione gli è mai scappata.","amb":"Disegnare una maledizione che nessuno ha mai visto, e chiuderla.","wounds":0},{"k":"haru","n":"Haru Aoyagi","ja":"青柳 春","role":"tokyo","gr":1,"age":16,"yr":"1º anno","img":"x2DSyD4.png","tech":{"n":"Eco","ja":"残響術","d":"Ripete un suono che ha già sentito, con la stessa forza maledetta con cui è nato: un urlo, un colpo, una parola.","cost":1,"moves":[["Ripetizione","Ridice l'ultima cosa sentita, identica.",1],["Coro","Sovrappone tre suoni diversi in uno solo.",2],["Silenzio","Ruba un suono: per un attimo, quella cosa non fa rumore.",2]]},"dom":null,"vows":["Non mente mai ad alta voce: +1d a Percepire."],"dots":[0,2,0,1,1,0,1,0,2],"en":8,"used":2,"tag":"Parla poco, ascolta tutto.","q":"Ho sentito una cosa. Non so ancora cosa fosse, ma l'ho sentita.","look":"Capelli rosa con le punte azzurre, cuffie al collo che non usa mai per la musica.","pl":"malenkiy","lv":"ikebukuro","conn":[["ren","Il suo compagno di banco. Lo ascolta disegnare."],["toru","Il supervisore che la riporta a casa dopo le missioni."]],"bio":"È arrivata all'Istituto a settembre, dopo aver ripetuto senza volerlo l'urlo di una maledizione in un karaoke di Ikebukuro. Il karaoke ha chiuso, la maledizione anche. Ha un orecchio assoluto e un'energia maledetta che ancora non controlla: quando è nervosa, i suoni intorno a lei arrivano due volte.","amb":"Sentire una tecnica una volta sola, e saperla rifare.","wounds":0},{"k":"reiko","n":"Reiko Ishida","ja":"石田 玲子","role":"stregone","gr":5,"age":31,"yr":"insegnante","img":"sN8a5gb.png","tech":{"n":"Fumo Votivo","ja":"献煙術","d":"Il fumo della sua sigaretta diventa una barriera che le maledizioni non attraversano. Più fuma, più è larga.","cost":2,"moves":[["Recinto","Un cerchio di fumo: dentro, nessuna maledizione entra.",2],["Sentiero","Una scia di fumo che porta fuori da qualsiasi velo.",1],["Incenso","Il fumo brucia: le maledizioni dentro si consumano.",3]]},"dom":{"n":"Tempio di Cenere","ja":"灰ノ社","col":"#C9C2B5","chant":"Brucia lento. Ricorda tutto. Non lasciare niente.","d":"Un santuario fatto di cenere che cade come neve. Nel dominio il tempo di chi è dentro brucia come una sigaretta: Reiko decide chi finisce per primo."},"vows":["Non uccide umani, nemmeno gli utilizzatori di maledizioni.","Smette di fumare il giorno in cui va in pensione: lo dice da dieci anni."],"dots":[1,1,2,2,1,2,3,2,1],"en":12,"used":0,"tag":"Ha visto Shibuya. Non ne parla.","q":"Gli studenti tornano a casa. Tutti. Il resto si discute dopo.","look":"Occhiali rossi, capelli quasi bianchi a trent'anni, l'accendino sempre in mano.","pl":"Mirai","lv":"scuola","conn":[["ren","Il suo studente più testardo. Gli somiglia troppo."],["sayo","Si conoscono da prima. Nessuna delle due dice da quando."]],"bio":"Aveva ventitré anni la notte di Shibuya ed era sotto il velo. È una delle poche stregone della sua generazione rimaste in servizio, e una delle prime insegnanti dell'Istituto rifondato. Gli studenti la chiamano «la signora del fumo»; il Consiglio la chiama quando serve qualcuno che non abbia paura di dire di no.","amb":"Chiudere i Veli Orfani prima che si chiudano su uno dei suoi studenti.","wounds":0},{"k":"daigo","n":"Daigo Kiryū","ja":"桐生 大悟","role":"kyoto","gr":4,"age":18,"yr":"3º anno","img":"2fMY9uA.png","tech":{"n":"Catene del Debito","ja":"負債鎖","d":"Ogni colpo che subisce diventa un anello di catena. Quando la catena è abbastanza lunga, restituisce tutto in una volta.","cost":1,"moves":[["Riscossione","Scarica la catena in un solo colpo: tanti anelli, tanto danno.",2],["Pegno","Lega un avversario con la catena: chi si muove, paga.",2],["Interessi","Ogni turno che la catena resta piena, cresce di un anello.",1]]},"dom":null,"vows":["Non schiva mai il primo colpo di nessuno: +1d a Resistere.","Restituisce sempre i favori, anche quelli che non vuole."],"dots":[2,1,2,0,1,0,1,2,0],"en":10,"used":0,"tag":"Prende il primo colpo apposta.","q":"Colpiscimi pure. Me lo segno.","look":"Biondo, occhi gialli, una catena al collo che non toglie mai, nemmeno in divisa.","pl":"Akio","lv":"kyoto","conn":[["sayo","Le deve un favore. Lei non ha ancora detto quale."],["ren","Il rivale di Tokyo. Lo ha battuto due volte su tre."]],"bio":"Ultimo di una famiglia di stregoni minori di Kyoto, rimasta senza clan dopo la fine del vecchio sistema. È arrivato a Tokyo per gli scambi tra le scuole e non è più ripartito. Combatte come uno che ha sempre dovuto pagare tutto, e non ha ancora finito.","amb":"Ripagare un debito che la sua famiglia non gli ha mai spiegato.","wounds":0},{"k":"jin","n":"Jin Sakuraba","ja":"桜庭 仁","role":"libero","gr":5,"age":27,"yr":"su commissione","img":"ZLJ6sWW.png","tech":{"n":"Restrizione celeste","ja":"天与呪縛","d":"Non ha energia maledetta da usare: il suo corpo se l'è presa tutta. Vede le maledizioni come se fossero in pieno giorno e le taglia con Kōjin, una katana che taglia anche il residuo.","cost":0,"moves":[["Kōjin","Un taglio che separa la maledizione dal luogo che infesta.",0],["Passo vuoto","Nessuna energia da sentire: arriva senza essere percepito.",0],["Lettura","Guarda un avversario per tre secondi e sa dove colpirà.",0]]},"dom":null,"vows":["Lavora solo se pagato in anticipo.","Niente energia maledetta: le azioni di Energia si tirano con Corpo."],"dots":[3,2,2,1,1,0,0,0,0],"en":0,"used":0,"tag":"Prima il prezzo, poi il taglio.","q":"Non faccio beneficenza. Però a volte sbaglio i conti.","look":"Cicatrice sul sopracciglio, cappotto lungo, la katana avvolta in un panno rosso.","pl":"Dario","lv":"shinjuku","conn":[["sayo","La sua cliente migliore, e la peggiore."],["reiko","Lo ha arrestato una volta. Poi gli ha offerto un caffè."]],"bio":"Nato in uno dei clan che non esistono più, è stato considerato un fallimento finché non ha tagliato a metà una maledizione di grado 1 con un coltello da cucina. Oggi lavora da solo a Shinjuku: accetta incarichi che il Consiglio non vuole firmare, e a volte li firma lui.","amb":"Ricomprare la spada di suo padre, finita all'asta in una colonia chiusa.","wounds":0},{"k":"sayo","n":"Sayo Kurenai","ja":"紅 小夜","role":"util","gr":6,"age":34,"yr":"mercante","img":"cZwJpB6.png","tech":{"n":"Mercato delle Ombre","ja":"影市術","d":"Compra e vende qualsiasi cosa abbia un prezzo: un oggetto, un ricordo, una paura, un'ora di tempo. Il contratto è un vincolo: nessuno dei due può tirarsi indietro.","cost":2,"moves":[["Offerta","Propone uno scambio: se l'altro accetta, avviene davvero.",2],["Saldo","Compra la paura di qualcuno, e la tiene in negozio.",2],["Pegno","Si fa lasciare qualcosa in garanzia: finché ce l'ha lei, l'altro mantiene la parola.",1]]},"dom":{"n":"Bottega dell'Ultimo Prezzo","ja":"最後値店","col":"#4FD1C5","chant":"Tutto ha un prezzo. Anche quello che non vuoi vendere.","d":"Un negozio infinito di scaffali e lanterne. Dentro, ogni attacco ha un costo: chi colpisce Sayo deve pagare, e il prezzo lo decide lei."},"vows":["Mantiene sempre la parola data in una trattativa.","Non vende mai a chi ha meno di sedici anni."],"dots":[0,1,1,2,3,2,2,1,1],"en":14,"used":0,"tag":"Vende tutto. Non regala niente.","q":"Ti faccio un buon prezzo. Il primo è sempre buono.","look":"Kimono scuro, pipa sottile, un fumo verde acqua che non viene dal tabacco.","pl":"Viola","lv":"ueno","conn":[["daigo","Le deve un favore. Lei aspetta il momento giusto per chiederlo."],["jin","Il suo fornitore migliore. Non si fidano, quindi lavorano bene."]],"bio":"Gestisce una bottega senza insegna in fondo ad Ameyoko, aperta solo dopo mezzanotte. Il Consiglio la tollera perché metà degli oggetti maledetti di Tokyo passa da lei, e lei avvisa sempre prima che qualcosa di pericoloso cambi proprietario. Quasi sempre.","amb":"Comprare un Velo Orfano, e scoprire chi l'ha messo in vendita.","wounds":0},{"k":"soma","n":"Sōma Hiragi","ja":"柊 相馬","role":"util","gr":6,"age":0,"yr":"sconosciuta","img":"JqxRPcf.jpeg","tech":{"n":"Specchio Capovolto","ja":"逆鏡術","d":"Ciò che si riflette su una superficie, per lui, è il lato giusto. Può entrare nei riflessi, e portarci dentro gli altri.","cost":3,"moves":[["Riflesso","Passa da una vetrina all'altra senza attraversare lo spazio in mezzo.",2],["Rovescio","Scambia un oggetto con il suo riflesso: la destra diventa sinistra, il vero diventa falso.",3],["Cornice","Intrappola qualcuno in uno specchio.",3]]},"dom":{"n":"Stanza Rovesciata","ja":"逆室","col":"#9B5CF6","chant":"Guardati bene. Quello sei tu, adesso.","d":"Una stanza di specchi in cui l'alto è il basso. Chi entra combatte contro il proprio riflesso, che conosce tutte le sue mosse."},"vows":["Non entra mai in un posto senza riflessi."],"dots":[1,2,0,2,3,2,3,1,2],"en":14,"used":0,"tag":"Personaggio dello staff. Forse è lui a calare i veli.","q":"Non ho calato nessun velo. Li ho solo trovati.","look":"Una mano sempre sul viso, come se dovesse tenerlo fermo.","pl":"Staff","lv":"velo","conn":[["sayo","Si sono già incontrati, in un riflesso."]],"bio":"Nessun rapporto lo nomina prima di novembre. Da quando compaiono i Veli Orfani, qualcuno lo vede nelle vetrine di Shibuya, sempre dal lato sbagliato del vetro. È il personaggio dello staff che muove la trama: i giocatori possono incontrarlo, non sconfiggerlo.","amb":"Nessuno lo sa.","wounds":0},{"k":"toru","n":"Tōru Nakamura","ja":"中村 透","role":"super","gr":-1,"age":29,"yr":"supervisore","img":"dD8eHNm.png","tech":{"n":"Velo","ja":"帳","d":"Non ha una tecnica: ha la formula. Cala i veli che nascondono le missioni agli occhi dei normali, guida l'auto, compila i rapporti.","cost":1,"moves":[["Calare il velo","Una cupola nera che nasconde la scena ai normali.",1],["Rapporto","Sa tutto quello che c'è da sapere sul posto della missione.",0],["Guida","Arriva prima, riparte prima.",0]]},"dom":null,"vows":["Non entra mai sotto un velo che non ha calato lui."],"dots":[0,1,1,2,1,2,0,0,2],"en":4,"used":0,"tag":"Cala i veli, guida l'auto, salva tutti.","q":"Allacciate le cinture. Il velo cade tra novanta secondi.","look":"Completo grigio, cravatta storta, un thermos di caffè che non finisce mai.","pl":"Remo","lv":"tokyo","conn":[["haru","La riporta a casa dopo ogni missione. Le compra da mangiare."],["reiko","Lavorano insieme da otto anni. Litigano da otto anni."]],"bio":"Ha la vista ma non l'energia: abbastanza per vedere una maledizione, non per toccarla. Fa il supervisore dalla riapertura dell'Istituto, ed è quello che ha notato per primo i Veli Orfani: un velo è comparso sul suo percorso di ritorno, e nessuno l'aveva calato.","amb":"Scoprire chi cala i veli che non ha calato lui.","wounds":0}],"LV":[{"k":"ikebukuro","n":"Ikebukuro","ja":"池袋","t":"l","c":"#E5202B","img":"lMpu09J.png","short":"Linea Yamanote · nord-ovest","wx":"pioggia","d":"Vicoli stretti, sottopassaggi, centri commerciali che chiudono tardi. Il quartiere dove i nuovi studenti fanno la prima missione, e dove le maledizioni piccole crescono in fretta.","veil":0,"danger":1,"xy":[330,112],"secs":[{"k":"ikebukuro-0","n":"I vicoli","d":"Le traverse dietro la stazione, tra izakaya e sale giochi.","img":"V0pyt2h.png"},{"k":"ikebukuro-1","n":"Il Sottopassaggio","d":"Un tunnel pedonale sotto i binari. La luce al neon non funziona mai del tutto.","img":"v9xTsAN.png"}]},{"k":"ueno","n":"Ueno","ja":"上野","t":"l","c":"#E8A33D","img":"IAYcLed.png","short":"Linea Yamanote · nord-est","wx":"sereno","d":"Il mercato di Ameyoko, il parco, i musei. Di notte le lanterne restano accese anche quando le botteghe chiudono, e alcune botteghe aprono solo allora.","veil":1,"danger":2,"xy":[642,150],"secs":[{"k":"ueno-0","n":"Ameyoko","d":"Il mercato sotto i binari. In fondo, una bottega senza insegna.","img":"IAYcLed.png"},{"k":"ueno-1","n":"Il Parco di Ueno","d":"Il lago, i ciliegi, il tempio sull'isola.","img":"2cUzzL8.png"}]},{"k":"akihabara","n":"Akihabara","ja":"秋葉原","t":"l","c":"#4FD1C5","img":"yYWcs4i.png","short":"Linea Yamanote · est","wx":"nuvole","d":"Elettronica, insegne, distributori automatici a ogni angolo. Il quartiere più rumoroso della linea, e quello dove le maledizioni imparano a imitare le voci.","veil":0,"danger":1,"xy":[702,262],"secs":[{"k":"akihabara-0","n":"Electric Town","d":"La via principale, sei piani di negozi su ogni lato.","img":"yYWcs4i.png"},{"k":"akihabara-1","n":"Il Ponte Mansei","d":"Mattoni rossi, il fiume Kanda, il vecchio binario sopra la testa.","img":"bme1q5y.png"}]},{"k":"tokyo","n":"Tokyo · Marunouchi","ja":"東京","t":"l","c":"#F2EEE6","img":"G78hohU.png","short":"Linea Yamanote · est","wx":"sereno","d":"La stazione centrale, gli uffici, il Consiglio che si riunisce in un palazzo che non risulta su nessuna mappa. Il quartiere dove si firmano le missioni.","veil":0,"danger":2,"xy":[706,384],"secs":[{"k":"tokyo-0","n":"La Stazione centrale","d":"I binari della Yamanote, quelli dello shinkansen, e un binario che non ha numero.","img":"G78hohU.png"},{"k":"tokyo-1","n":"Marunouchi","d":"Grattacieli di uffici. Uno ha un piano in più di quanti ne abbia.","img":"EdsLrWD.png"}]},{"k":"shinagawa","n":"Shinagawa","ja":"品川","t":"l","c":"#5B8DEF","img":"9brBvpU.png","short":"Linea Yamanote · sud","wx":"vento","d":"Il porto, i magazzini, l'acqua nera della baia. Da qui partono le missioni verso il mare e arrivano gli oggetti maledetti che nessuno ha dichiarato.","veil":1,"danger":2,"xy":[560,594],"secs":[{"k":"shinagawa-0","n":"Il Porto","d":"Container, gru, una nave che non salpa da otto anni.","img":"9brBvpU.png"},{"k":"shinagawa-1","n":"La Baia","d":"La passeggiata sull'acqua, e quello che l'acqua riporta.","img":"sXCe7Et.png"}]},{"k":"shibuya","n":"Shibuya","ja":"渋谷","t":"l","c":"#E5202B","img":"fTBgEbr.png","short":"Linea Yamanote · sud-ovest","wx":"nebbia","d":"L'incrocio più famoso del mondo, ricostruito pietra su pietra. Tutti attraversano in fretta e nessuno guarda le vetrine: dopo il 2018, è un'abitudine.","veil":2,"danger":3,"xy":[300,522],"secs":[{"k":"shibuya-0","n":"L'Incrocio","d":"Cinque strisce pedonali, migliaia di persone, una folla che nei riflessi non si muove.","img":"fTBgEbr.png"},{"k":"shibuya-1","n":"La Stazione sotterranea","d":"I binari sotto la città. L'ultimo treno passa alle 0:46.","img":"G78hohU.png"}]},{"k":"harajuku","n":"Harajuku","ja":"原宿","t":"l","c":"#F27FB2","img":"NqJByEc.png","short":"Linea Yamanote · ovest","wx":"sereno","d":"Il santuario nel bosco da una parte, la moda dall'altra. Due mondi a cento metri, separati da un torii che le maledizioni non attraversano. Quasi mai.","veil":0,"danger":1,"xy":[256,422],"secs":[{"k":"harajuku-0","n":"Il Santuario","d":"Il bosco sacro, il grande torii, la ghiaia che scricchiola.","img":"ptKegBg.png"},{"k":"harajuku-1","n":"Takeshita","d":"La via stretta dei negozi, sempre piena, sempre in festa.","img":"lMpu09J.png"}]},{"k":"shinjuku","n":"Shinjuku","ja":"新宿","t":"l","c":"#9B5CF6","img":"b1QKvWj.png","short":"Linea Yamanote · ovest","wx":"pioggia","d":"Otto anni dopo lo scontro, metà del quartiere è ancora un cantiere. Le gru lavorano di notte; le maledizioni anche. Qui vivono i liberi professionisti, e qui nessuno fa domande.","veil":1,"danger":3,"xy":[240,292],"secs":[{"k":"shinjuku-0","n":"Il Cantiere","d":"Gru, impalcature, un cratere coperto da un telo grande come un isolato.","img":"EdsLrWD.png"},{"k":"shinjuku-1","n":"Kabukichō","d":"Insegne, vicoli, locali che non chiudono. Il posto dove si trovano i lavori senza firma.","img":"v9xTsAN.png"}]},{"k":"scuola","n":"Istituto di Tokyo","ja":"高専","t":"o","c":"#F2EEE6","img":"RoxgbNG.png","short":"Fuori dalla linea · colline a ovest","wx":"sereno","d":"La scuola di jujutsu di Tokyo, rifondata dopo il 2018 e aperta a chiunque veda le maledizioni. Dormitori, campo d'allenamento, la sala dove il Consiglio assegna le missioni.","veil":0,"danger":0,"xy":[86,170],"secs":[{"k":"scuola-0","n":"I Dormitori","d":"Corridoi di legno, porte scorrevoli, qualcuno che cucina sempre alle due di notte.","img":"RoxgbNG.png"},{"k":"scuola-1","n":"Il Cortile d'allenamento","d":"La ghiaia, i manichini, il ciliegio sotto cui si litiga.","img":"Y2syN76.png"},{"k":"scuola-2","n":"La Sala delle missioni","d":"Il Consiglio, le assegnazioni, i rapporti da firmare.","img":"b47d4ke.png"}]},{"k":"kyoto","n":"Istituto di Kyoto","ja":"京都","t":"o","c":"#8C7CF6","img":"X4uTHYq.png","short":"Fuori dalla linea · 2 ore e 15 di shinkansen","wx":"neve","d":"L'altra scuola, più antica, più rigida, più vicina a quello che resta dei vecchi clan. Gli scambi tra le due scuole sono ripresi da tre anni, e la rivalità non è mai finita.","veil":0,"danger":1,"xy":[86,628],"secs":[{"k":"kyoto-0","n":"La Scuola di Kyoto","d":"Padiglioni antichi, regole antiche, studenti nuovi.","img":"b47d4ke.png"},{"k":"kyoto-1","n":"Il Bosco","d":"Il fiume tra i bambù, dove si fanno gli esami di promozione.","img":"N55xryd.png"}]},{"k":"zone","n":"Le Zone Chiuse","ja":"結界","t":"o","c":"#8E96A3","img":"pNF9D8K.png","short":"Fuori dalla linea · ex colonie","wx":"gelo","d":"Le città che il Culling Game aveva trasformato in colonie. Le barriere sono cadute, ma alcune zone restano chiuse: chi entra lo fa con un permesso, o senza tornare.","veil":1,"danger":3,"xy":[818,628],"secs":[{"k":"zone-0","n":"Sendai","d":"Una delle colonie del 2018. La barriera è caduta, il silenzio no.","img":"fJj87Mi.png"},{"k":"zone-1","n":"Sakurajima","d":"L'isola sotto il vulcano, con la cenere che non smette di cadere.","img":"c9S31mV.png"}]},{"k":"velo","n":"Dentro il Velo","ja":"帳","t":"v","c":"#B01622","img":"KT7UgE0.png","short":"Al centro della linea · nessuna fermata","wx":"?","d":"Da novembre a Tokyo calano veli che nessuno ha calato. Dentro, la città è identica ma vuota, i treni passano senza nessuno a bordo e le maledizioni nascono già adulte. Lo staff apre queste giocate durante gli eventi.","veil":2,"danger":3,"xy":[470,360],"secs":[{"k":"velo-0","n":"La città vuota","d":"Shibuya, Shinjuku, Ueno: le stesse strade, senza nessuno.","img":"b1QKvWj.png"},{"k":"velo-1","n":"Il Binario che non c'è","d":"Un binario tra il 3 e il 4, che compare solo dentro il velo.","img":"G78hohU.png"}]}],"TH":{"shibuya-1":[["L'ultimo treno",["ren","haru"],6,1,"","binario 3, ore 0:46",6,"ren"]],"shibuya-0":[["Non guardare le vetrine",["haru","toru"],140,2,"","l'incrocio, mezzogiorno",4,"toru"],["La notte dei veli",["reiko","ren","daigo"],0,0,"venerdì","evento dello staff",7,"reiko"]],"ueno-0":[["Il prezzo giusto",["sayo","daigo"],22,1,"","la bottega senza insegna",5,"daigo"]],"ueno-1":[["Il lago al contrario",["reiko","haru"],1500,2,"","il tempio sull'isola",2,"reiko"]],"shinjuku-1":[["Un lavoro senza firma",["jin","sayo"],55,1,"","un bar al quinto piano",5,"jin"]],"shinjuku-0":[["Sotto il telo",["jin","ren"],2600,2,"","il cratere",1,"ren"]],"tokyo-1":[["Il piano in più",["toru","reiko"],380,2,"","palazzo Kōsei, ascensore 3",3,"toru"]],"akihabara-0":[["Il coro",["haru","daigo"],720,2,"","i distributori di via Chūō",4,"haru"]],"ikebukuro-1":[["Nascondino",["haru"],980,2,"","il sottopassaggio est",5,"haru"]],"scuola-1":[["Allenamento all'alba",["ren","daigo"],260,1,"","il cortile, ore 5",6,"daigo"]],"scuola-2":[["Rapporto: Veli Orfani",["reiko","toru"],95,2,"","la sala delle missioni",7,"reiko"]],"kyoto-1":[["Esame di promozione",["daigo"],0,0,"fra 5 giorni","il bosco di Kyoto",7,"daigo"]],"velo-0":[["La città vuota",["ren","haru","jin"],0,0,"venerdì","evento dello staff",7,"ren"]],"shinagawa-0":[["Merce non dichiarata",["sayo","jin"],1900,2,"","container 0414",3,"sayo"]],"zone-0":[["Permesso per Sendai",["reiko"],4300,2,"","il varco nord",2,"reiko"]]},"PX":{"shibuya-1/0":[{"k":"","m":60,"t":["Shibuya, binario tre, ore 0:46. L'ultimo treno della Yamanote entra in stazione con le porte già aperte e nessuno a bordo.","Sopra le scale mobili, il supervisore Nakamura ha appena calato il velo: da fuori la stazione sembra chiusa per lavori. Da dentro, sembra che il treno stia aspettando qualcuno. Sul pavimento del quinto vagone ci sono petali bianchi."]},{"k":"haru","m":41,"t":["Haru si tolse le cuffie dal collo e le strinse in una mano, come faceva sempre prima di ascoltare davvero. Il treno non faceva rumore. Nessun motore, nessun ronzio delle luci: solo, lontanissima, una musica d'organo.","«Ren. È una marcia nuziale.» Fece un passo verso le porte, poi si fermò. «E qualcuno sta piangendo. Quinto vagone.»"],"roll":{"d":[6,3],"mv":"Percepire","st":"Energia","n":2,"r":"Successo pieno: Haru sente il residuo, sa dov'è la maledizione e cosa vuole."},"after":["Il pianto si interruppe. Al suo posto, una voce di donna, gentilissima: «Mi accompagnate a casa?»"]},{"k":"ren","m":18,"t":["Ren aveva già il pennello in mano, la sinistra, come sempre. «Non rispondere.» Disegnò un tratto solo nell'aria, dal soffitto al pavimento della banchina: una sbarra nera e lucida che chiuse le porte del quinto vagone prima che la sposa potesse scendere.","Il velo sopra di loro tremò. La maledizione premette contro l'inchiostro, e l'inchiostro tenne."],"roll":{"d":[6,6],"mv":"Canalizzare","st":"Energia","n":2,"r":"Lampo Nero: energia e tratto arrivano nello stesso istante. Il colpo vale due volte e mezzo, e Ren lo sente nelle ossa."},"after":["«Haru» disse, senza voltarsi. «Credo di aver fatto un Lampo Nero.» Rise, una volta sola, poi gli tremarono le mani. «Non dirlo alla Ishida. Non ancora.»"]},{"k":"","m":6,"t":["Dentro il vagone, la sposa si voltò. Il velo che portava sulla testa era fatto della stessa stoffa nera di quello sopra la stazione.","Sopra le scale mobili, il supervisore Nakamura guardò il proprio velo, poi quello della maledizione, e prese il telefono con le mani che non gli tremavano più da otto anni. «Ishida. Ne abbiamo un altro. E questo l'ha portato lei.»"]}],"ueno-0/0":[{"k":"sayo","m":70,"t":["La bottega senza insegna apriva a mezzanotte e un quarto, perché a mezzanotte in punto era troppo facile. Sayo Kurenai sistemò la pipa sul bordo del bancone e guardò il ragazzo di Kyoto riempire la porta con le spalle.","«Kiryū. Sei venuto a pagare, o a chiedere un prestito?» Il fumo verde acqua le salì intorno al viso, lento. «Te lo dico subito: il tuo debito con me non scade. Cresce.»"]},{"k":"daigo","m":33,"t":["Daigo non entrò del tutto. Si appoggiò allo stipite e fece tintinnare la catena che portava al collo, anello per anello, come se stesse contando.","«Né l'una né l'altra. Sono venuto a vendere.» Tirò fuori dalla tasca un pezzo di stoffa nera, piegato in quattro. Era freddo, e non era stoffa. «Un pezzo di velo. Di quelli che nessuno ha calato. Quanto mi dai?»"],"roll":{"d":[5,2],"mv":"Ingannare","st":"Mente","n":2,"r":"Successo parziale: Sayo è interessata, ma ha capito che Daigo non sa cosa sta vendendo."},"after":["Sayo smise di fumare. Per un attimo, solo un attimo, la bottega intera trattenne il fiato."]},{"k":"sayo","m":22,"t":["«Ti do il tuo debito» disse alla fine. «Tutto. Cancellato.» Allungò la mano sul bancone, il palmo in su, senza toccare la stoffa. «In cambio mi dici dove l'hai trovato. E non lo dici a nessun altro, nemmeno alla Ishida.»","Le lanterne del negozio si accesero tutte insieme, rosse. Fuori, ad Ameyoko, qualcuno le vide e affrettò il passo."]}]},"CURSES":[{"k":"sposa","n":"La Sposa dell'Ultimo Treno","gr":5,"lv":"shibuya","img":"G78hohU.png","eyes":2,"danger":3,"st":"libera","d":"Sale sull'ultima corsa della Yamanote alle 0:46. Chiede a chi è seduto accanto di accompagnarla a casa. Nessuno ha mai capito dove abiti.","how":"Scendere alla fermata dopo la sua. Mai prima."},{"k":"folla","n":"La Folla","gr":6,"lv":"shibuya","img":"fTBgEbr.png","eyes":9,"danger":4,"st":"sotto osservazione","d":"Nata dalla paura di chi era all'incrocio nel 2018. Una folla immobile che compare solo nei riflessi delle vetrine, ogni anno un po' più vicina al vetro.","how":"Non guardare le vetrine. Non contarli."},{"k":"lanterna","n":"La Lanterna di Ameyoko","gr":4,"lv":"ueno","img":"IAYcLed.png","eyes":1,"danger":2,"st":"libera","d":"Una lanterna rossa che si accende da sola e vende ricordi al chilo. Chi compra dimentica quello che ha dato in cambio.","how":"Non trattare sul prezzo."},{"k":"ascensore","n":"Il Custode dell'Ascensore","gr":3,"lv":"tokyo","img":"EdsLrWD.png","eyes":3,"danger":2,"st":"esorcizzata il 12 dicembre","d":"Un ascensore per uffici che sale un piano in più del palazzo. Al piano in più c'è una scrivania, e sulla scrivania c'è il tuo nome.","how":"Premere tutti i pulsanti e uscire al primo."},{"k":"coro","n":"Il Coro dei Distributori","gr":1,"lv":"akihabara","img":"yYWcs4i.png","eyes":6,"danger":1,"st":"libera","d":"Una fila di distributori automatici che canta jingle di vent'anni fa. A chi compra, restituisce sempre una moneta in più: maledetta.","how":"Pagare con il resto esatto."},{"k":"bambino","n":"Il Bambino del Sottopassaggio","gr":0,"lv":"ikebukuro","img":"v9xTsAN.png","eyes":2,"danger":1,"st":"libera","d":"Gioca a nascondino con chi passa. Se lo trovi, vinci tu. Se non lo trovi entro l'alba, il prossimo a nascondersi sei tu.","how":"Contare ad alta voce fino a cento, senza saltare i numeri."}],"ARCH":[["31 ottobre 2018","Shibuya","Un velo calato sulla stazione la notte di Halloween. La notte in cui il mondo del jujutsu smette di essere un segreto.","leyJxjx.png"],["Novembre 2018","Il Culling Game","Colonie chiuse in tutto il Giappone, e chiunque avesse una tecnica costretto a combattere.","92MNg17.png"],["24 dicembre 2018","Shinjuku","Lo scontro che chiude un'era, e lascia un cratere grande come un quartiere.","eU3Rm3i.png"],["2019 → 2026","Dopo","Il vecchio Consiglio non c'è più. Le scuole riaprono a chiunque veda le maledizioni. E da novembre i veli calano da soli.","D3Vjiv3.png"]],"CAL":[[1,"ass","Assenze: Dario, fino al 27","#fg/bacheca"],[3,"ev","Evento: la Notte dei Veli, tre veli calano insieme","#giocata/velo-0/0"],[5,"ev","Evento: esami di promozione a Kyoto","#giocata/kyoto-1/0"],[8,"ass","Assenze: Viola, un giorno","#fg/bacheca"]],"OFF":[{"k":"regolamento","n":"Regolamento","d":"Turni di sette giorni, consenso nei conflitti, co-master nelle giocate.","body":["Ogni giocata ha sette giorni per turno: il sigillo sulla giocata conta i giorni, e quando tocca a te comincia a sbiadire. Se parti, scrivilo nelle Assenze e il tuo turno si ferma.","Chi apre una giocata ne è il co-master: descrive la scena, muove le comparse, decide quando si tira. Lo staff interviene negli eventi e quando servono le regole.","Niente scontri tra personaggi senza il consenso di entrambi i giocatori. Le ferite si segnano nella giocata e si azzerano quando la giocata finisce, a meno che non decidiate insieme il contrario."],"last":["Turni di sette giorni: come funzionano","reiko",300]},{"k":"ambientazione","n":"Ambientazione","d":"Tokyo, dicembre 2026: otto anni dopo Shinjuku.","body":["Il mondo è quello di Jujutsu Kaisen, dopo la fine della storia che conosci. Il vecchio Consiglio non c'è più, i clan si sono sciolti o ricostruiti, e le scuole di Tokyo e Kyoto sono aperte a chiunque veda le maledizioni.","I personaggi del manga esistono e hanno fatto quello che hanno fatto, ma non si giocano: restano nel passato, nei racconti, nei rapporti. Si giocano solo personaggi originali.","Da novembre a Tokyo calano veli che nessuno ha calato. Dentro, la città è uguale ma vuota. È la trama che lo staff muove questo inverno."],"last":["I Veli Orfani: cosa sappiamo","toru",900]},{"k":"bacheca","n":"Bacheca e assenze","d":"Annunci dello staff, il calendario, le assenze.","body":["Qui lo staff pubblica gli eventi e le novità. Le assenze si scrivono nel topic fisso: il tuo sigillo si ferma per i giorni che indichi, e nessuno salta il tuo turno."],"last":["Assenze di dicembre","jin",400]},{"k":"prestavolti","n":"Prestavolti","d":"Volti in uso e prenotazioni. Solo personaggi originali.","body":["I prestavolti sono illustrazioni, non foto. Prenota il tuo qui prima di scrivere la scheda; un volto prenotato resta tuo per sette giorni."],"last":null},{"k":"richieste","n":"Richieste e legami","d":"Cerchi un compagno di classe, un rivale, un debito da riscuotere.","body":["Scrivi chi cerchi e perché. Le richieste che diventano giocate si segnano qui sotto, così si vede chi gioca con chi."],"last":["Cerco una supervisora per Ren","ren",1100]},{"k":"staff","n":"Staff e contatti","d":"Chi siamo, come scriverci, le segnalazioni.","body":["Lo staff si contatta in privato o qui. Le segnalazioni restano riservate."],"last":["Segnalazioni urgenti","reiko",6000]}],"FGROWS":{"regolamento":[["Turni di sette giorni: come funzionano","reiko",300,"fissato"],["Il consenso negli scontri","reiko",4000,"fissato"],["Domande sul regolamento","haru",820,""]],"ambientazione":[["I Veli Orfani: cosa sappiamo","toru",900,"trama"],["Gradi e promozioni","reiko",5000,"fissato"],["Le scuole dopo il 2018","reiko",7000,""]],"bacheca":[["Assenze di dicembre","jin",400,"fissato"],["Evento: la Notte dei Veli","soma",1300,"evento"],["Esami di promozione a Kyoto","daigo",2200,"evento"]],"prestavolti":[["Volti in uso","toru",3000,"fissato"]],"richieste":[["Cerco una supervisora per Ren","ren",1100,""],["Debiti da riscuotere (Sayo)","sayo",2400,""]],"staff":[["Segnalazioni urgenti","reiko",6000,"fissato"]]},"FSTATS":[[8,"personaggi"],[7,"giocatori"],[17,"giocate"],[214,"messaggi"]],"HERO":{"panels":["b1QKvWj.png","G78hohU.png","v9xTsAN.png","NqJByEc.png","RoxgbNG.png","fTBgEbr.png"],"gate":"G78hohU.png"}};</script>
+<script>(function () {
+"use strict";
+var F = window.JJ, d = document, H = d.documentElement;
+var MOTION = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COARSE = matchMedia("(pointer: coarse)").matches;
+function q(s, r) { return (r || d).querySelector(s); }
+function qa(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+var LS = { get: function (k, v) { try { var x = localStorage.getItem("jjk_" + k); return x == null ? v : JSON.parse(x); } catch (e) { return v; } }, set: function (k, v) { try { localStorage.setItem("jjk_" + k, JSON.stringify(v)); } catch (e) {} } };
+var SS = { get: function (k) { try { return sessionStorage.getItem("jjk_" + k); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem("jjk_" + k, v); } catch (e) {} } };
+function U(f) { return "https://i.imgur.com/" + f; }
+function ph(f, pos, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + U(f) + '" alt="" loading="lazy" decoding="async"' + (pos ? ' style="object-position:' + pos + '"' : "") + ">"; }
+function toast(t, ms) { var b = q("#toast"), e = d.createElement("div"); e.innerHTML = t; b.appendChild(e); qa("div", b).slice(0, -3).forEach(function (x) { x.remove(); }); setTimeout(function () { e.classList.add("out"); setTimeout(function () { e.remove(); }, 500); }, ms || 4200); }
+function ago(m) { if (m == null) return ""; if (m < 1) return "adesso"; if (m < 60) return m + " min fa"; if (m < 1440) { var h = Math.round(m / 60); return h + (h === 1 ? " ora fa" : " ore fa"); } var g = Math.round(m / 1440); return g === 1 ? "ieri" : g + " giorni fa"; }
+function two(n) { return (n < 10 ? "0" : "") + n; }
+function sgn(n) { return n < 0 ? "−" + Math.abs(n) : "+" + n; }
+var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+var GIORNI = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+var NOW = new Date(), TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+function dayAt(n) { return new Date(TODAY.getTime() + n * 864e5); }
+function hhmm() { var x = new Date(); return two(x.getHours()) + ":" + two(x.getMinutes()); }
+function notte() { return !H.classList.contains("carta"); }
+var KN = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "十一", "十二"];
+
+/* gradi e ruoli */
+function grName(i) { return i < 0 ? "Nessun grado" : F.GR[i][0]; }
+function grShort(i) { return i < 0 ? "—" : F.GR[i][1]; }
+var RO = F.ROLES;
+function role(c) { return RO[c.role]; }
+
+/* il cast */
+var CHK = {}; F.CH.forEach(function (c) { CHK[c.k] = c; });
+function ccol(k) { var c = CHK[k]; return c ? role(c)[2] : "var(--red)"; }
+function face(k, cls) { var c = CHK[k]; return '<span class="fc ' + (cls || "") + '" style="--c:' + ccol(k) + '" title="' + esc(c ? c.n : "Il narratore") + '">' + (c ? ph(c.img, "50% 18%") : "<i>語</i>") + "</span>"; }
+function por(k, pos) { var c = CHK[k]; return c ? ph(c.img, pos || "50% 22%") : ""; }
+function enMax(c) { return c.en; }
+
+/* i luoghi */
+var LVK = {}, SEC = {};
+F.LV.forEach(function (L, i) { L.i = i; LVK[L.k] = L; L.secs.forEach(function (s, j) { s.lv = L.k; s.j = j; s.th = F.TH[s.k] || []; SEC[s.k] = s; }); });
+var LINE = F.LV.filter(function (L) { return L.t === "l"; });
+var THREADS = [];
+Object.keys(SEC).forEach(function (sk) { SEC[sk].th.forEach(function (t, i) { THREADS.push({ sec: sk, i: i, t: t[0], who: t[1], m: t[2], st: t[3], note: t[4], det: t[5], left: t[6] }); }); });
+function latest(n) { return THREADS.filter(function (x) { return x.st !== 0; }).sort(function (a, b) { return a.m - b.m; }).slice(0, n); }
+function postsOf(sk, i) { var t = SEC[sk].th[i]; return t[3] === 0 ? 0 : (F.PX[sk + "/" + i] ? F.PX[sk + "/" + i].length : 3 + ((t[0].length * 7 + i * 5) % 13)); }
+function secCount(sk) { return SEC[sk].th.filter(function (t) { return t[3] !== 0; }).length; }
+function secPosts(sk) { return SEC[sk].th.reduce(function (s, t, i) { return s + postsOf(sk, i); }, 0); }
+function secLast(sk) { return SEC[sk].th.filter(function (t) { return t[3] !== 0; }).sort(function (a, b) { return a[2] - b[2]; })[0]; }
+function placeLast(L) { var l = null; L.secs.forEach(function (S) { var x = secLast(S.k); if (x && (!l || x[2] < l[2])) l = x; }); return l; }
+function turnOf(t) { return t[7] || t[1][0]; }
+var MINE = ["ren", "daigo", "jin"];
+var SEEN = {};
+THREADS.forEach(function (x) { if (x.st === 0) return; x.who.forEach(function (w, j) { var m = x.m + j * 17; if (!SEEN[w] || SEEN[w].m > m) SEEN[w] = { m: m, sec: x.sec }; }); });
+function seenList() { return Object.keys(SEEN).map(function (k) { return { k: k, m: SEEN[k].m, sec: SEEN[k].sec }; }).sort(function (a, b) { return a.m - b.m; }); }
+function placeUrl(L) { return "#luogo/" + L.k; }
+
+/* icone */
+function I(p, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + p + '"/></svg>'; }
+var IC = { next: "M9 5l7 7-7 7", back: "M15 5l-7 7 7 7", down: "M5 9l7 7 7-7", user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.4-4 4.5-6 8-6s6.6 2 8 6", chat: "M4 5h16v11H9l-5 4z", pin: "M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", x: "M6 6l12 12M18 6L6 18", moon: "M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z", sun: "M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z", bell: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4", mail: "M3 6h18v12H3zM3 7l9 6 9-6", gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z", out: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10", dice: "M5 4h14v16H5zM9 8h.01M15 8h.01M12 12h.01M9 16h.01M15 16h.01", book: "M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16", eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" };
+
+/* il sigillo: sette giorni per rispondere */
+function talisman(left, of, cls) {
+  of = of || 7; var s = "";
+  for (var i = 0; i < of; i++) s += '<i class="' + (i < left ? "on" : "") + '"></i>';
+  return '<span class="tal ' + (cls || "") + '" title="' + left + (left === 1 ? " giorno" : " giorni") + ' per rispondere"><b>封</b><span>' + s + "</span></span>";
+}
+function dots(n, of, cls) { var s = ""; for (var i = 0; i < (of || 4); i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return '<span class="dots ' + (cls || "") + '">' + s + "</span>"; }
+function enBar(c, cls) { var m = c.en, u = c.used || 0, s = ""; if (!m) return '<span class="enb none ' + (cls || "") + '">nessuna energia: restrizione celeste</span>'; for (var i = 0; i < m; i++) s += '<i class="' + (i < m - u ? "on" : "") + '"></i>'; return '<span class="enb ' + (cls || "") + '" title="Energia maledetta ' + (m - u) + "/" + m + '">' + s + "</span>"; }
+function grStamp(i, cls) { return '<span class="grs ' + (cls || "") + (i >= 6 ? " spec" : "") + '"><small>' + (i < 0 ? "grado" : "grado") + "</small><b>" + grShort(i) + "</b></span>"; }
+
+/* comparsa allo scorrimento */
+function reveal(root) {
+  var els = qa(".rv", root);
+  if (!window.IntersectionObserver || !MOTION) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+}
+
+/* ================= ENERGIA MALEDETTA: particelle ================= */
+function Ink(cv) {
+  var x = cv.getContext("2d"), W = 0, Hh = 0, DPR = Math.min(2, devicePixelRatio || 1), P = [], run = false, col = [229, 32, 43];
+  function size() { var r = cv.getBoundingClientRect(); W = r.width; Hh = r.height; cv.width = Math.max(1, W * DPR); cv.height = Math.max(1, Hh * DPR); x.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  function rgb(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function add(p) { if (P.length > 600) P.shift(); P.push(p); if (!run) { run = true; requestAnimationFrame(tick); } }
+  function tick() {
+    x.clearRect(0, 0, W, Hh);
+    for (var i = P.length - 1; i >= 0; i--) {
+      var p = P[i]; p.l--; if (p.l <= 0) { P.splice(i, 1); continue; }
+      p.x += p.vx; p.y += p.vy; p.vx *= .94; p.vy = p.vy * .94 - p.up; p.r *= p.g;
+      var a = p.l / p.m, c = p.c, g;
+      if (p.t === 2) { x.globalCompositeOperation = "lighter"; x.fillStyle = "rgba(" + c + "," + a.toFixed(2) + ")"; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); continue; }
+      if (p.t === 1) { x.globalCompositeOperation = "source-over"; g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, "rgba(4,2,4," + (.5 * a).toFixed(3) + ")"); g.addColorStop(1, "rgba(4,2,4,0)"); }
+      else { x.globalCompositeOperation = "lighter"; g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, "rgba(" + c + "," + (.5 * a).toFixed(3) + ")"); g.addColorStop(.45, "rgba(" + c + "," + (.2 * a).toFixed(3) + ")"); g.addColorStop(1, "rgba(" + c + ",0)"); }
+      x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+    }
+    x.globalCompositeOperation = "source-over";
+    if (P.length) requestAnimationFrame(tick); else { run = false; x.clearRect(0, 0, W, Hh); }
+  }
+  size(); addEventListener("resize", size);
+  return {
+    size: size, color: function (h) { col = rgb(h); },
+    emit: function (px, py, n, h) { var c = h ? rgb(h) : col; for (var i = 0; i < (n || 2); i++) { add({ x: px + (Math.random() - .5) * 12, y: py + (Math.random() - .5) * 12, vx: (Math.random() - .5) * 1.2, vy: -Math.random(), up: .09, r: 12 + Math.random() * 18, g: .975, l: 34 + Math.random() * 24, m: 58, c: c }); if (Math.random() < .6) add({ t: 1, x: px, y: py, vx: (Math.random() - .5) * .8, vy: -.4, up: .05, r: 10 + Math.random() * 14, g: 1.025, l: 50, m: 50, c: c }); if (Math.random() < .5) add({ t: 2, x: px, y: py, vx: (Math.random() - .5) * 3, vy: -1 - Math.random() * 2.5, up: .03, r: .8 + Math.random() * 1.4, g: .985, l: 36, m: 36, c: c }); } },
+    burst: function (px, py, n, h) { var c = h ? rgb(h) : col; for (var i = 0; i < (n || 60); i++) { var a = Math.random() * 6.283, v = 2 + Math.random() * 10; add({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, up: .06, r: 16 + Math.random() * 30, g: .98, l: 44 + Math.random() * 36, m: 80, c: c }); if (i % 2) add({ t: 1, x: px, y: py, vx: Math.cos(a) * v * .6, vy: Math.sin(a) * v * .6, up: .03, r: 14 + Math.random() * 22, g: 1.02, l: 60, m: 60, c: c }); add({ t: 2, x: px, y: py, vx: Math.cos(a) * v * 1.7, vy: Math.sin(a) * v * 1.7, up: 0, r: 1.2 + Math.random() * 2, g: .985, l: 40, m: 40, c: c }); } }
+  };
+}
+
+/* ================= IL SIGILLO: l'ingresso ================= */
+function ofuText() {
+  return '<span class="ofu-top">急急如律令</span><b class="ofu-big">封印</b><span class="ofu-mid">呪 霊 退 散</span><span class="ofu-circ"><i>呪</i></span><span class="ofu-bot">東京 二〇二六</span>';
+}
+function tearPts() { var pts = [], y = 0, i = 0; while (y < 560) { pts.push([100 + (i % 2 ? 9 : -9) + (Math.random() - .5) * 8, y]); y += 18 + Math.random() * 10; i++; } pts.push([100, 560]); return pts; }
+function gate(force) {
+  var g = q("#gate"); if (!force && SS.get("in")) { g.hidden = true; return; }
+  d.body.classList.add("gated"); g.hidden = false; g.className = "gate";
+  var pts = tearPts(), lp = pts.map(function (p) { return (p[0] / 2).toFixed(1) + "% " + (p[1] / 5.6).toFixed(2) + "%"; });
+  var clipL = "polygon(0 0," + lp.join(",") + ",0 100%)", clipR = "polygon(100% 0," + lp.join(",") + ",100% 100%)";
+  var path = "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L");
+  g.innerHTML = '<div class="gt-bg">' + ph(F.HERO.gate, "50% 50%") + '</div><i class="gt-tone"></i><i class="gt-vig"></i><canvas class="gt-cv" id="gtCv"></canvas>' +
+    '<header class="gt-top"><p class="gt-k">Jujutsu Kaisen · GDR su ForumFree · Tokyo, dicembre 2026</p><h1 class="gt-t">Strappa il <em>sigillo</em></h1><p class="gt-s" id="gtS">Afferra il talismano e trascina verso il basso, dall\'alto fino in fondo.</p></header>' +
+    '<div class="gt-ofu" id="gtOfu" role="button" tabindex="0" aria-label="Il talismano: trascina verso il basso per strapparlo"><div class="ofu l" style="clip-path:' + clipL + '">' + ofuText() + '</div><div class="ofu r" style="clip-path:' + clipR + '">' + ofuText() + '</div><svg class="ofu-tear" viewBox="0 0 200 560" preserveAspectRatio="none"><path id="gtTear" d="' + path + '" pathLength="100"/></svg><i class="ofu-hand" aria-hidden="true">' + I(IC.down, 22) + "</i></div>" +
+    '<footer class="gt-bot"><div class="gt-pr"><i id="gtBar"></i></div><div class="gt-a"><button class="btn red" id="gtGo">Strappalo tu</button><button class="gt-skip" id="gtSkip">Entra senza strappare</button></div></footer>' +
+    '<div class="gt-dom" id="gtDom" aria-hidden="true"><b>領域展開</b><span>Espansione del dominio</span><p id="gtChant"></p></div>';
+  var ofu = q("#gtOfu", g), tear = q("#gtTear", g), S = MOTION ? Ink(q("#gtCv", g)) : null, p = 0, drag = false, done = false, lastY = 0;
+  function setP(v) {
+    p = Math.max(p, Math.min(1, v)); tear.style.strokeDashoffset = (100 - p * 100).toFixed(1); q("#gtBar", g).style.width = (p * 100).toFixed(1) + "%";
+    q(".ofu.l", g).style.transform = "rotate(" + (-p * 3.2).toFixed(2) + "deg)"; q(".ofu.r", g).style.transform = "rotate(" + (p * 3.2).toFixed(2) + "deg)";
+    g.style.setProperty("--p", p.toFixed(3));
+    if (p >= .97) rip();
+  }
+  function yFrac(e) { var r = ofu.getBoundingClientRect(); return (e.clientY - r.top) / r.height; }
+  ofu.addEventListener("pointerdown", function (e) { if (done) return; e.preventDefault(); drag = true; lastY = e.clientY; try { ofu.setPointerCapture(e.pointerId); } catch (x) {} q("#gtS", g).textContent = "Ancora. Fino in fondo."; });
+  ofu.addEventListener("pointermove", function (e) {
+    if (!drag || done) return; var f = yFrac(e);
+    if (f > p - .08) setP(f);
+    if (S && Math.abs(e.clientY - lastY) > 4) { var r = ofu.getBoundingClientRect(); S.emit(r.left + r.width / 2 + (Math.random() - .5) * 20, e.clientY, 2); lastY = e.clientY; }
+  });
+  function up() { drag = false; if (!done && p > 0 && p < .97) q("#gtS", g).textContent = "Il sigillo regge. Riprendi da dove sei arrivato."; }
+  ofu.addEventListener("pointerup", up); ofu.addEventListener("pointercancel", up);
+  function auto() { if (done) return; var t0 = null, p0 = p; (function st(t) { if (done) return; if (t0 == null) t0 = t; var k = Math.min(1, (t - t0) / 1100); setP(p0 + (1 - p0) * k); if (S) { var r = ofu.getBoundingClientRect(); S.emit(r.left + r.width / 2, r.top + r.height * p, 2); } if (k < 1) requestAnimationFrame(st); })(performance.now()); }
+  q("#gtGo", g).addEventListener("click", auto);
+  ofu.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); auto(); } });
+  q("#gtSkip", g).addEventListener("click", function () { leave(false); });
+  function key(e) { if (!g.hidden && !done && e.key === "Escape") leave(false); }
+  d.addEventListener("keydown", key);
+  function rip() {
+    if (done) return; done = true; g.classList.add("ripped");
+    if (S) { var r = ofu.getBoundingClientRect(); S.burst(r.left + r.width / 2, r.top + r.height / 2, 110); S.burst(r.left + r.width / 2, r.top + r.height / 2, 40, "#F2EEE6"); }
+    var chant = "Dal nero più nero del nero, più impuro dell'impuro: chiudi gli occhi della città.", ce = q("#gtChant", g), i = 0;
+    setTimeout(function () { g.classList.add("dom"); if (!MOTION) { ce.textContent = chant; return; } (function ty() { ce.textContent = chant.slice(0, i); i += 2; if (i <= chant.length + 1) setTimeout(ty, 22); })(); }, MOTION ? 650 : 0);
+    setTimeout(function () { leave(true); }, MOTION ? 3000 : 0);
+  }
+  function leave(ok) {
+    done = true; d.removeEventListener("keydown", key); SS.set("in", "1"); g.classList.add("out");
+    setTimeout(function () { g.hidden = true; g.innerHTML = ""; g.className = "gate"; d.body.classList.remove("gated"); toast(ok ? "<b>Il sigillo è rotto.</b> Benvenuto sotto il velo: Tokyo, dicembre 2026." : "<b>Tokyo, dicembre 2026.</b> Il sigillo resta lì: lo trovi in fondo alla pagina."); }, MOTION ? 800 : 0);
+  }
+}
+
+/* ================= BARRA IN ALTO E ACCOUNT ================= */
+var NAV = [["", "La città"], ["linea", "La linea"], ["giocate", "Le giocate"], ["stregoni", "Gli stregoni"], ["maledizioni", "Le maledizioni"], ["archivio", "L'archivio"], ["manuale", "Manuale"], ["fuori", "Fuori dal gioco"]];
+var ME = "ren";
+function myTurns() { return THREADS.filter(function (x) { return x.st !== 0 && MINE.indexOf(turnOf(SEC[x.sec].th[x.i])) > -1; }); }
+function topbar() {
+  var mt = myTurns();
+  q("#tb").innerHTML = '<a class="brand" href="#"><span class="br-s">呪</span><span><b>JUJUTSU</b><small>Kaisen · GDR</small></span></a>' +
+    '<nav class="tb-n" aria-label="Sezioni">' + NAV.map(function (n) { return '<a href="#' + n[0] + '" data-n="' + n[0] + '">' + n[1] + "</a>"; }).join("") + "</nav>" +
+    '<div class="tb-r"><a class="tb-turn" href="#giocate" title="Le scene in cui tocca a te">' + talisman(mt.length ? Math.min.apply(null, mt.map(function (x) { return x.left; })) : 7, 7, "xs") + "<span><small>Tocca a te</small><b>" + mt.length + ' scene</b></span></a><button class="tb-ic" id="thBtn" title="Tema"></button><button class="tb-ic tb-acc" id="accBtn" aria-label="Il tuo account" title="Il tuo account">' + I(IC.user, 20) + '<i class="tb-dot">8</i></button></div>';
+  syncTop();
+}
+function syncTop() { var b = q("#thBtn"); if (b) { b.innerHTML = I(notte() ? IC.moon : IC.sun, 19); b.setAttribute("aria-label", notte() ? "Tema: Notte" : "Tema: Carta"); } }
+function setTheme(t) { H.classList.toggle("carta", t === "carta"); LS.set("tema", t); syncTop(); }
+function navOn(k) { qa(".tb-n a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-n") === k); }); }
+function account() {
+  if (q(".acc")) return;
+  var o = d.createElement("div"); o.className = "acc"; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Il tuo account");
+  var mine = ["ren", "daigo", "jin"], mt = myTurns();
+  o.innerHTML = '<div class="acc-in"><button class="acc-x" aria-label="Chiudi">' + I(IC.x, 22) + '</button>' +
+    '<div class="acc-g">' +
+    '<section class="ap ap-me"><b class="ap-k">私</b><p class="kk">Il tuo account</p><h2>Skylark</h2><p class="ap-s">Staff · su ForumFree dal 2026 · 214 messaggi</p><a class="btn red sm" href="#fg/staff">Il mio profilo</a></section>' +
+    '<section class="ap ap-pg"><b class="ap-k">人</b><p class="kk">I tuoi personaggi</p><div>' + mine.map(function (k) { var c = CHK[k]; return '<a href="#pg/' + k + '">' + face(k, "md") + "<span><b>" + esc(c.n) + "</b><small>" + esc(role(c)[0]) + " · " + esc(grName(c.gr)) + "</small></span></a>"; }).join("") + '</div><a class="ap-more" href="#cast">Nuova scheda ' + I(IC.next, 14) + "</a></section>" +
+    '<section class="ap ap-turn"><b class="ap-k">封</b><p class="kk">Tocca a te</p><div>' + mt.map(function (x) { return '<a href="#giocata/' + x.sec + "/" + x.i + '">' + talisman(x.left, 7, "xs") + "<span><b>" + esc(x.t) + "</b><small>" + esc(LVK[SEC[x.sec].lv].n) + " · " + x.left + " giorni</small></span></a>"; }).join("") + "</div></section>" +
+    '<a class="ap ap-sm" href="#fg/bacheca"><b class="ap-k">信</b>' + I(IC.mail, 22) + "<span><b>Messaggi privati</b><small>3 non letti</small></span><em>3</em></a>" +
+    '<a class="ap ap-sm" href="#giocate"><b class="ap-k">知</b>' + I(IC.bell, 22) + "<span><b>Notifiche</b><small>5 risposte, 2 citazioni</small></span><em>5</em></a>" +
+    '<button class="ap ap-sm" data-acc="tema"><b class="ap-k">色</b>' + I(notte() ? IC.sun : IC.moon, 22) + "<span><b>Tema " + (notte() ? "Carta" : "Notte") + "</b><small>" + (notte() ? "Pagina bianca e inchiostro" : "Inchiostro e rosso") + "</small></span></button>" +
+    '<a class="ap ap-sm" href="#manuale"><b class="ap-k">書</b>' + I(IC.book, 22) + "<span><b>Il manuale</b><small>Regole, gradi, dadi</small></span></a>" +
+    '<button class="ap ap-sm ap-out" data-acc="esci"><b class="ap-k">出</b>' + I(IC.out, 22) + "<span><b>Esci</b><small>Chiudi la sessione</small></span></button>" +
+    "</div></div>";
+  d.body.appendChild(o); requestAnimationFrame(function () { o.classList.add("on"); });
+  function close() { d.removeEventListener("keydown", k); o.classList.remove("on"); setTimeout(function () { o.remove(); }, 450); }
+  function k(e) { if (e.key === "Escape") close(); }
+  d.addEventListener("keydown", k);
+  o.addEventListener("click", function (e) {
+    if (e.target === o || e.target.closest(".acc-x") || e.target.closest("a")) { close(); return; }
+    var b = e.target.closest("[data-acc]"); if (!b) return;
+    if (b.getAttribute("data-acc") === "tema") { close(); q("#thBtn").click(); }
+    else { close(); toast("<b>Prototipo.</b> Qui usciresti dall'account ForumFree."); }
+  });
+  setTimeout(function () { var f = q(".acc-x", o); if (f) f.focus(); }, 50);
+}
+
+/* ================= LA CITTÀ: la tavola ================= */
+function heroSec() {
+  var P = F.HERO.panels, veils = F.LV.reduce(function (s, L) { return s + L.veil; }, 0), mt = myTurns();
+  return '<section class="hero" id="s-citta"><div class="hp">' + P.map(function (f, i) { return '<div class="pn p' + i + '" style="--d:' + (i * .09).toFixed(2) + 's">' + ph(f, "50% 50%") + '<i class="tone"></i></div>'; }).join("") + "</div>" +
+    '<canvas class="h-ink" id="hInk"></canvas><b class="h-kan" aria-hidden="true">呪</b><span class="h-sfx" aria-hidden="true">ゴ<br>ゴ<br>ゴ</span>' +
+    '<div class="h-bub rv"><p>Da novembre<br>i veli calano<br><b>da soli.</b></p></div>' +
+    '<div class="h-box"><p class="h-k"><span>Tokyo</span><i></i><span>dicembre 2026</span><i></i><span>otto anni dopo Shinjuku</span></p>' +
+    '<h1 class="h-t"><span>JUJUTSU</span><span class="h-t2">KAISEN <em>GDR</em></span></h1>' +
+    '<p class="h-d">Il vecchio mondo del jujutsu è finito a Shinjuku. Le scuole hanno riaperto, i clan si sono sciolti, e una nuova generazione di stregoni tiene Tokyo al sicuro. Fino a novembre, quando i veli hanno cominciato a calare senza che nessuno li calasse.</p>' +
+    '<div class="h-a"><a class="btn red" href="#linea">Prendi la linea</a><a class="btn ghost" href="#stregoni">Gli stregoni</a><a class="btn ghost" href="#manuale">Il manuale</a></div></div>' +
+    '<div class="h-st"><span><b>' + veils + "</b>veli orfani<br>attivi</span><span><b>" + F.CURSES.filter(function (c) { return c.st === "libera"; }).length + "</b>maledizioni<br>libere</span><a href=\"#giocate\"><b>" + mt.length + "</b>scene in cui<br>tocca a te</a></div>" +
+    '<a class="h-down" href="#linea" aria-label="Scendi alla linea"><span>Scendi sotto il velo</span><i>' + I(IC.down, 22) + "</i></a></section>";
+}
+var HINK = null;
+function heroLive(s) {
+  var hero = q(".hero", s);
+  if (MOTION && !COARSE) {
+    HINK = Ink(q("#hInk", s)); var lx = 0, ly = 0;
+    hero.addEventListener("pointermove", function (e) { var r = hero.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; if (Math.hypot(px - lx, py - ly) > 7) { HINK.emit(px, py, 1); lx = px; ly = py; } });
+    hero.addEventListener("click", function (e) { if (e.target.closest("a,button")) return; var r = hero.getBoundingClientRect(); HINK.burst(e.clientX - r.left, e.clientY - r.top, 46); hero.classList.remove("hit"); void hero.offsetWidth; hero.classList.add("hit"); });
+  }
+}
+
+/* ================= LA LINEA: la Yamanote ================= */
+function loopPath(P) {
+  var n = P.length, s = "M" + P[0][0] + " " + P[0][1];
+  for (var i = 0; i < n; i++) {
+    var p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n], t = .5;
+    var c1 = [p1[0] + (p2[0] - p0[0]) * t / 3, p1[1] + (p2[1] - p0[1]) * t / 3], c2 = [p2[0] - (p3[0] - p1[0]) * t / 3, p2[1] - (p3[1] - p1[1]) * t / 3];
+    s += " C" + c1[0].toFixed(1) + " " + c1[1].toFixed(1) + " " + c2[0].toFixed(1) + " " + c2[1].toFixed(1) + " " + p2[0] + " " + p2[1];
+  }
+  return s + "Z";
+}
+function lineSvg() {
+  var path = loopPath(LINE.map(function (L) { return L.xy; })), out = F.LV.filter(function (L) { return L.t === "o"; }), velo = LVK.velo;
+    var links = { scuola: "shinjuku", kyoto: "shinagawa", zone: "tokyo" };
+  return '<svg class="lm" id="lnSvg" viewBox="0 0 900 720" role="group" aria-label="La linea Yamanote e i luoghi del gioco">' +
+    '<path class="lm-river" d="M760 40 C720 160 790 250 760 360 S700 560 760 720"/><text class="lm-rt" x="782" y="200">隅田川</text>' +
+    out.map(function (L) { var t = LVK[links[L.k]]; return '<path class="lm-out" d="M' + L.xy[0] + " " + L.xy[1] + " L" + t.xy[0] + " " + t.xy[1] + '"/>'; }).join("") +
+    '<path class="lm-bed" d="' + path + '"/><path class="lm-line" id="lnPath" d="' + path + '"/><path class="lm-tie" d="' + path + '"/>' +
+    '<g class="lm-train" id="lnTrain"><rect x="-26" y="-9" width="52" height="18" rx="9"/><rect class="w" x="-18" y="-4" width="10" height="8" rx="2"/><rect class="w" x="-4" y="-4" width="10" height="8" rx="2"/><rect class="w" x="10" y="-4" width="10" height="8" rx="2"/></g>' +
+    '<g class="lm-n lm-v" data-k="velo" tabindex="0" role="button" aria-label="' + esc(velo.n) + '" transform="translate(' + velo.xy[0] + " " + velo.xy[1] + ')"><circle class="vr3" r="76"/><circle class="vr2" r="58"/><circle class="vr1" r="44"/><text class="vk" y="16">帳</text><text class="vn" y="72">DENTRO IL VELO</text></g>' +
+    LINE.map(function (L, i) { var lx = L.xy[0] < 450 ? -26 : 26, an = L.xy[0] < 450 ? "end" : "start"; return '<g class="lm-n lm-s" data-k="' + L.k + '" tabindex="0" role="button" aria-label="' + esc(L.n) + '" transform="translate(' + L.xy[0] + " " + L.xy[1] + ')" style="--c:' + L.c + '">' + (L.veil ? '<g class="veil">' + (L.veil > 1 ? '<path class="d2" d="M-34 -8 A34 34 0 0 1 34 -8Z"/>' : "") + '<path d="M-24 -8 A24 24 0 0 1 24 -8Z"/></g>' : "") + '<circle class="hit" r="30"/><circle class="st" r="15"/><circle class="sti" r="6"/><text class="sk" x="' + lx + '" y="-2" text-anchor="' + an + '">' + L.ja + '</text><text class="sn" x="' + lx + '" y="17" text-anchor="' + an + '">' + esc(L.n.toUpperCase()) + "</text></g>"; }).join("") +
+    out.map(function (L) { var lx = L.xy[0] < 450 ? 34 : -34, an = L.xy[0] < 450 ? "start" : "end"; return '<g class="lm-n lm-o" data-k="' + L.k + '" tabindex="0" role="button" aria-label="' + esc(L.n) + '" transform="translate(' + L.xy[0] + " " + L.xy[1] + ')">' + (L.veil ? '<g class="veil"><path d="M-24 -26 A24 24 0 0 1 24 -26Z"/></g>' : "") + '<circle class="hit" r="34"/><rect x="-22" y="-22" width="44" height="44"/><text class="ok" y="9">' + L.ja.charAt(0) + '</text><text class="sn" x="' + lx + '" y="5" text-anchor="' + an + '">' + esc(L.n.toUpperCase()) + "</text></g>"; }).join("") +
+    "</svg>";
+}
+function linePanel(L) {
+  var lst = placeLast(L), cu = F.CURSES.filter(function (c) { return c.lv === L.k; });
+  return '<div class="lp-ph">' + ph(L.img, "50% 50%") + '<i class="tone"></i><b class="lp-ja">' + L.ja + "</b></div>" +
+    '<div class="lp-b"><p class="kk">' + esc(L.short) + " · " + esc(L.wx) + "</p><h3>" + esc(L.n) + "</h3><p>" + esc(L.d) + '</p>' +
+    '<div class="lp-m"><span><small>Veli orfani</small><b>' + (L.veil ? L.veil + " attiv" + (L.veil > 1 ? "i" : "o") : "nessuno") + "</b></span><span><small>Pericolo</small>" + eyes(L.danger, 3) + "</span><span><small>Maledizioni</small><b>" + (cu.length ? cu.map(function (c) { return esc(c.n.replace(/^(La|Il|Lo) /, "")); }).join(", ") : "nessuna nota") + "</b></span></div>" +
+    '<div class="lp-s">' + L.secs.map(function (S) { var l = secLast(S.k); return '<a href="#sez/' + S.k + '"><b>' + esc(S.n) + "</b><em>" + (l ? esc(l[0]) + " · " + ago(l[2]) : "nessuna giocata") + "</em><i>" + secCount(S.k) + "</i></a>"; }).join("") + "</div>" +
+    (lst ? '<p class="lp-l"><span class="fcs">' + lst[1].map(function (w) { return face(w, "xs"); }).join("") + "</span>" + esc(lst[0]) + " · " + ago(lst[2]) + "</p>" : "") +
+    '<a class="btn red sm" href="' + placeUrl(L) + '">Scendi a ' + esc(L.n.split(" ·")[0]) + " " + I(IC.next, 14) + "</a></div>";
+}
+function eyes(n, of) { var s = ""; for (var i = 0; i < of; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return '<span class="eyes">' + s + "</span>"; }
+function lineSec() {
+  return '<section class="sec linea" id="s-linea"><div class="wrap"><header class="sh row rv"><div><p class="kk"><b>一</b> La linea</p><h2>Otto stazioni, <em>un solo giro</em></h2></div><p>La Yamanote gira intorno a Tokyo in un\'ora. Ogni stazione è un quartiere da giocare; fuori dalla linea ci sono le scuole e le zone chiuse. Le cupole nere sono i veli orfani: tocca una stazione per scendere.</p></header>' +
+    '<div class="ln rv"><div class="ln-map">' + lineSvg() + '<p class="ln-h"><span><i class="k1"></i>stazione</span><span><i class="k2"></i>velo orfano</span><span><i class="k3"></i>fuori dalla linea</span></p></div><aside class="ln-p" id="lnP"></aside></div></div></section>';
+}
+function lineLive(s) {
+  var svg = q("#lnSvg", s), path = q("#lnPath", s), tr = q("#lnTrain", s), P = q("#lnP", s), len = path.getTotalLength(), t0 = performance.now(), vis = true, raf = 0;
+  function pick(k) { var L = LVK[k]; if (!L) return; qa(".lm-n", svg).forEach(function (n) { n.classList.toggle("on", n.getAttribute("data-k") === k); }); P.style.setProperty("--c", L.c); P.classList.remove("in"); void P.offsetWidth; P.innerHTML = linePanel(L); P.classList.add("in"); }
+  svg.addEventListener("click", function (e) { var n = e.target.closest(".lm-n"); if (n) pick(n.getAttribute("data-k")); });
+  svg.addEventListener("keydown", function (e) { var n = e.target.closest(".lm-n"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(n.getAttribute("data-k")); } });
+  function frame(now) {
+    raf = 0; if (!vis) return; var f = ((now - t0) / 42000) % 1, a = path.getPointAtLength(f * len), b = path.getPointAtLength(((f + .004) % 1) * len), ang = Math.atan2(b.y - a.y, b.x - a.x) * 57.3;
+    tr.setAttribute("transform", "translate(" + a.x.toFixed(1) + " " + a.y.toFixed(1) + ") rotate(" + ang.toFixed(1) + ")");
+    if (MOTION) raf = requestAnimationFrame(frame);
+  }
+  if (window.IntersectionObserver) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(frame); }).observe(svg);
+  raf = requestAnimationFrame(frame);
+  pick("shibuya");
+}
+
+/* ================= LE GIOCATE: una tavola di scene ================= */
+function excerpt(sk, i, n) {
+  var px = F.PX[sk + "/" + i], S = SEC[sk]; if (!px) return S.d; var p = px[px.length - 1], t = (p.after || p.t).join(" "); n = n || 170;
+  return t.length > n ? t.slice(0, n - 4).replace(/\s+\S*$/, "") + "…" : t;
+}
+function gioSec() {
+  var L6 = latest(6), seen = seenList().slice(0, 8), evs = F.CAL.slice().sort(function (a, b) { return a[0] - b[0]; });
+  return '<section class="sec gio" id="s-giocate"><div class="wrap"><header class="sh row rv"><div><p class="kk"><b>二</b> Le giocate</p><h2>Sette giorni, <em>un sigillo</em></h2></div><p>Ogni giocata ha il suo talismano: sette segni rossi, uno al giorno. Quando tocca a te cominciano a sbiadire; se parti, lo dici nelle Assenze e il sigillo si ferma.</p></header>' +
+    '<div class="gio-seen rv"><p class="kk">Passati stanotte</p><div>' + seen.map(function (x) { var c = CHK[x.k]; return '<a href="#pg/' + x.k + '" style="--c:' + ccol(x.k) + '">' + face(x.k, "md") + "<span><b>" + esc(c.n.split(" ")[0]) + "</b><small>" + esc(SEC[x.sec].n) + " · " + ago(x.m) + "</small></span></a>"; }).join("") + "</div></div>" +
+    '<div class="tav">' + L6.map(function (x, j) {
+      var S = SEC[x.sec], L = LVK[S.lv], t = S.th[x.i], nx = turnOf(t);
+      return '<a class="tv tv' + j + ' rv" href="#giocata/' + x.sec + "/" + x.i + '" style="--c:' + L.c + ";--d:" + (j * .06).toFixed(2) + 's"><span class="tv-ph">' + ph(S.img, "50% 50%") + '<i class="tone"></i></span><span class="tv-cap"><small>' + esc(L.n) + " · " + esc(S.n) + "</small>" + (x.det ? "<em>" + esc(x.det) + "</em>" : "") + '</span><span class="tv-bub"><span>' + esc(excerpt(x.sec, x.i, j ? 120 : 220)) + '</span></span><span class="tv-b"><b>' + esc(x.t) + '</b><span class="tv-w"><span class="fcs">' + x.who.map(function (w) { return face(w, "sm"); }).join("") + "</span>tocca a " + esc(CHK[nx].n.split(" ")[0]) + "</span>" + talisman(x.left, 7) + "</span></a>";
+    }).join("") + "</div>" +
+    '<div class="gio-ev rv"><p class="kk">Le prossime notti</p><div>' + evs.map(function (c) { var dd = dayAt(c[0]); return '<a href="' + c[3] + '" class="' + c[1] + '"><b>' + two(dd.getDate()) + "</b><span><small>" + GIORNI[dd.getDay()] + " · " + (c[1] === "ev" ? "evento" : "assenza") + "</small>" + esc(c[2].replace(/^Evento: |^Assenze: /, "")) + "</span></a>"; }).join("") + '</div><a class="btn ghost sm" href="#fg/bacheca">Bacheca e assenze</a></div></div></section>';
+}
+
+/* ================= GLI STREGONI ================= */
+function strSec() {
+  var roles = Object.keys(RO);
+  return '<section class="sec str" id="s-stregoni"><div class="wrap"><header class="sh row rv"><div><p class="kk"><b>三</b> Gli stregoni</p><h2>Otto nomi, <em>nessun canon</em></h2></div><p>Solo personaggi originali. Studenti, professionisti, supervisori, e qualcuno che usa l\'energia maledetta fuori dalle regole. Passa sopra una tavola per aprirla.</p></header>' +
+    '<div class="sf rv" id="sf"><button class="on" data-r="tutti">Tutti</button>' + roles.map(function (r) { return '<button data-r="' + r + '" style="--c:' + RO[r][2] + '"><i>' + RO[r][1] + "</i>" + esc(RO[r][0]) + "</button>"; }).join("") + "</div></div>" +
+    '<div class="skr rv" id="sk">' + F.CH.map(function (c, i) {
+      var R = role(c);
+      return '<a class="sp" href="#pg/' + c.k + '" data-r="' + c.role + '" style="--c:' + R[2] + ";--i:" + i + '"><span class="sp-in"><span class="sp-ph">' + por(c.k) + '<i class="tone"></i></span><span class="sp-v">' + esc(c.n) + '</span><span class="sp-ja">' + esc(c.ja) + "</span>" + grStamp(c.gr) +
+        '<span class="sp-x"><small>' + R[1] + " " + esc(R[0]) + " · " + esc(c.yr) + "</small><b>" + esc(c.n) + "</b><em>" + esc(c.tag) + '</em><span class="sp-t"><i>' + esc(c.tech.ja) + "</i>" + esc(c.tech.n) + "</span>" + (c.dom ? '<span class="sp-d">領域展開 · ' + esc(c.dom.n) + "</span>" : "") + '<span class="sp-go">Apri la scheda ' + I(IC.next, 14) + "</span></span></span></a>";
+    }).join("") + "</div>" +
+    '<div class="wrap"><div class="lad rv"><p class="kk">La scala dei gradi</p><div class="lad-r">' + [-1, 0, 1, 2, 3, 4, 5, 6].map(function (g) { var on = F.CH.filter(function (c) { return c.gr === g; }); return '<div class="lad-s' + (on.length ? " has" : "") + (g === 6 ? " spec" : "") + '" style="--i:' + (g + 1) + '"><b>' + grShort(g) + "</b><small>" + esc(grName(g)) + '</small><span class="fcs">' + on.map(function (c) { return '<a href="#pg/' + c.k + '" title="' + esc(c.n) + '">' + face(c.k, "sm") + "</a>"; }).join("") + "</span></div>"; }).join("") + "</div></div></div></section>";
+}
+function strLive(s) {
+  var k = q("#sk", s), f = q("#sf", s);
+  qa(".sp", k).forEach(function (a) { a.addEventListener("pointerenter", function () { qa(".sp", k).forEach(function (x) { x.classList.toggle("open", x === a); }); k.classList.add("has"); }); a.addEventListener("focus", function () { qa(".sp", k).forEach(function (x) { x.classList.toggle("open", x === a); }); k.classList.add("has"); }); });
+  k.addEventListener("pointerleave", function () { k.classList.remove("has"); qa(".sp", k).forEach(function (x) { x.classList.remove("open"); }); });
+  f.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (!b) return; var r = b.getAttribute("data-r"); qa("button", f).forEach(function (x) { x.classList.toggle("on", x === b); }); qa(".sp", k).forEach(function (a) { a.hidden = r !== "tutti" && a.getAttribute("data-r") !== r; }); });
+}
+
+/* ================= LE MALEDIZIONI ================= */
+function eyeSvg(n, seed) {
+  var s = "", r = 7 + (seed % 3);
+  for (var i = 0; i < n; i++) { var x = 18 + ((i * 37 + seed * 13) % 64), y = 14 + ((i * 53 + seed * 29) % 60), sz = (n > 4 ? .6 : 1) * (1 + ((i + seed) % 3) * .25); s += '<g class="ey" style="--e:' + (i * .17).toFixed(2) + 's" transform="translate(' + x + " " + y + ") scale(" + sz.toFixed(2) + ')"><path class="eo" d="M-12 0 Q0 -9 12 0 Q0 9 -12 0Z"/><circle class="ei" r="3.6"/></g>'; }
+  return '<svg class="cu-eyes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + s + "</svg>";
+}
+function maleSec() {
+  return '<section class="sec male" id="s-maledizioni"><div class="wrap"><header class="sh row rv"><div><p class="kk"><b>四</b> Le maledizioni</p><h2>Rapporti <em>di avvistamento</em></h2></div><p>Quello che i supervisori hanno visto questo mese. Ogni maledizione ha un grado, un posto, e un modo per uscirne vivi. Tocca un rapporto per girarlo.</p></header><div class="cu-g">' +
+    F.CURSES.map(function (c, i) {
+      var L = LVK[c.lv], ex = /esorcizz/.test(c.st);
+      return '<button class="cu rv' + (ex ? " ex" : "") + '" style="--d:' + (i * .06).toFixed(2) + 's;--c:' + L.c + '"><span class="cu-f"><span class="cu-ph">' + ph(c.img, "50% 50%") + '<i class="tone"></i>' + eyeSvg(c.eyes, i + 2) + '</span><span class="cu-st">' + grStamp(c.gr, "red") + '</span><span class="cu-b"><small>Rapporto ' + two(i + 1) + " · " + esc(L.n) + "</small><b>" + esc(c.n) + "</b><em>" + esc(c.st) + "</em></span>" + (ex ? '<span class="cu-ex">祓 ESORCIZZATA</span>' : "") + '</span><span class="cu-k"><small>Come uscirne vivi</small><b>' + esc(c.how) + "</b><p>" + esc(c.d) + '</p><span class="cu-dg"><small>Pericolo</small>' + eyes(c.danger, 4) + "</span></span></button>";
+    }).join("") + "</div></div></section>";
+}
+function maleLive(s) { q(".cu-g", s).addEventListener("click", function (e) { var b = e.target.closest(".cu"); if (b) b.classList.toggle("flip"); }); }
+
+/* ================= L'ARCHIVIO: il passato canon ================= */
+function archSec() {
+  return '<section class="sec arch" id="s-archivio"><div class="wrap"><header class="sh ctr rv"><p class="kk"><b>五</b> L\'archivio</p><h2>Il passato <em>non si gioca</em></h2><p>Quello che è successo nel manga resta vero, e resta alle spalle dei vostri personaggi. Nessuno di loro c\'era al centro della storia; molti c\'erano ai margini.</p></header>' +
+    '<div class="ar-g">' + F.ARCH.map(function (a, i) { return '<figure class="ar rv" style="--d:' + (i * .08).toFixed(2) + 's"><span class="ar-ph">' + ph(a[3], "50% 40%") + '</span><figcaption><small>' + esc(a[0]) + "</small><b>" + esc(a[1]) + "</b><em>" + esc(a[2]) + "</em></figcaption></figure>"; }).join("") + '</div><p class="ar-n">Tavole dal forum di riferimento, segnaposto finché non arrivano le vostre immagini.</p></div></section>';
+}
+
+/* ================= FUORI DAL GIOCO ================= */
+function fuoriSec() {
+  return '<section class="sec fuori" id="s-fuori"><div class="wrap"><header class="sh ctr rv"><span class="sh-se">呪</span><p class="kk"><b>六</b> Fuori dal gioco</p><h2>Le regole, <em>il resto</em></h2></header><div class="fg-g">' +
+    F.OFF.map(function (o, i) { return '<a class="fgc rv" href="#fg/' + o.k + '" style="--d:' + (i % 3 * .06).toFixed(2) + 's"><span class="fgc-n">' + KN[i] + '</span><b>' + esc(o.n) + "</b><em>" + esc(o.d) + "</em>" + (o.last ? '<span class="fgc-l">' + face(o.last[1], "xs") + "<span><b>" + esc(o.last[0]) + "</b><small>di " + esc(CHK[o.last[1]].pl) + " · " + ago(o.last[2]) + "</small></span></span>" : '<span class="fgc-l none">Nessun messaggio, per ora.</span>') + "</a>"; }).join("") +
+    '</div><div class="stats rv">' + F.FSTATS.map(function (x) { return "<span><b>" + x[0] + "</b>" + esc(x[1]) + "</span>"; }).join("") + '<span class="on"><b>4</b><i></i>online adesso</span></div></div></section>' +
+    '<footer class="ft"><div class="wrap"><span class="ft-s">呪術</span><p class="ft-w">JUJUTSU KAISEN GDR</p><p class="ft-k">Tokyo, dicembre 2026 · solo personaggi originali · GDR su ForumFree</p><p class="ft-n">Gioco amatoriale non ufficiale. Jujutsu Kaisen appartiene a Gege Akutami e ai rispettivi editori. Personaggi ed eventi del forum sono originali. Ritratti e tavole sono segnaposto presi dal forum di riferimento. Prototipo «Il Velo».</p><nav><a href="#sigillo">Rimetti il sigillo</a><a href="#manuale">Il manuale</a><a href="#cast">Gli stregoni</a><a href="#fg/regolamento">Il regolamento</a></nav></div></footer>';
+}
+
+/* ================= COSTRUZIONE ================= */
+var HOME_BUILT = false;
+function buildHome() {
+  var h = q("#home"); h.innerHTML = heroSec() + lineSec() + gioSec() + strSec() + maleSec() + archSec() + fuoriSec();
+  heroLive(h); lineLive(h); strLive(h); maleLive(h); reveal(h); HOME_BUILT = true;
+  if (window.IntersectionObserver) {
+    var map = { "s-citta": "", "s-linea": "linea", "s-giocate": "giocate", "s-stregoni": "stregoni", "s-maledizioni": "maledizioni", "s-archivio": "archivio", "s-fuori": "fuori" };
+    var io = new IntersectionObserver(function (en) { if (curView !== "home") return; en.forEach(function (x) { if (x.isIntersecting) navOn(map[x.target.id]); }); }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(map).forEach(function (id) { var el = q("#" + id, h); if (el) io.observe(el); });
+  }
+}
+
+/* ================= PAGINE ================= */
+function crumbs(list) { return '<nav class="crumbs">' + list.map(function (c, i) { return i < list.length - 1 ? '<a href="' + c[1] + '">' + esc(c[0]) + "</a>" : "<b>" + esc(c[0]) + "</b>"; }).join("<i>／</i>") + "</nav>"; }
+function banner(L, kick, title, sub, extra, crumb, img, glyph) {
+  return '<header class="bn" style="--c:' + L.c + '"><div class="bn-bg">' + ph(img || L.img, "50% 50%") + '<i class="tone"></i></div><i class="bn-v"></i><i class="bn-sl" aria-hidden="true"></i><b class="bn-g" aria-hidden="true">' + (glyph || L.ja) + "</b>" +
+    '<div class="bn-in wrap">' + crumbs(crumb) + '<p class="bn-k"><span class="bn-n">' + esc(L.ja) + "</span><span>" + esc(kick) + "</span></p><h1>" + title + "</h1>" + (sub ? '<p class="bn-s">' + esc(sub) + "</p>" : "") + (extra || "") + "</div></header>";
+}
+function rowStatus(t) { return t[3] === 0 ? ["soon", "in arrivo"] : t[3] === 1 ? ["live", "in corso"] : ["open", "aperta"]; }
+function threadRow(sk, t, i) {
+  var rs = rowStatus(t), nx = turnOf(t), L = LVK[SEC[sk].lv];
+  return '<a class="tr" href="#giocata/' + sk + "/" + i + '" style="--c:' + L.c + '"><span class="tr-i">' + (t[3] === 0 ? '<i class="tr-x">' + KN[(i + 2) % 10] + "</i>" : talisman(t[6], 7)) + '</span><span class="tr-t"><small class="s-' + rs[0] + '">' + rs[1] + "</small><b>" + esc(t[0]) + "</b><em>" + (t[5] ? I(IC.pin, 13) + esc(t[5]) + " · " : "") + esc(SEC[sk].n) + (t[4] ? " · " + esc(t[4]) : "") + '</em></span><span class="tr-w fcs">' + t[1].map(function (w) { return face(w, "sm"); }).join("") + '</span><span class="tr-n">' + (t[3] === 0 ? "<b>—</b>" : "<b>" + postsOf(sk, i) + "</b>") + "post</span>" + '<span class="tr-h">' + (t[3] === 0 ? "<small>si apre</small><b>" + esc(t[4]) + "</b>" : "<small>tocca a</small><b>" + esc(CHK[nx].n.split(" ")[0]) + "</b><em>" + ago(t[2]) + "</em>") + "</span></a>";
+}
+function curseCard(c, i) { var L = LVK[c.lv]; return '<article class="cx rv' + (/esorcizz/.test(c.st) ? " ex" : "") + '" style="--c:' + L.c + '"><span class="cx-ph">' + ph(c.img, "50% 50%") + '<i class="tone"></i>' + eyeSvg(c.eyes, i + 2) + "</span><div><p class=\"kk\">" + esc(grName(c.gr)) + " · " + esc(c.st) + "</p><h3>" + esc(c.n) + "</h3><p>" + esc(c.d) + "</p><em><b>Come uscirne vivi.</b> " + esc(c.how) + "</em></div></article>"; }
+
+/* il luogo */
+function vPlace(k) {
+  var L = LVK[k]; if (!L) return null;
+  var th = THREADS.filter(function (x) { return SEC[x.sec].lv === k; }).sort(function (a, b) { return (a.st === 0) - (b.st === 0) || a.m - b.m; });
+  var same = F.LV.filter(function (x) { return x.t === L.t || (L.t !== "l" && x.t !== "l"); }), at = same.indexOf(L), pv = same[(at + same.length - 1) % same.length], nx = same[(at + 1) % same.length];
+  var kind = L.t === "l" ? "Stazione " + KN[LINE.indexOf(L)] + " della Yamanote" : L.t === "v" ? "Nessuna fermata" : "Fuori dalla linea", cu = F.CURSES.filter(function (c) { return c.lv === k; });
+  return '<div class="pg-lv" style="--c:' + L.c + '">' + banner(L, kind + " · " + L.short, esc(L.n), L.d, '<p class="bn-st"><span><b>' + L.secs.length + "</b>sezioni</span><span><b>" + th.filter(function (x) { return x.st; }).length + "</b>giocate aperte</span><span><b>" + (L.veil || "—") + "</b>veli orfani</span><span><b>" + esc(L.wx) + "</b>stanotte</span></p>", [["La città", "#"], ["La linea", "#linea"], [L.n, ""]]) +
+    '<div class="wrap pg"><div class="lv-g">' + L.secs.map(function (S, j) { var l = secLast(S.k); return '<a class="lvc rv" href="#sez/' + S.k + '" style="--d:' + (j * .08).toFixed(2) + 's"><span class="lvc-ph">' + ph(S.img, "50% 50%") + '<i class="tone"></i></span><span class="lvc-n">' + KN[j] + '</span><span class="lvc-b"><b>' + esc(S.n) + "</b><em>" + esc(S.d) + '</em><span class="lvc-f"><span><b>' + secCount(S.k) + "</b> giocate</span><span><b>" + secPosts(S.k) + "</b> messaggi</span></span>" + (l ? '<span class="lvc-l"><span class="fcs">' + l[1].map(function (w) { return face(w, "xs"); }).join("") + "</span>" + esc(l[0]) + " · " + ago(l[2]) + "</span>" : "") + "</span></a>"; }).join("") + "</div>" +
+    '<div class="tl-h"><h2>Le giocate</h2><span>' + th.length + (th.length === 1 ? ' discussione' : ' discussioni') + '</span><a class="btn sm red" href="#" data-toast="g">Apri una giocata</a></div><div class="tl">' + (th.length ? th.map(function (x) { return threadRow(x.sec, SEC[x.sec].th[x.i], x.i); }).join("") : '<p class="tl-e">Nessuna giocata, per ora. La prima la apri tu.</p>') + "</div>" +
+    (cu.length ? '<div class="tl-h"><h2>Avvistate qui</h2><span>' + cu.length + " rapport" + (cu.length > 1 ? "i" : "o") + '</span></div><div class="cx-g">' + cu.map(function (c) { return curseCard(c, F.CURSES.indexOf(c)); }).join("") + "</div>" : "") +
+    '<nav class="lv-nav"><a href="' + placeUrl(pv) + '" style="--c:' + pv.c + '"><span>' + ph(pv.img) + '<i class="tone"></i></span><small>' + I(IC.back, 14) + (L.t === "l" ? "Stazione precedente" : "Indietro") + "</small><b>" + esc(pv.n) + "</b><i>" + pv.ja + '</i></a><a class="dn" href="' + placeUrl(nx) + '" style="--c:' + nx.c + '"><span>' + ph(nx.img) + '<i class="tone"></i></span><small>' + (L.t === "l" ? "Stazione successiva" : "Avanti") + I(IC.next, 14) + "</small><b>" + esc(nx.n) + "</b><i>" + nx.ja + "</i></a></nav></div></div>";
+}
+
+/* la sezione */
+function vSez(sk) {
+  var S = SEC[sk]; if (!S) return null; var L = LVK[S.lv];
+  var here = F.CH.filter(function (c) { return S.th.some(function (t) { return t[1].indexOf(c.k) > -1; }); });
+  return '<div class="pg-sez" style="--c:' + L.c + '">' + banner(L, L.n, esc(S.n), S.d, '<p class="bn-st"><span><b>' + secCount(sk) + "</b>giocate</span><span><b>" + secPosts(sk) + "</b>messaggi</span><span><b>" + here.length + "</b>personaggi</span></p>", [["La città", "#"], [L.n, placeUrl(L)], [S.n, ""]], S.img) +
+    '<div class="wrap pg sz-g"><div><div class="tl-h"><h2>Le giocate</h2><span>' + S.th.length + ' discussioni</span><a class="btn sm red" href="#" data-toast="g">Apri una giocata</a></div><div class="tl"><a class="tr pin" href="#fg/regolamento" style="--c:' + L.c + '"><span class="tr-i"><i class="tr-x">規</i></span><span class="tr-t"><small>fissata</small><b>Come si gioca qui · ' + esc(S.n) + '</b><em>Chi apre la giocata ne è il co-master. Sette giorni per rispondere.</em></span><span class="tr-w"></span><span class="tr-n"><b>1</b>post</span><span class="tr-h"><small>sempre</small><b>lo staff</b></span></a>' + S.th.map(function (t, i) { return threadRow(sk, t, i); }).join("") + "</div></div>" +
+    '<aside class="sz-side"><div class="box"><p class="kk">Chi c\'è</p>' + (here.length ? here.map(function (c) { return '<a class="who" href="#pg/' + c.k + '">' + face(c.k, "sm") + "<span><b>" + esc(c.n) + "</b><small>" + esc(role(c)[0]) + " · " + esc(grName(c.gr)) + "</small></span></a>"; }).join("") : '<p class="none">Nessuno, per ora.</p>') + '</div><div class="box"><p class="kk">' + esc(L.n) + "</p>" + L.secs.filter(function (x) { return x.k !== sk; }).map(function (x) { return '<a class="mini" href="#sez/' + x.k + '"><b>' + esc(x.n) + "</b><em>" + secCount(x.k) + "</em></a>"; }).join("") + '<a class="mini up" href="' + placeUrl(L) + '"><b>' + I(IC.back, 13) + " Torna a " + esc(L.n) + "</b></a></div></aside></div></div>";
+}
+
+/* ================= I DADI ================= */
+var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+function die(n, cls, dl) { var s = ""; for (var i = 0; i < 9; i++) s += '<i class="' + (PIPS[n].indexOf(i) > -1 ? "on" : "") + '"></i>'; return '<span class="die ' + (cls || "") + '"' + (dl != null ? ' style="--d:' + dl + 's"' : "") + ">" + s + "</span>"; }
+function judge(v, zero) {
+  var six = v.filter(function (x) { return x === 6; }).length, top = zero ? Math.min.apply(null, v) : Math.max.apply(null, v);
+  if (!zero && six >= 2) return ["crit", "Lampo Nero", "Energia e colpo arrivano nello stesso istante: successo pieno, e l'effetto vale molto di più."];
+  return top === 6 ? ["ok", "Successo pieno", "Ottieni quello che vuoi, senza complicazioni."] : top >= 4 ? ["mid", "Successo parziale", "Ce la fai, ma a un prezzo: una ferita, energia persa, una complicazione."] : ["ko", "Le cose vanno male", "Il co-master decide cosa succede adesso. Di solito è peggio."];
+}
+function blackFlash(o) {
+  var bf = d.createElement("div"); bf.className = "bf";
+  var bolts = ""; for (var i = 0; i < 7; i++) { var x = 10 + Math.random() * 80, y = 10 + Math.random() * 80, p = "M" + x + " " + y, a = Math.random() * 6.28; for (var j = 0; j < 6; j++) { x += Math.cos(a) * (6 + Math.random() * 8); y += Math.sin(a) * (6 + Math.random() * 8); a += (Math.random() - .5) * 1.6; p += " L" + x.toFixed(1) + " " + y.toFixed(1); } bolts += '<path d="' + p + '" style="--d:' + (i * .05).toFixed(2) + 's"/>'; }
+  bf.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' + bolts + '</svg><b>黒閃</b><span>LAMPO NERO</span>';
+  o.appendChild(bf); setTimeout(function () { bf.classList.add("gone"); }, 1500); setTimeout(function () { bf.remove(); }, 2100);
+}
+function castRoll(label, pool, col, who, done) {
+  var zero = pool <= 0, n = zero ? 2 : Math.min(pool, 6), v = []; for (var i = 0; i < n; i++) v.push(1 + Math.floor(Math.random() * 6));
+  var res = judge(v, zero), best = zero ? Math.min.apply(null, v) : Math.max.apply(null, v), bi = v.indexOf(best);
+  var o = d.createElement("div"); o.className = "roll-o"; o.style.setProperty("--c", col || "var(--red)");
+  o.innerHTML = '<canvas class="ro-cv"></canvas><div class="ro-in"><p class="ro-k">' + esc(label) + " · " + (zero ? "nessun pallino: tiri 2 dadi e tieni il più basso" : n + (n === 1 ? " dado" : " dadi") + ", tieni il più alto") + (who ? " · " + esc(who) : "") + '</p><div class="ro-d">' + v.map(function (x, j) { return die(x, (j === bi || (res[0] === "crit" && x === 6) ? "best " : "") + "roll", (j * .12).toFixed(2)); }).join("") + '</div><p class="ro-t ' + res[0] + '"><b>' + res[1] + "</b>" + res[2] + '</p><button class="btn ghost sm">Chiudi</button></div>';
+  d.body.appendChild(o); requestAnimationFrame(function () { o.classList.add("on"); });
+  if (MOTION) { var B = Ink(q(".ro-cv", o)); setTimeout(function () { if (res[0] === "crit") { blackFlash(o); B.burst(innerWidth / 2, innerHeight / 2, 150, "#E5202B"); } else if (res[0] !== "ko") B.burst(innerWidth / 2, innerHeight / 2 - 20, res[0] === "ok" ? 90 : 40, col && col.charAt(0) === "#" ? col : "#E5202B"); }, 850); }
+  else if (res[0] === "crit") blackFlash(o);
+  var k = function (e) { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); close(); } };
+  var close = function () { d.removeEventListener("keydown", k); o.classList.remove("on"); setTimeout(function () { o.remove(); }, 400); };
+  d.addEventListener("keydown", k);
+  o.addEventListener("click", function (e) { if (e.target === o || e.target.closest("button") || e.target.classList.contains("ro-cv")) close(); });
+  if (done) done(res, v);
+}
+
+/* ================= LA GIOCATA ================= */
+function paras(arr) { return arr.map(function (x) { return "<p>" + esc(x).replace(/«([^»]+)»/g, "<q>«$1»</q>") + "</p>"; }).join(""); }
+function rollBox(r, col) {
+  var zero = r.n === 0, cl = judge(r.d, zero)[0], best = zero ? Math.min.apply(null, r.d) : Math.max.apply(null, r.d), bi = r.d.indexOf(best);
+  return '<div class="pr ' + cl + '" style="--c:' + col + '"><span class="pr-d">' + r.d.map(function (x, j) { return die(x, j === bi || (cl === "crit" && x === 6) ? "best" : ""); }).join("") + (cl === "crit" ? "<em>黒閃</em>" : "") + '</span><span class="pr-x"><small>' + esc(r.mv) + " · " + esc(r.st) + " · " + r.d.length + (r.d.length === 1 ? " dado" : " dadi") + "</small><b>" + esc(r.r) + "</b></span></div>";
+}
+function wounds(n) { var s = ""; for (var i = 0; i < 3; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return '<span class="wd" title="Ferite ' + n + '/3">' + s + "</span>"; }
+function vGiocata(sk, i) {
+  var S = SEC[sk]; if (!S) return null; i = +i || 0; var t = S.th[i]; if (!t) return null; var L = LVK[S.lv];
+  var posts = F.PX[sk + "/" + i] || (t[3] === 0 ? [] : [{ k: "", m: t[2] + 60, t: [S.d + (t[5] ? " " + t[5].charAt(0).toUpperCase() + t[5].slice(1) + "." : ""), "La giocata è aperta: " + t[1].map(function (x) { return CHK[x].n; }).join(", ") + ". Il primo turno tocca a chi l'ha proposta."] }].concat(t[1].map(function (w, n) { var c = CHK[w]; return { k: w, m: t[2] + (t[1].length - n - 1) * 25, t: [c.bio.split(". ").slice(0, 2).join(". ") + ".", "«" + c.q + "»"] }; })));
+  var nx = turnOf(t);
+  return '<div class="pg-gio" style="--c:' + L.c + '">' + banner(L, S.n + (t[5] ? " · " + t[5] : ""), esc(t[0]), "", '<p class="gi-w">' + t[1].map(function (w) { return '<a href="#pg/' + w + '">' + face(w, "sm") + esc(CHK[w].n) + "</a>"; }).join("") + "</p>" + (t[3] === 0 ? "" : '<p class="gi-h">' + talisman(t[6], 7, "lg") + "<span><small>Il sigillo del turno</small><b>Tocca a " + esc(CHK[nx].n) + " · " + t[6] + (t[6] === 1 ? " giorno" : " giorni") + "</b></span></p>"), [["La città", "#"], [L.n, placeUrl(L)], [S.n, "#sez/" + sk], [t[0], ""]], S.img) +
+    '<div class="wrap pg posts">' + (t[3] === 0 ? '<p class="soon">Questa giocata si apre <b>' + esc(t[4]) + "</b>. Intanto, chi c'è si prepara.</p>" : "") + posts.map(function (p, n) { return postHtml(p, S, t, n); }).join("") +
+    '<section class="riep rv"><p class="kk">Riepilogo della giocata</p><div><span>' + I(IC.pin, 16) + "<small>Luogo</small><b>" + esc(S.n) + (t[5] ? ", " + esc(t[5]) : "") + "</b></span><span>" + I(IC.chat, 16) + "<small>Messaggi</small><b>" + posts.length + "</b></span><span>" + I(IC.user, 16) + "<small>Personaggi</small><b>" + t[1].length + '</b></span><span class="turn">' + face(nx, "sm") + "<small>Tocca a</small><b>" + esc(CHK[nx].n) + "</b></span></div></section>" +
+    '<section class="rp rv" id="reply"><div class="rp-h"><p class="kk">Il tuo turno</p><label class="who">Chi scrive?<select id="rW">' + MINE.map(function (k) { return '<option value="' + k + '">' + esc(CHK[k].n) + "</option>"; }).join("") + '</select></label><span id="rWf">' + face(MINE[0], "sm") + '</span></div><div class="rp-g"><label>Azione<select id="rM">' + F.ANAMES.map(function (a, j) { return '<option value="' + j + '">' + esc(a) + "</option>"; }).join("") + '</select></label><label>Pallini<b id="rS">—</b></label><label class="rp-tq"><input type="checkbox" id="rTq"> <span id="rTqL">Usa la tecnica</span></label><label>Dadi<b id="rT">—</b></label><p class="rp-n" id="rN"></p></div>' +
+    '<textarea rows="6" placeholder="Scrivi il tuo turno. Una riga vuota separa i paragrafi."></textarea><div class="rp-a"><button class="btn ghost sm" id="rGo">' + I(IC.dice, 16) + ' Tira i dadi</button><span class="rp-o" id="rO"></span><button class="btn red" id="rP">Pubblica</button></div></section></div></div>';
+}
+function postHtml(p, S, t, n) {
+  var c = CHK[p.k];
+  if (!c) return '<article class="po narr rv"><p class="po-m"><span>#' + (n + 1) + "</span><span>Il narratore</span><span>" + ago(p.m) + '</span></p><div class="po-t">' + paras(p.t) + "</div></article>";
+  var R = role(c);
+  return '<article class="po rv" style="--pc:' + R[2] + '"><aside class="po-a"><a class="po-av" href="#pg/' + c.k + '">' + por(c.k) + "</a>" + grStamp(c.gr, "po-gr") + "<b>" + esc(c.n) + '</b><small>' + R[1] + " " + esc(R[0]) + '</small><span class="po-st"><small>Energia</small>' + enBar(c, "tiny") + '</span><span class="po-st"><small>Ferite</small>' + wounds(c.wounds) + '</span><p class="po-pl">di <b>' + esc(c.pl) + '</b></p></aside><div class="po-b"><p class="po-m"><span>#' + (n + 1) + "</span><span>" + esc(S.n) + (t[5] ? " · " + esc(t[5]) : "") + "</span><span>" + ago(p.m) + '</span></p><div class="po-t">' + paras(p.t) + "</div>" + (p.roll ? rollBox(p.roll, R[2]) : "") + (p.after ? '<div class="po-t po-af">' + paras(p.after) + "</div>" : "") + '<p class="po-f"><a href="#" data-toast="q">Cita</a><a href="#reply">Rispondi</a></p></div></article>';
+}
+function giocataLive(o) {
+  var W = q("#rW", o), M = q("#rM", o), go = q("#rGo", o), TQ = q("#rTq", o); if (!go) return;
+  function calc() {
+    var c = CHK[W.value], j = +M.value, pts = c.dots[j], tq = TQ.checked && c.tech.cost > 0, left = c.en - (c.used || 0), pool = pts + (tq ? 1 : 0), grp = F.ACT[Math.floor(j / 3)], act = grp[2][j % 3];
+    q("#rTqL", o).textContent = c.tech.cost > 0 ? "Usa " + c.tech.n + " (−" + c.tech.cost + " energia, +1 dado)" : c.tech.n + ": nessuna energia da spendere";
+    TQ.disabled = c.tech.cost === 0 || left < c.tech.cost; if (TQ.disabled) TQ.checked = false;
+    q("#rS", o).innerHTML = dots(pts, 4); q("#rT", o).textContent = pool <= 0 ? "2, il più basso" : pool + (pool === 1 ? " dado" : " dadi");
+    q("#rN", o).innerHTML = "<b>" + esc(grp[0]) + " · " + esc(act[0]) + ".</b> " + esc(act[1]) + (c.en ? " Energia: " + left + "/" + c.en + "." : "");
+    return { c: c, j: j, pool: pool, act: act[0], grp: grp[0], tq: TQ.checked };
+  }
+  W.addEventListener("change", function () { q("#rWf", o).innerHTML = face(W.value, "sm"); calc(); }); M.addEventListener("change", calc); TQ.addEventListener("change", calc); calc();
+  var last = null, TA = q("#reply textarea", o);
+  q("#rP", o).addEventListener("click", function () {
+    var tx = TA.value.trim(); if (!tx) { TA.focus(); toast("<b>Il post è vuoto.</b> Scrivi qualcosa, poi pubblica."); return; }
+    var m = parts(), S = SEC[m[1]], t = S && S.th[+m[2] || 0]; if (!t) return;
+    var n = qa(".po", o).length, p = { k: W.value, m: 0, t: tx.split(/\n\s*\n/).map(function (x) { return x.trim(); }).filter(Boolean), roll: last && last.k === W.value ? last.roll : null };
+    var w = d.createElement("div"); w.innerHTML = postHtml(p, S, t, n); var el = w.firstChild; q(".riep", o).before(el);
+    requestAnimationFrame(function () { el.classList.add("in", "fresh"); }); el.scrollIntoView({ behavior: MOTION ? "smooth" : "auto", block: "center" });
+    TA.value = ""; q("#rO", o).textContent = ""; q("#rO", o).className = "rp-o"; last = null;
+    var nx = t[1].filter(function (x) { return x !== p.k; })[0], g = q(".gi-h", o);
+    if (g && nx) { var ni = d.createElement("div"); ni.innerHTML = talisman(7, 7, "lg"); q(".tal", g).replaceWith(ni.firstChild); g.classList.remove("lit"); void g.offsetWidth; g.classList.add("lit"); var gb = q("b", g.lastChild); if (gb) gb.textContent = "Tocca a " + CHK[nx].n + " · 7 giorni"; }
+    var rb = qa(".riep b", o); if (rb.length > 3) { rb[1].textContent = n + 1; if (nx) rb[rb.length - 1].textContent = CHK[nx].n; }
+    toast("<b>Pubblicato.</b> Il sigillo torna pieno" + (nx ? ": ora tocca a " + esc(CHK[nx].n) + "." : "."));
+  });
+  go.addEventListener("click", function () {
+    var r = calc();
+    castRoll(r.grp + " · " + r.act, r.pool, role(r.c)[2], r.c.n + (r.tq ? " · " + r.c.tech.n : ""), function (res, v) {
+      if (r.tq) { r.c.used = (r.c.used || 0) + r.c.tech.cost; calc(); }
+      last = { k: W.value, roll: { d: v, n: r.pool, mv: r.act, st: r.grp + (r.tq ? " + " + r.c.tech.n : ""), r: res[1] + " · " + res[2].charAt(0).toLowerCase() + res[2].slice(1) } };
+      var out = q("#rO", o); out.className = "rp-o " + res[0]; out.innerHTML = "<b>" + res[1] + "</b> · " + v.join(" · ") + " · finirà nel post";
+    });
+  });
+}
+
+/* ================= LA SCHEDA ================= */
+function vPg(k) {
+  var c = CHK[k]; if (!c) return null; var R = role(c), L = LVK[c.lv], mine = THREADS.filter(function (t) { return t.who.indexOf(k) > -1; });
+  return '<div class="cs" style="--c:' + R[2] + '"><div class="cs-ros">' + F.CH.map(function (x) { return '<a href="#pg/' + x.k + '" class="' + (x.k === k ? "on" : "") + '" style="--c:' + role(x)[2] + '" title="' + esc(x.n) + '">' + ph(x.img, "50% 18%") + "<i>" + role(x)[1] + "</i></a>"; }).join("") + "</div>" +
+    '<header class="cs-hero"><b class="cs-ch" aria-hidden="true">' + esc(c.ja.split(" ")[1] || c.ja) + '</b><div class="wrap cs-hg">' +
+    '<div class="cs-info">' + crumbs([["La città", "#"], ["Gli stregoni", "#cast"], [c.n, ""]]) + '<p class="cs-gl"><span class="cs-rk">' + R[1] + "</span><span>" + esc(R[0]) + "</span><i></i><span>" + esc(c.yr) + "</span></p><h1>" + esc(c.n) + '<small>' + esc(c.ja) + '</small></h1><p class="cs-n">' + esc(c.tag) + '</p><blockquote>«' + esc(c.q) + '»</blockquote><dl class="cs-d">' +
+    [["Grado", esc(grName(c.gr))], ["Ruolo", esc(R[0])], ["Età", c.age ? c.age + " anni" : "sconosciuta"], ["Quartiere", '<a href="' + placeUrl(L) + '">' + esc(L.n) + "</a>"], ["Tecnica", esc(c.tech.n)], ["Giocatore", esc(c.pl)]].map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("") + "</dl></div>" +
+    '<div class="cs-por"><span class="cs-fw">' + por(k, "50% 20%") + '<i class="tone"></i>' + grStamp(c.gr, "cs-gr") + '</span><p class="cs-cap"><small>Segni particolari</small>' + esc(c.look) + "</p></div></div></header>" +
+    '<section class="wrap cs-s rv"><h2><small>Le azioni</small>Corpo, mente, energia <em>tocca un\'azione per tirare</em></h2><div class="cs-act">' + F.ACT.map(function (g, gi) { return '<div class="ag"><p><b>' + g[1] + "</b>" + esc(g[0]) + "</p>" + g[2].map(function (a, ai) { var j = gi * 3 + ai; return '<button data-a="' + j + '"><span><b>' + esc(a[0]) + "</b><small>" + esc(a[1]) + "</small></span>" + dots(c.dots[j], 4) + "</button>"; }).join("") + "</div>"; }).join("") + "</div></section>" +
+    '<section class="wrap cs-s rv"><h2><small>L\'energia maledetta</small>Quanto ne resta <em>tocca per spendere o recuperare</em></h2><div class="en-w" id="enW">' + enBar(c, "big") + '<div class="en-a">' + (c.en ? '<button data-e="-1">Spendi 1</button><span id="enV">' + (c.en - (c.used || 0)) + " / " + c.en + '</span><button data-e="1">Recupera 1</button>' : "<span>Il corpo si è preso tutta l'energia: nessuna riserva, nessuna tecnica da pagare.</span>") + '</div></div><p class="cs-tip">La riserva dipende dal grado. Si recupera tra una giocata e l\'altra; ferite e stress si segnano nelle giocate.</p></section>' +
+    '<section class="wrap cs-s rv"><h2><small>La tecnica innata</small>' + esc(c.tech.n) + " <em>" + esc(c.tech.ja) + '</em></h2><div class="tq-h"><b>' + esc(c.tech.ja.charAt(0)) + "</b><p>" + esc(c.tech.d) + '</p></div><div class="tq">' + c.tech.moves.map(function (x, j) { return '<button class="tq-c" data-mv="' + j + '"><span>' + KN[j] + "</span><b>" + esc(x[0]) + "</b><em>" + esc(x[1]) + "</em><small>" + (x[2] ? "−" + x[2] + " energia" : "nessun costo") + "</small></button>"; }).join("") + "</div></section>" +
+    '<section class="wrap cs-s rv"><div class="dx' + (c.dom ? "" : " none") + '" style="--dc:' + (c.dom ? c.dom.col : "#555") + '"><span class="dx-k">領域展開</span><div><small>Espansione del dominio</small><h3>' + (c.dom ? esc(c.dom.n) + " <em>" + esc(c.dom.ja) + "</em>" : "Nessun dominio, per ora") + "</h3><p>" + (c.dom ? esc(c.dom.d) : c.gr >= 4 ? "Un dominio si sblocca con un vincolo e una scena dedicata, a partire dal grado 1." : "Il dominio si sblocca dal grado 1, con un vincolo e una scena dedicata.") + "</p></div>" + (c.dom ? '<button class="btn red" id="dxGo">Espandi il dominio</button>' : "") + "</div></section>" +
+    '<section class="wrap cs-s rv"><h2><small>I vincoli</small>Le promesse che lo rendono più forte</h2><div class="vw">' + c.vows.map(function (x, j) { return '<p><b>' + KN[j] + "</b>" + esc(x) + "</p>"; }).join("") + "</div></section>" +
+    '<section class="wrap cs-s rv"><h2><small>I legami</small>Chi conta davvero</h2><div class="lg2">' + c.conn.map(function (x) { return '<a href="#pg/' + x[0] + '" style="--c:' + ccol(x[0]) + '">' + face(x[0], "md") + "<span><b>" + esc(CHK[x[0]].n) + "</b><em>" + esc(x[1]) + "</em></span></a>"; }).join("") + "</div></section>" +
+    '<section class="wrap cs-s rv"><h2><small>La storia</small>Da dove viene</h2><p class="cs-bio">' + esc(c.bio) + '</p><p class="cs-amb"><small>Ambizione</small>' + esc(c.amb) + "</p></section>" +
+    '<section class="wrap cs-s rv"><h2><small>Diario</small>Le sue giocate</h2><div class="tl">' + (mine.length ? mine.map(function (x) { return threadRow(x.sec, SEC[x.sec].th[x.i], x.i); }).join("") : '<p class="tl-e">Nessuna giocata, per ora.</p>') + "</div></section></div>";
+}
+function domain(c, from) {
+  var D = c.dom, o = d.createElement("div"); o.className = "dmx"; o.style.setProperty("--dc", D.col);
+  var r = from ? from.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  o.style.setProperty("--x", (r.left + r.width / 2) + "px"); o.style.setProperty("--y", (r.top + r.height / 2) + "px");
+  o.innerHTML = '<canvas class="dmx-cv"></canvas><div class="dmx-ph">' + por(c.k, "50% 20%") + '</div><div class="dmx-in"><p class="dmx-k">領域展開 · Espansione del dominio</p><h2>' + esc(D.n) + '</h2><b class="dmx-ja">' + esc(D.ja) + '</b><p class="dmx-ch" id="domCh"></p><p class="dmx-d">' + esc(D.d) + '</p><p class="dmx-w">' + esc(c.n) + " · " + esc(grName(c.gr)) + '</p><button class="btn ghost sm">Chiudi il dominio</button></div>';
+  d.body.appendChild(o); requestAnimationFrame(function () { o.classList.add("on"); });
+  var cv = q(".dmx-cv", o), x = cv.getContext("2d"), W, Hh, DPR = Math.min(2, devicePixelRatio || 1), G = [], ch = (D.ja + c.tech.ja).replace(/\s/g, "").split(""), run = true;
+  function size() { W = innerWidth; Hh = innerHeight; cv.width = W * DPR; cv.height = Hh * DPR; x.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  size(); addEventListener("resize", size);
+  for (var i = 0; i < 70; i++) G.push({ x: Math.random() * W, y: Math.random() * Hh, s: 14 + Math.random() * 46, v: .3 + Math.random() * 1.2, a: Math.random() * .5 + .08, c: ch[i % ch.length] });
+  (function fr() { if (!run) return; x.clearRect(0, 0, W, Hh); x.fillStyle = D.col; x.textAlign = "center"; G.forEach(function (g) { g.y += g.v; if (g.y > Hh + 60) { g.y = -60; g.x = Math.random() * W; } x.globalAlpha = g.a; x.font = g.s + "px 'Shippori Mincho', serif"; x.fillText(g.c, g.x, g.y); }); x.globalAlpha = 1; if (MOTION) requestAnimationFrame(fr); })();
+  var chant = D.chant, ce = q("#domCh", o), k = 0;
+  setTimeout(function () { if (!MOTION) { ce.textContent = chant; return; } (function ty() { if (!o.isConnected) return; ce.textContent = chant.slice(0, k); k += 1; if (k <= chant.length) setTimeout(ty, 34); })(); }, MOTION ? 900 : 0);
+  var key = function (e) { if (e.key === "Escape") close(); };
+  var close = function () { run = false; removeEventListener("resize", size); d.removeEventListener("keydown", key); o.classList.remove("on"); o.classList.add("off"); setTimeout(function () { o.remove(); }, 700); };
+  d.addEventListener("keydown", key);
+  o.addEventListener("click", function (e) { if (e.target.closest("button")) close(); });
+}
+function pgLive(o, k) {
+  var c = CHK[k];
+  q(".cs-act", o).addEventListener("click", function (e) { var b = e.target.closest("[data-a]"); if (!b) return; var j = +b.getAttribute("data-a"), g = F.ACT[Math.floor(j / 3)]; castRoll(g[0] + " · " + g[2][j % 3][0], c.dots[j], role(c)[2], c.n); });
+  var enW = q("#enW", o);
+  function enDraw() { var w = d.createElement("div"); w.innerHTML = enBar(c, "big"); q(".enb", enW).replaceWith(w.firstChild); var v = q("#enV", enW); if (v) v.textContent = (c.en - (c.used || 0)) + " / " + c.en; }
+  q(".en-a", enW).addEventListener("click", function (e) { var b = e.target.closest("[data-e]"); if (!b) return; var dlt = +b.getAttribute("data-e"), u = (c.used || 0) - dlt; if (u < 0 || u > c.en) { toast(u < 0 ? "<b>Riserva piena.</b> Non si recupera oltre il massimo del grado." : "<b>Riserva vuota.</b> Senza energia, ogni tecnica costa una ferita."); return; } c.used = u; enDraw(); });
+  q(".tq", o).addEventListener("click", function (e) {
+    var b = e.target.closest("[data-mv]"); if (!b) return; var mv = c.tech.moves[+b.getAttribute("data-mv")], left = c.en - (c.used || 0);
+    if (mv[2] > left) { toast("<b>Non basta l'energia.</b> " + esc(mv[0]) + " costa " + mv[2] + ", te ne resta " + left + "."); return; }
+    c.used = (c.used || 0) + mv[2]; enDraw(); b.classList.remove("cast"); void b.offsetWidth; b.classList.add("cast");
+    castRoll(c.tech.n + " · " + mv[0], c.dots[6], role(c)[2], c.n + (mv[2] ? " · −" + mv[2] + " energia" : ""));
+  });
+  var dx = q("#dxGo", o); if (dx) dx.addEventListener("click", function () { domain(c, dx); });
+}
+
+/* ================= GLI STREGONI: la galleria ================= */
+function vCast() {
+  return '<div class="pg-mg"><header class="pghd"><b class="pghd-g" aria-hidden="true">術</b><div class="wrap sh">' + crumbs([["La città", "#"], ["Gli stregoni", ""]]) + '<p class="kk">L\'anagrafe · schede approvate</p><h1>Gli <em>stregoni</em></h1><p>Otto personaggi originali: studenti, professionisti, supervisori e chi usa l\'energia maledetta fuori dalle regole. Tocca un ritratto per aprire la scheda.</p></div></header><div class="wrap pg"><div class="sf" id="flt"><button data-r="tutti" class="on">Tutti</button>' + Object.keys(RO).map(function (r) { return '<button data-r="' + r + '" style="--c:' + RO[r][2] + '"><i>' + RO[r][1] + "</i>" + esc(RO[r][0]) + "</button>"; }).join("") + '</div><div class="gal">' +
+    F.CH.map(function (c, i) { var R = role(c); return '<a class="cc rv" href="#pg/' + c.k + '" data-r="' + c.role + '" style="--c:' + R[2] + ";--d:" + (i % 4 * .06).toFixed(2) + 's"><span class="cc-a">' + por(c.k) + '<i class="tone"></i>' + grStamp(c.gr) + '</span><span class="cc-g">' + R[1] + '</span><span class="cc-b"><small>' + esc(R[0]) + " · " + esc(c.yr) + "</small><b>" + esc(c.n) + "</b><em>" + esc(c.tag) + "</em></span></a>"; }).join("") + "</div></div></div>";
+}
+function castLive(o) { var f = q("#flt", o); f.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (!b) return; var g = b.getAttribute("data-r"); qa("button", f).forEach(function (x) { x.classList.toggle("on", x === b); }); qa(".gal .cc", o).forEach(function (m) { m.hidden = g !== "tutti" && m.getAttribute("data-r") !== g; }); }); }
+
+/* ================= IL MANUALE ================= */
+var MTABS = [["basi", "Le basi"], ["azioni", "Le azioni"], ["energia", "Energia e tecniche"], ["gradi", "I gradi"], ["domini", "Vincoli e domini"], ["glossario", "Glossario"]];
+var BOOK = {
+  basi: [["Si scrive", "Ogni giocata è una scena. Si scrive in terza persona, al passato, e si risponde entro sette giorni."], ["Si tira quando conta", "Se l'esito è incerto e fallire costa qualcosa, si tira. Se non costa niente, si racconta e basta."], ["Un pugno di dadi", "Tanti dadi quanti i pallini dell'azione, da 0 a 4. Si tiene il più alto. Con zero pallini si tirano due dadi e si tiene il più basso."], ["Sei, quattro, uno", "6: successo pieno. 4 o 5: successo parziale, a un prezzo. Da 1 a 3: va male, e il co-master decide come."], ["Lampo Nero", "Due 6 nello stesso tiro: un Lampo Nero. Successo pieno, effetto molto più forte, e la scena lo ricorda."], ["Il co-master", "Chi apre la giocata la conduce: descrive la scena, muove le comparse, dice quando si tira."]],
+  energia: [["La riserva", "Ogni stregone ha una riserva di energia maledetta: da 6 al grado 4 fino a 14 al grado speciale."], ["La tecnica innata", "Ogni tecnica ha tre usi, con un costo. Usare la tecnica in un tiro aggiunge un dado e consuma energia."], ["A secco", "Senza energia si può ancora usare la tecnica, ma costa una ferita. Tre ferite, e si esce di scena."], ["Rinforzare", "Coprirsi di energia non costa niente: è un'azione come le altre, e si tira con Rinforzare."], ["Restrizione celeste", "Chi nasce senza energia non ha riserva né tecnica da pagare: in cambio ha un corpo che nessuno stregone può eguagliare."], ["Recuperare", "La riserva torna piena tra una giocata e l'altra, o con una scena di riposo."]],
+  gradi: [["Grado 4", "Studenti appena arrivati. Missioni accompagnate, maledizioni piccole. Riserva 6."], ["Grado 3", "Studenti che sanno cavarsela da soli. Riserva 7."], ["Semi-grado 2", "La prima promozione vera. Riserva 8."], ["Grado 2", "Stregoni affidabili, missioni senza supervisione. Riserva 10."], ["Semi-grado 1", "Pochi arrivano qui. Riserva 11."], ["Grado 1", "Stregoni che il Consiglio chiama per nome. Si può sbloccare un dominio. Riserva 12."], ["Grado speciale", "Una manciata in tutto il Giappone. Lo assegna lo staff, mai la scheda. Riserva 14."]],
+  domini: [["Il vincolo", "Una promessa che il personaggio fa a se stesso: se la rispetta ottiene un dado in più su un'azione; se la rompe perde un pallino fino alla fine della giocata."], ["Quanti vincoli", "Uno alla creazione, uno a ogni promozione. Si scrivono nella scheda e si dichiarano in gioco."], ["L'espansione del dominio", "Dal grado 1, con un vincolo e una scena dedicata, si sblocca il dominio: uno spazio chiuso in cui la tecnica colpisce sempre."], ["Il costo", "Un dominio consuma tutta la riserva. Dopo, la tecnica si brucia fino alla fine della giocata."], ["Scontro tra domini", "Due domini nello stesso posto: tirano entrambi Canalizzare, e vince chi ha il risultato più alto."]],
+  glossario: [["Velo (帳)", "La cupola nera che nasconde una missione agli occhi dei normali. La calano i supervisori."], ["Velo orfano", "Un velo che nessuno ha calato. Compaiono a Tokyo da novembre 2026."], ["Energia maledetta", "L'energia che nasce dalle emozioni negative. Gli stregoni la usano, le maledizioni ne sono fatte."], ["Maledizione", "Uno spirito nato dalla paura delle persone. Si classifica per gradi, come gli stregoni."], ["Tecnica innata", "Il potere con cui uno stregone nasce. Una per persona, nessuna uguale all'altra."], ["Residuo", "La traccia che l'energia maledetta lascia dove è passata."], ["Lampo Nero (黒閃)", "Un colpo in cui energia e impatto arrivano insieme. Due 6 nello stesso tiro."], ["Supervisore", "Chi vede le maledizioni ma non le combatte: cala i veli, guida l'auto, scrive i rapporti."], ["Utilizzatore", "Chi usa l'energia maledetta fuori dalle scuole e dal Consiglio."]]
+};
+function cards(arr, cls) { return '<div class="cards ' + (cls || "") + '">' + arr.map(function (x, i) { return '<article class="card"><small>' + two(i + 1) + "</small><b>" + esc(x[0]) + "</b><p>" + esc(x[1]) + "</p></article>"; }).join("") + "</div>"; }
+function vManuale() {
+  return '<div class="pg-gr"><header class="pghd"><b class="pghd-g" aria-hidden="true">書</b><div class="wrap sh">' + crumbs([["La città", "#"], ["Il manuale", ""]]) + '<p class="kk">Forged in the Dark, versione nostra</p><h1>Il <em>manuale</em></h1><p>Nove azioni, un pugno di dadi a sei facce, una riserva di energia maledetta. Le regole che servono per giocare a Tokyo, e nient\'altro.</p></div></header><div class="wrap pg"><div class="tabs" id="mT">' + MTABS.map(function (t, i) { return '<button data-t="' + t[0] + '" class="' + (i ? "" : "on") + '">' + t[1] + "</button>"; }).join("") + "</div>" +
+    '<div class="gt" data-t="basi"><p class="gt-i">Si scrive, e quando l\'esito conta si tira. Nessun numero da sommare: si guarda il dado più alto.</p>' + cards(BOOK.basi) + '<div class="ladder"><span class="ko"><b>1 · 2 · 3</b>Va male</span><span class="mid"><b>4 · 5</b>Ce la fai, a un prezzo</span><span class="ok"><b>6</b>Successo pieno</span><span class="crit"><b>6 + 6</b>Lampo Nero</span></div></div>' +
+    '<div class="gt" data-t="azioni" hidden><p class="gt-i">Nove azioni in tre gruppi. Ogni azione ha da 0 a 4 pallini: tocca un\'azione per provare un tiro con due pallini.</p><div class="cs-act man">' + F.ACT.map(function (g, gi) { return '<div class="ag"><p><b>' + g[1] + "</b>" + esc(g[0]) + "</p>" + g[2].map(function (a, ai) { return '<button data-a="' + (gi * 3 + ai) + '"><span><b>' + esc(a[0]) + "</b><small>" + esc(a[1]) + "</small></span>" + dots(2, 4) + "</button>"; }).join("") + "</div>"; }).join("") + "</div></div>" +
+    '<div class="gt" data-t="energia" hidden><p class="gt-i">L\'energia maledetta è il carburante delle tecniche. Si spende, si finisce, si recupera.</p>' + cards(BOOK.energia) + "</div>" +
+    '<div class="gt" data-t="gradi" hidden><p class="gt-i">Il grado dice quanta energia hai e quali missioni ti affidano. Si sale con le giocate, su richiesta allo staff.</p><div class="gl7">' + BOOK.gradi.map(function (g, i) { var who = F.CH.filter(function (c) { return c.gr === i; }); return '<div class="' + (i === 6 ? "spec" : "") + '"><b>' + F.GR[i][1] + "</b><span><strong>" + esc(g[0]) + "</strong>" + esc(g[1]) + '</span><span class="fcs">' + who.map(function (c) { return '<a href="#pg/' + c.k + '">' + face(c.k, "sm") + "</a>"; }).join("") + "</span></div>"; }).join("") + "</div></div>" +
+    '<div class="gt" data-t="domini" hidden><p class="gt-i">Più forti si diventa, più si promette. I vincoli danno forza; i domini sono la forza intera, tutta in una volta.</p>' + cards(BOOK.domini) + "</div>" +
+    '<div class="gt" data-t="glossario" hidden><dl class="glos">' + BOOK.glossario.map(function (g) { return "<div><dt>" + esc(g[0]) + "</dt><dd>" + esc(g[1]) + "</dd></div>"; }).join("") + "</dl></div></div></div>";
+}
+function manualeLive(o) {
+  q("#mT", o).addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (!b) return; qa("#mT button", o).forEach(function (x) { x.classList.toggle("on", x === b); }); qa(".gt", o).forEach(function (t) { t.hidden = t.getAttribute("data-t") !== b.getAttribute("data-t"); }); });
+  q(".cs-act.man", o).addEventListener("click", function (e) { var b = e.target.closest("[data-a]"); if (!b) return; var j = +b.getAttribute("data-a"), g = F.ACT[Math.floor(j / 3)]; castRoll(g[0] + " · " + g[2][j % 3][0], 2, "#E5202B", "esempio con due pallini"); });
+}
+
+/* ================= FUORI DAL GIOCO ================= */
+function fgFind(id) { var r = null; F.OFF.forEach(function (o) { if (o.k === id) r = o; }); return r; }
+function vFG(id) {
+  var o = fgFind(id); if (!o) return null; var rows = F.FGROWS[id] || [], idx = F.OFF.indexOf(o);
+  return '<div class="pg-fg"><header class="pghd"><b class="pghd-g" aria-hidden="true">' + KN[idx] + '</b><div class="wrap sh">' + crumbs([["La città", "#"], ["Fuori dal gioco", "#fuori"], [o.n, ""]]) + '<p class="kk">Fuori dal gioco</p><h1>' + esc(o.n) + "</h1><p>" + esc(o.d) + '</p></div></header><div class="wrap pg"><div class="fg-body">' + o.body.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + '</div><div class="tl-h"><h2>Discussioni</h2><span>' + rows.length + '</span><a class="btn sm red" href="#" data-toast="g">Nuova discussione</a></div><div class="tl">' + (rows.length ? rows.map(function (r, i) { var c = CHK[r[1]]; return '<a class="tr" href="#fg/' + id + '"><span class="tr-i"><i class="tr-x">' + KN[i % 10] + '</i></span><span class="tr-t"><small>' + esc(r[3] || "discussione") + "</small><b>" + esc(r[0]) + "</b><em>di " + esc(c.pl) + '</em></span><span class="tr-w">' + face(r[1], "sm") + '</span><span class="tr-n"><b>' + (3 + (r[0].length % 9)) + '</b>risposte</span><span class="tr-h"><small>ultimo</small><b>' + esc(c.pl) + "</b><em>" + ago(r[2]) + "</em></span></a>"; }).join("") : '<p class="tl-e">Nessuna discussione, per ora.</p>') + '</div><nav class="fg-nav">' + F.OFF.map(function (x) { return '<a href="#fg/' + x.k + '" class="' + (x.k === id ? "on" : "") + '">' + esc(x.n) + "</a>"; }).join("") + "</nav></div></div>";
+}
+function v404() { return '<div class="pg-fg"><header class="pghd"><b class="pghd-g" aria-hidden="true">無</b><div class="wrap sh"><p class="kk">Pagina mancante</p><h1>Qui c\'è <em>solo il velo</em></h1><p>Questa strada non porta da nessuna parte. Forse l\'ha calata qualcuno che non conosciamo.</p><p><a class="btn red" href="#">Torna in città</a></p></div></header></div>'; }
+
+/* ================= ROUTER ================= */
+var HOMESEC = { linea: "s-linea", giocate: "s-giocate", stregoni: "s-stregoni", maledizioni: "s-maledizioni", archivio: "s-archivio", fuori: "s-fuori" };
+var curView = null, firstR = true;
+function parts() { return decodeURIComponent(location.hash.slice(1)).split("/"); }
+function render() {
+  var P = parts(), v = P[0], home = q("#home"), other = q("#other"), gated = d.body.classList.contains("gated");
+  if (v === "sigillo") { gate(true); gated = true; v = ""; try { history.replaceState(null, "", location.pathname + location.search + "#"); } catch (e) {} }
+  if (v === "" || HOMESEC[v]) {
+    if (!HOME_BUILT) buildHome();
+    var was = curView; other.hidden = true; other.innerHTML = ""; home.hidden = false; d.body.className = "v-home" + (gated ? " gated" : ""); curView = "home"; navOn(v);
+    if (HOMESEC[v]) setTimeout(function () { var el = q("#" + HOMESEC[v]); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 64, behavior: was === "home" ? "smooth" : "auto" }); }, was === "home" ? 0 : 60); else if (was && was !== "home") scrollTo(0, 0); else if (was === "home") scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  var html = null, after = null, nav = "";
+  if (v === "luogo") { html = vPlace(P[1]); nav = "linea"; }
+  else if (v === "sez") { html = vSez(P[1]); nav = "linea"; }
+  else if (v === "giocata") { html = vGiocata(P[1], P[2]); after = giocataLive; nav = "giocate"; }
+  else if (v === "pg") { html = vPg(P[1]); after = function (o) { pgLive(o, P[1]); }; nav = "stregoni"; }
+  else if (v === "cast") { html = vCast(); after = castLive; nav = "stregoni"; }
+  else if (v === "manuale") { html = vManuale(); after = manualeLive; nav = "manuale"; }
+  else if (v === "fg") { html = vFG(P[1]); nav = "fuori"; }
+  if (!html) { html = v404(); v = "404"; }
+  home.hidden = true; other.hidden = false; other.innerHTML = html; d.body.className = "v-" + v + (gated ? " gated" : ""); curView = v; navOn(nav);
+  scrollTo(0, 0); if (after) after(other); reveal(other);
+}
+function go() {
+  var v = parts()[0];
+  if (firstR || !MOTION || (curView === "home" && (v === "" || HOMESEC[v]))) { render(); firstR = false; return; }
+  var w = q("#wipe"); w.className = "wipe in";
+  setTimeout(function () { render(); w.className = "wipe out"; }, 480); setTimeout(function () { w.className = "wipe"; }, 1100);
+}
+function boot() {
+  setTheme(LS.get("tema", "notte"));
+  topbar();
+  d.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.closest("#thBtn")) { var w = q("#wipe"), to = notte() ? "carta" : "notte"; if (MOTION) { w.className = "wipe in"; setTimeout(function () { setTheme(to); w.className = "wipe out"; }, 480); setTimeout(function () { w.className = "wipe"; }, 1100); } else setTheme(to); toast(to === "carta" ? "<b>Carta.</b> La pagina bianca del manga: inchiostro nero e un solo rosso." : "<b>Notte.</b> Tokyo sotto il velo: inchiostro, nero e rosso maledetto."); return; }
+    if (t.closest("#accBtn")) { account(); return; }
+    var tt = t.closest("[data-toast]"); if (tt) { e.preventDefault(); toast({ g: "<b>Prototipo.</b> Qui si apre una nuova giocata: chi la apre ne diventa il co-master.", q: "<b>Prototipo.</b> La citazione finisce nel riquadro della risposta." }[tt.getAttribute("data-toast")] || "Prototipo."); }
+  });
+  addEventListener("scroll", function () { q("#tb").classList.toggle("solid", scrollY > 30); }, { passive: true });
+  addEventListener("hashchange", go);
+  render(); firstR = false; gate(false);
+}
+boot();
+
+})();</script>
+</body>
+</html>
