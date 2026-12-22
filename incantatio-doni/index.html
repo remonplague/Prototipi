@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incantatio · I Doni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalnia:wght@300;500;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root {
+  --desk: #0c0b0a;
+  --ink: #16130f;
+  --ink2: #2b251f;
+  --umber: #6d5b4d;
+  --umber2: #8d7865;
+  --paper: #f2e8cf;
+  --paper2: #e5d6b2;
+  --paper3: #cdb88c;
+  --gold: #b9995a;
+  --wax: #7b1d1b;
+  --text: #1b1714;
+  --text2: #4a3f35;
+  --text3: #7c6b5a;
+  --plate: #16130f;
+  --plateText: #f2e8cf;
+  --plateText2: #bfae90;
+  --rule: rgba(43, 37, 31, .28);
+  --f-title: "Kalnia", "Bodoni Moda", Georgia, serif;
+  --f-body: "IM Fell English", Georgia, serif;
+  --f-sc: "IM Fell English SC", Georgia, serif;
+  --f-hand: "Mrs Saint Delafield", cursive;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .25 0 0 0 0 .16 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --marble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .22 0 0 0 1.1 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+body.nox {
+  --paper: #141210;
+  --paper2: #0f0d0b;
+  --paper3: #2a241d;
+  --text: #efe4c8;
+  --text2: #c9b994;
+  --text3: #8f7f66;
+  --plate: #efe4c8;
+  --plateText: #16130f;
+  --plateText2: #5b4c3e;
+  --rule: rgba(239, 228, 200, .2);
+}
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+html, body { margin: 0; background: var(--desk); color: var(--text); }
+body { font: 400 18px/1.6 var(--f-body); -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--umber); color: var(--paper); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* il grano della carta, su tutto */
+#grain { position: fixed; inset: 0; z-index: 90; pointer-events: none; background-image: var(--grain); opacity: .14; mix-blend-mode: multiply; }
+body.nox #grain { mix-blend-mode: screen; opacity: .07; }
+#candle { position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: 0; transition: opacity .8s; background: radial-gradient(260px 260px at var(--mx, 50%) var(--my, 50%), rgba(255, 214, 140, .14), transparent 70%); }
+body.nox #candle { opacity: 1; }
+
+/* ---------------- LA SOGLIA ---------------- */
+.view { display: none; }
+.view.on { display: block; }
+#v-soglia { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: radial-gradient(120% 90% at 50% 30%, #1b1814 0%, #0b0a09 55%, #050504 100%); color: #efe4c8; }
+#v-soglia.on { display: block; }
+.sky { position: absolute; inset: 0; }
+.stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #f2e8cf; opacity: .5; animation: tw 4s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: .08; } }
+.moon { position: absolute; left: 50%; top: 7vh; width: min(44vh, 400px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 42% 40%, #fbf3dc 0%, #efe0b9 38%, #d8c28f 62%, #a9905e 80%, rgba(120, 95, 50, 0) 100%); box-shadow: 0 0 120px 30px rgba(242, 224, 180, .16), 0 0 300px 80px rgba(242, 224, 180, .06); }
+.moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--marble); opacity: .5; mix-blend-mode: multiply; }
+.scene { position: absolute; left: 0; right: 0; bottom: 22vh; width: 100%; height: 56vh; }
+.veil { position: absolute; left: 0; right: 0; bottom: 0; height: 46vh; z-index: 2; background: linear-gradient(180deg, transparent, rgba(5, 5, 4, .86) 38%, #050504 70%); pointer-events: none; }
+.scene .river { fill: url(#river); }
+.mist { position: absolute; left: -10%; right: -10%; bottom: 4vh; height: 22vh; background: radial-gradient(50% 60% at 30% 60%, rgba(220, 210, 185, .16), transparent 70%), radial-gradient(40% 60% at 70% 50%, rgba(220, 210, 185, .12), transparent 70%); filter: blur(6px); animation: mist 18s ease-in-out infinite alternate; pointer-events: none; }
+.mist.b { bottom: 0; opacity: .7; animation-duration: 24s; animation-direction: alternate-reverse; }
+@keyframes mist { to { transform: translateX(6%); } }
+.bro { transform-box: fill-box; transform-origin: 50% 100%; }
+.bro.walk { animation: walk 1.4s ease-in-out infinite; }
+@keyframes walk { 50% { transform: translateY(-2px); } }
+#death { opacity: 0; transition: opacity 3s ease, transform 4s cubic-bezier(.2, .7, .2, 1); transform: translateY(40px); }
+#v-soglia.rise #death { opacity: .92; transform: none; }
+.tale { position: absolute; left: 50%; bottom: 5vh; z-index: 3; width: min(760px, 92vw); transform: translateX(-50%); text-align: center; }
+.tale p { margin: 0 0 6px; font: italic 400 clamp(19px, 2.3vh, 24px)/1.5 var(--f-body); color: #e9dcbc; opacity: 0; transform: translateY(8px); transition: opacity 1.4s ease, transform 1.4s ease; text-shadow: 0 2px 18px #000; }
+.tale p.on { opacity: 1; transform: none; }
+.tale p.k { font: 400 12px/1 var(--f-sc); font-style: normal; letter-spacing: .4em; text-transform: uppercase; color: #a8957a; margin-bottom: 14px; }
+.gifts { display: flex; justify-content: center; gap: 14px; margin: 22px 0 0; opacity: 0; pointer-events: none; transition: opacity 1.2s; }
+.gifts.on { opacity: 1; pointer-events: auto; }
+.gift { position: relative; width: 196px; padding: 16px 14px 14px; border: 1px solid rgba(239, 228, 200, .24); border-radius: 2px; background: rgba(10, 9, 8, .72); color: #efe4c8; cursor: pointer; text-align: center; transition: border-color .3s, transform .4s cubic-bezier(.2, 1.3, .4, 1), background .3s; backdrop-filter: blur(3px); }
+.gift svg { display: block; width: 54px; height: 54px; margin: 0 auto 8px; fill: none; stroke: #efe4c8; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: filter .3s, transform .5s; }
+.gift b { display: block; font: 600 15px/1.15 var(--f-title); letter-spacing: .02em; text-transform: uppercase; }
+.gift small { display: block; margin-top: 7px; font: italic 400 14px/1.35 var(--f-body); color: #b9a888; }
+.gift:hover, .gift:focus-visible { border-color: #efe4c8; transform: translateY(-4px); outline: none; }
+.gift:hover svg { filter: drop-shadow(0 0 8px rgba(255, 230, 170, .7)); transform: scale(1.06); }
+.gift.picked { background: #efe4c8; color: #16130f; border-color: #efe4c8; }
+.gift.picked svg { stroke: #16130f; }
+.gift.picked small { color: #5b4c3e; }
+.gifts.done .gift:not(.picked) { opacity: .25; transform: scale(.96); }
+.cross { display: inline-flex; align-items: center; gap: 12px; margin: 22px auto 0; padding: 14px 26px; border: 0; border-radius: 999px; background: #efe4c8; color: #16130f; font: 400 14px/1 var(--f-sc); letter-spacing: .3em; text-transform: uppercase; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 1s, transform .3s, box-shadow .3s; }
+.cross.on { opacity: 1; pointer-events: auto; }
+.cross:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(239, 228, 200, .35); }
+.skip { position: absolute; right: 22px; bottom: 18px; z-index: 4; padding: 8px 12px; border: 0; background: none; color: #7c6b5a; font: 400 11px/1 var(--f-sc); letter-spacing: .3em; text-transform: uppercase; cursor: pointer; }
+.skip:hover { color: #efe4c8; }
+#ink { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: var(--paper); clip-path: circle(0% at 50% 60%); }
+#ink.go { animation: inkin 1.5s cubic-bezier(.7, 0, .2, 1) forwards; }
+@keyframes inkin { 60% { clip-path: circle(150% at 50% 60%); opacity: 1; } 100% { clip-path: circle(150% at 50% 60%); opacity: 0; } }
+
+/* ---------------- LA SCRIVANIA ---------------- */
+.desk { min-height: 100vh; padding: 0 0 50px; background: radial-gradient(90% 70% at 50% 40%, #1c1915, #0c0b0a 70%), var(--desk); }
+.bar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 18px; height: 62px; padding: 0 28px; background: linear-gradient(180deg, rgba(8, 7, 6, .96), rgba(8, 7, 6, .82)); border-bottom: 1px solid rgba(239, 228, 200, .1); backdrop-filter: blur(6px); color: #efe4c8; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand svg { width: 34px; height: 34px; fill: none; stroke: #efe4c8; stroke-width: 1.4; }
+.brand b { font: 700 19px/1 var(--f-title); letter-spacing: .14em; text-transform: uppercase; }
+.brand small { display: block; margin-top: 3px; font: 400 10px/1 var(--f-sc); letter-spacing: .34em; color: #8f7f66; }
+.ribbons { display: flex; gap: 4px; margin: 0 auto; align-self: flex-start; }
+.ribbon { position: relative; display: flex; align-items: flex-end; height: 58px; padding: 0 16px 12px; border: 0; background: #2b251f; color: #efe4c8; font: 400 12px/1 var(--f-sc); letter-spacing: .26em; text-transform: uppercase; text-decoration: none; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% 86%, 50% 100%, 0 86%); transition: height .35s cubic-bezier(.2, 1.4, .4, 1), background .3s; }
+.ribbon:nth-child(2) { background: #4a2420; }
+.ribbon:nth-child(3) { background: #6d5b4d; }
+.ribbon:nth-child(4) { background: #3a332b; }
+.ribbon:hover, .ribbon.on { height: 70px; }
+.ribbon.on { background: #efe4c8; color: #16130f; }
+.tools { display: flex; align-items: center; gap: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border: 1px solid rgba(239, 228, 200, .22); border-radius: 999px; background: none; color: #efe4c8; font: 400 11px/1 var(--f-sc); letter-spacing: .24em; text-transform: uppercase; cursor: pointer; transition: border-color .2s, background .2s; }
+.chip:hover { border-color: #efe4c8; }
+.chip svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.chip .flame { width: 8px; height: 12px; border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%; background: radial-gradient(circle at 50% 70%, #fff6d8, #f3b84a 55%, transparent 75%); filter: drop-shadow(0 0 5px #f3b84a); animation: flick 1.2s ease-in-out infinite alternate; }
+body.nox .chip .flame { background: #3a332b; filter: none; animation: none; }
+@keyframes flick { to { transform: scale(.85, 1.1) skewX(-4deg); } }
+.mygift { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(239, 228, 200, .22); }
+.mygift svg { width: 18px; height: 18px; fill: none; stroke: #efe4c8; stroke-width: 1.4; }
+
+/* il libro aperto */
+.bookwrap { position: relative; max-width: 1360px; margin: 26px auto 0; padding: 0 30px; perspective: 2600px; }
+.book { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 140px); filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .7)); }
+.page { position: relative; min-width: 0; padding: 52px 58px 64px; background: radial-gradient(120% 80% at 50% 0, rgba(255, 255, 255, .35), transparent 55%), var(--marble) center / 900px, linear-gradient(180deg, var(--paper), var(--paper2)); background-blend-mode: normal, multiply, normal; color: var(--text); transition: background .8s, color .8s; overflow: hidden; }
+body.nox .page { background: radial-gradient(120% 80% at 50% 0, rgba(255, 230, 170, .05), transparent 55%), linear-gradient(180deg, var(--paper), var(--paper2)); }
+.page.l { border-radius: 6px 0 0 6px; box-shadow: inset -60px 0 70px -50px rgba(60, 40, 20, .55), inset 0 0 0 1px rgba(60, 45, 25, .2); }
+.page.r { border-radius: 0 6px 6px 0; box-shadow: inset 60px 0 70px -50px rgba(60, 40, 20, .55), inset 0 0 0 1px rgba(60, 45, 25, .2); }
+body.nox .page.l { box-shadow: inset -60px 0 70px -50px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(239, 228, 200, .06); }
+body.nox .page.r { box-shadow: inset 60px 0 70px -50px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(239, 228, 200, .06); }
+.page::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(140% 100% at 50% 50%, transparent 62%, rgba(90, 60, 25, .28) 100%); }
+body.nox .page::before { background: radial-gradient(140% 100% at 50% 50%, transparent 62%, rgba(0, 0, 0, .6) 100%); }
+.edges { position: absolute; top: 4px; bottom: -6px; left: 14px; right: 14px; z-index: -1; border-radius: 6px; background: repeating-linear-gradient(180deg, #d9c9a2 0 2px, #bba67c 2px 3px); }
+body.nox .edges { background: repeating-linear-gradient(180deg, #2b251f 0 2px, #1a1612 2px 3px); }
+.folio { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; font: 400 13px/1 var(--f-sc); letter-spacing: .3em; color: var(--text3); }
+.turn { position: absolute; bottom: 14px; z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 50%; background: none; color: var(--text2); cursor: pointer; transition: background .25s, color .25s, transform .3s; }
+.turn:hover { background: var(--plate); color: var(--plateText); transform: scale(1.06); }
+.turn.prev { left: 22px; } .turn.next { right: 22px; }
+.turn[disabled] { opacity: .2; pointer-events: none; }
+.turn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.corner { position: absolute; right: 0; bottom: 0; width: 54px; height: 54px; background: linear-gradient(135deg, transparent 50%, var(--paper3) 50%, var(--paper2) 70%); opacity: 0; transition: opacity .3s, width .3s, height .3s; pointer-events: none; }
+.page.r:hover .corner { opacity: .8; width: 70px; height: 70px; }
+/* il foglio che gira */
+.leaf { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 20; transform-style: preserve-3d; pointer-events: none; }
+.leaf.fwd { left: 50%; transform-origin: 0 50%; animation: fwd 1s cubic-bezier(.45, .05, .25, 1) forwards; }
+.leaf.bwd { left: 0; transform-origin: 100% 50%; animation: bwd 1s cubic-bezier(.45, .05, .25, 1) forwards; }
+.leaf > .page { position: absolute; inset: 0; backface-visibility: hidden; }
+.leaf > .back { transform: rotateY(180deg); }
+@keyframes fwd { to { transform: rotateY(-180deg); } }
+@keyframes bwd { to { transform: rotateY(180deg); } }
+.leaf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .25), transparent 40%); animation: lshade 1s ease forwards; pointer-events: none; }
+@keyframes lshade { 50% { opacity: 1; } to { opacity: 0; } }
+
+/* tipografia del libro */
+.k { display: block; margin: 0 0 8px; font: 400 12px/1.3 var(--f-sc); letter-spacing: .34em; text-transform: uppercase; color: var(--text3); }
+.k::before { content: "— "; }
+h1.mast { margin: 4px 0 0; max-width: calc(100% - 110px); font: 700 clamp(44px, 4.4vw, 80px)/.86 var(--f-title); letter-spacing: -.01em; text-transform: uppercase; }
+h1.mast span { display: block; font-weight: 300; font-size: .42em; letter-spacing: .3em; margin-top: 12px; color: var(--text2); }
+h2.ch { margin: 0 0 6px; font: 700 clamp(30px, 3vw, 44px)/.95 var(--f-title); text-transform: uppercase; letter-spacing: -.005em; }
+h2.ch em { display: block; margin-top: 6px; font: italic 400 .5em/1.2 var(--f-body); letter-spacing: 0; text-transform: none; color: var(--text2); }
+h3.sub { margin: 0 0 12px; font: 600 18px/1.1 var(--f-title); text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: center; gap: 10px; }
+h3.sub::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.rule { height: 12px; margin: 22px 0; background: linear-gradient(var(--rule), var(--rule)) 0 50% / 100% 1px no-repeat; position: relative; }
+.rule::after { content: "❦"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); padding: 0 12px; background: transparent; font-size: 16px; color: var(--text3); }
+.drop::first-letter { float: left; margin: 6px 10px 0 0; font: 700 74px/.78 var(--f-title); color: var(--text); }
+p { margin: 0 0 12px; }
+.lead { font-size: 19px; line-height: 1.62; text-align: justify; hyphens: auto; }
+.hand { font: 400 30px/1 var(--f-hand); color: #2c3f6e; }
+body.nox .hand { color: #9fb2e6; }
+.marg { position: relative; display: block; width: max-content; margin: -4px 0 6px auto; font: 400 25px/1.05 var(--f-hand); color: #2c3f6e; transform: rotate(-5deg); pointer-events: none; }
+body.nox .marg { color: #9fb2e6; }
+.marg svg { width: 60px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+
+/* il sigillo */
+.sigil { width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.sigil .tri, .sigil .cir, .sigil .lin { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke .4s, filter .4s; }
+.drawn .sigil .tri { animation: draw 1.6s .2s ease forwards; }
+.drawn .sigil .cir { animation: draw 1.4s 1.2s ease forwards; }
+.drawn .sigil .lin { animation: draw 1s 2.2s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.sigil .hot { stroke: var(--gold); filter: drop-shadow(0 0 6px rgba(185, 153, 90, .8)); }
+.bigsig { position: absolute; right: 52px; top: 50px; width: 96px; height: 96px; color: var(--text); opacity: .9; }
+
+/* i tre doni sulla pagina */
+.doni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 0; }
+.dono { position: relative; overflow: hidden; min-height: 248px; padding: 16px 16px 14px; background: var(--plate); color: var(--plateText); cursor: pointer; transition: transform .45s cubic-bezier(.2, 1.3, .4, 1), box-shadow .4s; box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .8); user-select: none; }
+.dono:hover { transform: translateY(-5px); box-shadow: 0 26px 40px -20px rgba(0, 0, 0, .9); }
+.dono .pic { display: grid; place-items: center; height: 104px; margin: 0 0 8px; border-bottom: 1px solid rgba(239, 228, 200, .14); }
+body.nox .dono .pic { border-bottom-color: rgba(22, 19, 15, .16); }
+.dono .pic svg { width: 84px; height: 84px; fill: none; stroke: var(--plateText); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .6s cubic-bezier(.2, 1.3, .4, 1), filter .4s; }
+.dono b { display: block; font: 700 17px/1.05 var(--f-title); text-transform: uppercase; letter-spacing: .02em; }
+.dono small { display: block; margin: 6px 0 0; font: italic 400 14px/1.35 var(--f-body); color: var(--plateText2); }
+.dono .go { position: absolute; left: 16px; bottom: 12px; font: 400 11px/1 var(--f-sc); letter-spacing: .26em; text-transform: uppercase; color: var(--plateText2); transition: color .2s; }
+.dono:hover .go { color: var(--plateText); }
+.dono.wand:hover .pic svg { transform: rotate(-14deg) translateY(-4px); filter: drop-shadow(0 0 10px rgba(255, 220, 150, .6)); }
+.dono .spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffe7a8; box-shadow: 0 0 8px #ffd27a; pointer-events: none; animation: spark .9s ease-out forwards; }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+.dono.stone .pic svg { transition: transform .9s cubic-bezier(.2, 1.2, .3, 1); }
+.dono.stone .turns { position: absolute; right: 14px; top: 14px; display: flex; gap: 4px; }
+.dono.stone .turns i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--plateText2); }
+.dono.stone .turns i.on { background: var(--plateText); border-color: var(--plateText); }
+.ghost { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; background: linear-gradient(180deg, transparent 20%, rgba(10, 9, 8, .92)); color: #efe4c8; opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+.ghost img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15) brightness(1.1) blur(.3px); opacity: .55; mix-blend-mode: screen; animation: haunt 5s ease-in-out infinite alternate; }
+@keyframes haunt { to { transform: scale(1.05); opacity: .4; } }
+.ghost b { font: 700 18px/1 var(--f-title); text-transform: uppercase; }
+.ghost small { margin-top: 6px; font: italic 400 14px/1.3 var(--f-body); color: #cdbf9e; }
+.dono.stone.risen .ghost { opacity: 1; pointer-events: auto; }
+.dono.cloak .under { position: absolute; inset: 0; padding: 16px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.dono.cloak .under a { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed rgba(239, 228, 200, .22); font: 400 15px/1.2 var(--f-body); text-decoration: none; }
+body.nox .dono.cloak .under a { border-bottom-color: rgba(22, 19, 15, .22); }
+.dono.cloak .under a span { font: 400 10px/1.6 var(--f-sc); letter-spacing: .2em; color: var(--plateText2); }
+.cloakcloth { position: absolute; inset: 0; z-index: 2; padding: 16px 16px 14px; background: linear-gradient(115deg, #1d1a16 0%, #2e2924 22%, #1a1713 38%, #34302a 55%, #1b1814 72%, #2a2520 100%); color: #efe4c8; transition: transform .9s cubic-bezier(.6, 0, .2, 1), opacity .9s; transform-origin: 50% 0; box-shadow: 0 20px 30px rgba(0, 0, 0, .6); }
+.cloakcloth::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .12) 45%, transparent 60%) 0 0 / 300% 100%; animation: shimmer 4s linear infinite; mix-blend-mode: screen; }
+@keyframes shimmer { to { background-position: -300% 0; } }
+.cloakcloth .pic { border-bottom-color: rgba(239, 228, 200, .14) !important; }
+.cloakcloth .pic svg { stroke: #efe4c8 !important; }
+.cloakcloth small { color: #bfae90 !important; }
+.dono.cloak.open .cloakcloth { transform: perspective(600px) rotateX(-82deg) translateY(-30px); opacity: 0; pointer-events: none; }
+
+/* registro, gufiera, fuoco */
+.notice { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.notice:last-child { border-bottom: 0; }
+.date { display: grid; place-items: center; align-content: center; height: 58px; border: 1px solid var(--text); font: 700 22px/1 var(--f-title); text-align: center; }
+.date small { display: block; margin-top: 3px; font: 400 9px/1 var(--f-sc); letter-spacing: .2em; text-transform: uppercase; }
+.notice b { display: block; font: 600 15px/1.2 var(--f-title); text-transform: uppercase; letter-spacing: .03em; }
+.notice p { margin: 3px 0 0; font-size: 15.5px; line-height: 1.45; color: var(--text2); }
+.reg { list-style: none; margin: 0; padding: 0; }
+.reg li { display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px dotted var(--rule); cursor: pointer; transition: padding .3s; }
+.reg li:hover { padding-left: 6px; }
+.wc { position: relative; display: block; overflow: hidden; background: var(--paper3); }
+.wc img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) sepia(.35) contrast(1.55) brightness(1.05); mix-blend-mode: multiply; }
+.wc::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(60, 45, 25, .18) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; pointer-events: none; }
+body.nox .wc img { mix-blend-mode: normal; filter: grayscale(1) sepia(.25) contrast(1.4) brightness(.85); }
+.reg .wc { width: 38px; height: 46px; }
+.reg b { display: block; font: italic 400 17px/1.2 var(--f-body); }
+.reg small { display: block; font: 400 11px/1.3 var(--f-sc); letter-spacing: .14em; color: var(--text3); }
+.reg time { font: 400 11px/1 var(--f-sc); letter-spacing: .12em; color: var(--text3); white-space: nowrap; }
+.fire { margin-top: 6px; border: 1px solid var(--rule); background: rgba(255, 250, 235, .25); }
+body.nox .fire { background: rgba(0, 0, 0, .25); }
+.fire ol { list-style: none; margin: 0; padding: 10px 14px; height: 168px; overflow-y: auto; scrollbar-width: thin; }
+.fire li { margin: 0 0 6px; font-size: 15.5px; line-height: 1.4; }
+.fire li b { font: 400 12px/1 var(--f-sc); letter-spacing: .12em; text-transform: uppercase; margin-right: 6px; }
+.fire li time { float: right; font: 400 10px/1.6 var(--f-sc); color: var(--text3); }
+.fire li.new { animation: inkfade .8s ease; }
+@keyframes inkfade { from { opacity: 0; filter: blur(3px); } }
+.fire form { display: flex; border-top: 1px solid var(--rule); }
+.fire input { flex: 1; min-width: 0; padding: 11px 14px; border: 0; background: none; color: var(--text); font: italic 400 16px/1 var(--f-body); outline: none; }
+.fire button { padding: 0 16px; border: 0; border-left: 1px solid var(--rule); background: none; font: 400 11px/1 var(--f-sc); letter-spacing: .24em; text-transform: uppercase; cursor: pointer; }
+.fire button:hover { background: var(--plate); color: var(--plateText); }
+
+/* i luoghi: tavole incise che si girano */
+.places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.place { position: relative; height: 210px; perspective: 900px; cursor: pointer; }
+.place .in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, .2, .2, 1); }
+.place:hover .in, .place:focus-within .in { transform: rotateY(180deg); }
+.place .f, .place .bk { position: absolute; inset: 0; backface-visibility: hidden; }
+.place .f { display: flex; flex-direction: column; background: var(--plate); color: var(--plateText); }
+.place .f svg { flex: 1; width: 100%; }
+.place .f b { padding: 8px 12px 10px; font: 700 16px/1 var(--f-title); text-transform: uppercase; letter-spacing: .04em; text-align: center; border-top: 1px solid rgba(239, 228, 200, .16); }
+body.nox .place .f b { border-top-color: rgba(22, 19, 15, .16); }
+.place .bk { transform: rotateY(180deg); padding: 16px; border: 1px solid var(--text); background: var(--paper); display: flex; flex-direction: column; }
+.place .bk b { font: 700 16px/1 var(--f-title); text-transform: uppercase; }
+.place .bk p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--text2); flex: 1; }
+.place .bk span { font: 400 11px/1 var(--f-sc); letter-spacing: .2em; text-transform: uppercase; color: var(--text3); }
+.etch { fill: none; stroke: var(--plateText); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.etch .fl { fill: var(--plateText); stroke: none; }
+.etch .ht { fill: url(#hatch); stroke: none; }
+body.nox .etch .ht { fill: url(#hatchD); }
+
+/* libro dei nomi */
+.names { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; margin-top: 14px; }
+.name { cursor: pointer; }
+.name .wc { aspect-ratio: 4 / 5; box-shadow: 0 0 0 1px var(--text), 0 0 0 4px var(--paper), 0 0 0 5px var(--rule); transition: transform .4s cubic-bezier(.2, 1.3, .4, 1); }
+.name:hover .wc { transform: rotate(-1.5deg) translateY(-3px); }
+.name b { display: block; margin-top: 10px; font: italic 400 17px/1.15 var(--f-body); }
+.name small { display: block; font: 400 10.5px/1.4 var(--f-sc); letter-spacing: .16em; color: var(--text3); }
+
+/* ---------------- CAPITOLO (sezione) e GIOCATA ---------------- */
+.sheet { position: relative; max-width: 1180px; margin: 26px auto 0; padding: 0 30px; }
+.sheet .page { padding: 56px 72px 72px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(60, 45, 25, .2), 0 40px 70px -20px rgba(0, 0, 0, .8); }
+.chapter-head { position: relative; display: grid; grid-template-columns: 1fr 360px; gap: 30px; align-items: end; padding-bottom: 22px; border-bottom: 3px double var(--text); }
+.chapter-head .etchbox { height: 220px; background: var(--plate); }
+.chapter-head .etchbox svg { width: 100%; height: 100%; }
+.rooms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 24px 0 8px; }
+.room { padding: 14px 12px 12px; border: 1px solid var(--text); text-align: center; cursor: pointer; transition: background .25s, color .25s; }
+.room:hover, .room.on { background: var(--plate); color: var(--plateText); }
+.room b { display: block; font: 600 14px/1.1 var(--f-title); text-transform: uppercase; }
+.room small { display: block; margin-top: 5px; font: 400 10.5px/1 var(--f-sc); letter-spacing: .16em; color: var(--text3); }
+.room:hover small, .room.on small { color: var(--plateText2); }
+.filters { display: flex; gap: 6px; margin: 18px 0 6px; }
+.filters button { padding: 8px 14px; border: 1px solid var(--rule); background: none; font: 400 11px/1 var(--f-sc); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; }
+.filters button.on { background: var(--plate); color: var(--plateText); border-color: var(--plate); }
+.tale-row { display: grid; grid-template-columns: 70px 1fr 180px 140px; gap: 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule); cursor: pointer; transition: background .3s; }
+.tale-row:hover { background: linear-gradient(90deg, transparent, rgba(110, 90, 60, .08), transparent); }
+.tale-row .no { font: 700 34px/1 var(--f-title); color: var(--text3); text-align: center; }
+.tale-row h4 { margin: 0; font: 700 22px/1.05 var(--f-title); text-transform: uppercase; }
+.tale-row p { margin: 4px 0 0; font: italic 400 15px/1.35 var(--f-body); color: var(--text2); }
+.cast { display: flex; }
+.cast .wc { width: 40px; height: 48px; margin-right: -10px; box-shadow: 0 0 0 2px var(--paper); }
+.stamp { justify-self: end; padding: 7px 10px; border: 2px solid currentColor; font: 400 11px/1 var(--f-sc); letter-spacing: .2em; text-transform: uppercase; transform: rotate(-4deg); opacity: .85; }
+.stamp.you { color: var(--wax); }
+body.nox .stamp.you { color: #e06a5a; }
+.stamp.done { color: var(--text3); }
+
+/* la giocata */
+.ghead { text-align: center; padding-bottom: 20px; border-bottom: 3px double var(--text); }
+.ghead h1 { margin: 6px 0 4px; font: 700 clamp(40px, 5vw, 72px)/.9 var(--f-title); text-transform: uppercase; }
+.ghead p { margin: 8px 0 0; font: italic 400 17px/1.4 var(--f-body); color: var(--text2); }
+.ghead .who { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.ghead .who .wc { width: 34px; height: 42px; box-shadow: 0 0 0 1px var(--text); }
+.post { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 34px 0 26px; }
+.post + .orn { text-align: center; color: var(--text3); }
+.post + .orn svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.plate-por { position: sticky; top: 84px; align-self: start; }
+.plate-por .wc { aspect-ratio: 4 / 5; box-shadow: 0 0 0 1px var(--text), 0 0 0 6px var(--paper), 0 0 0 7px var(--text); }
+.plate-por .cap { margin-top: 14px; text-align: center; }
+.plate-por .cap b { display: block; font: 700 19px/1.05 var(--f-title); text-transform: uppercase; }
+.plate-por .cap small { display: block; margin-top: 4px; font: 400 10.5px/1.4 var(--f-sc); letter-spacing: .18em; color: var(--text3); }
+.plate-por .notes { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--rule); font: 400 24px/1.05 var(--f-hand); color: #2c3f6e; transform: rotate(-2deg); }
+body.nox .plate-por .notes { color: #9fb2e6; }
+.plate-por .notes span { display: block; margin: 0 0 4px; }
+.track { display: flex; gap: 3px; margin: 6px 0 0; }
+.track i { width: 10px; height: 10px; border: 1px solid var(--text2); transform: rotate(45deg); }
+.track i.on { background: var(--text); }
+.ptext { position: relative; font-size: 19px; line-height: 1.75; text-align: justify; hyphens: auto; }
+.ptext .loc { display: block; margin: 0 0 14px; font: italic 400 21px/1.35 var(--f-body); color: var(--text2); text-align: left; }
+.ptext .loc::before { content: "❧ "; }
+.ptext .first::first-letter { float: left; margin: 7px 12px 0 0; font: 700 84px/.76 var(--f-title); }
+.ptext q { font-style: italic; quotes: "«" "»"; }
+.meta { display: flex; justify-content: space-between; margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--rule); font: 400 11px/1 var(--f-sc); letter-spacing: .2em; text-transform: uppercase; color: var(--text3); }
+.roll { display: inline-grid; grid-template-columns: auto auto; gap: 4px 16px; align-items: center; margin: 14px 0 6px; padding: 12px 16px; border: 2px solid var(--text); transform: rotate(-1.2deg); background: rgba(255, 250, 235, .3); }
+body.nox .roll { background: rgba(0, 0, 0, .3); }
+.roll small { grid-column: 1 / -1; font: 400 10.5px/1 var(--f-sc); letter-spacing: .24em; text-transform: uppercase; color: var(--text3); }
+.roll .dice { display: flex; gap: 6px; }
+.die { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid var(--text); font: 700 18px/1 var(--f-title); }
+.die.hi { background: var(--plate); color: var(--plateText); }
+.roll b { font: 700 16px/1.1 var(--f-title); text-transform: uppercase; }
+.quill { margin: 26px 0 0; padding: 22px 0 0; border-top: 3px double var(--text); }
+.quill textarea { width: 100%; min-height: 150px; padding: 14px 18px; border: 1px solid var(--rule); background: repeating-linear-gradient(180deg, transparent 0 31px, var(--rule) 31px 32px), rgba(255, 250, 235, .25); background-attachment: local; color: var(--text); font: 400 19px/32px var(--f-body); resize: vertical; outline: none; }
+body.nox .quill textarea { background-color: rgba(0, 0, 0, .25); }
+.quill .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border: 1px solid var(--text); background: var(--plate); color: var(--plateText); font: 400 12px/1 var(--f-sc); letter-spacing: .26em; text-transform: uppercase; cursor: pointer; transition: transform .2s, box-shadow .3s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 24px -14px rgba(0, 0, 0, .8); }
+.btn.ghostb { background: none; color: var(--text); }
+.blot { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, var(--ink) 40%, transparent 70%); filter: url(#wob); opacity: 0; pointer-events: none; animation: blot 1.2s ease forwards; }
+@keyframes blot { 20% { opacity: .9; } to { opacity: 0; transform: scale(1.6); } }
+
+.toast { position: fixed; left: 50%; bottom: 26px; z-index: 95; transform: translate(-50%, 20px); padding: 12px 20px; background: #efe4c8; color: #16130f; font: italic 400 16px/1.3 var(--f-body); box-shadow: 0 20px 40px -10px rgba(0, 0, 0, .8); opacity: 0; transition: opacity .4s, transform .4s; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 980px) {
+  .book { grid-template-columns: 1fr; }
+  .page.l, .page.r { border-radius: 6px; }
+  .page { padding: 40px 28px 64px; }
+  .doni, .places, .names { grid-template-columns: 1fr 1fr; }
+  .ribbons { display: none; }
+  .chapter-head { grid-template-columns: 1fr; }
+  .rooms { grid-template-columns: 1fr 1fr; }
+  .tale-row { grid-template-columns: 50px 1fr; }
+  .tale-row .cast, .tale-row .stamp { display: none; }
+  .post { grid-template-columns: 1fr; }
+  .plate-por { position: static; max-width: 220px; }
+  .sheet .page { padding: 40px 26px 60px; }
+  .bigsig, .marg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; transition-duration: .01s !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#f2e8cf" stroke-width="1" opacity=".55"/></pattern>
+    <pattern id="hatchD" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#16130f" stroke-width="1" opacity=".5"/></pattern>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1915"/><stop offset="1" stop-color="#070605"/></linearGradient>
+    <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="18"/></filter>
+    <symbol id="hallows" viewBox="0 0 100 100"><path class="tri" d="M50 6 94 88H6Z"/><circle class="cir" cx="50" cy="60" r="27.4"/><path class="lin" d="M50 6v82"/></symbol>
+  </defs>
+</svg>
+<div id="grain"></div>
+<div id="candle"></div>
+<div id="ink"></div>
+
+<!-- ============ LA SOGLIA ============ -->
+<section id="v-soglia" class="view" aria-label="La soglia">
+  <div class="sky"><div class="stars" id="stars"></div><div class="moon"></div></div>
+  <svg class="scene" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="river" d="M0 470 C300 452 520 478 800 466 C1080 454 1300 480 1600 464 V620 H0Z"/>
+    <path d="M0 470 C300 452 520 478 800 466 C1080 454 1300 480 1600 464" stroke="#3a332b" stroke-width="1" fill="none" opacity=".6"/>
+    <!-- sponde -->
+    <path d="M0 360 C120 350 220 380 330 410 L380 470 H0Z" fill="#080706"/>
+    <path d="M1600 350 C1480 340 1380 378 1270 410 L1220 470 H1600Z" fill="#080706"/>
+    <!-- alberi spogli -->
+    <g stroke="#080706" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M90 380 V200 M90 260 L40 210 M90 240 L140 180 M90 300 L130 270 M60 225 L30 230 M120 196 L150 160"/>
+      <path d="M1520 372 V180 M1520 250 L1570 200 M1520 230 L1470 170 M1520 300 L1480 280 M1550 214 L1590 206"/>
+    </g>
+    <!-- il ponte -->
+    <path d="M330 410 C560 300 1040 300 1270 410 L1262 424 C1040 322 560 322 338 424Z" fill="#0a0908"/>
+    <g fill="#0a0908"><rect x="420" y="352" width="4" height="40"/><rect x="560" y="322" width="4" height="40"/><rect x="700" y="308" width="4" height="40"/><rect x="896" y="308" width="4" height="40"/><rect x="1036" y="322" width="4" height="40"/><rect x="1176" y="352" width="4" height="40"/></g>
+    <path d="M420 354 C560 318 1040 318 1180 354" stroke="#0a0908" stroke-width="4" fill="none"/>
+    <!-- i tre fratelli -->
+    <g id="bros" fill="#050404" transform="translate(590 318) scale(1.7) translate(-590 -318)">
+      <g class="bro walk"><path d="M528 318 536 252c1-8 11-9 12 0l8 66z"/><path d="M533 244 542 222 551 244z"/><circle cx="542" cy="241" r="6.5"/><path d="M549 258 575 202" stroke="#050404" stroke-width="2.2" stroke-linecap="round"/><path d="M547 262 552 256" stroke="#050404" stroke-width="2"/></g>
+      <g class="bro walk" style="animation-delay:-.45s"><path d="M578 318 585 258c1-8 10-8 11 0l8 60z"/><path d="M583 250 591 231 599 250z"/><circle cx="591" cy="248" r="6"/><path d="M597 266 607 274" stroke="#050404" stroke-width="2" stroke-linecap="round"/><circle cx="609" cy="275" r="2.6"/></g>
+      <g class="bro walk" style="animation-delay:-.9s"><path d="M624 318 631 262c1-8 10-8 11 0l8 56z"/><path d="M629 254 637 236 645 254z"/><circle cx="637" cy="252" r="5.6"/><path d="M630 262c-18 18-28 36-26 56h20z" opacity=".55"/></g>
+    </g>
+    <!-- la Morte -->
+    <g id="death" fill="#050404" style="transform-origin: 865px 318px">
+      <path d="M818 318C824 262 832 204 844 170 848 140 858 121 874 119 891 121 900 140 903 168 913 204 923 254 930 300 952 292 982 297 1004 318Z"/>
+      <ellipse cx="873" cy="152" rx="11" ry="15" fill="#16130f"/>
+      <path d="M850 206c-24 4-52 10-86 22" stroke="#050404" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path d="M766 226l-12 2M766 226l-11-5M767 227l-9 7" stroke="#050404" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="mist"></div><div class="mist b"></div><div class="veil"></div>
+  <div class="tale" id="tale">
+    <p class="k">Una fiaba che conoscete già</p>
+    <p>Erano in tre, e la strada finiva in un fiume troppo profondo per guadarlo.</p>
+    <p>Con la bacchetta gli tesero sopra un ponte. A metà, qualcuno li stava aspettando.</p>
+    <p>Disse che erano stati bravi. Che ognuno poteva chiedere un dono, uno solo.</p>
+    <p>Gli altri due hanno già scelto. Adesso tocca a te.</p>
+    <div class="gifts" id="gifts">
+      <button class="gift" data-g="bacchetta"><svg viewBox="0 0 60 60"><path d="M12 50 46 10"/><path d="M40 17l3 3M35 23l3 3M30 29l3 3M25 35l3 3"/><path d="M48 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg><b>La Bacchetta</b><small>Per chi vuole vincere. Il gioco, i duelli, i dadi.</small></button>
+      <button class="gift" data-g="pietra"><svg viewBox="0 0 60 60"><path d="M30 8c13 0 22 9 22 22S43 52 30 52 8 43 8 30 17 8 30 8z"/><path d="M30 16 42 38H18Z" stroke-width=".9"/><circle cx="30" cy="31" r="6.8" stroke-width=".9"/><path d="M30 16v22" stroke-width=".9"/></svg><b>La Pietra</b><small>Per chi vuole ricordare. I personaggi, chi non c’è più.</small></button>
+      <button class="gift" data-g="mantello"><svg viewBox="0 0 60 60"><path d="M30 6c-6 8-18 14-22 44 8-4 14-2 22 4 8-6 14-8 22-4-4-30-16-36-22-44z"/><path d="M30 6v48M22 18c-2 10-4 22-2 32M38 18c2 10 4 22 2 32" stroke-width=".9"/></svg><b>Il Mantello</b><small>Per chi vuole guardare. Fuori dal gioco, sotto voce.</small></button>
+    </div>
+    <button class="cross" id="cross">Attraversa il ponte <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+  </div>
+  <button class="skip" id="skip">Salta la fiaba</button>
+</section>
+
+<!-- ============ LA SCRIVANIA ============ -->
+<div class="desk view" id="v-desk">
+  <header class="bar">
+    <a class="brand" href="#libro"><svg viewBox="0 0 100 100"><use href="#hallows"/></svg><span><b>Incantatio</b><small>inverno · 1986</small></span></a>
+    <nav class="ribbons" aria-label="Segnalibri">
+      <a class="ribbon" data-r="libro" href="#libro">Il libro</a>
+      <a class="ribbon" data-r="hogwarts" href="#hogwarts">Hogwarts</a>
+      <a class="ribbon" data-r="giocata" href="#giocata">Una storia</a>
+      <a class="ribbon" data-r="nomi" href="#nomi">I nomi</a>
+    </nav>
+    <div class="tools">
+      <button class="chip" id="candleBtn" title="Accendi o spegni la candela"><i class="flame"></i><span id="candleTxt">Spegni la candela</span></button>
+      <span class="mygift" id="mygift" title="Il tuo dono"></span>
+    </div>
+  </header>
+
+  <!-- il libro aperto -->
+  <main class="view" id="v-libro">
+    <div class="bookwrap">
+      <div class="edges"></div>
+      <div class="book" id="book">
+        <article class="page l" id="pL"></article>
+        <article class="page r" id="pR"></article>
+      </div>
+    </div>
+  </main>
+
+  <!-- capitolo: Hogwarts -->
+  <main class="view" id="v-hogwarts">
+    <div class="sheet"><article class="page" id="sezione"></article></div>
+  </main>
+
+  <!-- una storia -->
+  <main class="view" id="v-giocata">
+    <div class="sheet"><article class="page" id="giocata"></article></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var d = document, H = d.documentElement, B = d.body;
+  function q(s, r) { return (r || d).querySelector(s); }
+  function qa(s, r) { return [].slice.call((r || d).querySelectorAll(s)); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem("doni:" + k); localStorage.setItem("doni:" + k, v); } catch (e) { return null; } }
+  var tt = 0;
+  function toast(t) { var e = q("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { e.classList.remove("on"); }, 3200); }
+
+  /* ---------- i personaggi (quelli veri di Incantatio) ---------- */
+  var PG = [
+    { k: "ottilie", n: "Ottilie Vane", c: "Corvonero", r: "Apprendista all’Ufficio Misteri", dsc: "Veggente", s: 2, q: "Le stelle non mentono. Siamo noi a leggerle di fretta.", img: "https://64.media.tumblr.com/5fc10983b27720b8fddeca185bcdceb0/10249d87c23f33db-a4/s500x750/4fb4f8c3ce84348c4c972635511a122e424ab626.jpg" },
+    { k: "marigold", n: "Marigold Featherstone", c: "Tassorosso", r: "Settimo anno", dsc: "Magizoologa", s: 1, q: "Nessuna creatura è cattiva. Alcune hanno solo avuto una brutta giornata.", img: "https://64.media.tumblr.com/bc298b14aa3469e31a57e13f06fdf596/ef134f0fe983607b-47/s1280x1920/0ccc70160cf6df19cda41d8cab98f4e340b3bec6.png" },
+    { k: "edmund", n: "Edmund Thorne", c: "Serpeverde", r: "Cadetto Auror", dsc: "Trasfiguratore", s: 3, q: "Il cognome me l’hanno dato. Il distintivo me lo sono preso.", img: "https://64.media.tumblr.com/9b2a20a39f4c26b0c20c909a945c5ced/06cd985e75ac5adc-e4/s1280x1920/1bdbdaefc0e1f89417cd99476facf9e244a0624d.gif" },
+    { k: "isolde", n: "Isolde Varga", c: "Grifondoro", r: "Difesa contro le Arti Oscure", dsc: "Spezzaincantesimi", s: 4, q: "La cattedra di Difesa dura un anno. Mi basta.", img: "https://64.media.tumblr.com/4d76e9a55ed4b415d1fcc5f1d35423b1/fab6a9241d69927b-16/s500x750/b5a8c6894c5ddc69bc82bf6e52f976496be9b085.pnj" },
+    { k: "seraphina", n: "Seraphina Blackwood", c: "Serpeverde", r: "Avvocata al Wizengamot", dsc: "Maledettrice", s: 0, q: "Tutti meritano una difesa. Alcuni la pagano meglio.", img: "https://64.media.tumblr.com/a2c04964e154a15e61dbf411655a7c1c/116b51c797958fec-89/s500x750/ca1611d3adef2ee4314b1977f8843f3a6a764fa8.pnj" },
+    { k: "julian", n: "Julian Ashby", c: "Grifondoro", r: "Auror · al cimitero", dsc: "Incantatore", s: 9, dead: true, q: "Se non torno, qualcuno dia da mangiare al gatto.", img: "https://64.media.tumblr.com/711d7b8e0fe782ba48e74b0387e4d02b/e52a42579a0e7a42-9d/s1280x1920/06676516be9943bd8290cb308fedfc2228b7d489.png" }
+  ];
+  function pg(k) { return PG.filter(function (p) { return p.k === k; })[0]; }
+  function wc(p, cls) { return '<span class="wc ' + (cls || "") + '"><img src="' + p.img + '" alt="" loading="lazy"></span>'; }
+
+  var GIFTS = {
+    bacchetta: '<svg viewBox="0 0 60 60"><path d="M12 50 46 10"/><path d="M48 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg>',
+    pietra: '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="20"/><path d="M30 18 41 38H19Z"/></svg>',
+    mantello: '<svg viewBox="0 0 60 60"><path d="M30 8c-6 8-18 14-22 42 8-4 14-2 22 4 8-6 14-8 22-4-4-28-16-34-22-42z"/></svg>'
+  };
+  var GIFTLINE = { bacchetta: "Hai chiesto la Bacchetta: il libro ti aprirà prima le storie in corso.", pietra: "Hai chiesto la Pietra: il libro ti ricorderà i nomi di tutti.", mantello: "Hai chiesto il Mantello: nessuno saprà che stai leggendo." };
+
+  /* ---------- la soglia ---------- */
+  function soglia() {
+    var st = q("#stars"), s = "";
+    for (var i = 0; i < 110; i++) s += '<i style="left:' + (Math.random() * 100).toFixed(2) + "%;top:" + (Math.random() * 55).toFixed(2) + "%;animation-delay:-" + (Math.random() * 4).toFixed(2) + "s;opacity:" + (.2 + Math.random() * .6).toFixed(2) + '"></i>';
+    st.innerHTML = s;
+    var lines = qa("#tale p"), n = 0;
+    (function next() {
+      if (n < lines.length) { lines[n].classList.add("on"); if (n === 2) q("#v-soglia").classList.add("rise"); n++; setTimeout(next, n === 1 ? 700 : 2300); }
+      else { q("#gifts").classList.add("on"); qa("#bros .bro").forEach(function (b) { b.classList.remove("walk"); }); }
+    })();
+  }
+  qa(".gift").forEach(function (g) {
+    g.addEventListener("click", function () {
+      qa(".gift").forEach(function (x) { x.classList.toggle("picked", x === g); });
+      q("#gifts").classList.add("done");
+      store("dono", g.getAttribute("data-g"));
+      q("#cross").classList.add("on");
+      setGift();
+    });
+  });
+  function enter() {
+    var ink = q("#ink"); ink.classList.remove("go"); void ink.offsetWidth; ink.classList.add("go");
+    setTimeout(function () { store("entrato", "1"); location.hash = "#libro"; route(); }, 750);
+    setTimeout(function () { var g = store("dono"); if (g) toast(GIFTLINE[g]); }, 1500);
+  }
+  q("#cross").addEventListener("click", enter);
+  q("#skip").addEventListener("click", function () { if (!store("dono")) store("dono", "mantello"); setGift(); enter(); });
+  function setGift() { var g = store("dono") || "mantello"; q("#mygift").innerHTML = GIFTS[g]; q("#mygift").title = "Il tuo dono: " + g; }
+
+  /* ---------- le pagine del libro ---------- */
+  var sig = '<svg class="sigil" viewBox="0 0 100 100" aria-hidden="true"><path class="tri" d="M50 6 94 88H6Z"/><circle class="cir" cx="50" cy="60" r="27.4"/><path class="lin" d="M50 6v82"/></svg>';
+  var WAND = '<svg viewBox="0 0 100 100"><path d="M18 86 80 18"/><path d="M70 30l4 4M62 39l4 4M54 48l4 4M46 57l4 4M38 66l4 4" stroke-width="1"/><circle cx="20" cy="84" r="3"/><path d="M84 12l1.6 4.4 4.4 1.6-4.4 1.6L84 24l-1.6-4.4L78 18l4.4-1.6z"/></svg>';
+  var STONE = '<svg viewBox="0 0 100 100"><path d="M50 14c21 0 34 15 34 36S71 86 50 86 16 71 16 50 29 14 50 14z"/><path d="M50 26 69 62H31Z" stroke-width=".9"/><circle cx="50" cy="51" r="10.6" stroke-width=".9"/><path d="M50 26v36" stroke-width=".9"/><path d="M28 34c4-6 10-10 16-11" stroke-width=".8" opacity=".6"/></svg>';
+  var CLOAK = '<svg viewBox="0 0 100 100"><path d="M50 10c-10 12-28 22-34 76 12-6 22-4 34 6 12-10 22-12 34-6-6-54-24-64-34-76z"/><path d="M50 10v82M38 28c-4 18-6 36-3 56M62 28c4 18 6 36 3 56" stroke-width=".9"/></svg>';
+
+  var REG = [
+    ["ottilie", "Non aprire prima di Natale", "Biblioteca · sezione di Astronomia", "ieri"],
+    ["edmund", "Il cadetto e la porta sbagliata", "Ministero · Livello Due", "2 giorni"],
+    ["marigold", "Uno Snaso sotto il vischio", "Serre · la numero tre", "3 giorni"],
+    ["isolde", "Lezione di Difesa, terzo anno", "Aula di Difesa", "4 giorni"]
+  ];
+  var FIRE = [["Skylark", "Stasera si gioca in Biblioteca, chi c’è?", "20:14"], ["Pix", "Qualcuno ha visto il mio cappello? Era sul Cappello.", "20:22"], ["Marigold", "Io! Arrivo con lo Snaso, non chiedete.", "20:31"]];
+  var PLACES = [
+    ["hogwarts", "Hogwarts", "Sette piani, cento scale e ritratti che non dormono mai. Lezioni, dormitori, segreti.", "4 storie", '<svg viewBox="0 0 200 150" class="etch"><path class="ht" d="M0 150V120h200v30z"/><path d="M20 120V70l10-16 10 16v50M60 120V52l12-22 12 22v68M96 120V40l14-26 14 26v80M140 120V60l10-18 10 18v60M172 120V78l8-12 8 12v42"/><path class="fl" d="M30 54l-10 16h20zM72 30 60 52h24zM110 14 96 40h28zM150 42l-10 18h20zM180 66l-8 12h16z"/><path d="M40 96h20M84 88h12M124 92h16M160 100h12M0 120h200"/><path d="M104 70h12v14h-12z"/><circle cx="30" cy="84" r="2"/><circle cx="72" cy="74" r="2"/><circle cx="150" cy="80" r="2"/></svg>'],
+    ["hogsmeade", "Hogsmeade", "L’unico villaggio solo di maghi. Burrobirra, neve sui tetti, e la Stamberga in fondo alla strada.", "2 storie", '<svg viewBox="0 0 200 150" class="etch"><path class="ht" d="M0 150v-26h200v26z"/><path d="M10 124V90l22-24 22 24v34M54 124V96l18-20 18 20v28M92 124V84l26-28 26 28v40M146 124V98l20-22 20 22v26M0 124h200"/><path d="M26 104h12v20H26zM110 96h16v28h-16zM64 104h8v8h-8zM158 106h10v10h-10z"/><path d="M120 40v-14h6v20" /><path d="M10 90 32 66 54 90M92 84l26-28 26 28" stroke-width="2.2"/><circle class="fl" cx="40" cy="30" r="1.5"/><circle class="fl" cx="80" cy="44" r="1.2"/><circle class="fl" cx="170" cy="34" r="1.5"/><circle class="fl" cx="150" cy="56" r="1.2"/></svg>'],
+    ["londra", "Londra", "Diagon Alley dietro il Paiolo Magico, il Ministero sotto una cabina telefonica, la nebbia ovunque.", "3 storie", '<svg viewBox="0 0 200 150" class="etch"><path class="ht" d="M0 150v-22h200v22z"/><path d="M90 128V44h20v84M88 44l12-22 12 22M94 60h12v12H94zM0 128h200M20 128V96h24v32M44 128V84h30v44M118 128V90h26v38M144 128v-28h22v28M166 128V80h26v48"/><circle cx="100" cy="66" r="5"/><path d="M100 66v-3M100 66l2 2"/><path d="M100 22v-10"/></svg>'],
+    ["ministero", "Il Ministero", "Livelli sotto terra, finestre incantate, e un Ufficio Misteri dove non si entra per sbaglio.", "1 storia", '<svg viewBox="0 0 200 150" class="etch"><path class="ht" d="M0 150v-20h200v20z"/><path d="M84 130V54h32v76M84 54l4-10h24l4 10M90 64h20v14H90zM90 84h20v14H90zM90 104h20v26H90zM0 130h200"/><path d="M100 30l6 10H94z"/><path d="M20 130V110h30v20M150 130v-24h30v24" opacity=".7"/></svg>'],
+    ["regno", "Regno Unito", "Le case di famiglia, le brughiere, le spiagge del Galles. Dove si torna d’estate.", "1 storia", '<svg viewBox="0 0 200 150" class="etch"><path d="M96 14c8 4 6 12 12 16 6 4 2 12 8 18s-2 10 2 16c4 6 12 6 10 16-2 8-12 6-16 14-4 8 6 14 0 20-8 6-22 2-34 8-6 4-16 0-14-8 2-6 10-6 12-12 2-8-8-10-6-18 2-6 10-6 8-14-2-6-10-8-6-16 4-6 12-2 14-8 2-8 4-18 10-24z"/><path class="ht" d="M60 40c8 2 10 10 6 16-4 4-12 2-14-4 0-6 2-10 8-12z"/><circle class="fl" cx="104" cy="104" r="3"/></svg>'],
+    ["mondo", "Oltremanica", "Beauxbatons, Durmstrang, la Romania dei draghi. Per chi parte e non sa se torna.", "0 storie", '<svg viewBox="0 0 200 150" class="etch"><circle cx="100" cy="75" r="52"/><path d="M48 75h104M100 23v104M60 46c26 10 54 10 80 0M60 104c26-10 54-10 80 0" stroke-width=".9"/><path class="ht" d="M78 40c10-4 22 0 26 10s-6 16-14 14-18-14-12-24zM110 86c8-2 16 4 14 12s-12 8-16 2-4-12 2-14z"/></svg>']
+  ];
+
+  function spread0L() {
+    return '<span class="k">Capitolo primo</span><div class="bigsig drawn" id="bigsig">' + sig + '</div>' +
+      '<h1 class="mast">Incantatio<span>Gran Bretagna magica · 1986</span></h1>' +
+      '<div class="rule"></div>' +
+      '<p class="lead drop">Cinque anni fa Colui-che-non-deve-essere-nominato è sparito in una notte di Halloween, e la Gran Bretagna magica fa finta di non avere più paura. Il Ministero rifà le scale, Hogwarts cambia insegnante di Difesa ogni settembre, e nelle case di famiglia si raccontano di nuovo le fiabe ai bambini. Una in particolare: quella dei tre fratelli e dei loro doni. Qualcuno, quest’inverno, ha ricominciato a cercarli.</p>' +
+      '<div class="marg">leggete prima il Manuale! <svg viewBox="0 0 60 30" style="vertical-align:middle;transform:scaleY(-1)"><path d="M4 20c14 4 30 2 50-12M48 4l6 4-4 6"/></svg></div>' +
+      '<h3 class="sub">I tre doni</h3>' +
+      '<div class="doni">' +
+        '<div class="dono wand" data-sig="lin" tabindex="0"><div class="pic">' + WAND + '</div><b>La Bacchetta</b><small>Le storie in corso, i duelli, i dadi.</small><span class="go">Entra nel gioco →</span></div>' +
+        '<div class="dono stone" data-sig="cir" tabindex="0"><div class="turns"><i></i><i></i><i></i></div><div class="pic">' + STONE + '</div><b>La Pietra</b><small>Girala tre volte e qualcuno torna.</small><span class="go">I nomi →</span><div class="ghost" id="ghost"></div></div>' +
+        '<div class="dono cloak" data-sig="tri" tabindex="0"><div class="under"><a href="#">Chiacchiere <span>off</span></a><a href="#">Giochi e test <span>off</span></a><a href="#">Alleanze <span>forum</span></a><a href="#">Sala staff <span>segreta</span></a></div><div class="cloakcloth"><div class="pic">' + CLOAK + '</div><b>Il Mantello</b><small>Sollevalo: sotto c’è quello che non è gioco.</small><span class="go" style="color:#bfae90">Tiralo via ↑</span></div></div>' +
+      '</div>' +
+      '<div class="folio">— i —</div>';
+  }
+  function spread0R() {
+    return '<span class="k">Dalla Gufiera</span>' +
+      '<div class="notice"><div class="date">22<small>dic</small></div><div><b>Il libro è aperto</b><p>Schede, giocate e Smistamento: si comincia dal Manuale, poi il Cappello.</p></div></div>' +
+      '<div class="notice"><div class="date">18<small>dic</small></div><div><b>Natale al castello</b><p>Chi resta a Hogwarts per le vacanze si segna in Bacheca. Ci sarà la neve, promesso.</p></div></div>' +
+      '<div class="rule"></div>' +
+      '<h3 class="sub">Il registro</h3><ul class="reg">' + REG.map(function (r) { var p = pg(r[0]); return '<li data-go="giocata">' + wc(p) + "<div><b>" + r[1] + "</b><small>" + p.n + " · " + r[2] + "</small></div><time>" + r[3] + "</time></li>"; }).join("") + "</ul>" +
+      '<div class="rule"></div>' +
+      '<h3 class="sub">Al fuoco</h3><div class="fire"><ol id="fireL">' + FIRE.map(function (f) { return "<li><b>" + f[0] + "</b>" + f[1] + "<time>" + f[2] + "</time></li>"; }).join("") + '</ol><form id="fireF"><input id="fireT" placeholder="Di’ qualcosa davanti al camino…" autocomplete="off"><button>Getta</button></form></div>' +
+      '<div class="folio">— ii —</div><div class="corner"></div>';
+  }
+  function spread1L() {
+    return '<span class="k">Capitolo secondo</span><h2 class="ch">I luoghi<em>Passa sopra una tavola per girarla.</em></h2>' +
+      '<div class="places">' + PLACES.map(function (p) { return '<div class="place" tabindex="0" data-go="' + (p[0] === "hogwarts" ? "hogwarts" : "") + '"><div class="in"><div class="f">' + p[4] + "<b>" + p[1] + '</b></div><div class="bk"><b>' + p[1] + "</b><p>" + p[2] + "</p><span>" + p[3] + (p[0] === "hogwarts" ? " · entra →" : "") + "</span></div></div></div>"; }).join("") + "</div>" +
+      '<p class="hand" style="margin-top:22px;transform:rotate(-2deg)">ogni luogo ha le sue storie: si entra scegliendo il personaggio</p>' +
+      '<div class="folio">— iii —</div>';
+  }
+  function spread1R() {
+    return '<span class="k">Il libro dei nomi</span><h2 class="ch">Chi c’è<em>I personaggi, come li ricorda la Pietra.</em></h2>' +
+      '<div class="names">' + PG.map(function (p) { return '<div class="name" data-pg="' + p.k + '">' + wc(p) + "<b>" + p.n + (p.dead ? " †" : "") + "</b><small>" + p.c + " · " + p.dsc + "</small></div>"; }).join("") + "</div>" +
+      '<div class="rule"></div><p style="text-align:center;font-style:italic;color:var(--text2)">E quando fu il momento, salutò la Morte come una vecchia amica.<br><span style="font:400 11px/2 var(--f-sc);letter-spacing:.3em">— dalla fiaba —</span></p>' +
+      '<div class="folio">— iv —</div>';
+  }
+  var SPREADS = [[spread0L, spread0R], [spread1L, spread1R]], cur = 0, busy = false;
+  function paintSpread(i) {
+    var s = SPREADS[i];
+    q("#pL").innerHTML = s[0]() + '<button class="turn prev" aria-label="Pagina precedente"' + (i ? "" : " disabled") + '><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>';
+    q("#pR").innerHTML = s[1]() + '<button class="turn next" aria-label="Pagina successiva"' + (i < SPREADS.length - 1 ? "" : " disabled") + '><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>';
+    wire();
+  }
+  function turn(dir) {
+    var to = cur + dir;
+    if (busy || to < 0 || to >= SPREADS.length) return;
+    busy = true;
+    var book = q("#book"), leaf = d.createElement("div"), front = d.createElement("article"), back = d.createElement("article");
+    leaf.className = "leaf " + (dir > 0 ? "fwd" : "bwd");
+    if (dir > 0) {
+      front.className = "page r front"; front.innerHTML = q("#pR").innerHTML;
+      back.className = "page l back"; back.innerHTML = SPREADS[to][0]();
+      q("#pR").innerHTML = SPREADS[to][1]();
+    } else {
+      front.className = "page l front"; front.innerHTML = q("#pL").innerHTML;
+      back.className = "page r back"; back.innerHTML = SPREADS[to][1]();
+      q("#pL").innerHTML = SPREADS[to][0]();
+    }
+    leaf.appendChild(front); leaf.appendChild(back); book.appendChild(leaf);
+    setTimeout(function () { leaf.remove(); cur = to; paintSpread(cur); busy = false; }, 1000);
+  }
+
+  function spark(el, x, y) {
+    for (var i = 0; i < 14; i++) {
+      var s = d.createElement("i"); s.className = "spark";
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", (Math.random() * 120 - 60).toFixed(0) + "px");
+      s.style.setProperty("--dy", (Math.random() * -110 - 10).toFixed(0) + "px");
+      el.appendChild(s); setTimeout(function (n) { return function () { n.remove(); }; }(s), 950);
+    }
+  }
+  function wire() {
+    var pp = q(".turn.prev"), nn = q(".turn.next");
+    if (pp) pp.onclick = function () { turn(-1); };
+    if (nn) nn.onclick = function () { turn(1); };
+    /* i doni accendono la loro parte del sigillo */
+    qa(".dono").forEach(function (el) {
+      var part = el.getAttribute("data-sig");
+      el.onmouseenter = function () { var s = q("#bigsig ." + part); if (s) s.classList.add("hot"); };
+      el.onmouseleave = function () { qa("#bigsig .hot").forEach(function (s) { s.classList.remove("hot"); }); };
+    });
+    var w = q(".dono.wand");
+    if (w) w.onclick = function (e) { var r = w.getBoundingClientRect(); spark(w, e.clientX - r.left, e.clientY - r.top); setTimeout(function () { location.hash = "#hogwarts"; }, 650); };
+    var st = q(".dono.stone"), turns = 0;
+    if (st) st.onclick = function (e) {
+      if (st.classList.contains("risen")) { location.hash = "#nomi"; return; }
+      turns++;
+      q(".pic svg", st).style.transform = "rotate(" + turns * 120 + "deg)";
+      qa(".turns i", st).forEach(function (i, n) { i.classList.toggle("on", n < turns); });
+      if (turns >= 3) {
+        var p = PG[Math.floor(Math.random() * PG.length)];
+        q("#ghost").innerHTML = '<img src="' + p.img + '" alt=""><b>' + p.n + "</b><small>«" + p.q + "»</small>";
+        st.classList.add("risen");
+        toast(p.dead ? p.n + " è tornato per un momento. Poi torna al cimitero." : p.n + " ti guarda dalla Pietra.");
+      }
+    };
+    var cl = q(".dono.cloak");
+    if (cl) {
+      var y0 = null;
+      cl.onclick = function (e) { if (!cl.classList.contains("open")) { e.preventDefault(); cl.classList.add("open"); } };
+      cl.onpointerdown = function (e) { y0 = e.clientY; };
+      cl.onpointerup = function (e) { if (y0 !== null && y0 - e.clientY > 30) cl.classList.add("open"); y0 = null; };
+      cl.onmouseleave = function () { setTimeout(function () { cl.classList.remove("open"); }, 2500); };
+    }
+    qa("[data-go]").forEach(function (el) { el.onclick = function (e) { var g = el.getAttribute("data-go"); if (g) location.hash = "#" + g; }; });
+    qa(".name").forEach(function (el) { el.onclick = function () { var p = pg(el.getAttribute("data-pg")); toast("«" + p.q + "» — " + p.n); }; });
+    var ff = q("#fireF");
+    if (ff) ff.onsubmit = function (e) {
+      e.preventDefault(); var t = q("#fireT"), v = t.value.trim(); if (!v) return;
+      var li = d.createElement("li"); li.className = "new";
+      var now = new Date(); li.innerHTML = "<b>Tu</b>" + v.replace(/</g, "&lt;") + "<time>" + now.getHours() + ":" + String(now.getMinutes()).padStart(2, "0") + "</time>";
+      q("#fireL").appendChild(li); q("#fireL").scrollTop = 9999; t.value = "";
+    };
+  }
+  d.addEventListener("keydown", function (e) { if (!q("#v-libro").classList.contains("on")) return; if (e.key === "ArrowRight") turn(1); if (e.key === "ArrowLeft") turn(-1); });
+
+  /* ---------- capitolo: Hogwarts ---------- */
+  function sezione() {
+    var rows = [
+      ["I", "Non aprire prima di Natale", "Biblioteca · 7 dicembre 1986, sera", ["ottilie", "marigold"], "you", "Tocca a te"],
+      ["II", "Lezione di Difesa, terzo anno", "Aula di Difesa · 9 dicembre, mattina", ["isolde", "marigold"], "", "In corso"],
+      ["III", "Uno Snaso sotto il vischio", "Serre · 12 dicembre", ["marigold"], "", "In corso"],
+      ["IV", "La notte delle scale", "Scalone principale · 30 novembre", ["edmund", "ottilie"], "done", "Conclusa"]
+    ];
+    q("#sezione").innerHTML =
+      '<div class="chapter-head"><div><span class="k">Capitolo terzo</span><h2 class="ch" style="font-size:clamp(46px,5.4vw,84px)">Hogwarts<em>Scuola di Magia e Stregoneria · sette piani, cento scale</em></h2><p class="lead" style="margin-top:14px">Le stanze del castello dove succedono le storie. Si entra scegliendo con chi: il libro ricorda il personaggio fino a che non lo cambi.</p></div>' +
+      '<div class="etchbox">' + PLACES[0][4] + "</div></div>" +
+      '<div class="rooms">' + [["Sala Grande", "2 storie"], ["Biblioteca", "1 storia"], ["Aule e corridoi", "3 storie"], ["Torri e sotterranei", "1 storia"], ["Serre e parco", "1 storia"]].map(function (r, i) { return '<div class="room' + (i === 1 ? " on" : "") + '"><b>' + r[0] + "</b><small>" + r[1] + "</small></div>"; }).join("") + "</div>" +
+      '<div class="filters"><button class="on">Tutte</button><button>Tocca a me</button><button>In corso</button><button>Concluse</button></div>' +
+      rows.map(function (r) { return '<div class="tale-row" data-go="giocata"><span class="no">' + r[0] + "</span><div><h4>" + r[1] + "</h4><p>" + r[2] + '</p></div><div class="cast">' + r[3].map(function (k) { return wc(pg(k)); }).join("") + '</div><span class="stamp ' + r[4] + '">' + r[5] + "</span></div>"; }).join("") +
+      '<div style="display:flex;justify-content:center;margin-top:26px"><button class="btn" onclick="location.hash=\'#giocata\'">Apri una nuova storia</button></div>';
+    qa(".filters button").forEach(function (b) { b.onclick = function () { qa(".filters button").forEach(function (x) { x.classList.toggle("on", x === b); }); }; });
+    qa(".room").forEach(function (b) { b.onclick = function () { qa(".room").forEach(function (x) { x.classList.toggle("on", x === b); }); }; });
+    qa("[data-go]", q("#sezione")).forEach(function (el) { el.onclick = function () { location.hash = "#giocata"; }; });
+  }
+
+  /* ---------- una storia ---------- */
+  function giocata() {
+    var o = pg("ottilie"), m = pg("marigold");
+    function track(n) { var s = ""; for (var i = 0; i < 9; i++) s += "<i" + (i < n ? ' class="on"' : "") + "></i>"; return '<div class="track">' + s + "</div>"; }
+    function post(p, body, roll, when) {
+      return '<section class="post"><aside class="plate-por">' + wc(p) + '<div class="cap"><b>' + p.n + "</b><small>" + p.c + " · " + p.r + '</small></div><div class="notes"><span>' + p.dsc + "</span><span>stress</span>" + track(p.s) + "</div></aside>" +
+        '<div class="ptext">' + body + (roll || "") + '<div class="meta"><span>' + when + "</span><span>Cita · Modifica</span></div></div></section>";
+    }
+    var orn = '<div class="orn"><svg viewBox="0 0 100 100"><use href="#hallows"/></svg></div>';
+    q("#giocata").innerHTML =
+      '<div class="ghead"><span class="k">Hogwarts · Biblioteca</span><h1>Non aprire<br>prima di Natale</h1><p>sezione di Astronomia, 7 dicembre 1986, sera · storia in corso</p><div class="who">' + wc(o) + wc(m) + "</div></div>" +
+      post(o, '<span class="loc">La Biblioteca, sezione di Astronomia. Le nove e un quarto.</span><p class="first">La biblioteca chiudeva alle nove, ma la sezione di Astronomia, in fondo, sotto la finestra a bifora, era l’unico posto del castello dove si poteva sentire la neve cadere. Ottilie aveva tre libri aperti e nessuno dei tre diceva quello che cercava.</p><p>Sul quaderno dei sogni, sotto la data del sette dicembre, c’era un disegno a matita: una porta di legno nero, una chiave appesa a un filo rosso, e una scritta che non ricordava di aver scritto. <q>Non aprire prima di Natale.</q></p><p>Alzò gli occhi quando la candela davanti a lei si piegò tutta da una parte, come se qualcuno avesse aperto una porta che non c’era. <q>C’è nessuno?</q> sussurrò, e si sentì subito ridicola.</p>',
+        '<div class="roll"><small>Ottilie tira · Percepire</small><div class="dice"><span class="die hi">6</span><span class="die">3</span></div><b>Successo pieno</b></div>', "inviato il 17 dicembre 1986 · n° 1") +
+      orn +
+      post(m, '<p class="first"><q>Solo io, e una sciarpa troppo lunga.</q> Marigold sbucò da dietro lo scaffale di Erbologia con le guance rosse di freddo e un rametto di agrifoglio impigliato nei capelli. Aveva in braccio qualcosa avvolto in un panno, che si muoveva.</p><p><q>Non guardarmi così. L’ho trovato nella serra tre, tremava sotto un vaso di Mandragole.</q> Scostò il panno: un musetto appuntito, due occhi neri lucidi, un ciuffo di pelo color cenere. <q>È uno Snaso. Un cucciolo. E qualcuno gli ha messo un anello d’oro al collo.</q></p><p>Posò il fagotto sul tavolo, proprio sopra il quaderno di Ottilie. Lo Snaso annusò la pagina, poi la chiave disegnata a matita, e cominciò a grattarla con le zampe come se volesse tirarla fuori dalla carta.</p>', "", "inviato il 17 dicembre 1986 · n° 2") +
+      '<div class="quill"><span class="k">La tua piuma</span><textarea id="quillT" placeholder="Scrivi come Ottilie Vane…"></textarea><div class="row"><button class="btn ghostb" id="rollB">Tira i dadi</button><button class="btn" id="sendB">Asciuga l’inchiostro e invia</button></div></div>';
+    q("#rollB").onclick = function () {
+      var a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6), hi = Math.max(a, b), out = hi === 6 ? (a === 6 && b === 6 ? "Critico" : "Successo pieno") : hi >= 4 ? "Successo parziale" : "Fallimento";
+      var r = d.createElement("div"); r.className = "roll"; r.innerHTML = '<small>Tiri · Percepire</small><div class="dice"><span class="die' + (a === hi ? " hi" : "") + '">' + a + '</span><span class="die' + (b === hi && a !== hi ? " hi" : "") + '">' + b + "</span></div><b>" + out + "</b>";
+      q(".quill").insertBefore(r, q("#quillT"));
+    };
+    q("#sendB").onclick = function (e) {
+      var t = q("#quillT"); if (!t.value.trim()) { toast("La pagina è ancora bianca."); return; }
+      var r = q(".quill").getBoundingClientRect(), bl = d.createElement("i"); bl.className = "blot";
+      bl.style.left = (e.clientX - 40) + "px"; bl.style.top = (e.clientY - 40 + scrollY) + "px"; bl.style.position = "absolute"; d.body.appendChild(bl);
+      setTimeout(function () { bl.remove(); }, 1300);
+      toast("Inchiostro asciutto: la storia continua."); t.value = "";
+    };
+  }
+
+  /* ---------- la candela: chiaro e scuro ---------- */
+  function candle(on) {
+    B.classList.toggle("nox", !on);
+    q("#candleTxt").textContent = on ? "Spegni la candela" : "Accendi la candela";
+    store("luce", on ? "1" : "0");
+  }
+  q("#candleBtn").addEventListener("click", function () { candle(B.classList.contains("nox")); });
+  d.addEventListener("pointermove", function (e) { B.style.setProperty("--mx", e.clientX + "px"); B.style.setProperty("--my", e.clientY + "px"); });
+  q("#candle").style.background = "radial-gradient(280px 280px at var(--mx,50%) var(--my,50%), rgba(255,214,140,.13), transparent 70%)";
+
+  /* ---------- le strade ---------- */
+  function show(id) { qa(".view").forEach(function (v) { v.classList.toggle("on", v.id === id); }); }
+  function route() {
+    var h = (location.hash || "").replace("#", "");
+    if (h === "soglia" || (!h && !store("entrato"))) { show("v-soglia"); soglia(); return; }
+    show("v-desk");
+    var page = h || "libro";
+    if (page === "nomi") { q("#v-libro").classList.add("on"); q("#v-hogwarts").classList.remove("on"); q("#v-giocata").classList.remove("on"); if (cur !== 1) { cur = 1; paintSpread(1); } }
+    else if (page === "hogwarts") { q("#v-hogwarts").classList.add("on"); q("#v-libro").classList.remove("on"); q("#v-giocata").classList.remove("on"); sezione(); }
+    else if (page === "giocata") { q("#v-giocata").classList.add("on"); q("#v-libro").classList.remove("on"); q("#v-hogwarts").classList.remove("on"); giocata(); }
+    else { q("#v-libro").classList.add("on"); q("#v-hogwarts").classList.remove("on"); q("#v-giocata").classList.remove("on"); if (cur !== 0 || !q("#pL").innerHTML) { cur = 0; paintSpread(0); } }
+    qa(".ribbon").forEach(function (r) { r.classList.toggle("on", r.getAttribute("data-r") === (page === "libro" ? "libro" : page)); });
+    scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  setGift();
+  if (store("luce") === "0") candle(false);
+  route();
+})();
+</script>
+</body>
+</html>
