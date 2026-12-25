@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Assemble · GDR Marvel</title>
+<meta name="description" content="Assemble, GDR play by forum Marvel. La notte del blackout: accendi le luci nelle case di chi torna.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ASSEMBLE · mockup Marvel
+   Scheletro: Excelsior e The Pulse (Bodoni, bianco e nero, muro
+   dei luoghi, "Nuovi arrivi", sezioni con numero e titolo fantasma).
+   Di nuovo: la notte del blackout. La pagina nasce al buio e ogni
+   stanza che accendi resta accesa. Sei luci, e ci sono tutti.
+   Leggero: niente canvas, niente sfocature dal vivo.
+   ============================================================ */
+:root{--bg:#090909;--p1:#101011;--p2:#161618;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.17);--tx:#edeae4;--mut:#aaa69d;--dim:#7d7a73;--red:#e62429;--c:#e62429;--caldo:#ffb867;
+ --did:"Bodoni Moda",Didot,serif;--ser:"Newsreader",Georgia,serif;--con:"Anton",Impact,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--silver:linear-gradient(180deg,#fff,#d8d7d3 45%,#8d8b86)}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable;scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.6 var(--ser);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.k{font:700 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.wrap{width:min(1180px,calc(100% - 32px));margin:0 auto;position:relative}
+
+/* la città dietro a tutto: spenta, poi accesa */
+.city,.city::after{position:fixed;inset:0;z-index:-2;background:url(https://images.unsplash.com/photo-1649267883103-f6ad38563bea?w=1800&q=60&auto=format&fit=crop) center 70%/cover}
+.city{filter:grayscale(1) brightness(.2)}
+.city2{position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(9,9,9,.35),rgba(9,9,9,.75)),url(https://images.unsplash.com/photo-1649267883103-f6ad38563bea?w=1800&q=60&auto=format&fit=crop) center 70%/cover;opacity:0;transition:opacity 2.6s}
+body.luce .city2{opacity:.62}
+
+/* ---------- barra ---------- */
+.bar{position:fixed;inset:0 0 auto;z-index:40;height:64px;display:flex;align-items:center;gap:30px;padding:0 clamp(14px,2.4vw,34px);background:linear-gradient(rgba(9,9,9,.94),rgba(9,9,9,.72));border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{display:block;font:400 21px/1 var(--con);letter-spacing:.04em}
+.logo small{display:block;font:500 11px/1 var(--mono);color:var(--dim);margin-top:5px;letter-spacing:.06em}
+.logo i{width:32px;height:38px;border:1.5px solid var(--line2);display:grid;grid-template:repeat(3,1fr)/repeat(2,1fr);gap:3px;padding:4px}
+.logo i s{background:#2a2927;transition:background .5s,box-shadow .5s}
+.logo i s.on{background:var(--caldo);box-shadow:0 0 8px var(--caldo)}
+.nav{display:flex;gap:24px;font:500 13px/1 var(--mono);color:var(--mut)}
+.nav a:hover{color:var(--tx)}
+.tools{margin-left:auto;display:flex;gap:2px}
+.tools button{width:44px;height:44px;display:grid;place-items:center;position:relative;color:var(--mut);transition:color .2s}
+.tools button:hover{color:#fff}
+.tools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tools em{position:absolute;right:9px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+@media(max-width:900px){.nav,.hs{display:none!important}}
+
+/* ---------- apertura: il muro delle stanze ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;padding-top:64px;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.wall{display:flex;gap:3px;min-height:0;background:#000}
+.room{position:relative;flex:1 1 0;overflow:hidden;cursor:pointer;background:#050505;transition:flex-grow .9s cubic-bezier(.3,.8,.2,1)}
+.room.on{flex-grow:5.6;cursor:default}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.16) contrast(1.1);transition:filter 1.1s,transform 1.6s cubic-bezier(.2,.8,.2,1);transform:scale(1.03)}
+.room:hover img{filter:grayscale(1) brightness(.34)}
+.room.acc img{filter:brightness(.52) saturate(.85)}
+.room.acc:hover img{filter:brightness(.7)}
+.room.on.acc img{filter:brightness(.92) saturate(1.05);transform:none}
+.room .al{position:absolute;inset:0;opacity:0;transition:opacity 1s;mix-blend-mode:screen;background:radial-gradient(46% 42% at var(--lx) var(--ly),rgba(255,176,88,.62),rgba(255,140,50,.16) 52%,transparent 74%)}
+.room.acc .al{opacity:.5}.room.on.acc .al{opacity:1}
+.room.sfarf img,.room.sfarf .al{animation:sfarf .95s steps(1) both}
+@keyframes sfarf{0%{opacity:.25}8%{opacity:1}14%{opacity:.3}30%{opacity:.35}36%{opacity:1}42%{opacity:.5}58%{opacity:.55}62%,100%{opacity:1}}
+.room .om{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.5),transparent 24%,transparent 44%,rgba(5,5,5,.93))}
+.room .vt{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:16px;transition:opacity .35s}
+.room .vt b{writing-mode:vertical-rl;transform:rotate(180deg);font:400 clamp(20px,1.7vw,27px)/1 var(--con);letter-spacing:.03em;white-space:nowrap}
+.room .vt svg{width:22px;height:22px;color:var(--rc)}
+.room .lu{position:absolute;left:50%;top:0;width:2px;height:74px;margin-left:-1px;background:#4a4742}
+.room .lu::after{content:"";position:absolute;left:50%;bottom:-13px;width:13px;height:17px;margin-left:-6.5px;border-radius:50% 50% 46% 46%;background:#3b3935;transition:background .5s,box-shadow .5s}
+.room.acc .lu::after{background:#ffe2ae;box-shadow:0 0 16px 5px rgba(255,184,103,.75),0 0 60px 20px rgba(255,160,70,.32)}
+.room.on .vt{opacity:0;pointer-events:none}
+.room .ap{position:absolute;left:clamp(20px,2.6vw,44px);bottom:clamp(20px,3.6vh,40px);width:min(560px,calc(100vw - 40px));opacity:0;transform:translateY(14px);transition:opacity .4s,transform .6s;pointer-events:none}
+.room.on .ap{opacity:1;transform:none;transition-delay:.42s;pointer-events:auto}
+.ap .ind{display:flex;align-items:center;gap:9px;font:500 13px/1.3 var(--mono);color:var(--rc);margin-bottom:8px}
+.ap .ind svg{width:18px;height:18px}
+.ap h2{font:500 clamp(38px,4.7vw,70px)/.98 var(--did);letter-spacing:-.01em;text-wrap:balance}
+.ap .q{font:italic 400 clamp(18px,1.45vw,21px)/1.46 var(--ser);margin-top:12px;max-width:31em;text-shadow:0 1px 12px #000}
+.ap .riga{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:17px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:700 13px/1 var(--mono);letter-spacing:.04em;border:1px solid var(--line2);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{border-color:#fff}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}.btn.p:hover{background:#ff3a3f;border-color:#ff3a3f}
+.chi{font:500 13.5px/1.35 var(--mono);color:var(--mut)}.chi b{color:var(--tx);font-weight:500}
+.band{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px clamp(22px,3.4vw,56px);padding:clamp(14px,2.4vh,26px) clamp(18px,2.6vw,44px);background:#080808;border-top:1px solid var(--line2)}
+.band::before{content:"";position:absolute;left:0;top:-2px;height:3px;width:calc(var(--acc,0)/6*100%);background:linear-gradient(90deg,var(--red),var(--caldo));transition:width .9s cubic-bezier(.3,.8,.2,1)}
+.band h1{font:500 clamp(56px,7.8vw,122px)/.86 var(--did);letter-spacing:-.02em;padding-bottom:.08em}
+.band h1 span{color:#35332f;transition:color .9s,text-shadow .9s}
+.band h1 span.on{color:#fbeede;text-shadow:0 0 34px rgba(255,176,88,.5)}
+.band .m{font-size:clamp(16.5px,1.2vw,18.5px);line-height:1.5;color:var(--mut);max-width:33em;text-wrap:pretty}
+.band .m b{color:var(--tx);font-weight:500}
+.band .r{display:flex;gap:10px;align-items:center}
+.giu{width:48px;height:48px;border:1px solid var(--line2);display:grid;place-items:center}
+.giu:hover{border-color:#fff}
+.giu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:giu 1.8s infinite}
+@keyframes giu{50%{transform:translateY(4px)}}
+@media(max-width:1100px){.band{grid-template-columns:auto auto;justify-content:space-between}.band .m{grid-column:1/-1;grid-row:2}}
+@media(max-width:760px){
+ .hero{height:auto;min-height:100svh;grid-template-rows:1fr auto}
+ .wall{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 74px;gap:3px;height:calc(100svh - 64px - 232px);min-height:430px}
+ .room{grid-row:2}.room.on{grid-row:1;grid-column:1/-1}
+ .room .vt{bottom:50%;transform:translate(-50%,50%)}.room .vt b{display:none}.room .vt svg{width:26px;height:26px}
+ .room .lu{height:9px}.room.on .lu{height:64px}
+ .ap h2{font-size:41px}
+ .band{grid-template-columns:1fr auto;gap:10px;padding:14px 20px 18px}.band h1{font-size:19.5vw}.band .m{font-size:17px}
+ .band .r .btn:not(.p){display:none}.band .r{grid-column:1/-1;justify-content:space-between}.band .r .btn{flex:1;justify-content:center}
+}
+
+/* ---------- impianto delle sezioni ---------- */
+.sec{padding:clamp(26px,4vw,52px) 0}
+.box{position:relative;background:linear-gradient(rgba(19,19,20,.97),rgba(13,13,14,.97));border:1px solid var(--line)}
+.box::before,.box::after{content:"";position:absolute;width:15px;height:15px;border:1px solid var(--line2);pointer-events:none}
+.box::before{left:7px;top:7px;border-right:0;border-bottom:0}.box::after{right:7px;bottom:7px;border-left:0;border-top:0}
+.testa{position:relative;text-align:center;padding:36px 18px 26px;overflow:hidden}
+.testa .n{position:relative;z-index:1;width:56px;height:56px;margin:0 auto 14px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;font:italic 500 20px/1 var(--did);background:#0c0c0d}
+.testa .n::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--c);transition:background .6s}
+.testa h2{position:relative;z-index:1;font:500 clamp(31px,3.6vw,50px)/1.06 var(--did);letter-spacing:.05em;text-transform:uppercase;text-wrap:balance}
+.testa p{position:relative;z-index:1;font:italic 400 18px/1.45 var(--ser);color:var(--mut);margin-top:8px}
+.testa::after{content:attr(data-g);position:absolute;left:50%;top:40px;transform:translateX(-50%);font:italic 400 clamp(90px,13vw,176px)/.9 var(--did);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.075);white-space:nowrap}
+
+/* ---------- il Bugle ---------- */
+.bug .cap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px clamp(16px,2.6vw,30px) 14px;border-bottom:3px double var(--line2);font:500 13px/1.3 var(--mono);color:var(--mut)}
+.bug .cap b{font:400 clamp(34px,4.6vw,58px)/1 "UnifrakturMaguntia",serif;color:var(--tx);text-align:center}
+.bug .g{display:grid;grid-template-columns:1.5fr 1fr 1.1fr}
+.bug .g>*{padding:26px clamp(16px,2.2vw,30px) 30px}.bug .g>*+*{border-left:1px solid var(--line)}
+.bug h2{font:500 clamp(29px,2.9vw,41px)/1.08 var(--did);margin:9px 0 14px;text-wrap:balance}
+.bug .art{font-size:18px;line-height:1.6;color:#d6d2ca}
+.bug .art::first-letter{float:left;font:500 66px/.8 var(--did);color:var(--red);padding:7px 10px 0 0}
+.bug .art+.art::first-letter{all:unset}.bug .art+.art{margin-top:.8em}
+.red li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.red li:last-child{border:0}
+.red time{border:1px solid var(--line2);height:52px;display:grid;place-content:center;text-align:center;font:500 21px/1 var(--did)}
+.red time small{display:block;font:500 11px/1 var(--mono);color:var(--mut);margin-top:4px}
+.red h3{font:500 20px/1.2 var(--did)}.red p{font:italic 400 16px/1.42 var(--ser);color:var(--mut);margin-top:3px}
+.ult li{display:grid;grid-template-columns:44px 1fr;gap:13px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.ult li:last-child{border:0}
+.ult img{width:44px;height:44px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.ult h3{font:500 19px/1.2 var(--did)}.ult p{font:500 13px/1.4 var(--mono);color:var(--mut);margin-top:2px}
+@media(max-width:980px){.bug .g{grid-template-columns:1fr}.bug .g>*+*{border-left:0;border-top:1px solid var(--line)}.bug .cap span{display:none}.bug .cap{justify-content:center}}
+
+/* ---------- la scena ---------- */
+.scena .post{display:grid;grid-template-columns:270px 1fr;border-top:1px solid var(--line)}
+.sch{padding:26px;border-right:1px solid var(--line)}
+.sch figure{position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line2)}
+.sch figure::after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.2);pointer-events:none}
+.sch img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.42);transition:filter 2.4s}
+body.luce .sch img{filter:grayscale(.15) brightness(1)}
+.sch h3{font:500 27px/1.08 var(--did);margin-top:16px}
+.sch .al2{font:500 13px/1.5 var(--mono);color:var(--mut);margin-top:6px}
+.sch .al2 b{color:var(--caldo);font-weight:500}
+.txt{padding:clamp(24px,3.6vw,52px) clamp(20px,4.4vw,66px);font-size:clamp(19px,1.5vw,21.5px);line-height:1.7;display:grid;gap:1.05em;align-content:start;color:#8f8b83;transition:color 2.4s}
+.txt>*{max-width:33em}
+body.luce .txt{color:#e6e1d8}
+.txt em{font-style:normal;color:#c9c3b8;transition:color 2.4s}body.luce .txt em{color:#fff6e6}
+.txt .vz{color:#f2eadb!important}
+.scena .piede{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:20px clamp(16px,2.6vw,30px);border-top:1px solid var(--line)}
+@media(max-width:760px){.scena .post{grid-template-columns:1fr}.sch{border:0;padding:22px 20px 0;display:grid;grid-template-columns:112px 1fr;column-gap:18px;align-items:end}.sch h3{grid-column:2;grid-row:1;align-self:end;margin:0 0 58px}.sch .al2{grid-column:2;grid-row:1;margin:0}.sch figure{grid-column:1;grid-row:1}}
+
+/* ---------- nuovi arrivi (come Excelsior) ---------- */
+.cast{padding:26px clamp(14px,2.2vw,26px) 28px}
+.cast header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.cast header h2{font:500 clamp(33px,3.4vw,46px)/1 var(--did)}
+.cast header p{font:italic 400 18px/1.4 var(--ser);color:var(--mut);margin-left:auto}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(218px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.fila::-webkit-scrollbar{display:none}
+.pg{position:relative;scroll-snap-align:start;aspect-ratio:218/330;overflow:hidden;background:#000;border:1px solid var(--line);display:block}
+.pg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.78);transition:filter .8s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pg:hover img,.pg[aria-expanded=true] img{filter:none;transform:scale(1.04)}
+.pg::after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.18);pointer-events:none}
+.pg .n{position:absolute;left:16px;top:15px;font:500 12px/1.5 var(--mono);color:#d8d4cb;z-index:2}
+.pg .n i{display:block;font:italic 400 15px/1.3 var(--did)}
+.pg .t{position:absolute;right:15px;top:15px;z-index:2;background:var(--pc);color:#fff;font:400 13px/1 var(--con);padding:6px 7px;letter-spacing:.03em}
+.pg .d{position:absolute;inset:auto 0 0;padding:70px 16px 17px;background:linear-gradient(transparent,rgba(0,0,0,.92) 58%);z-index:1}
+.pg h3{font:500 25px/1.05 var(--did)}.pg .al2{font:500 12.5px/1.3 var(--mono);color:#cfcac0;margin-top:5px}
+.pg .ts{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,.8,.2,1)}
+.pg .ts>span{overflow:hidden;font:italic 400 16.5px/1.42 var(--ser)}
+.pg .ts b{display:block;font:500 12.5px/1.3 var(--mono);color:var(--caldo);padding-top:11px;margin-bottom:3px}
+.pg:hover .ts,.pg[aria-expanded=true] .ts{grid-template-rows:1fr}
+@media(max-width:760px){.fila{grid-auto-columns:72%}}
+
+/* ---------- sezioni ---------- */
+.sei{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 clamp(14px,2.2vw,26px) 28px}
+.sz{display:block;border:1px solid var(--line);background:var(--p1);transition:border-color .3s}
+.sz:hover{border-color:var(--line2)}
+.sz .f{position:relative;aspect-ratio:16/8.4;overflow:hidden}
+.sz .f img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.5);transition:filter .8s,transform 1.4s}
+.sz:hover .f img,body.luce .sz .f img{filter:grayscale(.1) brightness(.86)}.sz:hover .f img{transform:scale(1.04)}
+.sz .u{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line)}
+.sz .u img{width:36px;height:36px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.sz .u b{display:block;font:500 15.5px/1.25 var(--did);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sz .u span{font:500 12.5px/1.3 var(--mono);color:var(--mut)}
+.sz .x{padding:16px 17px 20px;text-align:right}
+.sz h3{font:500 25px/1.1 var(--did);letter-spacing:.03em}.sz .x p{font:italic 400 16.5px/1.42 var(--ser);color:var(--mut);margin-top:5px}
+@media(max-width:900px){.sei{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.sei{grid-template-columns:1fr}}
+
+/* ---------- le strade: si scorre (come Lunathion) ---------- */
+.vie{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(14px,2.2vw,26px) 28px;scrollbar-width:thin;scrollbar-color:#3a3834 transparent}
+.via{position:relative;flex:none;width:min(76vw,300px);aspect-ratio:3/4.35;overflow:hidden;scroll-snap-align:center;border:1px solid var(--line)}
+.via img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.4);transition:filter .9s,transform 1.4s}
+.via:hover img,body.luce .via img{filter:brightness(.72)}.via:hover img{transform:scale(1.05)}
+.via .d{position:absolute;inset:auto 0 0;padding:80px 20px 20px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+.via h3{font:400 31px/1 var(--con);letter-spacing:.02em}.via p{font:italic 400 17px/1.42 var(--ser);margin-top:9px;color:#ddd8ce}
+.via .c{font:500 13px/1.3 var(--mono);color:var(--caldo);margin-top:11px}
+
+/* ---------- piede ---------- */
+.fine{border-top:1px solid var(--line);background:#080808;margin-top:30px;padding:34px 0 40px}
+.fine .g{display:grid;grid-template-columns:1.3fr 1fr;gap:26px 60px}
+.fine h2{font:500 27px/1.1 var(--did);margin-bottom:9px}.fine p{color:var(--mut)}.fine p b{color:var(--tx);font-weight:500}
+.fine .av{grid-column:1/-1;font-size:15px;color:var(--dim);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:700px){.fine .g{grid-template-columns:1fr}}
+
+/* ---------- account ---------- */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100svh;max-width:none;max-height:none;background:none;color:var(--tx)}
+dialog::backdrop{background:rgba(5,5,5,.9)}
+.conto{height:100%;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
+.conto .fo{position:relative;min-height:38vh;overflow:hidden}.conto .fo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.conto .fo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,#070707),radial-gradient(50% 50% at 40% 45%,rgba(255,176,88,.3),transparent)}
+.conto .me{align-self:center;padding:40px clamp(22px,5vw,80px)}
+.conto h2{font:500 clamp(42px,5vw,72px)/1 var(--did);margin:8px 0 10px}
+.conto li a{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font:500 22px/1.2 var(--did);transition:padding .25s,color .25s}
+.conto li a:hover{padding-left:12px;color:var(--caldo)}
+.conto li span{font:700 13px/1 var(--mono);background:var(--red);padding:6px 8px}
+.chiudi{position:fixed;right:22px;top:16px;width:48px;height:48px;border:1px solid var(--line2);display:grid;place-items:center;background:#0a0a0a}
+.chiudi svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:760px){.conto{grid-template-columns:1fr;grid-template-rows:38vh auto}.conto .fo::after{background:linear-gradient(transparent 40%,#070707)}.conto .me{align-self:start;padding-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="city" aria-hidden="true"></div><div class="city2" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Assemble, in cima"><i id="fin" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s></i><span><b>ASSEMBLE</b><small>Marvel GDR, Terra-616</small></span></a>
+  <nav class="nav" aria-label="Sezioni"><a href="#stasera">Stasera</a><a href="#scena">La scena</a><a href="#cast">Nuovi arrivi</a><a href="#benvenuto">Benvenuto</a><a href="#strade">Le strade</a></nav>
+  <div class="tools">
+    <button class="hs" type="button" aria-label="Cerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+    <button type="button" aria-label="Messaggi, due non letti"><svg viewBox="0 0 24 24"><path d="M3.5 6.500h17v11h-17zM3.5 7l8.5 6.500L20.5 7"/></svg><em></em></button>
+    <button class="hs" type="button" aria-label="Notifiche"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.5 1.500h-15zM10 20.500a2 2 0 0 0 4 0"/></svg></button>
+    <button type="button" id="tutte" aria-pressed="false" aria-label="Accendi tutte le luci"><svg viewBox="0 0 24 24"><path d="M9 17.500h6M10 20.500h4M8.7 14.500C7 13.3 6 11.5 6 9.500a6 6 0 0 1 12 0c0 2-1 3.8-2.7 5V17H8.700z"/></svg></button>
+    <button type="button" id="io" aria-label="Il tuo account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.500c1.2-3.8 4-5.5 7.5-5.500s6.3 1.7 7.5 5.5"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wall" id="wall" aria-label="Sei stanze, una luce per ognuna"></div>
+  <div class="band" id="band">
+    <h1 id="tit" aria-label="Assemble">Assemble</h1>
+    <p class="m" id="msg" aria-live="polite">New York è al buio da ventitré minuti. Accendi una stanza alla volta e guarda chi è già tornato a casa.</p>
+    <div class="r"><a class="btn p" href="#benvenuto">Crea la scheda</a><a class="btn" href="#cast">Chi è libero</a><a class="giu" href="#stasera" aria-label="Scorri giù"><svg viewBox="0 0 18 18"><path d="M9 2v14M3 10l6 6 6-6"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sec" id="stasera"><div class="wrap box bug">
+  <div class="cap"><span>New York, edizione della notte</span><b>Daily Bugle</b><span id="ora">ore 02:17</span></div>
+  <div class="g">
+    <div><p class="k">In prima pagina</p><h2>Ventitré minuti al buio, e nessuno ha rubato niente</h2>
+      <p class="art">Una donna di Harlem racconta di un uomo che ha tenuto fermo un ascensore con le mani, e si è scusato per l’attesa. A Queens qualcuno ha riportato a casa undici persone, una alla volta, passando dai tetti. L’undicesima dice che parlava tantissimo.</p>
+      <p class="art">Il direttore di questo giornale trova tutto molto sospetto. Chi ha visto qualcosa è pregato di scriverci. Chi ha fatto qualcosa, di firmarsi.</p></div>
+    <div><p class="k">Dalla redazione</p><ul class="red">
+      <li><time>01<small>gen</small></time><div><h3>Si apre</h3><p>Tutti i volti sono ancora liberi. Quasi tutti.</p></div></li>
+      <li><time>28<small>dic</small></time><div><h3>Le schede in anteprima</h3><p>Chi arriva prima sceglie prima.</p></div></li>
+      <li><time>24<small>dic</small></time><div><h3>Il Manuale è pronto</h3><p>Si legge in un caffè. Uno lungo.</p></div></li></ul></div>
+    <div><p class="k">Ultimi messaggi</p><ul class="ult" id="ult"></ul></div>
+  </div></div>
+</section>
+
+<section class="sec" id="scena"><div class="wrap box scena">
+  <header class="testa" data-g="Buio"><span class="n">01</span><h2>Voglio che torni la luce</h2><p>Upper West Side, il bagno di casa Kaplan. Billy e Teddy, stanotte.</p></header>
+  <article class="post"><div class="sch"><figure><img alt="" loading="lazy" data-f="1681404141874-633aa2de7c76" data-w="500"></figure><h3>Billy Kaplan</h3><p class="al2"><b>Wiccan</b><br>Giovani Vendicatori<br>Se lo dice tre volte, succede</p></div>
+    <div class="txt"><p>«Non in casa» aveva detto sua madre, e Billy è piuttosto sicuro che parlasse dei fulmini.</p>
+      <p>Teddy è seduto sul bordo della vasca con la maglietta strappata sulla spalla. Tiene la torcia del telefono tra i denti, perché le mani gli servono per far finta che non gli faccia male. Non è bravo a far finta.</p>
+      <p><em>«Te l’avevo detto che cadeva a sinistra»</em> dice Billy, e passa il disinfettante su un taglio che si sta già chiudendo da solo. Continua lo stesso. Finché ha qualcosa da fare con le mani, può non guardarlo in faccia.</p>
+      <p>La torcia muore. Per un po’ ci sono solo loro due, e la pioggia nel cortile.</p>
+      <p>Billy abbassa la voce, come si fa con le cose che possono succedere davvero.</p>
+      <p class="vz" id="tre">«Voglio che torni la luce. Voglio che torni la luce. Voglio che torni la luce.»</p></div></article>
+  <article class="post"><div class="sch"><figure><img alt="" loading="lazy" data-f="1618051236338-32cd7d37ee8f" data-w="500"></figure><h3>Teddy Altman</h3><p class="al2"><b>Hulkling</b><br>Giovani Vendicatori<br>Può sembrare chiunque</p></div>
+    <div class="txt"><p>Prima la lampadina del bagno. Poi il corridoio, la cucina, la radio a metà di una canzone. Poi, una finestra alla volta, tutto il palazzo di fronte.</p>
+      <p>Teddy non guarda fuori. Quando è stanco gli occhi gli diventano verdi, e adesso sono verdi.</p>
+      <p><em>«Potevi accenderne una sola.»</em></p><p><em>«Non so farlo piano.»</em></p>
+      <p><em>«No»</em> dice Teddy, e gli toglie di mano il cotone, il disinfettante, la scusa. <em>«Per fortuna.»</em></p></div></article>
+  <div class="piede"><a class="btn p" href="#scena">Leggi le altre 17 risposte</a><span class="chi">Scrivono <b>Livia</b> e <b>Marco</b></span></div>
+</div></section>
+
+<section class="sec" id="cast"><div class="wrap box cast"><header><h2>Nuovi arrivi</h2><p>Toccane uno: ti fa vedere cosa ha in tasca.</p></header><div class="fila" id="fila"></div></div></section>
+
+<section class="sec" id="benvenuto"><div class="wrap box"><header class="testa" data-g="Benvenuto"><span class="n">02</span><h2>Benvenuto</h2><p>Prima di uscire, lascia detto chi sei</p></header><div class="sei" id="sei"></div></div></section>
+
+<section class="sec" id="strade"><div class="wrap box"><header class="testa" data-g="Fuori"><span class="n">03</span><h2>Le strade</h2><p>Qui si gioca. Scorri di lato e scegli dove uscire</p></header><div class="vie" id="vie" tabindex="0" aria-label="Le zone di gioco"></div></div></section>
+</main>
+
+<footer class="fine"><div class="wrap g">
+  <div><h2>Ancora svegli</h2><p><b>Livia</b>, <b>Marco</b>, <b>Skylark</b> e altri quattro. Nove ospiti stanno leggendo e fanno finta di niente.</p></div>
+  <div><h2>Finora</h2><p>412 messaggi, 38 scene, 19 personaggi. L’ultimo arrivato è <b>Kitty Pryde</b>, dal muro.</p></div>
+  <p class="av">Mockup di un GDR amatoriale e non ufficiale: messaggi, nomi degli utenti e numeri sono inventati. Marvel e i suoi personaggi appartengono ai rispettivi proprietari. Foto da Unsplash, i volti sono segnaposto.</p>
+</div></footer>
+
+<dialog id="conto" aria-label="Il tuo account"></dialog>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const U = (i, w = 900) => `https://images.unsplash.com/photo-${i}?w=${w}&q=70&auto=format&fit=crop`;
+$$('img[data-f]').forEach(i => i.src = U(i.dataset.f, i.dataset.w));
+/* simboli originali, gli stessi di The Pulse */
+const G = {
+  df: '<path d="M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  av: '<path d="M12 2.800l2.6 5.9 6.4.6-4.9 4.3 1.5 6.300L12 16.600l-5.6 3.3 1.5-6.300L3 9.300l6.4-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  ff: '<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5.5" r="2.6"/><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M10.7 7.8 6.3 15.700M13.3 7.800l4.4 7.900M7.6 18h8.8"/></g>',
+  x: '<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/><path d="M12 12l6.4-6.4"/></g><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+  ms: '<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.500S22 12 22 12s-3.8 6.5-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></g>',
+  qn: '<path d="M3 11.5 12 4l9 7.500M5.5 10v10h13V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'
+};
+const g = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg>`;
+
+/* ---------- le sei stanze ---------- */
+const ST = [
+  { k: 'df', c: '#ff4d4d', n: 'Josie’s', d: 'Hell’s Kitchen', img: '1605472878388-32446ae9a869', l: ['50%', '30%'], q: 'Matt ordina il solito. Foggy gli guarda le nocche, non chiede niente, e paga lui.', w: 'Matt, Foggy e Karen', m: 'A <b>Josie’s</b> non se n’erano nemmeno accorti: lì è sempre buio.' },
+  { k: 'av', c: '#e9b550', n: 'La Torre, sala comune', v: 'Avengers Tower', d: 'Avengers Tower, Midtown', img: '1621275471769-e6aa344546d5', l: ['34%', '34%'], q: 'Tony ha ordinato per dodici. Sono in cinque. Nessuno parla, e per una volta va bene così.', w: 'Tony, Natasha, Clint, Bruce, Steve', m: 'Alla <b>Torre</b> il generatore è partito in quattro secondi. Tony dice che è inaccettabile.' },
+  { k: 'ff', c: '#6aa8ff', n: 'La cucina al piano 35', v: 'Baxter Building', d: 'Baxter Building, Madison Avenue', img: '1610410863509-aa6ee0b12d76', l: ['62%', '44%'], q: 'Ben lascia accesa la luce per chi rientra tardi. Se glielo chiedi, è un contatto difettoso.', w: 'Ben e Sue, Johnny in ritardo', m: 'Al <b>Baxter</b> Johnny si è offerto di fare da candela. Ha votato contro anche Sue.' },
+  { k: 'x', c: '#b3a2ff', n: 'La biblioteca', v: 'Istituto Xavier', d: 'Istituto Xavier, Westchester', img: '1596507457972-0ab33221e1cf', l: ['56%', '30%'], q: 'Una partita aperta da undici anni, e tocca a Erik. Charles ha detto a tutti di non toccare i pezzi.', w: 'Charles, Kitty e chi non dorme', m: 'All’<b>Istituto</b> metà degli studenti vede benissimo al buio. L’altra metà lo sta scoprendo.' },
+  { k: 'ms', c: '#ff9a4d', n: 'Il Sanctum', v: 'Sanctum Sanctorum', d: '177A Bleecker Street', img: '1728506972831-193841eb2961', l: ['50%', '40%'], q: 'Wong serve il tè in due tazze. Nella stanza c’è solo Stephen, per adesso.', w: 'Stephen e Wong', m: 'Al <b>Sanctum</b> le candele si sono accese da sole. Un minuto prima del blackout.' },
+  { k: 'qn', c: '#7fcf9a', n: 'Casa di May', d: 'Forest Hills, Queens', img: '1790950231458-27d8c48a4a05', l: ['72%', '34%'], q: 'May ha lasciato un piatto in più e la finestra socchiusa. Non si sa mai da dove entra.', w: 'May, e un posto a tavola', m: '' }
+];
+const wall = $('#wall'), acc = new Set(), tit = $('#tit'), msg = $('#msg');
+tit.innerHTML = [...'Assemble'].map(l => `<span aria-hidden="true">${l}</span>`).join('');
+wall.innerHTML = ST.map((s, i) => `<article class="room" data-i="${i}" style="--rc:${s.c};--lx:${s.l[0]};--ly:${s.l[1]}" tabindex="0" role="button" aria-label="Accendi: ${s.v || s.n}"><img src="${U(s.img, 1500)}" alt=""><i class="al"></i><i class="om"></i><i class="lu"></i><div class="vt"><b>${s.v || s.n}</b>${g(s.k)}</div><div class="ap"><p class="ind">${g(s.k)}${s.d}</p><h2>${s.n}</h2><p class="q">${s.q}</p><div class="riga"><a class="btn" href="#strade">Entra nella scena</a><span class="chi">Dentro: <b>${s.w}</b></span></div></div></article>`).join('');
+const rooms = $$('.room', wall), fin = $$('#fin s');
+function accendi(i, primo) {
+  const r = rooms[i], nuovo = !acc.has(i); rooms.forEach((x, k) => x.classList.toggle('on', k === i)); root.style.setProperty('--c', ST[i].c);
+  if (nuovo) { acc.add(i); r.classList.add('acc', 'sfarf'); setTimeout(() => r.classList.remove('sfarf'), 1000); fin[i].classList.add('on'); const n = acc.size; $('#band').style.setProperty('--acc', n); const L = $$('span', tit); L.forEach((l, k) => l.classList.toggle('on', k < Math.round(n / 6 * 8)));
+    if (n === 6) { luce(); msg.innerHTML = '<b>Ci sono tutti.</b> Manca solo una stanza con la luce spenta, ed è la tua.'; $('#tutte').setAttribute('aria-pressed', 'true'); }
+    else if (!primo) msg.innerHTML = ST[i].m || 'A <b>Queens</b> May aveva già le candele pronte. Ha chiesto solo se qualcuno ha mangiato.'; }
+}
+const luce = () => document.body.classList.add('luce');
+wall.addEventListener('click', e => { const r = e.target.closest('.room'); if (r && !e.target.closest('a')) accendi(+r.dataset.i); });
+wall.addEventListener('keydown', e => { const r = e.target.closest('.room'); if (!r) return; if (e.key === 'Enter' || e.key === ' ') { if (e.target.closest('a')) return; e.preventDefault(); accendi(+r.dataset.i); } const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = (+r.dataset.i + d + 6) % 6; rooms[n].focus(); } });
+$('#tutte').onclick = () => { let t = 0; ST.forEach((_, i) => { if (!acc.has(i)) setTimeout(() => accendi(i), t += calmo ? 0 : 260); }); if (acc.size === 6) { document.body.classList.toggle('luce'); } if (scrollY > innerHeight * .6) luce(); };
+rooms[0].classList.add('on'); setTimeout(() => accendi(0, true), calmo ? 0 : 1100);
+
+/* quando Billy lo dice tre volte, torna la luce in tutta la pagina */
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { setTimeout(luce, 900); o.disconnect(); } }, { rootMargin: '0px 0px -34% 0px', threshold: .7 }).observe($('#tre'));
+
+/* ---------- ultimi messaggi ---------- */
+const F = { matt: '1619390613210-3199cdfeed28', felicia: '1605895773434-3579e181bc3e', carol: '1642271040896-1c0ad5ecf785', sue: '1631521835033-612c70a7b794', strange: '1637059880830-59a90102de77', kitty: '1607459731846-449736ccc4f5', billy: '1681404141874-633aa2de7c76', teddy: '1618051236338-32cd7d37ee8f' };
+$('#ult').innerHTML = [['teddy', 'Voglio che torni la luce', 'Teddy, 4 minuti fa'], ['matt', 'Il solito', 'Matt, da Josie’s, 26 minuti fa'], ['kitty', 'Non toccare i pezzi', 'Kitty, a scuola, un’ora fa'], ['sue', 'Contatto difettoso', 'Sue, al Baxter, ieri sera']].map(u => `<li><img src="${U(F[u[0]], 100)}" alt="" loading="lazy"><div><h3>${u[1]}</h3><p>${u[2]}</p></div></li>`).join('');
+
+/* ---------- nuovi arrivi ---------- */
+$('#fila').innerHTML = [
+  ['matt', 'Matt Murdock', 'Daredevil', 'Preso', 'DF', '#e62429', 'Un rosario, una garza, lo scontrino di Josie’s che non ha mai pagato.'],
+  ['felicia', 'Felicia Hardy', 'Gatta Nera', 'Libera', 'IND', '#57534d', 'Un diamante vero, uno finto, e la chiave di casa di qualcuno.'],
+  ['sue', 'Susan Storm', 'Donna Invisibile', 'Presa', 'FF', '#2f6fd0', 'Le chiavi di scorta di tutti. Anche quelle di Victor.'],
+  ['strange', 'Stephen Strange', 'Dottor Strange', 'Libero', 'MS', '#d4661a', 'Una bustina di tè e un orologio fermo da anni, che non fa riparare.'],
+  ['kitty', 'Kitty Pryde', 'Shadowcat', 'Presa', 'X', '#7d68d8', 'Niente. Le cade sempre tutto attraverso.'],
+  ['carol', 'Carol Danvers', 'Capitan Marvel', 'Libera', 'AV', '#b98524', 'Una moneta kree, una gomma da masticare, un biglietto aereo che non le serve.']
+].map((p, i) => `<button type="button" class="pg" aria-expanded="false" style="--pc:${p[5]}"><img src="${U(F[p[0]], 600)}" alt="" loading="lazy"><span class="n">N° 0${i + 1}<i>${p[3]}</i></span><span class="t">${p[4]}</span><span class="d"><h3>${p[1]}</h3><span class="al2" style="display:block">${p[2]}</span><span class="ts"><span><b>In tasca</b>${p[6]}</span></span></span></button>`).join('');
+$('#fila').addEventListener('click', e => { const b = e.target.closest('.pg'); if (b) { const v = b.getAttribute('aria-expanded') !== 'true'; $$('.pg').forEach(x => x.setAttribute('aria-expanded', 'false')); b.setAttribute('aria-expanded', v); } });
+
+/* ---------- benvenuto ---------- */
+$('#sei').innerHTML = [
+  ['Bacheca', 'Avvisi dello staff, eventi, assenze.', '1607459731846-449736ccc4f5', '1601042879364-f3947d3f9c16', 'teddy', 'Si apre il 1° gennaio', 'Skylark, ieri'],
+  ['Presentazioni', 'Prima tu, poi la tua identità segreta.', '', '1720389757972-5fdd2fdf723c', 'kitty', 'Ciao, sono Livia', 'Livia, ieri'],
+  ['Manuale', 'Ambientazione e regole, da leggere con calma.', '', '1697029749544-ffa7f15f9dd0', 'strange', 'Come si tira un dado', 'Skylark, il 24'],
+  ['Schedario', 'Schede approvate, in revisione, risorse.', '', '1779565505100-c7028e61510e', 'sue', 'Susan Storm', 'Skylark, il 23'],
+  ['Prestavolti', 'Volti veri, uno a testa.', '', '1698766902696-e3c98378d400', 'felicia', 'Prenotazioni aperte', 'Noa, il 23'],
+  ['Cercasi legami', 'Un ex, un rivale, un fratello antipatico.', '', '1587397070638-81d3cce10435', 'matt', 'Cerco Foggy, pago in torte', 'Marco, stanotte']
+].map(s => `<a class="sz" href="#benvenuto"><div class="f"><img src="${U(s[3], 700)}" alt="" loading="lazy"></div><div class="u"><img src="${U(F[s[4]], 90)}" alt="" loading="lazy"><div><b>${s[5]}</b><span>${s[6]}</span></div></div><div class="x"><h3>${s[0]}</h3><p>${s[1]}</p></div></a>`).join('');
+
+/* ---------- le strade ---------- */
+$('#vie').innerHTML = [
+  ['Hell’s Kitchen', 'Un avvocato che sente tutto, un quartiere che non dice niente.', '1571366657764-16ca342d3284', '21 scene, 3 aperte a tutti'],
+  ['Midtown', 'Torri accese, ascensori veloci, guai costosi.', '1503694978374-8a2fa686963a', '26 scene, 5 aperte a tutti'],
+  ['Greenwich Village', 'Porte che ieri davano sul bagno e oggi su una spiaggia.', '1772567680655-223774c20c84', '11 scene, 2 aperte a tutti'],
+  ['Queens', 'La linea 7, i tetti bassi, un ragazzo sempre in ritardo.', '1605434305495-b3d880fd0ed0', '14 scene, 4 aperte a tutti'],
+  ['Westchester', 'Dove resta chi non ha un posto dove tornare.', '1603039531759-1a1bbe4f9f94', '13 scene, 1 aperta a tutti'],
+  ['Sopra i tetti', 'Per chi non prende le scale.', '1519687198309-ea5b4e52fc1c', '9 scene, tutte aperte'],
+  ['Fuori città', 'Latveria, Wakanda, Madripoor, e il posto da cui è meglio scrivere.', '1779977474671-da6d5d20a5fa', '8 scene, 2 aperte a tutti'],
+  ['Fuori dal pianeta', 'Asgard, i Kree, e chi doveva tornare per cena.', '1770723965117-cffbc9e307a2', '6 scene, 1 aperta a tutti']
+].map(v => `<a class="via" href="#strade"><img src="${U(v[2], 700)}" alt="" loading="lazy"><div class="d"><h3>${v[0]}</h3><p>${v[1]}</p><p class="c" style="font-style:normal">${v[3]}</p></div></a>`).join('');
+
+/* ---------- account ---------- */
+const conto = $('#conto');
+$('#io').onclick = () => { conto.innerHTML = `<div class="conto"><div class="fo"><img src="${U(F.sue, 1200)}" alt=""></div><div class="me"><p class="k">Stasera sei</p><h2>Susan Storm</h2><p style="color:var(--mut);font-style:italic;margin-bottom:16px">Nessuno ti ha vista rientrare. Come al solito.</p><ul>${[['La tua scheda', ''], ['Tocca a te', 3], ['Messaggi', 2], ['Cambia personaggio', ''], ['Impostazioni', ''], ['Esci', '']].map(a => `<li><a href="#top">${a[0]}${a[1] ? `<span>${a[1]}</span>` : ''}</a></li>`).join('')}</ul></div></div><button type="button" class="chiudi" aria-label="Chiudi"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15"/></svg></button>`; conto.showModal(); };
+conto.addEventListener('click', e => { if (e.target.closest('.chiudi, li a')) { e.preventDefault(); conto.close(); } });
+
+/* l'ora vera di New York */
+const ora = () => $('#ora').textContent = 'ore ' + new Intl.DateTimeFormat('it-IT', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit' }).format(new Date()); ora(); setInterval(ora, 30000);
+}
+</script>
+</body>
+</html>
