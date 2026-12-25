@@ -67,11 +67,12 @@ body.luce .city2{opacity:.62}
 @keyframes sfarf{0%{opacity:.25}8%{opacity:1}14%{opacity:.3}30%{opacity:.35}36%{opacity:1}42%{opacity:.5}58%{opacity:.55}62%,100%{opacity:1}}
 .room .om{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.5),transparent 24%,transparent 44%,rgba(5,5,5,.93))}
 .room .vt{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:16px;transition:opacity .35s}
-.room .vt b{writing-mode:vertical-rl;transform:rotate(180deg);font:400 clamp(20px,1.7vw,27px)/1 var(--con);letter-spacing:.03em;white-space:nowrap}
+.room .vt b{writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);font:400 clamp(20px,1.7vw,27px)/1 var(--con);letter-spacing:.03em;white-space:nowrap}
 .room .vt svg{width:22px;height:22px;color:var(--rc)}
 .room .lu{position:absolute;left:50%;top:0;width:2px;height:74px;margin-left:-1px;background:#4a4742}
 .room .lu::after{content:"";position:absolute;left:50%;bottom:-13px;width:13px;height:17px;margin-left:-6.5px;border-radius:50% 50% 46% 46%;background:#3b3935;transition:background .5s,box-shadow .5s}
 .room.acc .lu::after{background:#ffe2ae;box-shadow:0 0 16px 5px rgba(255,184,103,.75),0 0 60px 20px rgba(255,160,70,.32)}
+.room .vt em{display:none}
 .room.on .vt{opacity:0;pointer-events:none}
 .room .ap{position:absolute;left:clamp(20px,2.6vw,44px);bottom:clamp(20px,3.6vh,40px);width:min(560px,calc(100vw - 40px));opacity:0;transform:translateY(14px);transition:opacity .4s,transform .6s;pointer-events:none}
 .room.on .ap{opacity:1;transform:none;transition-delay:.42s;pointer-events:auto}
@@ -99,9 +100,11 @@ body.luce .city2{opacity:.62}
 @media(max-width:1100px){.band{grid-template-columns:auto auto;justify-content:space-between}.band .m{grid-column:1/-1;grid-row:2}}
 @media(max-width:760px){
  .hero{height:auto;min-height:100svh;grid-template-rows:1fr auto}
- .wall{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 74px;gap:3px;height:calc(100svh - 64px - 232px);min-height:430px}
+ .wall{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 82px;gap:3px;height:calc(100svh - 64px - 232px);min-height:430px}
  .room{grid-row:2}.room.on{grid-row:1;grid-column:1/-1}
- .room .vt{bottom:50%;transform:translate(-50%,50%)}.room .vt b{display:none}.room .vt svg{width:26px;height:26px}
+ .room .vt{bottom:50%;transform:translate(-50%,50%)}.room .vt{gap:7px;margin-top:5px}.room .vt b{display:none}.room .vt svg{width:24px;height:24px;order:-1}.room .vt em{display:block;font:400 13px/1 var(--con);letter-spacing:.03em;color:#d9d4ca}
+ .room.on .om{background:linear-gradient(180deg,rgba(5,5,5,.35),transparent 18%,rgba(5,5,5,.55) 48%,rgba(5,5,5,.95))}
+ .logo small{display:none}
  .room .lu{height:9px}.room.on .lu{height:64px}
  .ap h2{font-size:41px}
  .band{grid-template-columns:1fr auto;gap:10px;padding:14px 20px 18px}.band h1{font-size:19.5vw}.band .m{font-size:17px}
@@ -156,7 +159,7 @@ body.luce .txt{color:#e6e1d8}
 .txt em{font-style:normal;color:#c9c3b8;transition:color 2.4s}body.luce .txt em{color:#fff6e6}
 .txt .vz{color:#f2eadb!important}
 .scena .piede{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:20px clamp(16px,2.6vw,30px);border-top:1px solid var(--line)}
-@media(max-width:760px){.scena .post{grid-template-columns:1fr}.sch{border:0;padding:22px 20px 0;display:grid;grid-template-columns:112px 1fr;column-gap:18px;align-items:end}.sch h3{grid-column:2;grid-row:1;align-self:end;margin:0 0 58px}.sch .al2{grid-column:2;grid-row:1;margin:0}.sch figure{grid-column:1;grid-row:1}}
+@media(max-width:760px){.scena .post{grid-template-columns:1fr}.sch{border:0;padding:22px 20px 0;display:grid;grid-template-columns:112px 1fr;grid-template-rows:1fr auto;column-gap:18px}.sch h3{align-self:end;margin:0}.sch .al2{margin-top:5px}.sch figure{grid-row:1/3}}
 
 /* ---------- nuovi arrivi (come Excelsior) ---------- */
 .cast{padding:26px clamp(14px,2.2vw,26px) 28px}
@@ -317,16 +320,16 @@ const g = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg>`;
 
 /* ---------- le sei stanze ---------- */
 const ST = [
-  { k: 'df', c: '#ff4d4d', n: 'Josie’s', d: 'Hell’s Kitchen', img: '1605472878388-32446ae9a869', l: ['50%', '30%'], q: 'Matt ordina il solito. Foggy gli guarda le nocche, non chiede niente, e paga lui.', w: 'Matt, Foggy e Karen', m: 'A <b>Josie’s</b> non se n’erano nemmeno accorti: lì è sempre buio.' },
-  { k: 'av', c: '#e9b550', n: 'La Torre, sala comune', v: 'Avengers Tower', d: 'Avengers Tower, Midtown', img: '1621275471769-e6aa344546d5', l: ['34%', '34%'], q: 'Tony ha ordinato per dodici. Sono in cinque. Nessuno parla, e per una volta va bene così.', w: 'Tony, Natasha, Clint, Bruce, Steve', m: 'Alla <b>Torre</b> il generatore è partito in quattro secondi. Tony dice che è inaccettabile.' },
-  { k: 'ff', c: '#6aa8ff', n: 'La cucina al piano 35', v: 'Baxter Building', d: 'Baxter Building, Madison Avenue', img: '1610410863509-aa6ee0b12d76', l: ['62%', '44%'], q: 'Ben lascia accesa la luce per chi rientra tardi. Se glielo chiedi, è un contatto difettoso.', w: 'Ben e Sue, Johnny in ritardo', m: 'Al <b>Baxter</b> Johnny si è offerto di fare da candela. Ha votato contro anche Sue.' },
-  { k: 'x', c: '#b3a2ff', n: 'La biblioteca', v: 'Istituto Xavier', d: 'Istituto Xavier, Westchester', img: '1596507457972-0ab33221e1cf', l: ['56%', '30%'], q: 'Una partita aperta da undici anni, e tocca a Erik. Charles ha detto a tutti di non toccare i pezzi.', w: 'Charles, Kitty e chi non dorme', m: 'All’<b>Istituto</b> metà degli studenti vede benissimo al buio. L’altra metà lo sta scoprendo.' },
-  { k: 'ms', c: '#ff9a4d', n: 'Il Sanctum', v: 'Sanctum Sanctorum', d: '177A Bleecker Street', img: '1728506972831-193841eb2961', l: ['50%', '40%'], q: 'Wong serve il tè in due tazze. Nella stanza c’è solo Stephen, per adesso.', w: 'Stephen e Wong', m: 'Al <b>Sanctum</b> le candele si sono accese da sole. Un minuto prima del blackout.' },
-  { k: 'qn', c: '#7fcf9a', n: 'Casa di May', d: 'Forest Hills, Queens', img: '1790950231458-27d8c48a4a05', l: ['72%', '34%'], q: 'May ha lasciato un piatto in più e la finestra socchiusa. Non si sa mai da dove entra.', w: 'May, e un posto a tavola', m: '' }
+  { k: 'df', c: '#ff4d4d', s: 'Josie’s', n: 'Josie’s', d: 'Hell’s Kitchen', img: '1605472878388-32446ae9a869', l: ['50%', '30%'], q: 'Matt ordina il solito. Foggy gli guarda le nocche, non chiede niente, e paga lui.', w: 'Matt, Foggy e Karen', m: 'A <b>Josie’s</b> non se n’erano nemmeno accorti: lì è sempre buio.' },
+  { k: 'av', c: '#e9b550', s: 'Torre', n: 'La terrazza della Torre', v: 'Avengers Tower', d: 'Avengers Tower, Midtown', img: '1621275471769-e6aa344546d5', l: ['34%', '34%'], q: 'Tony ha ordinato per dodici. Sono in cinque. Nessuno parla, e per una volta va bene così.', w: 'Tony, Natasha, Clint, Bruce, Steve', m: 'Alla <b>Torre</b> il generatore è partito in quattro secondi. Tony dice che è inaccettabile.' },
+  { k: 'ff', c: '#6aa8ff', s: 'Baxter', n: 'La cucina al piano 35', v: 'Baxter Building', d: 'Baxter Building, Madison Avenue', img: '1610410863509-aa6ee0b12d76', l: ['62%', '44%'], q: 'Ben lascia accesa la luce per chi rientra tardi. Se glielo chiedi, è un contatto difettoso.', w: 'Ben e Sue, Johnny in ritardo', m: 'Al <b>Baxter</b> Johnny si è offerto di fare da candela. Ha votato contro anche Sue.' },
+  { k: 'x', c: '#b3a2ff', s: 'Xavier', n: 'La biblioteca', v: 'Istituto Xavier', d: 'Istituto Xavier, Westchester', img: '1596507457972-0ab33221e1cf', l: ['56%', '30%'], q: 'Una partita aperta da undici anni, e tocca a Erik. Charles ha detto a tutti di non toccare i pezzi.', w: 'Charles, Kitty e chi non dorme', m: 'All’<b>Istituto</b> metà degli studenti vede benissimo al buio. L’altra metà lo sta scoprendo.' },
+  { k: 'ms', c: '#ff9a4d', s: 'Sanctum', n: 'Il Sanctum', v: 'Sanctum Sanctorum', d: '177A Bleecker Street', img: '1728506972831-193841eb2961', l: ['50%', '40%'], q: 'Wong serve il tè in due tazze. Nella stanza c’è solo Stephen, per adesso.', w: 'Stephen e Wong', m: 'Al <b>Sanctum</b> le candele si sono accese da sole. Un minuto prima del blackout.' },
+  { k: 'qn', c: '#7fcf9a', s: 'May', n: 'Casa di May', d: 'Forest Hills, Queens', img: '1790950231458-27d8c48a4a05', l: ['72%', '34%'], q: 'May ha lasciato un piatto in più e la finestra socchiusa. Non si sa mai da dove entra.', w: 'May, e un posto a tavola', m: '' }
 ];
 const wall = $('#wall'), acc = new Set(), tit = $('#tit'), msg = $('#msg');
 tit.innerHTML = [...'Assemble'].map(l => `<span aria-hidden="true">${l}</span>`).join('');
-wall.innerHTML = ST.map((s, i) => `<article class="room" data-i="${i}" style="--rc:${s.c};--lx:${s.l[0]};--ly:${s.l[1]}" tabindex="0" role="button" aria-label="Accendi: ${s.v || s.n}"><img src="${U(s.img, 1500)}" alt=""><i class="al"></i><i class="om"></i><i class="lu"></i><div class="vt"><b>${s.v || s.n}</b>${g(s.k)}</div><div class="ap"><p class="ind">${g(s.k)}${s.d}</p><h2>${s.n}</h2><p class="q">${s.q}</p><div class="riga"><a class="btn" href="#strade">Entra nella scena</a><span class="chi">Dentro: <b>${s.w}</b></span></div></div></article>`).join('');
+wall.innerHTML = ST.map((s, i) => `<article class="room" data-i="${i}" style="--rc:${s.c};--lx:${s.l[0]};--ly:${s.l[1]}" tabindex="0" role="button" aria-label="Accendi: ${s.v || s.n}"><img src="${U(s.img, 1500)}" alt=""><i class="al"></i><i class="om"></i><i class="lu"></i><div class="vt"><b>${s.v || s.n}</b><em>${s.s}</em>${g(s.k)}</div><div class="ap"><p class="ind">${g(s.k)}${s.d}</p><h2>${s.n}</h2><p class="q">${s.q}</p><div class="riga"><a class="btn" href="#strade">Entra nella scena</a><span class="chi">Dentro: <b>${s.w}</b></span></div></div></article>`).join('');
 const rooms = $$('.room', wall), fin = $$('#fin s');
 function accendi(i, primo) {
   const r = rooms[i], nuovo = !acc.has(i); rooms.forEach((x, k) => x.classList.toggle('on', k === i)); root.style.setProperty('--c', ST[i].c);
@@ -341,7 +344,7 @@ $('#tutte').onclick = () => { let t = 0; ST.forEach((_, i) => { if (!acc.has(i))
 rooms[0].classList.add('on'); setTimeout(() => accendi(0, true), calmo ? 0 : 1100);
 
 /* quando Billy lo dice tre volte, torna la luce in tutta la pagina */
-new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { setTimeout(luce, 900); o.disconnect(); } }, { rootMargin: '0px 0px -34% 0px', threshold: .7 }).observe($('#tre'));
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { document.body.classList.remove('luce'); o.disconnect(); new IntersectionObserver((f, q) => { if (f[0].isIntersecting) { setTimeout(luce, 900); q.disconnect(); } }, { rootMargin: '0px 0px -34% 0px', threshold: .7 }).observe($('#tre')); } }, { rootMargin: '0px 0px -25% 0px' }).observe($('.scena .post'));
 
 /* ---------- ultimi messaggi ---------- */
 const F = { matt: '1619390613210-3199cdfeed28', felicia: '1605895773434-3579e181bc3e', carol: '1642271040896-1c0ad5ecf785', sue: '1631521835033-612c70a7b794', strange: '1637059880830-59a90102de77', kitty: '1607459731846-449736ccc4f5', billy: '1681404141874-633aa2de7c76', teddy: '1618051236338-32cd7d37ee8f' };
@@ -371,9 +374,9 @@ $('#sei').innerHTML = [
 /* ---------- le strade ---------- */
 $('#vie').innerHTML = [
   ['Hell’s Kitchen', 'Un avvocato che sente tutto, un quartiere che non dice niente.', '1571366657764-16ca342d3284', '21 scene, 3 aperte a tutti'],
-  ['Midtown', 'Torri accese, ascensori veloci, guai costosi.', '1503694978374-8a2fa686963a', '26 scene, 5 aperte a tutti'],
+  ['Midtown', 'Torri accese, ascensori veloci, guai costosi.', '1508849789987-4e5333c12b78', '26 scene, 5 aperte a tutti'],
   ['Greenwich Village', 'Porte che ieri davano sul bagno e oggi su una spiaggia.', '1772567680655-223774c20c84', '11 scene, 2 aperte a tutti'],
-  ['Queens', 'La linea 7, i tetti bassi, un ragazzo sempre in ritardo.', '1605434305495-b3d880fd0ed0', '14 scene, 4 aperte a tutti'],
+  ['Queens', 'La linea 7, i tetti bassi, un ragazzo sempre in ritardo.', '1636417372074-1cb593fb9c38', '14 scene, 4 aperte a tutti'],
   ['Westchester', 'Dove resta chi non ha un posto dove tornare.', '1603039531759-1a1bbe4f9f94', '13 scene, 1 aperta a tutti'],
   ['Sopra i tetti', 'Per chi non prende le scale.', '1519687198309-ea5b4e52fc1c', '9 scene, tutte aperte'],
   ['Fuori città', 'Latveria, Wakanda, Madripoor, e il posto da cui è meglio scrivere.', '1779977474671-da6d5d20a5fa', '8 scene, 2 aperte a tutti'],
