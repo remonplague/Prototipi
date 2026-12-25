@@ -1,0 +1,10 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Foto</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#000}#g{display:flex;flex-wrap:wrap}#g>div{position:relative;overflow:hidden}#g iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}</style></head><body><div id="g" aria-hidden="true"></div><p id="st" style="position:fixed;left:-999px;top:0">pronto</p>
+<script>
+{
+const g = document.getElementById('g'), st = document.getElementById('st'); let W = 1560, H = 720, fr = [], ult = '';
+const P = 'https://htmlpreview.github.io/?https://github.com/remonplague/';
+const agisci = (f, a) => { const w = f.contentWindow, d = w.document, i = a.indexOf(':'), k = a.slice(0, i), v = a.slice(i + 1); if (k === 'c') { const e = d.querySelector(v); e && e.click(); return !!e; } if (k === 't') { const e = [...d.querySelectorAll('button,a,[role=button]')].find(x => x.textContent.trim().toLowerCase().includes(v.toLowerCase())); e && e.click(); return !!e; } if (k === 'h') { w.location.hash = v; return 1; } if (k === 'y') { w.scrollTo(0, +v); return w.scrollY; } if (k === 'j') return w.eval(v); };
+const vai = () => { const h = decodeURIComponent(location.hash.slice(1)); if (!h || h === ult) return; ult = h; const m = JSON.parse(h); if (m.p) { g.innerHTML = ''; fr = []; W = m.w || 1560; H = m.h || 720; const col = m.c || 2, s = innerWidth / col / W; m.p.forEach(u => { const b = document.createElement('div'); b.style.cssText = `width:${innerWidth / col}px;height:${H * s}px`; const f = document.createElement('iframe'); f.style.cssText = `width:${W}px;height:${H}px;transform:scale(${s})`; f.src = P + u; b.append(f); g.append(b); fr.push(f); }); st.textContent = 'aperte ' + m.p.length; } if (m.a) { st.textContent = m.a.map(([i, a]) => { try { return i + '=' + JSON.stringify(agisci(fr[i], a)); } catch (e) { return i + '!' + String(e).slice(0, 140); } }).join(' · '); } };
+addEventListener('hashchange', vai); vai();
+}
+</script></body></html>
