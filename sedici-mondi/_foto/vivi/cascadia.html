@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>cascadia</title><style>@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=EB+Garamond&family=Open+Sans&display=swap");
+/* CASCADIA GDR: base in "Colori e stili". Serve quando la grafica vera (cs.css su GitHub) non arriva,
+   per esempio nelle pagine d'errore di ForumFree, che non caricano i riquadri HTML.
+   Quando la grafica arriva, la pagina ha la classe cs-skin e queste regole si spengono da sole. */
+html:not(.cs-skin), html:not(.cs-skin) body{background:#13100d!important}
+html:not(.cs-skin) body{color:#cfc2a9!important;font:400 14px/1.65 "Open Sans",Arial,sans-serif!important}
+html:not(.cs-skin) a{color:#efe4cc!important;text-decoration:none!important}
+html:not(.cs-skin) a:hover{color:#f08a6c!important}
+html:not(.cs-skin) .menuwrap{background:#1a1612!important;border:0!important;border-bottom:1px solid rgba(233,219,190,.12)!important;box-shadow:none!important}
+html:not(.cs-skin) .menuwrap ul.left>li, html:not(.cs-skin) .menuwrap ul.right>li{margin:0 9px!important}
+html:not(.cs-skin) .menuwrap a{color:#a5977f!important;font:600 11px/1 "Open Sans",Arial,sans-serif!important;letter-spacing:.1em;text-transform:uppercase}
+html:not(.cs-skin) .container{max-width:1000px!important;margin:40px auto!important;padding:10px 0 20px!important;background:#1a1612!important;border:1px solid rgba(233,219,190,.12)!important;box-shadow:0 0 80px rgba(0,0,0,.6)!important}
+html:not(.cs-skin) ul.nav{display:flex;justify-content:center;gap:10px;list-style:none;padding:0;margin:10px 0!important;background:none!important;font:600 11px/1 "Open Sans",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+html:not(.cs-skin) ul.nav img{display:none}
+html:not(.cs-skin) .skin_tbl, html:not(.cs-skin) li.post{background:#211b16!important;border:1px solid rgba(233,219,190,.12)!important;border-radius:0!important;box-shadow:none!important;color:#cfc2a9!important}
+html:not(.cs-skin) table.mback, html:not(.cs-skin) .mback td, html:not(.cs-skin) .mainbg, html:not(.cs-skin) .title, html:not(.cs-skin) .title2, html:not(.cs-skin) .sunbar, html:not(.cs-skin) .Item, html:not(.cs-skin) .Sub{background:none!important;border-color:rgba(233,219,190,.12)!important;color:#cfc2a9!important}
+html:not(.cs-skin) .mtitle, html:not(.cs-skin) .mtitle a{display:block;padding:14px 0 4px;text-align:center;font:400 46px/1.1 "UnifrakturMaguntia",Georgia,serif!important;text-transform:lowercase;color:#efe4cc!important;text-shadow:0 0 14px rgba(255,255,255,.28),0 0 2px rgba(255,255,255,.35)}
+html:not(.cs-skin) .big_list>li{background:#1a1612!important;border:1px solid rgba(233,219,190,.12)!important;margin:0 0 6px!important}
+html:not(.cs-skin) .big_list .web a, html:not(.cs-skin) .nick a{font:500 18px/1.2 "EB Garamond",Georgia,serif!important;text-transform:uppercase;color:#efe4cc!important}
+html:not(.cs-skin) .desc, html:not(.cs-skin) .zz, html:not(.cs-skin) .when{color:#a5977f!important}
+html:not(.cs-skin) li.post table.color td{font:400 17px/1.75 "EB Garamond",Georgia,serif!important;color:#cfc2a9!important;background:none!important}
+html:not(.cs-skin) input, html:not(.cs-skin) textarea, html:not(.cs-skin) select{background:#13100d!important;color:#cfc2a9!important;border:1px solid rgba(233,219,190,.22)!important;border-radius:0!important;box-shadow:none!important}
+html:not(.cs-skin) input[type=submit], html:not(.cs-skin) input[type=button], html:not(.cs-skin) button.forminput{background:#efe4cc!important;color:#13100d!important;border:0!important;padding:8px 16px!important;font:700 11px/1 "Open Sans",Arial,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+html:not(.cs-skin) .quote, html:not(.cs-skin) .code{background:#1a1612!important;border:1px solid rgba(233,219,190,.12)!important;border-left:2px solid #d8573c!important;color:#cfc2a9!important}
+html:not(.cs-skin) .msg{max-width:640px!important;margin:30px auto!important}
+html:not(.cs-skin) .msg ul.list{list-style:none;margin:0;padding:22px 28px!important;text-align:center;font:400 17px/1.7 "EB Garamond",Georgia,serif}
+html:not(.cs-skin) .msg .alert{margin:0 0 16px;padding:12px 16px;background:#1a1612!important;border:1px solid rgba(233,219,190,.22);border-left:2px solid #d8573c;color:#efe4cc!important}
+html:not(.cs-skin) .msg ul.list ul{list-style:none;padding:0;font:600 11px/2.1 "Open Sans",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+html:not(.cs-skin) .darkbar{background:none!important;border:0!important;text-align:center;padding:10px 0 20px!important}
+html:not(.cs-skin) .footer, html:not(.cs-skin) .copyright{background:none!important;color:#7d715f!important}
+</style></head><body id="board" class="admin">
+<!-- CASCADIA GDR: grafica e script arrivano da GitHub (remonplague/Cascadia) tramite jsDelivr, versione 61c7486cda8156773c7577a46ab788f209af2329.
+     Per aggiornare: caricare i file su GitHub e scrivere qui (tre volte) il codice del nuovo commit. -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Cascadia@57715f14310edb52da932065d5b462c22ca562fa/cs-boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Italiana&amp;family=Marcellus&amp;family=Jost:wght@400;500;600&amp;family=Spectral:ital,wght@0,300;0,400;0,500;1,400&amp;display=swap"/>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Cascadia@57715f14310edb52da932065d5b462c22ca562fa/cs.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Cascadia@57715f14310edb52da932065d5b462c22ca562fa/cs.js"></script>
+
+<div class="menuwrap"><ul class="left"><li class="Menu"><a href="/">Home</a></li></ul><ul class="right"><li class="Item"><a class="user1" href="/?act=Profile&amp;MID=1"><span class="nick">Skylark</span></a></li></ul></div>
+<div class="container"><div id="ffHtmlLogoStart"></div>
+<!-- CASCADIA GDR: riquadro vuoto. Tutto il codice sta in cs.js e cs.css su GitHub (remonplague/Cascadia). -->
+
+<div id="ffHtmlLogoEnd"></div><!-- CASCADIA GDR - HOMEPAGE: il concept (l'arrivo, il mondo con mappa, Corti, citta', popoli e sistema, la trama e le domande aperte).
+     Lo disegna cs.js qui dentro; i testi stanno in mondo.js (CS_MONDO e CS_ATLANTE) nel repository remonplague/Cascadia.
+     Lo vedono solo gli amministratori e i nick in CS_CONF.vedono: tutti gli altri vedono le porte chiuse. -->
+<div id="cs-home"></div>
+
+<ul class="board"></ul></div>
+<!-- CASCADIA GDR: riquadro vuoto. La frase in fondo alle pagine la scrive cs.js (CS_MONDO.frasi). -->
+
+</body></html>

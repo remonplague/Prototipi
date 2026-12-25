@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>witcher</title><style>@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap");
+/* LILAC & GOOSEBERRIES - base in "Colori e stili". Serve quando la grafica vera (lg.css su GitHub) non arriva,
+   per esempio nelle pagine d'errore di ForumFree, che non caricano i riquadri HTML.
+   Quando la grafica arriva, la pagina ha la classe um-on e queste regole si spengono da sole. */
+html:not(.um-on), html:not(.um-on) body{background:#0b0b0b!important}
+html:not(.um-on) body{margin:0!important;padding:0!important;color:#e3dfd8!important;font:400 14px/1.6 "Source Serif 4",Georgia,serif!important;text-align:left}
+html:not(.um-on) a{color:#f6f2ea!important;text-decoration:none!important}
+html:not(.um-on) a:hover{color:#e98184!important}
+html:not(.um-on) .menuwrap{position:sticky!important;top:0;z-index:100;display:flex!important;align-items:center;justify-content:space-between;height:54px!important;padding:0 18px!important;background:rgba(11,10,12,.94)!important;border:0!important;border-bottom:1px solid rgba(212,85,90,.26)!important;box-shadow:none!important;width:auto!important}
+html:not(.um-on) .menuwrap ul{display:flex!important;align-items:center;gap:4px;float:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;width:auto!important}
+html:not(.um-on) .menuwrap ul > li{float:none!important;background:none!important;border:0!important}
+html:not(.um-on) .menuwrap ul > li > a{color:#a39e96!important;font:400 10.5px/1 "IBM Plex Mono",monospace!important;letter-spacing:.2em;text-transform:uppercase;background:none!important;border:0!important;padding:0 10px!important}
+html:not(.um-on) .menuwrap li ul{background:#111111!important;border:1px solid rgba(212,85,90,.26)!important}
+html:not(.um-on) .menuwrap .nick{font:italic 400 15px/1 "Playfair Display",serif!important;letter-spacing:0;text-transform:none;color:#f6f2ea!important}
+html:not(.um-on) .menuwrap.Ghost, html:not(.um-on) .Fixed{display:none!important}
+html:not(.um-on) .container{max-width:900px!important;width:auto!important;margin:0 auto!important;padding:24px!important;background:none!important;border:0!important;box-shadow:none!important}
+html:not(.um-on) .container > table:first-of-type{display:none!important}
+html:not(.um-on) .skin_tbl, html:not(.um-on) .mainbg{background:#111111!important;border:1px solid rgba(212,85,90,.2)!important;border-radius:0!important;box-shadow:none!important;color:#e3dfd8!important}
+html:not(.um-on) .mback, html:not(.um-on) .mback td{background:none!important;border:0!important}
+html:not(.um-on) .mtitle, html:not(.um-on) .mback h1, html:not(.um-on) .mback h2{color:#f6f2ea!important;font:italic 400 24px/1.2 "Playfair Display",serif!important;background:none!important;text-shadow:none!important}
+html:not(.um-on) .title, html:not(.um-on) .title2{background:none!important;border:0!important;color:#a39e96!important;font:400 10px/1.4 "IBM Plex Mono",monospace!important;letter-spacing:.2em;text-transform:uppercase}
+html:not(.um-on) ul.nav{background:none!important;border:0!important;text-align:center;font:400 10px/1.4 "IBM Plex Mono",monospace!important;letter-spacing:.2em;text-transform:uppercase}
+html:not(.um-on) ul.nav img{display:none}
+html:not(.um-on) input, html:not(.um-on) select, html:not(.um-on) textarea{background:#0e0e0e!important;color:#f6f2ea!important;border:1px solid rgba(212,85,90,.3)!important;border-radius:0!important}
+html:not(.um-on) input[type=submit], html:not(.um-on) input[type=button]{background:linear-gradient(100deg,#7a2328,#d4555a,#7a2328)!important;color:#0b0b0b!important;border:0!important;padding:8px 16px!important;letter-spacing:.2em;text-transform:uppercase;font:400 11px "IBM Plex Mono",monospace!important}
+html:not(.um-on) .footer{background:none!important;border:0!important;color:#6b665e!important}
+/* la pagina d'errore riempie esattamente uno schermo; i suggerimenti di ForumFree restano sotto */
+html:not(.um-on) body.error .container{min-height:calc(100vh - 54px);display:grid;align-content:center;box-sizing:border-box}
+html:not(.um-on) body.error .container::before{content:"Lilac & Gooseberries";display:block;text-align:center;margin:0 0 6px;font:900 44px/1 "Playfair Display",serif;color:#f6f2ea}
+html:not(.um-on) body.error .container::after{content:"Lilac & Gooseberries \00B7  il Continente, 1262";display:block;text-align:center;margin:10px 0 0;font:400 10px/1 "IBM Plex Mono",monospace;letter-spacing:.34em;text-transform:uppercase;color:#d4555a;order:-1}
+html:not(.um-on) body.error .skin_tbl{max-width:620px;margin:18px auto!important;padding:22px!important;text-align:center;box-shadow:inset 0 0 0 4px #111111,inset 0 0 0 5px rgba(212,85,90,.16)!important}
+</style></head><body id="board" class="admin">
+<!-- LILAC & GOOSEBERRIES - il Continente, 1262. Grafica e script da GitHub (remonplague/Wiedzmin) via jsDelivr, versione 07450648c7c228dae06e076e78e5f13ca22ded43.
+     Per aggiornare: caricare i file su GitHub e scrivere qui il codice del nuovo commit al posto di quello vecchio (tre volte).
+     Prova di una copia nuova: localStorage "um:dev" = "1" e i file in sessionStorage (um-dev-css, um-dev-js). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" id="um-css" href="https://cdn.jsdelivr.net/gh/remonplague/Wiedzmin@07450648c7c228dae06e076e78e5f13ca22ded43/lg.css">
+<script src="https://cdn.jsdelivr.net/gh/remonplague/Wiedzmin@07450648c7c228dae06e076e78e5f13ca22ded43/lg-boot.js"></script>
+<script>(function(){try{if(localStorage.getItem("um:dev")!=="1")return;var c=sessionStorage.getItem("um-dev-css"),j=sessionStorage.getItem("um-dev-js");if(c){var s=document.createElement("style");s.textContent=c;document.head.appendChild(s);var l=document.querySelector("link[href*=\"/Wiedzmin@\"][href$=\"lg.css\"]");if(l)l.disabled=true;}if(j){window.UM={dev:1};var x=document.createElement(String.fromCharCode(115,99,114,105,112,116));x.textContent=j;document.head.appendChild(x);}}catch(e){}})();</script>
+<script src="https://cdn.jsdelivr.net/gh/remonplague/Wiedzmin@07450648c7c228dae06e076e78e5f13ca22ded43/lg.js"></script>
+
+<div class="menuwrap"><ul class="left"><li class="Menu"><a href="/">Home</a></li></ul><ul class="right"><li class="Item"><a class="user1" href="/?act=Profile&amp;MID=1"><span class="nick">Skylark</span></a></li></ul></div>
+<div class="container"><div id="ffHtmlLogoStart"></div>
+<!-- LILAC & GOOSEBERRIES: riquadro vuoto. Tutto il codice sta nei file wz.js e wz.css su GitHub (remonplague/Wiedzmin). -->
+
+<div id="ffHtmlLogoEnd"></div><!-- LILAC & GOOSEBERRIES - HOMEPAGE. Qui si scrivono i testi della prima pagina: il motore li legge e li impagina, il riquadro resta invisibile.
+     data-anno    = l'anno del gioco (1262: un anno prima della caduta di Cintra). Si cambia qui quando la storia va avanti.
+     data-intro   = due righe di benvenuto
+     data-news    = un bando della bacheca (data, titolo, link facoltativo, testo breve): si vedono i primi due
+     data-voce    = una voce di locanda per "Si dice" (data-da = chi la racconta): ogni giorno se ne vedono due a caso
+     data-evento  = facoltativo: un evento che sostituisce la festa fissa (data|nome|link), per esempio 2026-12-21|La caccia al drago|/?t=123 -->
+<div id="um-cfg" hidden>
+<div data-anno="1262"></div>
+<div data-intro><p>Il Continente nel 1262: i re del Nord litigano per i confini, l'Impero di Nilfgaard guarda a nord, i witcher sono sempre meno e i mostri no. Si gioca il canone, con i personaggi dei libri e con i vostri.</p></div>
+<div data-news data-date="11 dicembre" data-title="Il Tomo è aperto" data-href="/?f=65102896">Il manuale si sfoglia come un libro: il Continente nel 1262, le regole e il sistema del gioco di ruolo di The Witcher.</div>
+<div data-news data-date="11 dicembre" data-title="Lo Schedario è aperto" data-href="/?f=65123484">Prenotate un volto nei Prestavolti e scrivete la scheda. I personaggi dei libri si prenotano come gli altri: uno per giocatore, finché c'è posto.</div>
+<div data-voce data-da="un cacciatore di Holopole">Un drago d'oro è stato visto sopra le montagne di Caingorn. Il re Niedamir ha già mandato a chiamare i cavalieri, e i nani.</div>
+<div data-voce data-da="un bardo di passaggio">A Novigrad i preti del Fuoco Eterno hanno arrestato un mercante halfling. Giurano che è un mutaforma. Il mercante giura di no.</div>
+<div data-voce data-da="una lavandaia di Cintra">La regina cerca un witcher. Non dice perché, e nessuno a palazzo ha il coraggio di chiederglielo.</div>
+<div data-voce data-da="un barcaiolo dello Yaruga">Le driadi di Brokilon hanno rimandato indietro l'ultima ambasceria di Verden. A piedi, senza cavalli e senza stivali.</div>
+<div data-voce data-da="un mercante di Gors Velen">Ad Aretuza le allieve sono tornate a dormire con la porta chiusa a chiave. La rettrice non spiega.</div>
+<div data-voce data-da="un vecchio witcher, al bancone">Il contratto dice «un mostro». Non dice quale.</div>
+<div data-voce data-da="detto di locanda">Lillà e uva spina. Ci sono profumi che non si dimenticano, e persone che non si dovrebbero ricordare.</div>
+</div>
+
+<ul class="board"></ul></div>
+<!-- LILAC & GOOSEBERRIES: in fondo a ogni pagina, i titoli di coda: una frase (cambia a ogni visita) e la firma. Stile in wz.css. -->
+<div class="wz-foot"><i aria-hidden="true"></i><div><q>A Cintra anche le pietre ricordano chi le ha messe.</q><small>Lilac &amp; Gooseberries &middot; Cintra &middot; <b data-wz-ic="y">anno 1326</b></small></div><i aria-hidden="true"></i></div>
+
+</body></html>

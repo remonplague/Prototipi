@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>tre-cieli</title><style>@import url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@bde4f3dc5ef1266f40abceb9c0eaee2b5b23f6db/forumfree/font.css');
+/* Tre Cieli - Colori e stili: la base che vive su ForumFree. La grafica completa arriva da GitHub (cieli.css) e mette la classe tc-on sulla pagina.
+   Queste regole valgono quando la grafica completa non c'e': pagine di errore e caricamenti falliti. Niente classi con l'iniziale maiuscola: ForumFree le rinomina.
+   ForumFree altera anche le url(): aggiunge spazi dopo virgole e punti e virgola, spezza %3C/%3E/%3B, toglie http: e mette in minuscolo le stringhe piene di maiuscole.
+   Per questo i font arrivano da forumfree/font.css su GitHub, le icone sono file SVG in forumfree/ su GitHub (icona-*.svg). */
+:root{--tc-ink:#050507; --tc-panel:#0b0b10; --tc-line:rgba(236,228,214,.09); --tc-line2:rgba(236,228,214,.17); --tc-txt:#eee7da; --tc-soft:#c2baab; --tc-mute:#8b8478; --tc-dim:#5f5a52; --tc-gold:#dcc28a; --tc-a:#b6a0ff; --tc-m:#ff5a6c; --tc-i:#6fd09a;
+ --tc-fd:'Cormorant Garamond', Georgia, serif; --tc-ft:'EB Garamond', Georgia, serif; --tc-fu:'Jost', 'Segoe UI', Arial, sans-serif}
+html{background:var(--tc-ink)}
+html:not(.tc-on) body{position:relative; z-index:0; margin:0; background:var(--tc-ink)!important; color:var(--tc-soft); font:400 16px/1.6 var(--tc-ft)}
+html:not(.tc-on) a{color:var(--tc-gold)}
+
+/* ---------- barra del menu di riserva: lo stesso aspetto su ogni pagina, anche senza script ---------- */
+html:not(.tc-on) body > div > .menuwrap{position:fixed; z-index:60; top:0; left:0; right:0; height:64px; box-sizing:border-box; display:flex; align-items:center; justify-content:flex-end; gap:7px; margin:0; padding:0 22px 0 230px; background:linear-gradient(90deg, transparent 20%, rgba(220,194,138,.55), transparent 80%) bottom / 100% 1px no-repeat, linear-gradient(180deg, rgba(5,5,7,.96), rgba(5,5,7,.82)); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--tc-line); text-align:left}
+html:not(.tc-on) body > div > .menuwrap::before{content:'TRE CIELI'; position:absolute; left:26px; top:50%; transform:translateY(-50%); padding-left:47px; font:500 16px/34px var(--tc-fd); letter-spacing:.34em; color:var(--tc-txt); background:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-marchio.svg') left center / 34px 30px no-repeat}
+html:not(.tc-on) body > .menuwrap{height:64px; visibility:hidden}
+html:not(.tc-on) .menuwrap ul{list-style:none; margin:0; padding:0}
+html:not(.tc-on) .menuwrap > ul{display:flex; align-items:center; gap:7px}
+html:not(.tc-on) .menuwrap > ul.right{order:1; padding-right:10px; margin-right:4px; border-right:1px solid var(--tc-line2)}
+html:not(.tc-on) .menuwrap > ul.left{order:2}
+html:not(.tc-on) .menuwrap > ul > li{position:relative; float:none!important}
+html:not(.tc-on) .menuwrap > ul > li > a{display:flex; align-items:center; justify-content:center; width:38px; height:38px; box-sizing:border-box; padding:0!important; overflow:hidden; border:1px solid var(--tc-line); border-radius:50%; background:transparent!important; font-size:0!important; color:var(--tc-soft)!important; text-decoration:none!important; transition:border-color .3s, box-shadow .3s, color .3s}
+html:not(.tc-on) .menuwrap > ul > li > a::before{content:''; width:17px; height:17px; background:currentColor; -webkit-mask:var(--i) center / contain no-repeat; mask:var(--i) center / contain no-repeat}
+html:not(.tc-on) .menuwrap > ul > li > a:hover, html:not(.tc-on) .menuwrap > ul > li:hover > a{border-color:rgba(220,194,138,.55); color:var(--tc-txt)!important; box-shadow:0 0 16px rgba(220,194,138,.25)}
+html:not(.tc-on) .menuwrap > ul > li > a > *{display:none}
+html:not(.tc-on) .menuwrap > ul.left > li:nth-child(1) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-conto.svg'); width:36px; height:42px; border-radius:999px 999px 8px 8px}
+html:not(.tc-on) .menuwrap > ul.left > li:nth-child(2) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-messaggi.svg')}
+html:not(.tc-on) .menuwrap > ul.left > li:nth-child(3) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-discussioni.svg')}
+html:not(.tc-on) .menuwrap > ul.left > li:nth-child(4) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-notifiche.svg')}
+html:not(.tc-on) .menuwrap > ul.left > li:nth-child(5) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-amministrazione.svg')}
+/* la colonna destra e' di ForumFree (crea forum, altri forum, RSS, utenti, aiuto): ForumFree non permette di nasconderla, quindi ha le sue icone */
+html:not(.tc-on) .menuwrap > ul.right > li:not(.menu) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-crea.svg')}
+html:not(.tc-on) .menuwrap > ul.right > li.menu > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-forumfree.svg')}
+html:not(.tc-on) .menuwrap > ul.right > li.rss > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-rss.svg')}
+html:not(.tc-on) .menuwrap > ul.right > li > a[href*="act=Members"]{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-utenti.svg')}
+html:not(.tc-on) .menuwrap > ul.right > li.help > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-aiuto.svg')}
+html:not(.tc-on) .menuwrap > ul > li > ul{display:none; position:absolute; z-index:5; top:48px; right:0; min-width:240px; padding:10px; box-sizing:border-box; background:rgba(11,11,16,.97); border:1px solid var(--tc-line2); border-radius:20px; box-shadow:0 34px 90px rgba(0,0,0,.65)}
+html:not(.tc-on) .menuwrap > ul > li:hover > ul, html:not(.tc-on) .menuwrap > ul > li:focus-within > ul{display:block}
+html:not(.tc-on) .menuwrap > ul > li > ul::before{content:''; position:absolute; left:0; right:0; top:-12px; height:12px}
+html:not(.tc-on) .menuwrap > ul > li > ul a{display:block; padding:10px 10px; border-top:1px solid var(--tc-line); font:500 10px/1.3 var(--tc-fu); letter-spacing:.2em; text-transform:uppercase; color:var(--tc-soft)!important; text-decoration:none!important}
+html:not(.tc-on) .menuwrap > ul > li > ul li:first-child a{border-top:0}
+html:not(.tc-on) .menuwrap > ul > li > ul a:hover{color:var(--tc-txt)!important}
+
+/* ---------- pagine di errore: una finestra ad arco tagliata dal velo, alta esattamente uno schermo ---------- */
+body.error::before{content:''; position:fixed; z-index:-2; inset:0; background:radial-gradient(1px 1px at 12% 22%, rgba(238,231,218,.7), transparent), radial-gradient(1px 1px at 72% 14%, rgba(238,231,218,.6), transparent), radial-gradient(1.5px 1.5px at 84% 62%, rgba(238,231,218,.6), transparent), radial-gradient(1px 1px at 28% 78%, rgba(238,231,218,.5), transparent), radial-gradient(1px 1px at 46% 34%, rgba(238,231,218,.45), transparent), radial-gradient(1px 1px at 91% 86%, rgba(238,231,218,.5), transparent), radial-gradient(1px 1px at 6% 58%, rgba(238,231,218,.5), transparent), radial-gradient(55% 55% at 50% 30%, rgba(155,125,67,.28), transparent 72%), var(--tc-ink)}
+body.error::after{content:''; position:fixed; z-index:-1; top:0; bottom:0; left:50%; width:120px; margin-left:-60px; background:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-crepa.svg') center / 100% 100% no-repeat; opacity:.9}
+body.error .container{position:relative; box-sizing:border-box; min-height:100vh; min-height:100svh; max-width:none!important; display:flex; flex-direction:column; align-items:center; justify-content:center; margin:0!important; padding:84px 20px 30px!important; background:transparent!important; border:0!important; box-shadow:none!important}
+body.error .container > ul.nav{display:none}
+body.error .msg{width:100%}
+body.error .msg .skin_tbl{position:relative; width:min(440px, 92vw); margin:0 auto!important; padding:66px 40px 38px; box-sizing:border-box; text-align:center; background:rgba(8,8,12,.92)!important; border:1px solid var(--tc-line2)!important; border-radius:999px 999px 22px 22px; box-shadow:0 40px 100px rgba(0,0,0,.7), 0 0 80px rgba(220,194,138,.14)}
+body.error .msg .skin_tbl::before{content:''; position:absolute; inset:6px; border:1px solid rgba(238,231,218,.06); border-radius:inherit; pointer-events:none}
+body.error .msg .mback, body.error .msg .mback tbody, body.error .msg .mback tr, body.error .msg .mback td{display:block; width:auto; padding:0; border:0; background:none!important}
+body.error .msg .mback_left, body.error .msg .mback_right{display:none!important}
+body.error .msg .mback_center{font-size:0!important; height:auto!important}
+body.error .msg .mback_center *{display:none}
+body.error .msg .mback_center::before{content:'\2726\00a0\00a0 Messaggio dal velo'; display:block; font:500 10.5px/1 var(--tc-fu); letter-spacing:.36em; text-transform:uppercase; color:var(--tc-soft)}
+body.error .msg .mback_center::after{content:'Il sentiero si perde'; display:block; margin-top:16px; font:300 50px/1 var(--tc-fd); color:var(--tc-txt)}
+body.error .msg .mainbg{padding:0; background:none!important; border:0!important}
+body.error .msg .mainbg ul{list-style:none; margin:0; padding:0}
+body.error .msg .mainbg br{display:none}
+body.error .msg .mainbg ul > li{padding:0; background:none!important; border:0!important}
+body.error .msg .mainbg ul > li::before{content:'Questo sentiero si perde nella nebbia tra i mondi: la pagina potrebbe essere stata spostata o cancellata, oppure non hai il permesso di vederla.'; display:block; margin:16px 0 0; font:italic 400 18px/1.5 var(--tc-ft); color:var(--tc-soft)}
+body.error .msg .mainbg ul ul > li::before{content:none!important}
+body.error .msg .alert{margin:22px 0 0!important; padding:12px 0!important; border:0!important; border-top:1px solid var(--tc-line)!important; border-bottom:1px solid var(--tc-line)!important; background:none!important; font:500 9.5px/1.6 var(--tc-fu)!important; letter-spacing:.16em; text-transform:uppercase; color:var(--tc-mute)!important}
+body.error .msg .mainbg ul > li > div:not(.alert){margin:20px 0 0; padding:0; border:0; font-size:0!important}
+body.error .msg .mainbg ul > li > div:not(.alert) *{font-size:0}
+body.error .msg .mainbg ul ul{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 18px}
+body.error .msg .mainbg ul ul > li{display:inline-block}
+body.error .msg .mainbg ul > li > div:not(.alert) a{display:inline-block; margin:3px 0; font:500 9px/1.4 var(--tc-fu)!important; letter-spacing:.22em; text-transform:uppercase; color:var(--tc-soft)!important; text-decoration:none!important; border:0!important; background:none!important; padding:0!important}
+body.error .msg .mainbg ul > li > div:not(.alert) a:hover{color:var(--tc-gold)!important}
+body.error .msg .mainbg > div{margin:26px 0 0; padding:0; border:0!important; background:none!important}
+body.error .msg .mainbg > div input{padding:14px 24px; border:1px solid rgba(220,194,138,.6)!important; border-radius:999px; background:rgba(220,194,138,.09)!important; color:var(--tc-txt)!important; font:500 10.5px/1 var(--tc-fu); letter-spacing:.26em; text-transform:uppercase; cursor:pointer; clip-path:none!important}
+body.error .msg .mainbg > div input:hover{background:rgba(220,194,138,.2)!important; box-shadow:0 0 28px rgba(220,194,138,.3)}
+body.error .footer{background:none!important; border:0!important; font:400 12px/1.5 var(--tc-fu); color:var(--tc-dim)}
+</style></head><body id="board" class="admin">
+<!-- TRE CIELI v5: grafica e script arrivano da GitHub (remonplague/Tre-Cieli) tramite jsDelivr, fissati al commit d0dacbf. Per aggiornare: cambiare il codice dopo la @ nelle quattro righe che seguono. -->
+<!-- Avvio e ingresso riservato (chi non ha un account vede "Il velo e' chiuso"): cieli-boot.js. La skin: cieli.css, i dati di esempio: cieli-data.js, il motore: cieli.js. -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@41dc853bb4415a3d53ca1fd560ccbe654262f8e7/cieli-boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@41dc853bb4415a3d53ca1fd560ccbe654262f8e7/cieli.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@41dc853bb4415a3d53ca1fd560ccbe654262f8e7/cieli-data.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@41dc853bb4415a3d53ca1fd560ccbe654262f8e7/cieli.js"></script>
+
+<div class="menuwrap"><ul class="left"><li class="Menu"><a href="/">Home</a></li></ul><ul class="right"><li class="Item"><a class="user1" href="/?act=Profile&amp;MID=1"><span class="nick">Skylark</span></a></li></ul></div>
+<div class="container"><div id="ffHtmlLogoStart"></div>
+<!-- TRE CIELI v5: riquadro vuoto. Tutto il codice sta su GitHub (remonplague/Tre-Cieli) e si carica dal riquadro "in cima". -->
+
+<div id="ffHtmlLogoEnd"></div><!-- TRE CIELI - HOMEPAGE. Qui lo staff scrive i contenuti della prima pagina: il motore li legge e li impagina, il riquadro resta invisibile.
+     Le sezioni, gli ultimi messaggi, i numeri, chi e' online e l'ultimo iscritto arrivano da soli dal forum.
+     data-velo        = quante incrinature ha il velo (da 0 a 7)
+     data-incrinatura = il testo di ogni incrinatura, nell'ordine (si legge passando sopra i frammenti)
+     data-stanotte    = cosa succede stanotte in un mondo (ataraxia, midgard, iphraxia): data-titolo, testo dentro
+     data-notizia     = una notizia dello staff: la data nell'attributo, il testo dentro
+     data-varco       = un punto acceso tra i cieli: AM (Ataraxia e Midgard), MI (Midgard e Iphraxia), AI (Ataraxia e Iphraxia), C (evento, al centro); data-titolo, data-chi (stelle), data-href (la giocata), testo dentro
+     data-stella      = una stella della mappa: data-nome, data-epiteto, data-mondo, data-sezione (id), data-razza, data-img (foto Unsplash o indirizzo), data-giocatore, data-x (0-1000), data-y (60-480), data-grandezza (5-7), data-href (la scheda), testo dentro
+     data-legame      = due stelle separate da virgola; data-tipo: amore, alleati, rivali, debito, varco; testo dentro
+     data-esempio     = una riga d'esempio per "Ultime dal velo", mostrata solo finche' il forum ha meno di tre giocate recenti
+     data-staff       = numero dell'account (MID) o nome; data-ruolo; data-img facoltativa
+     data-banner      = un bannerino 88x31 delle alleanze: indirizzo dell'immagine; data-href; data-titolo
+     Le stelle e i legami qui sotto sono d'esempio: si sostituiscono con quelli veri quando le schede vengono approvate. -->
+<div id="tc-cfg" hidden>
+<div data-velo="3"></div>
+<div data-incrinatura>I &#183; La notte dell&#8217;Incrinatura. Il velo si spezza nello stesso istante in tutti e tre i cieli, e per un&#8217;ora nessuna stella &#232; al suo posto.</div>
+<div data-incrinatura>II &#183; Il fiume di Velaris si ferma per un minuto intero. Nella Citt&#224; Vecchia, nello stesso minuto, tutte le insegne si spengono.</div>
+<div data-incrinatura>III &#183; Una stella cade su Velaris dal cielo di Midgard. Si chiama Selene, e ha perso una scarpa.</div>
+<div data-incrinatura>IV &#183; Non ancora. Lo staff lo scriver&#224; con voi.</div>
+<div data-incrinatura>V &#183; Non ancora.</div>
+<div data-incrinatura>VI &#183; Non ancora.</div>
+<div data-incrinatura>VII &#183; Quando il velo arriver&#224; qui, qualcosa attraverser&#224; per sempre.</div>
+<div data-stanotte="ataraxia" data-titolo="Stelle limpide">Una scia luminosa sopra Velaris: qualcuno l&#8217;ha vista cadere nel fiume.</div>
+<div data-stanotte="midgard" data-titolo="Pioggia rossa">Blackout nella Citt&#224; Vecchia. I corrieri non rispondono.</div>
+<div data-stanotte="iphraxia" data-titolo="Fuochi di veglia">Sulle torri di Orynth ardono di verde. Nessuno sa perch&#233;.</div>
+<div data-notizia="16 dicembre">Il velo si incrina ancora: &#232; aperto l&#8217;evento <i>La notte dell&#8217;Incrinatura</i>, in tutti e tre i cieli.</div>
+<div data-notizia="12 dicembre">Aperte le prenotazioni dei volti. Una stella per cielo: al massimo un personaggio per mondo.</div>
+<div data-varco="AM" data-titolo="Una stella caduta a Velaris" data-chi="elowen,selene,kaeryn" data-href="/?f=65123184">Ataraxia e Midgard &#183; aperto tre notti fa</div>
+<div data-varco="MI" data-titolo="Vetro e neon" data-chi="ilian,corvin" data-href="/?f=65123184">Midgard e Iphraxia &#183; aperto ieri</div>
+<div data-varco="AI" data-titolo="Foglie rosse sul Nord" data-chi="caspian,isolde" data-href="/?f=65123184">Ataraxia e Iphraxia &#183; aperto sei notti fa</div>
+<div data-varco="C" data-titolo="La notte dell&#8217;Incrinatura" data-chi="" data-href="/?f=65123185">Evento di trama &#183; tutti e tre i cieli &#183; guidato dallo staff</div>
+<div data-stella="elowen" data-nome="Elowen Vael" data-epiteto="la Fatta di Velaris" data-mondo="ataraxia" data-sezione="65123166" data-razza="Fae Suprema &#183; Fatta" data-img="1636075204407-b60d5ee00d44" data-giocatore="Skylark" data-x="190" data-y="250" data-grandezza="7" data-messaggi="214">Nata umana oltre il Muro, rifatta fae da una magia che nessuno le ha chiesto il permesso di usare.</div>
+<div data-stella="kaeryn" data-nome="Kaeryn Ashveil" data-epiteto="ali di cenere" data-mondo="ataraxia" data-sezione="65123166" data-razza="Guerriero alato" data-img="1589304380370-2f7f69da78b5" data-giocatore="Corvo" data-x="262" data-y="120" data-grandezza="5" data-messaggi="96">Addestra le reclute sui Monti Ramiel e non ha mai perso un duello. Tranne quelli che contano.</div>
+<div data-stella="caspian" data-nome="Caspian Thornvale" data-epiteto="l&#8217;erede delle foglie rosse" data-mondo="ataraxia" data-sezione="65123170" data-razza="Fae Supremo" data-img="1745957014356-a1e867ea303b" data-giocatore="Vesper" data-x="118" data-y="410" data-grandezza="5" data-messaggi="77">Terzo figlio di una casata che conta i figli come pedine. Sorride sempre, soprattutto quando mente.</div>
+<div data-stella="selene" data-nome="Selene Arcieri" data-epiteto="la stella caduta" data-mondo="midgard" data-sezione="65123174" data-razza="Nata dalle stelle &#183; mezza fae" data-img="1720389757972-5fdd2fdf723c" data-giocatore="Skylark" data-x="470" data-y="238" data-grandezza="7" data-messaggi="158">Corriera della Citt&#224; Vecchia, legge i tarocchi per arrotondare. La luce le sale sotto la pelle quando ha paura.</div>
+<div data-stella="ilian" data-nome="Ilian Vesper" data-epiteto="l&#8217;angelo che vende" data-mondo="midgard" data-sezione="65123176" data-razza="Angelo senza legione" data-img="1787045196044-a21278b7e503" data-giocatore="Moth" data-x="590" data-y="130" data-grandezza="5" data-messaggi="63">Ha venduto le piume una a una al Mercato della Carne. Gli restano le ali e pochi scrupoli.</div>
+<div data-stella="dante" data-nome="Dante Morrow" data-epiteto="il lupo senza branco" data-mondo="midgard" data-sezione="65123177" data-razza="Mutaforma &#183; lupo" data-img="1612537550127-24232ea565aa" data-giocatore="Nox" data-x="540" data-y="400" data-grandezza="5" data-messaggi="88">Cacciato dal branco del Bosco della Luna per una colpa che non ha commesso. O quasi.</div>
+<div data-stella="isolde" data-nome="Isolde Varenne" data-epiteto="l&#8217;ultima fiamma" data-mondo="iphraxia" data-sezione="65123180" data-razza="Erede del fuoco &#183; mezza fae" data-img="1636005811079-ea1b09d86e5a" data-giocatore="Skylark" data-x="800" data-y="246" data-grandezza="7" data-messaggi="131">Ultima di una casata del Nord che tutti credono estinta. Il fuoco le obbedisce, il resto meno.</div>
+<div data-stella="corvin" data-nome="Corvin Hale" data-epiteto="il coltello di Rifthold" data-mondo="iphraxia" data-sezione="65123179" data-razza="Assassino" data-img="1578176603894-57973e38890f" data-giocatore="Nox" data-x="868" data-y="402" data-grandezza="5" data-messaggi="74">Il miglior assassino di Rifthold, secondo lui. Il secondo migliore, secondo tutti gli altri.</div>
+<div data-stella="ysolde" data-nome="Ysolde Crowmere" data-epiteto="la strega dalle ali di ferro" data-mondo="iphraxia" data-sezione="65123183" data-razza="Strega" data-img="1648333675371-8fe250de4d33" data-giocatore="Vesper" data-x="905" data-y="140" data-grandezza="5" data-messaggi="52">Cavaliera di viverne di un clan che non perdona. Ha cent&#8217;anni e ne dimostra venti, finch&#233; non sorride.</div>
+<div data-legame="elowen,caspian" data-tipo="rivali">Debito di sangue</div>
+<div data-legame="elowen,kaeryn" data-tipo="alleati">Maestro d&#8217;armi</div>
+<div data-legame="elowen,selene" data-tipo="varco">La stella caduta</div>
+<div data-legame="selene,dante" data-tipo="amore">Un amore che non si dice</div>
+<div data-legame="selene,ilian" data-tipo="debito">Gli deve un favore</div>
+<div data-legame="dante,ilian" data-tipo="rivali">Vecchi conti</div>
+<div data-legame="isolde,corvin" data-tipo="alleati">Lama e fiamma</div>
+<div data-legame="isolde,ysolde" data-tipo="debito">Una promessa di sangue</div>
+<div data-legame="corvin,ysolde" data-tipo="rivali">Si sono gi&#224; incontrati</div>
+<div data-legame="caspian,isolde" data-tipo="varco">Foglie rosse sul Nord</div>
+<div data-legame="ilian,corvin" data-tipo="varco">Vetro e neon</div>
+<div data-legame="kaeryn,caspian" data-tipo="rivali">Non si sopportano</div>
+<div data-esempio="kaeryn" data-dove="Corte della Notte" data-quando="12 min">Una stella caduta a Velaris</div>
+<div data-esempio="corvin" data-dove="Adarlan" data-quando="40 min">Il coltello e il vetro</div>
+<div data-esempio="selene" data-dove="Citt&#224; Vecchia" data-quando="1 ora">La Torre, capovolta</div>
+<div data-esempio="caspian" data-dove="Corte d&#8217;Autunno" data-quando="3 ore">Il banchetto delle foglie rosse</div>
+<div data-esempio="ysolde" data-dove="Eventi di trama" data-quando="3 ore">La notte dell&#8217;Incrinatura</div>
+<div data-esempio="isolde" data-dove="Terrasen" data-quando="5 ore">Cenere su Orynth</div>
+<div data-staff="13171140" data-ruolo="Amministrazione"></div>
+</div>
+
+<ul class="board"></ul></div>
+<!-- TRE CIELI v5: riquadro vuoto. Tutto il codice sta su GitHub (remonplague/Tre-Cieli) e si carica dal riquadro "in cima". -->
+
+</body></html>

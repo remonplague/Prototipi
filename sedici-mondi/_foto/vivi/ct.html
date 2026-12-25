@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>ct</title><style>@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@1&family=Instrument+Sans:wght@400;600&family=Space+Mono&display=swap');
+/* Nota: ForumFree rinomina alcune classi (quelle con l'iniziale maiuscola) in Colori e stili, quindi qui si usano selettori senza quelle classi. */
+/* Crystal Tokyo: la grafica completa arriva da GitHub (ct.css). Questa e' la base di emergenza: vale solo quando quei file non arrivano (html senza .ct-skin) e nelle pagine di errore, dove ForumFree non carica i riquadri HTML. */
+:root {--page: #09080D; --frame: #0C0B11; --panel: #12111A; --panel2: #17151F; --panel3: #1E1B28; --tile: #262233; --head: #09080D; --line: #1D1A26; --line2: #2A2636; --line3: #423C53; --text: #E6E2EE; --text-strong: #FBF9FF; --soft: #CDC7DA; --muted: #A39DB4; --dim: #8B869B; --faint: #6B667C; --gold: #F2A7D0; --gold-text: #F7BDDF; --red: #E58FB8; --radius: 4px; --f-display:'Syne', 'Arial Black', sans-serif; --f-text:'Instrument Sans', 'Segoe UI', Arial, sans-serif; --f-quote:'Syne', 'Arial Black', sans-serif}
+html body {font: 14px/1.6 var(--f-text); color:var(--text); background:var(--page); background-image:none}
+
+/* ---------- base di emergenza ---------- */
+html:not(.ct-skin) body{font:400 14px/1.6 'Instrument Sans','Segoe UI',Arial,'Segoe UI',Arial,sans-serif; color:#E6E2EE; background:#09080D radial-gradient(ellipse 70% 360px at 50% 0, rgba(242,167,208,.13), transparent 70%) no-repeat}
+html:not(.ct-skin) ::selection{background:rgba(242,167,208,.3)}
+html:not(.ct-skin) body>div:has(>.menuwrap){display:flex!important; align-items:center; height:56px; padding:0!important; background:#09080D!important; border-bottom:1px solid #2A2636; box-shadow:0 1px 0 rgba(242,167,208,.55), 0 8px 22px rgba(0,0,0,.35)}
+html:not(.ct-skin) body>div:has(>.menuwrap)::before{content:'Crystal Tokyo'; flex:0 0 auto; margin:0 0 0 22px; font:400 17px/1 'Syne',Georgia,Georgia,serif; letter-spacing:.02em; text-transform:none; color:#FBF9FF}
+html:not(.ct-skin) .menuwrap{background:none!important; border:0!important; box-shadow:none!important}
+html:not(.ct-skin) body>div:has(>.menuwrap)>.menuwrap{flex:1 1 auto; display:flex!important; align-items:center; justify-content:flex-end; gap:6px; height:56px; padding:0 18px!important}
+html:not(.ct-skin) body>.menuwrap{height:56px!important; padding:0!important; overflow:hidden}
+html:not(.ct-skin) body>div:has(>.menuwrap)>.menuwrap>ul{display:flex!important; align-items:center; gap:6px; float:none!important; margin:0!important; padding:0!important}
+html:not(.ct-skin) body>div:has(>.menuwrap)>.menuwrap>ul.right{order:1}
+html:not(.ct-skin) body>div:has(>.menuwrap)>.menuwrap>ul.left{order:2; margin-left:8px!important; padding-left:12px!important; border-left:1px solid #2A2636}
+html:not(.ct-skin) .menuwrap>ul>li{position:relative; float:none!important; margin:0!important; list-style:none}
+html:not(.ct-skin) .menuwrap>ul>li.menu>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #2A2636; border-radius:5px; background:#17151F center/16px no-repeat; font-size:0!important; color:transparent!important; transition:border-color .2s, background-color .2s}
+html:not(.ct-skin) .menuwrap>ul.left>li>a .nick{display:none!important}
+html:not(.ct-skin) .menuwrap>ul>li.menu>a:hover{border-color:#F2A7D0; background-color:#262233}
+html:not(.ct-skin) .menuwrap>ul.left>li:first-child>a{overflow:hidden; border-color:#F2A7D0; border-radius:50%}
+html:not(.ct-skin) .menuwrap>ul.left>li:first-child>a img{display:block; width:34px; height:34px; object-fit:cover}
+html:not(.ct-skin) .menuwrap>ul>li.menu>a em{position:absolute; top:-5px; right:-6px; padding:2px 5px; border-radius:8px; background:#F2A7D0; font:600 9px/1 'Instrument Sans','Segoe UI',Arial,sans-serif!important; font-style:normal; color:#0C0B11!important}
+html:not(.ct-skin) .menuwrap>ul>li.menu>a::before{font:400 17px/1 'Syne',Georgia,serif; color:#CDC7DA; transition:color .2s}
+html:not(.ct-skin) .menuwrap>ul>li.menu>a:hover::before{color:#FBF9FF}
+html:not(.ct-skin) .menuwrap>ul.right>li.menu>a>span{display:none!important}
+html:not(.ct-skin) .menuwrap>ul.left>li:nth-child(2)>a::before{content:'\2726'}
+html:not(.ct-skin) .menuwrap>ul.left>li:nth-child(3)>a::before{content:'\2726'}
+html:not(.ct-skin) .menuwrap>ul.left>li:nth-child(4)>a::before{content:'\2726'}
+html:not(.ct-skin) .menuwrap>ul.left>li:nth-child(5)>a::before{content:'\2726'}
+html:not(.ct-skin) .menuwrap>ul.left>li:nth-child(6)>a::before{content:'\2726'}
+html:not(.ct-skin) .menuwrap>ul.right>li.menu:has(+li.rss)>a::before{content:'\2726'}
+html:not(.ct-skin) .menuwrap>ul.right>li.rss>a::before{content:'\2726'}
+html:not(.ct-skin) .menuwrap>ul.right>li.rss+li.menu>a::before{content:'\2726'}
+html:not(.ct-skin) .menuwrap>ul.right>li:not(.menu)>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #2A2636; border-radius:5px; background:#17151F; font-size:0!important; color:transparent!important; text-decoration:none!important}
+html:not(.ct-skin) .menuwrap>ul.right>li:not(.menu)>a::before{content:'+'; font:300 21px/1 'Instrument Sans','Segoe UI',Arial,sans-serif; color:#CDC7DA}
+html:not(.ct-skin) .menuwrap>ul.right>li:not(.menu)>a:hover{border-color:#F2A7D0}
+html:not(.ct-skin) .menuwrap>ul.right>li:empty{display:none}
+html:not(.ct-skin) .menuwrap>ul.right>li.help>a::before{content:'\2726'}
+html:not(.ct-skin) .menuwrap li ul{background:#12111A!important; border:1px solid #423C53!important; box-shadow:0 16px 34px rgba(0,0,0,.55)!important}
+html:not(.ct-skin) .menuwrap li ul a, html:not(.ct-skin) .menuwrap li ul a span{display:block; padding:7px 12px!important; font:400 13px/1.3 'Instrument Sans','Segoe UI',Arial,'Segoe UI',sans-serif!important; letter-spacing:.02em!important; text-transform:none!important; color:#E6E2EE!important; text-decoration:none!important}
+html:not(.ct-skin) .menuwrap li ul a:hover{background:rgba(242,167,208,.12)!important; color:#FBF9FF!important}
+html:not(.ct-skin) .menuwrap input{width:150px; padding:7px 14px; background:#0C0B11!important; border:1px solid #2A2636!important; border-radius:18px; color:#E6E2EE!important; font:13px 'Instrument Sans','Segoe UI',Arial,sans-serif}
+html:not(.ct-skin) .container{max-width:1180px; background:#0C0B11; border-left:1px solid #1D1A26; border-right:1px solid #1D1A26}
+html:not(.ct-skin) .container a{color:#F7BDDF}
+html:not(.ct-skin) .container a:hover{color:#FBF9FF}
+html:not(.ct-skin) .container>.header{margin:0 0 16px; padding:40px 20px 36px; text-align:center; background:linear-gradient(180deg, #17151F, #09080D) !important; border-bottom:1px solid #2A2636}
+html:not(.ct-skin) .container>h1.header{padding:58px 20px 50px}
+html:not(.ct-skin) .container>.header::before{content:'New York \00B7\20 Il Mondo delle Ombre'; display:block; margin:0 0 14px; font:500 10px/1 'Instrument Sans','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#F7BDDF}
+html:not(.ct-skin) .container>.header::after{content:''; display:block; width:120px; height:1px; margin:18px auto 0; background:linear-gradient(90deg, transparent, #F2A7D0, transparent)}
+html:not(.ct-skin) .container>.header a, html:not(.ct-skin) .container>.header span{background:none!important; font:400 40px/1.1 'Syne',Georgia,Georgia,serif!important; letter-spacing:.12em; text-transform:uppercase; color:#FBF9FF!important; text-decoration:none!important}
+html:not(.ct-skin) .container>h1.header a, html:not(.ct-skin) .container>h1.header span{font-size:46px!important}
+html:not(.ct-skin) .container a{text-decoration:none}
+html:not(.ct-skin) ul.nav{margin:0 14px 12px; font:500 10px/1.6 'Instrument Sans','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#8B869B}
+html:not(.ct-skin) ul.nav img, html:not(.ct-skin) .navsub a img{display:none}
+html:not(.ct-skin) ul.nav a{margin-right:16px}
+html:not(.ct-skin) .navsub .buttons a{display:inline-block; margin:0 0 0 6px; padding:10px 16px; background:#F2A7D0; color:#0C0B11!important; font:600 10px/1 'Instrument Sans','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.ct-skin) .skin_tbl{margin:0 14px 20px; background:#12111A; border:1px solid #2A2636}
+html:not(.ct-skin) table.mback{width:100%; border:0; border-collapse:collapse; background:linear-gradient(90deg, rgba(242,167,208,.18), transparent 60%), #17151F !important}
+html:not(.ct-skin) .mback_left, html:not(.ct-skin) .mback_right{background:none!important; width:0}
+html:not(.ct-skin) .mback_center{padding:15px 18px!important; background:none!important; border-bottom:1px solid #2A2636}
+html:not(.ct-skin) .mtitle, html:not(.ct-skin) .mtitle a, html:not(.ct-skin) .mback_center h1{margin:0; font:400 21px/1.2 'Syne',Georgia,Georgia,serif!important; letter-spacing:.05em; color:#FBF9FF!important; text-transform:none!important; text-decoration:none!important}
+html:not(.ct-skin) .mainbg{background:none!important}
+html:not(.ct-skin) .mback_center{text-align:center}
+html:not(.ct-skin) .board .mback_center{padding:20px 18px 18px!important}
+html:not(.ct-skin) .board .mtitle, html:not(.ct-skin) .board .mtitle a{letter-spacing:.16em!important; text-transform:uppercase!important}
+html:not(.ct-skin) .board .mtitle::after{content:''; display:block; width:60px; height:1px; margin:10px auto 0; background:linear-gradient(90deg, transparent, #F2A7D0, transparent)}
+html:not(.ct-skin) .big_list .aa img{display:none}
+html:not(.ct-skin) .big_list .aa::before{content:''; display:block; width:11px; height:11px; margin:8px auto 0; border:1px solid #F2A7D0; transform:rotate(45deg)}
+html:not(.ct-skin) .big_list .web a{text-decoration:none!important}
+html:not(.ct-skin) .big_list .web a:hover{color:#F7BDDF!important}
+html:not(.ct-skin) .big_list .yy em{font-style:normal; color:#FBF9FF}
+html:not(.ct-skin) .big_list>li{background:none!important; border-color:#1D1A26!important}
+html:not(.ct-skin) .big_list>li:hover{background:#17151F!important}
+html:not(.ct-skin) .big_list .web a{font:400 18px/1.25 'Syne',Georgia,Georgia,serif; color:#FBF9FF!important}
+html:not(.ct-skin) .big_list .desc{font:400 15px/1.5 'Syne',Georgia,Georgia,serif; color:#A39DB4}
+html:not(.ct-skin) .big_list .zz, html:not(.ct-skin) .big_list .zz a, html:not(.ct-skin) .big_list .stats{font-size:11px; color:#8B869B}
+html:not(.ct-skin) li.post{margin:0 0 14px; background:#12111A!important; border:1px solid #2A2636}
+html:not(.ct-skin) li.post td.left{background:#0C0B11!important; border-right:1px solid #1D1A26; color:#A39DB4}
+html:not(.ct-skin) li.post .nick a{font:400 18px/1.2 'Syne',Georgia,Georgia,serif; color:#FBF9FF!important}
+html:not(.ct-skin) li.post td.right, html:not(.ct-skin) li.post table.color td{background:none!important; font:400 17px/1.75 'Syne',Georgia,Georgia,serif; color:#E6E2EE}
+html:not(.ct-skin) .title, html:not(.ct-skin) .darkbar, html:not(.ct-skin) .navsub{background:#17151F!important; border-color:#2A2636!important; color:#A39DB4}
+html:not(.ct-skin) .quote, html:not(.ct-skin) .code{background:#17151F!important; border:0!important; border-left:2px solid #F2A7D0!important; color:#CDC7DA}
+html:not(.ct-skin) .quote_top, html:not(.ct-skin) .code_top{font:500 10px/1.4 'Instrument Sans','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#A39DB4}
+html:not(.ct-skin) .container input[type=text], html:not(.ct-skin) .container input[type=password], html:not(.ct-skin) .container textarea, html:not(.ct-skin) .container select{background:#0C0B11; border:1px solid #2A2636; color:#E6E2EE; font-family:'Instrument Sans','Segoe UI',Arial,sans-serif}
+html:not(.ct-skin) .container input.forminput, html:not(.ct-skin) .container input[type=submit], html:not(.ct-skin) .container input[type=button], html:not(.ct-skin) .container button{padding:10px 20px; border:0; border-radius:0; background:#F2A7D0; color:#0C0B11; font:600 10px/1 'Instrument Sans','Segoe UI',Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.ct-skin) .container input.forminput:hover, html:not(.ct-skin) .container input[type=submit]:hover{filter:brightness(1.12)}
+
+/* ---------- pagine di errore (ForumFree qui non carica i riquadri HTML: vale solo questo foglio) ---------- */
+html:not(.ct-skin) body.error .container{position:relative; margin-top:57px!important; min-height:calc(100vh - 57px); padding-bottom:150px; box-sizing:border-box; background:#0C0B11 radial-gradient(ellipse 60% 420px at 50% 210px, rgba(242,167,208,.16), transparent 70%) no-repeat}
+html:not(.ct-skin) body.error .container::after{content:''; position:absolute; left:0; right:0; bottom:0; pointer-events:none; opacity:.95; height:200px; background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1200 320%22 preserveAspectRatio=%22xMidYMax slice%22%3E%3Cpath fill=%22%23141318%22 d=%22M0 320V188l80-38 70 25 80-55 70 40 80-60 70 50 70-25 80 40 90-70 70 45 80-30 80 40 80-45 80 40 60-25 60 20v180z%22/%3E%3Cpath fill=%22%230F0E12%22 d=%22M0 320v-90l60-20 60 25 80-45 70 35 60-25 70 40 70-25 90 35 80-20 60-25 80 25 80-45 70 30 80-20 80 35 60-20 50 10v100z%22/%3E%3Cpath fill=%22%2309090B%22 d=%22M780 320l20-70 30-14 20-36h50l30 18 20 26 25 76zM846 200v-62l7-14 7 14v62zM866 200v-46l11-12 11 12v46zM891 200v-58l15-16 15 16v58zM924 214v-38l5-9 5 9v38z%22/%3E%3Cpath fill=%22%23060607%22 d=%22M0 320v-70l40-4 50 16 60-4 60 14 40-6 30 54zM330 320l20-50 50-8 70 14 90-6 80 14 120-6 40 42zM975 320l25-40 60-10 60 14 80-8v44z%22/%3E%3C/svg%3E") center bottom / cover no-repeat}
+html:not(.ct-skin) body.error .container>.header{padding:26px 20px 18px!important; margin:0; background:none!important; border:0}
+html:not(.ct-skin) body.error .container>.header a, html:not(.ct-skin) body.error .container>.header span{font-size:26px!important}
+html:not(.ct-skin) body.error .container>.header::before{margin-bottom:10px}
+html:not(.ct-skin) body.error .container>.header::after{margin-top:12px}
+html:not(.ct-skin) body.error .msg{position:relative; z-index:1; max-width:700px; margin:6px auto 0; padding:0 16px; text-align:center}
+html:not(.ct-skin) body.error .msg::before{content:'\2726'; position:relative; z-index:2; display:grid; place-items:center; width:118px; height:118px; margin:34px auto 44px; border-radius:50%; background:radial-gradient(circle at 50% 38%, #F2A7D0 0, #F2A7D0 42%, #F2A7D0 78%, #2A2636 100%); box-shadow:0 0 0 12px #0C0B11, 0 0 0 13px rgba(242,167,208,.6), 0 0 0 26px #0C0B11, 0 0 0 27px rgba(242,167,208,.32), 0 0 0 40px #0C0B11, 0 0 0 41px rgba(242,167,208,.14), 0 24px 70px rgba(242,167,208,.3); font:400 58px/1 'Syne',Georgia,serif; color:#0C0B11; text-shadow:0 2px 0 rgba(0,0,0,.25)}
+html:not(.ct-skin) body.error .msg .skin_tbl{position:relative; margin:0; overflow:hidden; background:linear-gradient(180deg, #17151F, #12111A); border:1px solid #423C53; box-shadow:0 30px 70px rgba(0,0,0,.45); clip-path:polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px)}
+html:not(.ct-skin) body.error .msg .skin_tbl::before{content:''; display:block; height:4px; background:linear-gradient(90deg, transparent, #F2A7D0 14%, #F2A7D0 86%, transparent)}
+html:not(.ct-skin) body.error .msg .skin_tbl::after{content:'\2726'; position:absolute; right:-22px; bottom:-70px; font:400 210px/1 'Syne',Georgia,serif; color:rgba(255,255,255,.03); pointer-events:none}
+html:not(.ct-skin) body.error .msg table.mback{background:none!important}
+html:not(.ct-skin) body.error .msg .mback_center{padding:26px 28px 6px!important; border:0; text-align:center}
+html:not(.ct-skin) body.error .msg .mback_center::before{content:none}
+html:not(.ct-skin) body.error .msg .mtitle{font-size:0!important; line-height:0!important}
+html:not(.ct-skin) body.error .msg .mtitle::before{content:'Rapporto della ronda'; display:block; margin:0 0 12px; font:500 10px/1 'Instrument Sans','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#F7BDDF}
+html:not(.ct-skin) body.error .msg .mtitle::after{content:'Il glamour si \E8\20 incrinato'; display:block; font:400 34px/1.15 'Syne',Georgia,Georgia,serif; letter-spacing:.04em; color:#FBF9FF}
+html:not(.ct-skin) body.error .msg .mainbg{position:relative; z-index:1; padding:0 34px 4px}
+html:not(.ct-skin) body.error .msg ul.list{margin:0; padding:0; list-style:none}
+html:not(.ct-skin) body.error .msg ul.list>li{padding:0; background:none!important; border:0!important; text-align:center; color:#CDC7DA}
+html:not(.ct-skin) body.error .msg ul.list>li>br, html:not(.ct-skin) body.error .msg ul.list .alert br{display:none}
+html:not(.ct-skin) body.error .msg ul.list .alert{margin:0; padding:0; background:none!important; border:0!important; font-size:0!important}
+html:not(.ct-skin) body.error .msg ul.list .alert::before{content:'La pagina che cerchi \E8\20 sparita dietro il Velo, oppure il Conclave non ti ha ancora dato il permesso di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'Syne',Georgia,Georgia,serif; color:#CDC7DA}
+html:not(.ct-skin) body.error .msg ul.list .alert b{display:inline-block; max-width:100%; padding:11px 18px; box-sizing:border-box; border:1px solid rgba(242,167,208,.4); border-left:3px solid #F2A7D0; background:rgba(242,167,208,.08); font:500 14px/1.5 'Instrument Sans','Segoe UI',Arial,sans-serif; color:#FBF9FF}
+html:not(.ct-skin) body.error .msg ul.list .alert b span{font:inherit}
+html:not(.ct-skin) body.error .msg ul.list>li>div:not(.alert){margin:24px 0 0; padding:18px 0 0; border-top:1px solid #2A2636}
+html:not(.ct-skin) body.error .msg ul.list>li>div:not(.alert)>b{display:block; margin-bottom:10px; font:500 9.5px/1 'Instrument Sans','Segoe UI',Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#8B869B}
+html:not(.ct-skin) body.error .msg ul.list>li ul{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0; padding:0; list-style:none}
+html:not(.ct-skin) body.error .msg ul.list>li ul li{margin:0; padding:0; list-style:none}
+html:not(.ct-skin) body.error .msg ul.list>li ul a, html:not(.ct-skin) body.error .msg ul.list>li ul a b{display:inline-block; padding:8px 13px; border:1px solid #423C53; font:500 9.5px/1.2 'Instrument Sans','Segoe UI',Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#CDC7DA!important; text-decoration:none!important; transition:border-color .2s, color .2s}
+html:not(.ct-skin) body.error .msg ul.list>li ul a b{padding:0; border:0}
+html:not(.ct-skin) body.error .msg ul.list>li ul a:hover{border-color:#F2A7D0; color:#FBF9FF!important}
+html:not(.ct-skin) body.error .msg .darkbar{padding:22px 0 26px!important; background:none!important; border:0!important; text-align:center}
+html:not(.ct-skin) body.error .msg .darkbar input{padding:13px 28px!important; font-size:10.5px!important}
+@media (max-width: 600px){html:not(.ct-skin) body.error .msg .mainbg{padding:0 18px 4px} html:not(.ct-skin) body.error .msg .mtitle::after{font-size:27px} html:not(.ct-skin) body.error .msg::before{width:96px; height:96px; font-size:46px}}
+
+/* ---------- Oltre la Foschia: pagina di errore, persi nel Labirinto ---------- */
+html:not(.ct-skin) body.error .msg::before{content:'\2726'!important; font-family:'Syne',Georgia,serif!important; font-weight:700!important; background:radial-gradient(circle at 35% 30%, #2A2636, #0C0B11)!important; border:2px solid #F2A7D0!important; box-shadow:inset 0 0 0 4px #0C0B11, inset 0 0 0 5px rgba(217,192,142,.5), 0 0 40px rgba(242,167,208,.25)!important; color:#F2A7D0!important}
+html:not(.ct-skin) body.error .msg .skin_tbl::after{content:'\2726'!important; font-family:'Syne',Georgia,serif!important}
+html:not(.ct-skin) body.error .msg .skin_tbl::before{height:6px!important; background:#F2A7D0!important; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x}
+html:not(.ct-skin) body.error .msg .mtitle{font-family:'Syne',Georgia,serif!important; font-weight:700!important; text-transform:none!important; letter-spacing:.01em!important}
+html:not(.ct-skin) body.error .msg .mtitle::before{font-family:'Syne',Georgia,serif!important; font-weight:700!important; color:#F2A7D0!important}
+html:not(.ct-skin) body.error .msg .mtitle::after{font-weight:600!important}
+/* la barra di emergenza: legno scuro e meandro */
+html:not(.ct-skin) body>div:has(>.menuwrap){background:linear-gradient(180deg, #1D1A26, #0E0D14)!important; border-bottom:2px solid #423C53!important; box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
+html:not(.ct-skin) body>div:has(>.menuwrap)::before{font-family:'Syne',Georgia,serif!important; font-weight:700!important; letter-spacing:.02em!important; text-transform:none!important; color:#F2A7D0!important}
+html:not(.ct-skin) .menuwrap>ul>li>a, html:not(.ct-skin) .menuwrap>ul>li>a::before{color:#F2A7D0!important}
+</style></head><body id="board" class="admin">
+<!-- CRYSTAL TOKYO: grafica e script arrivano da GitHub (remonplague/Crystal-Tokyo) tramite jsDelivr, versione 634caa18ea18689d162d86a7abe289a12699e2fc. Per aggiornare: caricare i file su GitHub e scrivere qui (quattro volte) il codice del nuovo commit. -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Crystal-Tokyo@f2218cfc99c4b1fdcb19bea2bd963d8b8d847f80/ct-boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;800;900&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;family=Shippori+Mincho:wght@400;600;800&amp;family=DotGothic16&amp;display=swap"/>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Crystal-Tokyo@f2218cfc99c4b1fdcb19bea2bd963d8b8d847f80/ct.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Crystal-Tokyo@f2218cfc99c4b1fdcb19bea2bd963d8b8d847f80/ct.js"></script>
+
+<div class="menuwrap"><ul class="left"><li class="Menu"><a href="/">Home</a></li></ul><ul class="right"><li class="Item"><a class="user1" href="/?act=Profile&amp;MID=1"><span class="nick">Skylark</span></a></li></ul></div>
+<div class="container"><div id="ffHtmlLogoStart"></div>
+<!-- CRYSTAL TOKYO: riquadro vuoto. Tutto il codice sta nei file ct.js e ct.css su GitHub (remonplague/Crystal-Tokyo). -->
+
+<div id="ffHtmlLogoEnd"></div><!-- CRYSTAL TOKYO - HOMEPAGE, seconda versione: la finestra su Tokyo (cielo dell'ora vera, Luna vera con la cicatrice, finestre accese dalle stelle online, pavimento a specchio); il Crystal Channel; l'Ufficio delle Stelle Minori; la Rosa di Cristallo (la citta' e' il menu); la trama (l'Incrinatura e gli orologi); segnalazioni, giocate in onda e chi c'e'; le origini; il Planetario; Fuori orbita. Stile in ct.css, script in ct.js (GitHub: remonplague/Crystal-Tokyo).
+     LO STATO DELLA CITTA' (lo aggiorna lo staff, qui sotto in .v2-state):
+       data-year: l'anno di gioco.
+       data-light: la luce del Cristallo, da 1 a 5 (1 Fioca, 2 Incerta, 3 Stabile, 4 Viva, 5 Piena).
+       data-mirror: i Riflessi, da 1 a 5 (1 Quiete, 2 Sussurri, 3 Avvistamenti, 4 Caccia, 5 Marea).
+       data-phase: la fase dell'Incrinatura, da 1 a 5 (anche nel blocco .ct-phases).
+       data-dome: la frase sullo stato della Cupola.
+       data-gelo: l'orologio del Gelo (es. 3/8). A 7/8 sui bordi del forum compare la brina.
+     GLI OROLOGI: ogni <div class="v2-clock"> ha data-n (nome), data-v (spicchi pieni), data-m (spicchi totali), data-l (ultimo scatto); il testo dentro e' la descrizione.
+     LE SEGNALAZIONI: ogni <li> ha data-c (codice), data-w (quartiere), data-f (numero della sezione), data-g (pericolo 1-3), data-st (aperta, presa, chiusa), data-by (chi l'ha presa o com'e' finita); il testo dentro e' la segnalazione.
+     IL CRYSTAL CHANNEL: ogni <li> di .v2-news e' una notizia (data-k e' l'etichetta); il resto delle notizie lo scrive il forum da solo. -->
+<div class="v2-state" hidden data-year="3027" data-ct-year="3027" data-light="3" data-mirror="3" data-phase="3" data-dome="Tiene, per ora" data-gelo="3/8"></div>
+
+<section class="v2-hero" aria-label="Crystal Tokyo, stanotte">
+<div class="v2-stage">
+<div class="v2-sky" aria-hidden="true"></div>
+<svg class="v2-lattice" viewBox="0 0 1600 800" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="v2lat" x1="0" x2="1"><stop offset="0" stop-color="#ffc2df"/><stop offset=".5" stop-color="#a9d6ff"/><stop offset="1" stop-color="#b6f3e6"/></linearGradient></defs><g></g></svg>
+<div class="v2-windows"></div>
+<div class="v2-moon">
+<svg viewBox="0 0 200 200" role="img" aria-label="La Luna di stanotte, con la cicatrice">
+<defs><clipPath id="v2mclip"><circle cx="100" cy="100" r="94"/></clipPath><filter id="v2soft"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="v2cglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<image href="https://images.unsplash.com/photo-1640871979307-a9ae26aed90b?w=700&amp;h=700&amp;q=72&amp;auto=format&amp;fit=crop" x="-26" y="-26" width="252" height="252" clip-path="url(#v2mclip)" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(1) brightness(1.15) contrast(1.05)"/>
+<circle cx="100" cy="100" r="94" fill="rgba(200,190,255,.08)"/>
+<path class="v2-mshadow" d="" fill="rgba(5,4,12,.9)" filter="url(#v2soft)" clip-path="url(#v2mclip)"/>
+<path class="v2-crack" d="M128 10 L118 38 L131 55 L112 84 L124 103 L104 132 L113 150 L99 178 L104 191"/>
+<path class="v2-crack thin" d="M118 38 L102 44 M112 84 L95 80 L88 92 M124 103 L142 112 M104 132 L88 138 M113 150 L128 160"/>
+</svg>
+</div>
+<div class="v2-title">
+<span class="v2-jp">クリスタル東京 &middot; ANNO 3027</span>
+<h1><span class="a">CRYSTAL</span><span class="b">Tokyo</span></h1>
+<p>Un anno fa il Cristallo d&rsquo;Argento si &egrave; incrinato. Adesso, sotto una Cupola che trema, si accendono le stelle minori: una alla volta, e non sempre al momento giusto.</p>
+<div class="v2-cta"><a class="ct-btn is-main" href="/?f=65102409">Accendi la tua stella</a><a class="ct-btn" href="/?f=65102406">Il Codice d&rsquo;Argento</a><a class="ct-btn" href="#v2-citta">Scendi in citt&agrave;</a></div>
+<p class="v2-anniv" hidden></p>
+</div>
+</div>
+<canvas class="v2-shards" aria-hidden="true"></canvas>
+<div class="v2-horizon" aria-hidden="true"></div>
+<div class="v2-floor" aria-hidden="true"><div class="v2-floor-img"></div><div class="v2-moonpath"></div><div class="v2-whisper">TI VEDIAMO</div></div>
+<p class="v2-wincount" aria-live="polite"></p>
+</section>
+
+<div class="v2-chan" aria-label="Crystal Channel, in onda"><span class="v2-chan-l"><i aria-hidden="true"></i>CRYSTAL CHANNEL</span><div class="v2-chan-run"><div class="v2-ticker"></div></div></div>
+<ul class="v2-news" hidden>
+<li data-k="DALLA REGGENZA">La Cupola si apre: il Registro delle Stelle accetta le prime schede.</li>
+<li data-k="METEO DELLA CUPOLA">Tenuta stabile, possibile tremore al tramonto.</li>
+<li data-k="CLASSIFICA PRISMA">Prism Lullaby sale al numero 3 con &laquo;Luce a rate&raquo;.</li>
+</ul>
+
+<section class="v2-ufficio" id="v2-ufficio" aria-labelledby="v2-uf-h">
+<header class="v2-h"><span class="k">L&rsquo;UFFICIO DELLE STELLE MINORI &middot; PER COMINCIARE</span><h2 id="v2-uf-h">Prima di uscire, <em>passa</em> in ufficio.</h2><p>Regole, schede, volti e notizie: tutto quello che serve prima della prima giocata, in fascicoli ordinati. Quasi ordinati.</p></header>
+<div class="v2-uf-grid">
+<div class="v2-notices">
+<p class="v2-nk">Il Notiziario della Reggenza</p>
+<a class="ct-not" href="/?f=65102392"><time><b>08</b>dic</time><span><b>La Cupola si apre</b><small>Crystal Tokyo apre le porte. Il Cristallo &egrave; incrinato da un anno: tocca a voi scoprire perch&eacute;, e chi lo ha incrinato.</small></span></a>
+<a class="ct-not" href="/?f=65102409"><time><b>08</b>dic</time><span><b>Il Registro accetta schede</b><small>Prenota il volto in Prestavolti, poi scrivi la scheda: fino a sei personaggi per account.</small></span></a>
+<a class="ct-not" href="/?f=65102411"><time><b>08</b>dic</time><span><b>Cercasi costellazioni</b><small>Squadre di Senshi, famiglie ingombranti, rivali e amori: in Richieste e legami.</small></span></a>
+<nav class="ct-quick v2-quick" aria-label="Per cominciare">
+<a href="/?f=65102406"><span class="ct-q-r" data-rune="titania"></span><span><b>Guida per nuove stelle</b><small>Tutto quello che serve prima della prima giocata.</small></span><i>&rarr;</i></a>
+<a href="/?f=65102392" data-ct-cal="1"><span class="ct-q-r" data-rune="haumea"></span><span><b>Calendario della citt&agrave;</b><small>Giocate, turni ed eventi in corso.</small></span><i>&rarr;</i></a>
+<a href="/?f=65102411"><span class="ct-q-r" data-rune="antares"></span><span><b>Cerca la tua costellazione</b><small>Alleati, rivali, amori e promesse di mille anni fa.</small></span><i>&rarr;</i></a>
+</nav>
+</div>
+<div class="v2-folders"></div>
+</div>
+</section>
+
+<section class="v2-citta" id="v2-citta" aria-labelledby="v2-ci-h">
+<header class="v2-h is-row"><div><span class="k">LA ROSA DI CRISTALLO</span><h2 id="v2-ci-h">La citt&agrave; <em>&egrave;</em> il menu.</h2></div><p>Ogni anello &egrave; un quartiere, e ogni quartiere &egrave; una sezione del forum. Passaci sopra per vedere cosa succede laggi&ugrave; stanotte.</p></header>
+<div class="v2-ci-grid"><div class="v2-rose"></div><article class="v2-dcard glass foil" aria-live="polite"></article></div>
+</section>
+
+<section class="v2-trama" aria-labelledby="v2-tr-h">
+<header class="v2-h is-row"><div><span class="k">LA TRAMA &middot; LA AGGIORNA LO STAFF</span><h2 id="v2-tr-h">La storia si muove <em>anche</em> senza di noi.</h2></div><p>Le cinque fasi dell&rsquo;Incrinatura, e quattro orologi: ogni giocata chiusa con un esito fa scattare uno spicchio. Quando un orologio si riempie, succede qualcosa a tutta la citt&agrave;.</p></header>
+<div class="ct-phases" data-ct-phase="3"></div>
+<div class="v2-clocks">
+<div class="v2-clock" data-n="Luce del Cristallo" data-v="5" data-m="8" data-l="&minus;1 &middot; ieri, molo 9">Tiene accesa la Cupola. Scende quando una segnalazione si chiude male.</div>
+<div class="v2-clock" data-n="Il Gelo" data-v="3" data-m="8" data-l="+1 &middot; due notti fa">Avanza di notte. Quando &egrave; pieno, un quartiere esterno finisce sotto il ghiaccio.</div>
+<div class="v2-clock" data-n="I Riflessi" data-v="4" data-m="6" data-l="+1 &middot; oggi, Shinjuku">Sale quando una segnalazione resta aperta pi&ugrave; di sette giorni.</div>
+<div class="v2-clock" data-n="Pazienza della Reggenza" data-v="2" data-m="4" data-l="+1 &middot; tre giorni fa, Shibuya">Si consuma quando le Stelle Libere finiscono sui megaschermi.</div>
+</div>
+</section>
+
+<section class="v2-board" aria-label="Segnalazioni, giocate in onda e chi c'e'">
+<div class="v2-pager">
+<div class="v2-pg-top"><h2>Segnalazioni</h2><span>UFFICIO STELLE MINORI &middot; RETE APERTA</span></div>
+<ul class="v2-sgn">
+<li data-c="#0003" data-w="Quartiere degli Specchi" data-f="65123616" data-g="3" data-st="aperta">Una commessa della Maison Mirage &egrave; uscita dal turno due volte, alle 23:10. La seconda non aveva ombra.</li>
+<li data-c="#0002" data-w="Shibuya Prisma" data-f="65123614" data-g="1" data-st="aperta">Il megaschermo della Prisma 109 trasmette per tre secondi una canzone che non esiste.</li>
+<li data-c="#0001" data-w="Oltre la Cupola" data-f="65123617" data-g="2" data-st="aperta">Luci nel Gelo oltre il varco nord. Qualcuno sta segnalando con uno specchio.</li>
+</ul>
+<p class="v2-note">Le prende chi vuole: &laquo;Prendila&raquo; apre una giocata nel quartiere giusto.</p>
+</div>
+<div class="v2-air glass">
+<div class="ct-latest al-latest"><header class="v2-h is-s"><span class="k">LA FREQUENZA, IL FORUM E LE GIOCATE</span><h2>In onda adesso</h2></header><div class="wg-hub"></div></div>
+<div class="v2-people">
+<div class="ct-roll"><p class="v2-pk">Stelle accese <em data-ct-online-n="1">0</em></p><ul class="ct-roll-l" data-ct-online="1"><li class="is-none">Si accendono le stelle&hellip;</li></ul></div>
+<div class="ct-new"><p class="v2-pk">Ultime stelle</p><ul class="ct-new-l" data-ct-new="1"><li class="is-none">Il Registro &egrave; ancora bianco.</li></ul></div>
+<div class="ct-staff"><p class="v2-pk">La Reggenza</p><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
+</div>
+</div>
+</section>
+
+<section class="v2-origini ct-peoples" aria-label="Le origini di Crystal Tokyo">
+<header class="v2-h is-row"><div><span class="k"><b data-ct-total="1">0</b> PERSONAGGI NEL REGISTRO DELLE STELLE</span><h2>Le origini</h2></div><p>Senshi, Cristallini, Lunariani, Mau, Esuli e Incrinati: chi vive sotto la Cupola, contato uno per uno.</p></header>
+<div class="ct-census" data-ct-census="1"></div>
+</section>
+
+<section class="v2-plan" id="v2-planetario" aria-labelledby="v2-pl-h">
+<header class="v2-h is-row"><div><span class="k">IL PLANETARIO &middot; <b data-v2-free="1">18</b> STELLE LIBERE</span><h2 id="v2-pl-h">Diciotto stelle minori. <em>Una</em> potrebbe essere tua.</h2></div><p>Ogni Astro sceglie una sola Senshi. Quelli accesi sono gi&agrave; presi: scegli tra quelli spenti, o proponine uno nuovo alla Reggenza.</p></header>
+<div class="v2-orrery glass"></div>
+</section>
+
+<section class="v2-fuori" aria-labelledby="v2-fo-h">
+<header class="v2-h is-row"><div><span class="k">FUORI ORBITA &middot; FUORI ONDA</span><h2 id="v2-fo-h">Senza trasformazioni.</h2></div><p>Chiacchiere, giochi, forum amici e storie concluse. Qui si parla da giocatori, non da personaggi.</p></header>
+<div class="v2-stickers"></div>
+<div class="v2-partners"></div>
+</section>
+
+<p class="v2-sunset">Stasera la Cupola trema alle <b data-v2-sunset="1">--:--</b>, ora di Tokyo.</p>
+
+<ul class="board"></ul></div>
+<!-- CRYSTAL TOKYO: in fondo a ogni pagina, una frase (cambia a ogni visita) e la firma. Stile in ct.css. -->
+<div class="ct-foot"><i aria-hidden="true"></i><svg class="ct-foot-r ct-astro" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l3.5 12.5L36 20l-12.5 3.5L20 36l-3.5-12.5L4 20l12.5-3.5z"/></svg><div><q>Il Cristallo si &egrave; incrinato una volta. Nessuno ha promesso che non succeder&agrave; di nuovo.</q><small>Crystal Tokyo &middot; anno <b data-c="y">3027</b></small></div><svg class="ct-foot-r ct-astro" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l3.5 12.5L36 20l-12.5 3.5L20 36l-3.5-12.5L4 20l12.5-3.5z"/></svg><i aria-hidden="true"></i></div>
+
+</body></html>

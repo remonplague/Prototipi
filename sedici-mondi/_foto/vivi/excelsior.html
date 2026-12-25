@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>excelsior</title><style>@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Oswald:wght@400;500&family=Jost:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Space+Mono&display=swap');
+/* Nota: ForumFree rinomina alcune classi (quelle con l'iniziale maiuscola) in Colori e stili, quindi qui si usano selettori senza quelle classi. */
+/* Excelsior: la grafica completa arriva da GitHub (exc.css). Questa e' la base di emergenza: vale solo quando quei file non arrivano (html senza .exc-skin) e nelle pagine di errore, dove ForumFree non carica i riquadri HTML. */
+:root {--page: #060607; --frame: #09090A; --panel: #0D0D0E; --panel2: #0E0E0F; --panel3: #121213; --tile: #151516; --head: #060607; --line: #161617; --line2: #1C1C1D; --line3: #9E1A26; --text: #B2B2B3; --text-strong: #EBEBEC; --soft: #CDCDCE; --muted: #838384; --dim: #767677; --faint: #5F5F60; --gold: #C8202F; --gold-text: #ACACAD; --red: #383839; --radius: 4px; --f-display:'Cormorant Garamond', Georgia, serif; --f-text:'Jost', 'Segoe UI', Arial, sans-serif; --f-quote:'Cormorant Garamond', Georgia, serif}
+html body {font: 14px/1.6 var(--f-text); color:var(--text); background:var(--page); background-image:none}
+
+/* ---------- base di emergenza ---------- */
+html:not(.exc-skin) body{font:400 14px/1.6 'Jost','Segoe UI',Arial,'Segoe UI',Arial,sans-serif; color:#B2B2B3; background:#060607 radial-gradient(ellipse 70% 360px at 50% 0, rgba(200,32,47,.13), transparent 70%) no-repeat}
+html:not(.exc-skin) ::selection{background:rgba(200,32,47,.3)}
+html:not(.exc-skin) body>div:has(>.menuwrap){display:flex!important; align-items:center; height:56px; padding:0!important; background:#060607!important; border-bottom:1px solid #1C1C1D; box-shadow:0 1px 0 rgba(200,32,47,.55), 0 8px 22px rgba(0,0,0,.35)}
+html:not(.exc-skin) body>div:has(>.menuwrap)::before{content:'excelsior'; flex:0 0 auto; margin:0 0 0 22px; font:400 17px/1 'Cormorant Garamond',Georgia,Georgia,serif; letter-spacing:.14em; text-transform:uppercase; color:#EBEBEC}
+html:not(.exc-skin) .menuwrap{background:none!important; border:0!important; box-shadow:none!important}
+html:not(.exc-skin) body>div:has(>.menuwrap)>.menuwrap{flex:1 1 auto; display:flex!important; align-items:center; justify-content:flex-end; gap:6px; height:56px; padding:0 18px!important}
+html:not(.exc-skin) body>.menuwrap{height:56px!important; padding:0!important; overflow:hidden}
+html:not(.exc-skin) body>div:has(>.menuwrap)>.menuwrap>ul{display:flex!important; align-items:center; gap:6px; float:none!important; margin:0!important; padding:0!important}
+html:not(.exc-skin) body>div:has(>.menuwrap)>.menuwrap>ul.right{order:1}
+html:not(.exc-skin) body>div:has(>.menuwrap)>.menuwrap>ul.left{order:2; margin-left:8px!important; padding-left:12px!important; border-left:1px solid #1C1C1D}
+html:not(.exc-skin) .menuwrap>ul>li{position:relative; float:none!important; margin:0!important; list-style:none}
+html:not(.exc-skin) .menuwrap>ul>li.menu>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #1C1C1D; border-radius:5px; background:#0E0E0F center/16px no-repeat; font-size:0!important; color:transparent!important; transition:border-color .2s, background-color .2s}
+html:not(.exc-skin) .menuwrap>ul.left>li>a .nick{display:none!important}
+html:not(.exc-skin) .menuwrap>ul>li.menu>a:hover{border-color:#C8202F; background-color:#151516}
+html:not(.exc-skin) .menuwrap>ul.left>li:first-child>a{overflow:hidden; border-color:#C8202F; border-radius:50%}
+html:not(.exc-skin) .menuwrap>ul.left>li:first-child>a img{display:block; width:34px; height:34px; object-fit:cover}
+html:not(.exc-skin) .menuwrap>ul>li.menu>a em{position:absolute; top:-5px; right:-6px; padding:2px 5px; border-radius:8px; background:#C8202F; font:600 9px/1 'Jost','Segoe UI',Arial,sans-serif!important; font-style:normal; color:#09090A!important}
+html:not(.exc-skin) .menuwrap>ul>li.menu>a::before{font:400 17px/1 'Cormorant Garamond',Georgia,serif; color:#CDCDCE; transition:color .2s}
+html:not(.exc-skin) .menuwrap>ul>li.menu>a:hover::before{color:#EBEBEC}
+html:not(.exc-skin) .menuwrap>ul.right>li.menu>a>span{display:none!important}
+html:not(.exc-skin) .menuwrap>ul.left>li:nth-child(2)>a::before{content:'\2726'}
+html:not(.exc-skin) .menuwrap>ul.left>li:nth-child(3)>a::before{content:'\2726'}
+html:not(.exc-skin) .menuwrap>ul.left>li:nth-child(4)>a::before{content:'\2726'}
+html:not(.exc-skin) .menuwrap>ul.left>li:nth-child(5)>a::before{content:'\2726'}
+html:not(.exc-skin) .menuwrap>ul.left>li:nth-child(6)>a::before{content:'\2726'}
+html:not(.exc-skin) .menuwrap>ul.right>li.menu:has(+li.rss)>a::before{content:'\2726'}
+html:not(.exc-skin) .menuwrap>ul.right>li.rss>a::before{content:'\2726'}
+html:not(.exc-skin) .menuwrap>ul.right>li.rss+li.menu>a::before{content:'\2726'}
+html:not(.exc-skin) .menuwrap>ul.right>li:not(.menu)>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #1C1C1D; border-radius:5px; background:#0E0E0F; font-size:0!important; color:transparent!important; text-decoration:none!important}
+html:not(.exc-skin) .menuwrap>ul.right>li:not(.menu)>a::before{content:'+'; font:300 21px/1 'Jost','Segoe UI',Arial,sans-serif; color:#CDCDCE}
+html:not(.exc-skin) .menuwrap>ul.right>li:not(.menu)>a:hover{border-color:#C8202F}
+html:not(.exc-skin) .menuwrap>ul.right>li:empty{display:none}
+html:not(.exc-skin) .menuwrap>ul.right>li.help>a::before{content:'\2726'}
+html:not(.exc-skin) .menuwrap li ul{background:#0D0D0E!important; border:1px solid #9E1A26!important; box-shadow:0 16px 34px rgba(0,0,0,.55)!important}
+html:not(.exc-skin) .menuwrap li ul a, html:not(.exc-skin) .menuwrap li ul a span{display:block; padding:7px 12px!important; font:400 13px/1.3 'Jost','Segoe UI',Arial,'Segoe UI',sans-serif!important; letter-spacing:.02em!important; text-transform:none!important; color:#B2B2B3!important; text-decoration:none!important}
+html:not(.exc-skin) .menuwrap li ul a:hover{background:rgba(200,32,47,.12)!important; color:#EBEBEC!important}
+html:not(.exc-skin) .menuwrap input{width:150px; padding:7px 14px; background:#09090A!important; border:1px solid #1C1C1D!important; border-radius:18px; color:#B2B2B3!important; font:13px 'Jost','Segoe UI',Arial,sans-serif}
+html:not(.exc-skin) .container{max-width:1180px; background:#09090A; border-left:1px solid #161617; border-right:1px solid #161617}
+html:not(.exc-skin) .container a{color:#ACACAD}
+html:not(.exc-skin) .container a:hover{color:#EBEBEC}
+html:not(.exc-skin) .container>.header{margin:0 0 16px; padding:40px 20px 36px; text-align:center; background:linear-gradient(180deg, #0E0E0F, #060607) !important; border-bottom:1px solid #1C1C1D}
+html:not(.exc-skin) .container>h1.header{padding:58px 20px 50px}
+html:not(.exc-skin) .container>.header::before{content:'L\2019 alba dell\2019 Era degli Eroi'; display:block; margin:0 0 14px; font:500 10px/1 'Jost','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#ACACAD}
+html:not(.exc-skin) .container>.header::after{content:''; display:block; width:120px; height:1px; margin:18px auto 0; background:linear-gradient(90deg, transparent, #C8202F, transparent)}
+html:not(.exc-skin) .container>.header a, html:not(.exc-skin) .container>.header span{background:none!important; font:400 40px/1.1 'Cormorant Garamond',Georgia,Georgia,serif!important; letter-spacing:.12em; text-transform:uppercase; color:#EBEBEC!important; text-decoration:none!important}
+html:not(.exc-skin) .container>h1.header a, html:not(.exc-skin) .container>h1.header span{font-size:46px!important}
+html:not(.exc-skin) .container a{text-decoration:none}
+html:not(.exc-skin) ul.nav{margin:0 14px 12px; font:500 10px/1.6 'Jost','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#767677}
+html:not(.exc-skin) ul.nav img, html:not(.exc-skin) .navsub a img{display:none}
+html:not(.exc-skin) ul.nav a{margin-right:16px}
+html:not(.exc-skin) .navsub .buttons a{display:inline-block; margin:0 0 0 6px; padding:10px 16px; background:#C8202F; color:#09090A!important; font:600 10px/1 'Jost','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.exc-skin) .skin_tbl{margin:0 14px 20px; background:#0D0D0E; border:1px solid #1C1C1D}
+html:not(.exc-skin) table.mback{width:100%; border:0; border-collapse:collapse; background:linear-gradient(90deg, rgba(200,32,47,.18), transparent 60%), #0E0E0F !important}
+html:not(.exc-skin) .mback_left, html:not(.exc-skin) .mback_right{background:none!important; width:0}
+html:not(.exc-skin) .mback_center{padding:15px 18px!important; background:none!important; border-bottom:1px solid #1C1C1D}
+html:not(.exc-skin) .mtitle, html:not(.exc-skin) .mtitle a, html:not(.exc-skin) .mback_center h1{margin:0; font:400 21px/1.2 'Cormorant Garamond',Georgia,Georgia,serif!important; letter-spacing:.05em; color:#EBEBEC!important; text-transform:none!important; text-decoration:none!important}
+html:not(.exc-skin) .mainbg{background:none!important}
+html:not(.exc-skin) .mback_center{text-align:center}
+html:not(.exc-skin) .board .mback_center{padding:20px 18px 18px!important}
+html:not(.exc-skin) .board .mtitle, html:not(.exc-skin) .board .mtitle a{letter-spacing:.16em!important; text-transform:uppercase!important}
+html:not(.exc-skin) .board .mtitle::after{content:''; display:block; width:60px; height:1px; margin:10px auto 0; background:linear-gradient(90deg, transparent, #C8202F, transparent)}
+html:not(.exc-skin) .big_list .aa img{display:none}
+html:not(.exc-skin) .big_list .aa::before{content:''; display:block; width:11px; height:11px; margin:8px auto 0; border:1px solid #C8202F; transform:rotate(45deg)}
+html:not(.exc-skin) .big_list .web a{text-decoration:none!important}
+html:not(.exc-skin) .big_list .web a:hover{color:#ACACAD!important}
+html:not(.exc-skin) .big_list .yy em{font-style:normal; color:#EBEBEC}
+html:not(.exc-skin) .big_list>li{background:none!important; border-color:#161617!important}
+html:not(.exc-skin) .big_list>li:hover{background:#0E0E0F!important}
+html:not(.exc-skin) .big_list .web a{font:400 18px/1.25 'Cormorant Garamond',Georgia,Georgia,serif; color:#EBEBEC!important}
+html:not(.exc-skin) .big_list .desc{font:400 15px/1.5 'Cormorant Garamond',Georgia,Georgia,serif; color:#838384}
+html:not(.exc-skin) .big_list .zz, html:not(.exc-skin) .big_list .zz a, html:not(.exc-skin) .big_list .stats{font-size:11px; color:#767677}
+html:not(.exc-skin) li.post{margin:0 0 14px; background:#0D0D0E!important; border:1px solid #1C1C1D}
+html:not(.exc-skin) li.post td.left{background:#09090A!important; border-right:1px solid #161617; color:#838384}
+html:not(.exc-skin) li.post .nick a{font:400 18px/1.2 'Cormorant Garamond',Georgia,Georgia,serif; color:#EBEBEC!important}
+html:not(.exc-skin) li.post td.right, html:not(.exc-skin) li.post table.color td{background:none!important; font:400 17px/1.75 'Cormorant Garamond',Georgia,Georgia,serif; color:#B2B2B3}
+html:not(.exc-skin) .title, html:not(.exc-skin) .darkbar, html:not(.exc-skin) .navsub{background:#0E0E0F!important; border-color:#1C1C1D!important; color:#838384}
+html:not(.exc-skin) .quote, html:not(.exc-skin) .code{background:#0E0E0F!important; border:0!important; border-left:2px solid #C8202F!important; color:#CDCDCE}
+html:not(.exc-skin) .quote_top, html:not(.exc-skin) .code_top{font:500 10px/1.4 'Jost','Segoe UI',Arial,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#838384}
+html:not(.exc-skin) .container input[type=text], html:not(.exc-skin) .container input[type=password], html:not(.exc-skin) .container textarea, html:not(.exc-skin) .container select{background:#09090A; border:1px solid #1C1C1D; color:#B2B2B3; font-family:'Jost','Segoe UI',Arial,sans-serif}
+html:not(.exc-skin) .container input.forminput, html:not(.exc-skin) .container input[type=submit], html:not(.exc-skin) .container input[type=button], html:not(.exc-skin) .container button{padding:10px 20px; border:0; border-radius:0; background:#C8202F; color:#09090A; font:600 10px/1 'Jost','Segoe UI',Arial,sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.exc-skin) .container input.forminput:hover, html:not(.exc-skin) .container input[type=submit]:hover{filter:brightness(1.12)}
+
+/* ---------- pagine di errore (ForumFree qui non carica i riquadri HTML: vale solo questo foglio) ---------- */
+html:not(.exc-skin) body.error .container{position:relative; margin-top:57px!important; min-height:calc(100vh - 57px); padding-bottom:150px; box-sizing:border-box; background:#09090A radial-gradient(ellipse 60% 420px at 50% 210px, rgba(200,32,47,.16), transparent 70%) no-repeat}
+html:not(.exc-skin) body.error .container::after{content:''; position:absolute; left:0; right:0; bottom:0; height:120px; pointer-events:none; opacity:.9; background:linear-gradient(#070708,#070708) 0 100%/100% 26px no-repeat, linear-gradient(#070708,#070708) 3% 100%/5% 70px no-repeat, linear-gradient(#070708,#070708) 9% 100%/4% 98px no-repeat, linear-gradient(#070708,#070708) 14% 100%/6% 56px no-repeat, linear-gradient(#070708,#070708) 21% 100%/3% 112px no-repeat, linear-gradient(#070708,#070708) 26% 100%/7% 78px no-repeat, linear-gradient(#070708,#070708) 34% 100%/4% 60px no-repeat, linear-gradient(#070708,#070708) 40% 100%/5% 92px no-repeat, linear-gradient(#070708,#070708) 47% 100%/3% 120px no-repeat, linear-gradient(#070708,#070708) 52% 100%/6% 84px no-repeat, linear-gradient(#070708,#070708) 60% 100%/4% 64px no-repeat, linear-gradient(#070708,#070708) 66% 100%/5% 104px no-repeat, linear-gradient(#070708,#070708) 73% 100%/6% 72px no-repeat, linear-gradient(#070708,#070708) 80% 100%/3% 96px no-repeat, linear-gradient(#070708,#070708) 86% 100%/6% 58px no-repeat, linear-gradient(#070708,#070708) 93% 100%/4% 88px no-repeat, linear-gradient(#070708,#070708) 99% 100%/5% 66px no-repeat, linear-gradient(180deg, transparent, rgba(200,32,47,.10)) 0 100%/100% 120px no-repeat}
+html:not(.exc-skin) body.error .container>.header{padding:26px 20px 18px!important; margin:0; background:none!important; border:0}
+html:not(.exc-skin) body.error .container>.header a, html:not(.exc-skin) body.error .container>.header span{font-size:26px!important}
+html:not(.exc-skin) body.error .container>.header::before{margin-bottom:10px}
+html:not(.exc-skin) body.error .container>.header::after{margin-top:12px}
+html:not(.exc-skin) body.error .msg{position:relative; z-index:1; max-width:700px; margin:6px auto 0; padding:0 16px; text-align:center}
+html:not(.exc-skin) body.error .msg::before{content:'\2726'; position:relative; z-index:2; display:grid; place-items:center; width:118px; height:118px; margin:34px auto 44px; border-radius:50%; background:radial-gradient(circle at 50% 38%, #616162 0, #C8202F 42%, #C8202F 78%, #1C1C1D 100%); box-shadow:0 0 0 12px #09090A, 0 0 0 13px rgba(200,32,47,.6), 0 0 0 26px #09090A, 0 0 0 27px rgba(200,32,47,.32), 0 0 0 40px #09090A, 0 0 0 41px rgba(200,32,47,.14), 0 24px 70px rgba(200,32,47,.3); font:400 58px/1 'Cormorant Garamond',Georgia,serif; color:#09090A; text-shadow:0 2px 0 rgba(0,0,0,.25)}
+html:not(.exc-skin) body.error .msg .skin_tbl{position:relative; margin:0; overflow:hidden; background:linear-gradient(180deg, #0E0E0F, #0D0D0E); border:1px solid #9E1A26; box-shadow:0 30px 70px rgba(0,0,0,.45); clip-path:polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px)}
+html:not(.exc-skin) body.error .msg .skin_tbl::before{content:''; display:block; height:4px; background:linear-gradient(90deg, transparent, #C8202F 14%, #C8202F 86%, transparent)}
+html:not(.exc-skin) body.error .msg .skin_tbl::after{content:'\2726'; position:absolute; right:-22px; bottom:-70px; font:400 210px/1 'Cormorant Garamond',Georgia,serif; color:rgba(255,255,255,.03); pointer-events:none}
+html:not(.exc-skin) body.error .msg table.mback{background:none!important}
+html:not(.exc-skin) body.error .msg .mback_center{padding:26px 28px 6px!important; border:0; text-align:center}
+html:not(.exc-skin) body.error .msg .mback_center::before{content:none}
+html:not(.exc-skin) body.error .msg .mtitle{font-size:0!important; line-height:0!important}
+html:not(.exc-skin) body.error .msg .mtitle::before{content:'Il Comunicatore'; display:block; margin:0 0 12px; font:500 10px/1 'Jost','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#ACACAD}
+html:not(.exc-skin) body.error .msg .mtitle::after{content:'Segnale perso'; display:block; font:400 34px/1.15 'Cormorant Garamond',Georgia,Georgia,serif; letter-spacing:.04em; color:#EBEBEC}
+html:not(.exc-skin) body.error .msg .mainbg{position:relative; z-index:1; padding:0 34px 4px}
+html:not(.exc-skin) body.error .msg ul.list{margin:0; padding:0; list-style:none}
+html:not(.exc-skin) body.error .msg ul.list>li{padding:0; background:none!important; border:0!important; text-align:center; color:#CDCDCE}
+html:not(.exc-skin) body.error .msg ul.list>li>br, html:not(.exc-skin) body.error .msg ul.list .alert br{display:none}
+html:not(.exc-skin) body.error .msg ul.list .alert{margin:0; padding:0; background:none!important; border:0!important; font-size:0!important}
+html:not(.exc-skin) body.error .msg ul.list .alert::before{content:'Questa pagina \E8  finita in un\2019 altra dimensione: forse \E8  stata spostata o cancellata, oppure non hai ancora il permesso di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'Cormorant Garamond',Georgia,Georgia,serif; color:#CDCDCE}
+html:not(.exc-skin) body.error .msg ul.list .alert b{display:inline-block; max-width:100%; padding:11px 18px; box-sizing:border-box; border:1px solid rgba(200,32,47,.4); border-left:3px solid #C8202F; background:rgba(200,32,47,.08); font:500 14px/1.5 'Jost','Segoe UI',Arial,sans-serif; color:#EBEBEC}
+html:not(.exc-skin) body.error .msg ul.list .alert b span{font:inherit}
+html:not(.exc-skin) body.error .msg ul.list>li>div:not(.alert){margin:24px 0 0; padding:18px 0 0; border-top:1px solid #1C1C1D}
+html:not(.exc-skin) body.error .msg ul.list>li>div:not(.alert)>b{display:block; margin-bottom:10px; font:500 9.5px/1 'Jost','Segoe UI',Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#767677}
+html:not(.exc-skin) body.error .msg ul.list>li ul{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0; padding:0; list-style:none}
+html:not(.exc-skin) body.error .msg ul.list>li ul li{margin:0; padding:0; list-style:none}
+html:not(.exc-skin) body.error .msg ul.list>li ul a, html:not(.exc-skin) body.error .msg ul.list>li ul a b{display:inline-block; padding:8px 13px; border:1px solid #9E1A26; font:500 9.5px/1.2 'Jost','Segoe UI',Arial,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#CDCDCE!important; text-decoration:none!important; transition:border-color .2s, color .2s}
+html:not(.exc-skin) body.error .msg ul.list>li ul a b{padding:0; border:0}
+html:not(.exc-skin) body.error .msg ul.list>li ul a:hover{border-color:#C8202F; color:#EBEBEC!important}
+html:not(.exc-skin) body.error .msg .darkbar{padding:22px 0 26px!important; background:none!important; border:0!important; text-align:center}
+html:not(.exc-skin) body.error .msg .darkbar input{padding:13px 28px!important; font-size:10.5px!important}
+@media (max-width: 600px){html:not(.exc-skin) body.error .msg .mainbg{padding:0 18px 4px} html:not(.exc-skin) body.error .msg .mtitle::after{font-size:27px} html:not(.exc-skin) body.error .msg::before{width:96px; height:96px; font-size:46px}}
+
+/* ---------- Oltre la Foschia: pagina di errore, persi nel Labirinto ---------- */
+html:not(.exc-skin) body.error .msg::before{content:'\2726'!important; font-family:'Bodoni Moda',Georgia,serif!important; font-weight:700!important; background:radial-gradient(circle at 35% 30%, #1C1C1D, #09090A)!important; border:2px solid #C8202F!important; box-shadow:inset 0 0 0 4px #09090A, inset 0 0 0 5px rgba(240,207,134,.5), 0 0 40px rgba(255,179,71,.25)!important; color:#C8202F!important}
+html:not(.exc-skin) body.error .msg .skin_tbl::after{content:'\2726'!important; font-family:'Bodoni Moda',Georgia,serif!important}
+html:not(.exc-skin) body.error .msg .skin_tbl::before{height:6px!important; background:#C8202F!important; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 24 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 11h4V1h12v8H8V5h4M16 11h8'/%3E%3C/svg%3E") left center / 12px 6px repeat-x}
+html:not(.exc-skin) body.error .msg .mtitle{font-family:'Bodoni Moda',Georgia,serif!important; font-weight:700!important; text-transform:none!important; letter-spacing:.01em!important}
+html:not(.exc-skin) body.error .msg .mtitle::before{font-family:'Bodoni Moda',Georgia,serif!important; font-weight:700!important; color:#C8202F!important}
+html:not(.exc-skin) body.error .msg .mtitle::after{font-weight:600!important}
+/* la barra di emergenza: legno scuro e meandro */
+html:not(.exc-skin) body>div:has(>.menuwrap){background:linear-gradient(180deg, #161617, #0C0C0D)!important; border-bottom:2px solid #9E1A26!important; box-shadow:0 10px 26px rgba(0,0,0,.45)!important}
+html:not(.exc-skin) body>div:has(>.menuwrap)::before{font-family:'Bodoni Moda',Georgia,serif!important; font-weight:700!important; letter-spacing:.02em!important; text-transform:none!important; color:#C8202F!important}
+html:not(.exc-skin) .menuwrap>ul>li>a, html:not(.exc-skin) .menuwrap>ul>li>a::before{color:#C8202F!important}
+</style></head><body id="board" class="admin">
+<!-- EXCELSIOR: grafica e script arrivano da GitHub (remonplague/Excelsior) tramite jsDelivr, versione 9340483a08a9eadadc29586609bf389adca7855d. Per aggiornare: caricare i file su GitHub e scrivere qui (tre volte) il codice del nuovo commit. -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Excelsior@fa5403674150898cbe8c631209469c13d4518537/exc-boot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&amp;family=Oswald:wght@400;500;600&amp;family=Jost:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Space+Mono:wght@400;700&amp;family=UnifrakturMaguntia&amp;display=swap"/>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Excelsior@fa5403674150898cbe8c631209469c13d4518537/exc.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Excelsior@fa5403674150898cbe8c631209469c13d4518537/exc.js"></script>
+
+<div class="menuwrap"><ul class="left"><li class="Menu"><a href="/">Home</a></li></ul><ul class="right"><li class="Item"><a class="user1" href="/?act=Profile&amp;MID=1"><span class="nick">Skylark</span></a></li></ul></div>
+<div class="container"><div id="ffHtmlLogoStart"></div>
+<!-- EXCELSIOR: riquadro vuoto. Tutto il codice sta nei file exc.js e exc.css su GitHub (remonplague/Excelsior). -->
+
+<div id="ffHtmlLogoEnd"></div><!-- EXCELSIOR - HOMEPAGE: la citta' in pellicola (meteo e presenti, i due oblo' su Manhattan e Queens, l'indice e il censimento), la prima pagina del Quotidiano, il cast. Stile in exc.css, script in exc.js (GitHub: remonplague/Excelsior). -->
+<section class="ex-open" id="ex-land" aria-label="Benvenuto su Excelsior">
+<div class="ex-open-bg" aria-hidden="true"></div>
+<div class="ex-open-grid">
+<div class="ex-open-l">
+<article class="ex-pnl ex-wx" data-ex-wx="1" aria-label="Meteo a New York">
+<header class="ex-pnl-h"><i class="ex-i" data-ico="skyline"></i><b>Meteo</b><small>New York</small></header>
+<div class="ex-wx-now"><i class="ex-i ex-wx-i" data-ico="cloud"></i><div><b class="ex-wx-t">--&deg;</b><span class="ex-wx-d">in collegamento&hellip;</span></div></div>
+<dl class="ex-wx-dl"><div><dt>Vento</dt><dd class="ex-wx-w">&ndash;</dd></div><div><dt>Ora locale</dt><dd data-ex-clock="1">--:--</dd></div></dl>
+</article>
+<article class="ex-pnl ex-here" aria-label="Chi c'e' adesso">
+<header class="ex-pnl-h"><i class="ex-i" data-ico="users"></i><b>Presenti</b><small>in citt&agrave;</small></header>
+<ul class="ex-here-l" data-ex-online="1"><li class="is-wait">Si accendono le luci&hellip;</li></ul>
+</article>
+</div>
+<div class="ex-open-c">
+<svg class="ex-skyline" viewBox="0 0 1180 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path class="b" d="M0.0 246 V149.0 H22.0"/><path class="b" d="M22.0 246 V149.0"/><rect class="w" x="12" y="157" width="2" height="2"/><rect class="w" x="12" y="238" width="2" height="2"/><path class="b" d="M24.0 246 V195.0 H27.6 V190.9 H30.3 V186.8 H43.7 V190.9 H43.7 V195.0 H46.4"/><path class="b" d="M50.0 246 V195.0 H46.4 V190.9 H43.7 V186.8"/><path class="b" d="M37.0 186.8 V170.8"/><rect class="w" x="36" y="212" width="2" height="2"/><rect class="w" x="36" y="221" width="2" height="2"/><rect class="w" x="43" y="221" width="2" height="2"/><rect class="w" x="43" y="239" width="2" height="2"/><path class="b" d="M56.0 246 V160.0 H102.0"/><path class="b" d="M102.0 246 V160.0"/><path class="b" d="M79.0 160.0 V144.0"/><rect class="w" x="89" y="168" width="2" height="2"/><rect class="w" x="75" y="186" width="2" height="2"/><rect class="w" x="96" y="186" width="2" height="2"/><rect class="w" x="68" y="195" width="2" height="2"/><rect class="w" x="89" y="195" width="2" height="2"/><rect class="w" x="82" y="204" width="2" height="2"/><rect class="w" x="89" y="213" width="2" height="2"/><rect class="w" x="96" y="213" width="2" height="2"/><rect class="w" x="61" y="222" width="2" height="2"/><rect class="w" x="75" y="222" width="2" height="2"/><rect class="w" x="82" y="222" width="2" height="2"/><rect class="w" x="89" y="231" width="2" height="2"/><rect class="w" x="96" y="231" width="2" height="2"/><path class="b" d="M168.0 246 V179.0 H214.0"/><path class="b" d="M214.0 246 V179.0"/><rect class="w" x="201" y="187" width="2" height="2"/><rect class="w" x="187" y="196" width="2" height="2"/><rect class="w" x="194" y="196" width="2" height="2"/><rect class="w" x="201" y="196" width="2" height="2"/><rect class="w" x="187" y="214" width="2" height="2"/><rect class="w" x="201" y="214" width="2" height="2"/><rect class="w" x="194" y="223" width="2" height="2"/><rect class="w" x="208" y="223" width="2" height="2"/><rect class="w" x="208" y="232" width="2" height="2"/><path class="b" d="M220.0 246 V132.0 H246.0"/><path class="b" d="M246.0 246 V132.0"/><rect class="w" x="232" y="140" width="2" height="2"/><rect class="w" x="239" y="140" width="2" height="2"/><rect class="w" x="232" y="149" width="2" height="2"/><rect class="w" x="225" y="203" width="2" height="2"/><rect class="w" x="232" y="203" width="2" height="2"/><path class="b" d="M248.0 246 V103.0 H294.0"/><path class="b" d="M294.0 246 V103.0"/><path class="b" d="M271.0 103.0 V87.0"/><rect class="w" x="281" y="129" width="2" height="2"/><rect class="w" x="267" y="138" width="2" height="2"/><rect class="w" x="274" y="147" width="2" height="2"/><rect class="w" x="260" y="183" width="2" height="2"/><rect class="w" x="274" y="183" width="2" height="2"/><rect class="w" x="288" y="210" width="2" height="2"/><rect class="w" x="288" y="219" width="2" height="2"/><rect class="w" x="267" y="237" width="2" height="2"/><rect class="w" x="274" y="237" width="2" height="2"/><path class="b" d="M396.0 246 V203.0 H430.0"/><path class="b" d="M430.0 246 V203.0"/><rect class="w" x="415" y="220" width="2" height="2"/><rect class="w" x="422" y="220" width="2" height="2"/><path class="b" d="M434.0 246 V194.0 H468.0"/><path class="b" d="M468.0 246 V194.0"/><path class="b" d="M451.0 194.0 V178.0"/><rect class="w" x="439" y="220" width="2" height="2"/><rect class="w" x="446" y="220" width="2" height="2"/><path class="b" d="M470.0 246 V179.0 H473.6 V173.6 H476.3 V168.3 H489.7 V173.6 H489.7 V179.0 H492.4"/><path class="b" d="M496.0 246 V179.0 H492.4 V173.6 H489.7 V168.3"/><path class="b" d="M483.0 168.3 V158.3"/><rect class="w" x="482" y="196" width="2" height="2"/><rect class="w" x="482" y="205" width="2" height="2"/><rect class="w" x="489" y="232" width="2" height="2"/><path class="b" d="M700.0 246 V192.0 H703.6 V187.7 H722.4 V192.0 H722.4"/><path class="b" d="M726.0 246 V192.0 H722.4 V187.7"/><path class="b" d="M713.0 187.7 V171.7"/><rect class="w" x="712" y="200" width="2" height="2"/><rect class="w" x="705" y="209" width="2" height="2"/><path class="b" d="M732.0 246 V128.0 H758.0"/><path class="b" d="M758.0 246 V128.0"/><path class="b" d="M745.0 128.0 V118.0"/><rect class="w" x="751" y="145" width="2" height="2"/><rect class="w" x="744" y="154" width="2" height="2"/><rect class="w" x="737" y="172" width="2" height="2"/><rect class="w" x="744" y="181" width="2" height="2"/><rect class="w" x="751" y="181" width="2" height="2"/><rect class="w" x="737" y="190" width="2" height="2"/><rect class="w" x="744" y="199" width="2" height="2"/><path class="b" d="M762.0 246 V162.0 H765.1 V155.3 H780.9 V162.0 H780.9"/><path class="b" d="M784.0 246 V162.0 H780.9 V155.3"/><rect class="w" x="774" y="179" width="2" height="2"/><rect class="w" x="774" y="188" width="2" height="2"/><path class="b" d="M786.0 246 V201.0 H812.0"/><path class="b" d="M812.0 246 V201.0"/><rect class="w" x="798" y="209" width="2" height="2"/><rect class="w" x="798" y="218" width="2" height="2"/><path class="b" d="M818.0 246 V151.0 H821.6 V143.4 H840.4 V151.0 H840.4"/><path class="b" d="M844.0 246 V151.0 H840.4 V143.4"/><path class="b" d="M831.0 143.4 V133.4"/><rect class="w" x="823" y="159" width="2" height="2"/><rect class="w" x="837" y="159" width="2" height="2"/><rect class="w" x="830" y="177" width="2" height="2"/><rect class="w" x="837" y="195" width="2" height="2"/><rect class="w" x="837" y="204" width="2" height="2"/><rect class="w" x="830" y="231" width="2" height="2"/><path class="b" d="M846.0 246 V136.0 H850.2 V127.2 H853.2 V118.4 H868.8 V127.2 H868.8 V136.0 H871.8"/><path class="b" d="M876.0 246 V136.0 H871.8 V127.2 H868.8 V118.4"/><path class="b" d="M861.0 118.4 V102.4"/><rect class="w" x="858" y="144" width="2" height="2"/><rect class="w" x="865" y="144" width="2" height="2"/><rect class="w" x="858" y="153" width="2" height="2"/><rect class="w" x="872" y="198" width="2" height="2"/><rect class="w" x="865" y="225" width="2" height="2"/><path class="b" d="M950.0 246 V194.0 H996.0"/><path class="b" d="M996.0 246 V194.0"/><rect class="w" x="969" y="211" width="2" height="2"/><path class="b" d="M1000.0 246 V203.0 H1046.0"/><path class="b" d="M1046.0 246 V203.0"/><path class="b" d="M1050.0 246 V203.0 H1076.0"/><path class="b" d="M1076.0 246 V203.0"/><rect class="w" x="1062" y="238" width="2" height="2"/><path class="b" d="M1080.0 246 V130.0 H1114.0"/><path class="b" d="M1114.0 246 V130.0"/><rect class="w" x="1092" y="138" width="2" height="2"/><rect class="w" x="1092" y="147" width="2" height="2"/><rect class="w" x="1106" y="147" width="2" height="2"/><rect class="w" x="1099" y="156" width="2" height="2"/><rect class="w" x="1092" y="165" width="2" height="2"/><rect class="w" x="1099" y="174" width="2" height="2"/><rect class="w" x="1092" y="219" width="2" height="2"/><rect class="w" x="1085" y="228" width="2" height="2"/><rect class="w" x="1085" y="237" width="2" height="2"/><rect class="w" x="1106" y="237" width="2" height="2"/><path class="b" d="M1116.0 246 V197.0 H1156.0"/><path class="b" d="M1156.0 246 V197.0"/><path class="b" d="M1136.0 197.0 V181.0"/><rect class="w" x="1142" y="205" width="2" height="2"/><rect class="w" x="1142" y="232" width="2" height="2"/><rect class="w" x="1149" y="232" width="2" height="2"/><path class="b" d="M1162.0 246 V169.0 H1208.0"/><path class="b" d="M1208.0 246 V169.0"/><rect class="w" x="1167" y="186" width="2" height="2"/><rect class="w" x="1174" y="213" width="2" height="2"/><rect class="w" x="1167" y="231" width="2" height="2"/><path class="b" d="M330 246 V160 H338 V146 H344 V128 H349 V112 H353 V96 H356 V60"/><path class="b" d="M390 246 V160 H382 V146 H376 V128 H371 V112 H367 V96 H364 V60"/><path class="b" d="M356 60 H364 M360 60 V24"/><rect class="w" x="340" y="166" width="2" height="2"/><rect class="w" x="370" y="166" width="2" height="2"/><rect class="w" x="376" y="166" width="2" height="2"/><rect class="w" x="334" y="174" width="2" height="2"/><rect class="w" x="334" y="182" width="2" height="2"/><rect class="w" x="346" y="182" width="2" height="2"/><rect class="w" x="352" y="182" width="2" height="2"/><rect class="w" x="358" y="182" width="2" height="2"/><rect class="w" x="370" y="182" width="2" height="2"/><rect class="w" x="352" y="190" width="2" height="2"/><rect class="w" x="358" y="190" width="2" height="2"/><rect class="w" x="376" y="190" width="2" height="2"/><rect class="w" x="358" y="206" width="2" height="2"/><rect class="w" x="364" y="206" width="2" height="2"/><rect class="w" x="352" y="214" width="2" height="2"/><rect class="w" x="364" y="214" width="2" height="2"/><rect class="w" x="334" y="222" width="2" height="2"/><rect class="w" x="346" y="222" width="2" height="2"/><rect class="w" x="358" y="222" width="2" height="2"/><rect class="w" x="364" y="222" width="2" height="2"/><rect class="w" x="358" y="230" width="2" height="2"/><rect class="w" x="370" y="230" width="2" height="2"/><path class="b" d="M900 246 V130 H906 V112 H910"/><path class="b" d="M944 246 V130 H938 V112 H934"/><path class="b" d="M910.0 112.0 A12.0 13.2 0 0 1 934.0 112.0"/><path class="w2" d="M911.7 108.7 L916.3 106.1"/><path class="w2" d="M915.7 103.3 L918.5 103.1"/><path class="w2" d="M922.0 101.2 L922.0 102.0"/><path class="w2" d="M928.3 103.3 L925.5 103.1"/><path class="w2" d="M932.3 108.7 L927.7 106.1"/><path class="b" d="M912.6 103.0 A9.4 10.3 0 0 1 931.4 103.0"/><path class="w2" d="M914.0 100.4 L917.8 97.6"/><path class="w2" d="M917.0 96.2 L919.4 95.4"/><path class="w2" d="M922.0 94.5 L922.0 94.6"/><path class="w2" d="M927.0 96.2 L924.6 95.4"/><path class="w2" d="M930.0 100.4 L926.2 97.6"/><path class="b" d="M915.2 94.0 A6.8 7.5 0 0 1 928.8 94.0"/><path class="w2" d="M916.2 92.1 L919.3 89.1"/><path class="w2" d="M918.4 89.0 L920.3 87.7"/><path class="w2" d="M922.0 87.9 L922.0 87.1"/><path class="w2" d="M925.6 89.0 L923.7 87.7"/><path class="w2" d="M927.8 92.1 L924.7 89.1"/><path class="b" d="M917.8 85.0 A4.2 4.6 0 0 1 926.2 85.0"/><path class="w2" d="M918.4 83.8 L920.7 80.6"/><path class="w2" d="M919.8 81.9 L921.2 79.9"/><path class="w2" d="M922.0 81.2 L922.0 79.7"/><path class="w2" d="M924.2 81.9 L922.8 79.9"/><path class="w2" d="M925.6 83.8 L923.3 80.6"/><path class="b" d="M922 76 V40"/><path class="b" d="M120 246 L132 70 L150 70 L162 246"/><path class="w2" d="M132 70 L162 246 M150 70 L120 246"/><path class="b" d="M141 70 V30"/><g class="globe"><circle cx="585" cy="150" r="78"/><ellipse cx="585" cy="82.5" rx="39.0" ry="6.2"/><ellipse cx="585" cy="111.0" rx="67.5" ry="10.8"/><ellipse cx="585" cy="150.0" rx="78.0" ry="12.5"/><ellipse cx="585" cy="189.0" rx="67.5" ry="10.8"/><ellipse cx="585" cy="217.5" rx="39.0" ry="6.2"/><ellipse cx="585" cy="150" rx="75.3" ry="78"/><ellipse cx="585" cy="150" rx="55.2" ry="78"/><ellipse cx="585" cy="150" rx="20.2" ry="78"/><ellipse class="orb" cx="585" cy="150" rx="104" ry="22" transform="rotate(-18 585 150)"/><ellipse class="orb" cx="585" cy="150" rx="96" ry="30" transform="rotate(22 585 150)"/><ellipse class="orb" cx="585" cy="150" rx="92" ry="16" transform="rotate(84 585 150)"/><path d="M551 246 L585 222 L619 246 M585 228 V246"/></g><path class="gr" d="M0 246 H1180"/></svg>
+<div class="ex-portals">
+<figure class="ex-portal is-a"><img src="https://images.unsplash.com/photo-1518235506717-e1ed3306a89b?w=900&q=66&auto=format&fit=crop" alt="Manhattan vista dal fiume"><figcaption>Manhattan <i>40.75&deg; N</i></figcaption></figure>
+<figure class="ex-portal is-b"><img src="https://images.unsplash.com/photo-1609194243294-41e8564646c2?w=900&q=66&auto=format&fit=crop" alt="L'Unisfera di Flushing Meadows"><figcaption>Queens <i>Unisfera</i></figcaption></figure>
+</div>
+</div>
+<div class="ex-open-r">
+<nav class="ex-pnl ex-idx" aria-label="Indice">
+<header class="ex-pnl-h"><i class="ex-i" data-ico="grid"></i><b>Indice</b><small>Excelsior</small></header>
+<a href="/?f=65123292"><i class="ex-i" data-ico="book"></i>Schedario</a>
+<a href="/?f=65123295"><i class="ex-i" data-ico="mask"></i>Prestavolti</a>
+<a href="/?f=65123296"><i class="ex-i" data-ico="link"></i>Richieste e legami</a>
+<a href="/?f=65116486"><i class="ex-i" data-ico="bell"></i>Bacheca</a>
+<a href="/?f=65116487"><i class="ex-i" data-ico="hand"></i>Presentazioni</a>
+<a href="/?f=65123331"><i class="ex-i" data-ico="archive"></i>Archivio</a>
+</nav>
+<article class="ex-pnl ex-census" aria-label="Censimento">
+<header class="ex-pnl-h"><i class="ex-i" data-ico="pulse"></i><b>Censimento</b><small>Terra-616</small></header>
+<div class="ex-cen"><div><b data-k="eroi">0</b><span>Eroi</span></div><div><b data-k="villain">0</b><span>Villain</span></div><div><b data-k="pg">0</b><span>Personaggi</span></div><div><b data-k="scene">0</b><span>Scene</span></div></div>
+</article>
+</div>
+</div>
+<div class="ex-open-t">
+<p class="ex-open-k"><span>Terra-616</span><span>Anno uno dell&rsquo;Era degli Eroi</span><span>GDR play by forum</span></p>
+<h1 class="ex-word">Excelsior</h1>
+<p class="ex-open-lede">New York si sveglia e il cielo &egrave; pieno di gente che vola. Eroi, villain e tutto quello che sta in mezzo: scegli i personaggi Marvel che ami e scrivi con noi l&rsquo;inizio di tutto.</p>
+<div class="ex-cta"><a class="ex-btn is-main" href="/?f=65123294">Crea la scheda</a><a class="ex-btn" href="/?f=65123295">Prenota un volto</a><a class="ex-btn is-ghost" href="/?f=65116486">Regolamento</a></div>
+</div>
+</section>
+
+<section class="ex-paper" id="ex-board" aria-label="Il Quotidiano di New York">
+<header class="ex-mast">
+<span class="ex-mast-l" data-ex-date="1">&nbsp;</span>
+<h2 class="ex-mast-t">Il Quotidiano di New York</h2>
+<span class="ex-mast-r">Edizione del mattino &middot; N&deg; 001</span>
+</header>
+<div class="ex-flash" role="marquee" aria-label="Ultim'ora"><b>Ultim&rsquo;ora</b><div class="ex-flash-m"><div class="ex-ticker-in"><span>Excelsior apre i battenti: New York aspetta i suoi eroi</span><i aria-hidden="true"></i><span>Lo Schedario &egrave; aperto: prenota il volto, poi scrivi la scheda</span><i aria-hidden="true"></i><span>Fino a 12 personaggi per account, con le statistiche del Marvel Multiverse RPG</span><i aria-hidden="true"></i><span>Una luce verde sopra il Baxter Building: nessun commento dai Fantastici Quattro</span><i aria-hidden="true"></i></div></div></div>
+<div class="ex-cols">
+<article class="ex-lead">
+<p class="ex-k">In prima pagina</p>
+<h3 class="ex-lead-t">Il cielo di New York &egrave; pieno di gente che vola</h3>
+<p class="ex-lead-by">Dalla nostra redazione &middot; Manhattan</p>
+<div class="ex-lead-x"><p>Prima erano voci, poi fotografie sfocate sui giornali del mattino. Adesso nessuno pu&ograve; pi&ugrave; fingere: c&rsquo;&egrave; una donna che diventa invisibile al trentacinquesimo piano del Baxter Building, un ragazzo che salta da un grattacielo all&rsquo;altro sopra Queens, una scuola per giovani dotati nel nord dello stato e un club di gente ricchissima che gioca a scacchi con il mondo.</p><p>&Egrave; l&rsquo;alba dell&rsquo;Era degli Eroi. Su Excelsior interpreti i personaggi canon che ami, ne racconti l&rsquo;inizio e decidi da che parte stare.</p></div>
+<div class="ex-lead-a"><a href="/?f=65123294">Crea la scheda</a><a href="/?f=65123295">Prenota un volto</a><a href="/?f=65116487">Presentati</a></div>
+</article>
+<div class="ex-news">
+<p class="ex-k">Dalla redazione</p>
+<a class="ex-n" href="/?f=65116486"><time><b>07</b>dic</time><span><b>Si alza il sipario</b><small>Excelsior apre: l&rsquo;Era degli Eroi comincia adesso.</small></span></a>
+<a class="ex-n" href="/?f=65123292"><time><b>07</b>dic</time><span><b>Lo Schedario &egrave; aperto</b><small>Prenota il volto in Prestavolti, poi scrivi la scheda.</small></span></a>
+<a class="ex-n" href="/?f=65123296"><time><b>07</b>dic</time><span><b>Cerchi un team-up?</b><small>Richieste e legami: alleati, nemesi e amori impossibili.</small></span></a>
+<div class="ex-staff"><p class="ex-k">La redazione</p><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
+</div>
+<div class="ex-latest al-latest">
+<p class="ex-k">Ultime attivit&agrave;</p>
+<div class="wg-hub"></div>
+</div>
+</div>
+</section>
+
+<section class="ex-cast" aria-label="Nuovi arrivi">
+<header class="ex-cast-h"><p class="ex-k">Il cast</p><h2>Nuovi arrivi</h2><a href="/?f=65123293">Tutte le schede</a></header>
+<div class="ex-cards"><span class="ex-empty">Il primo personaggio approvato comparir&agrave; qui.</span></div>
+</section>
+
+<ul class="board"></ul></div>
+<!-- EXCELSIOR: in fondo a ogni pagina, una battuta e la firma (stile in exc.css). -->
+<div class="ex-foot"><i aria-hidden="true"></i><div><q>Ogni leggenda è cominciata con qualcuno che ha detto: io ci provo.</q><small>Excelsior &middot; Terra-616 &middot; New York</small></div><i aria-hidden="true"></i></div>
+
+</body></html>

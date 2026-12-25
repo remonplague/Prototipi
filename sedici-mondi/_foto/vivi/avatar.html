@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>avatar</title><style>/* Nota: ForumFree rinomina alcune classi (quelle con l'iniziale maiuscola) in Colori e stili, quindi qui si usano selettori senza quelle classi. */
+/* Avatar Legends: la grafica completa arriva da GitHub (al.css). Questa e' la base di emergenza: vale solo quando quei file non arrivano (html senza .av-skin) e nelle pagine di errore, dove ForumFree non carica i riquadri HTML. */
+@font-face{font-family:'AL Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/marcellus/v14/wEO_EBrOk8hQLDvIAF81VvoK.woff2) format('woff2')}
+@font-face{font-family:'AL Jost';font-style:normal;font-weight:300 700;font-display:swap;src:url(https://fonts.gstatic.com/s/jost/v20/92zatBhPNqw73oTd4g.woff2) format('woff2')}
+@font-face{font-family:'AL Cormorant';font-style:normal;font-weight:400 600;font-display:swap;src:url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2) format('woff2')}
+@font-face{font-family:'AL Cormorant';font-style:italic;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jD-iNM8.woff2) format('woff2')}
+:root {--page: #0C0B0A; --frame: #100F0E; --panel: #151312; --panel2: #191715; --panel3: #1E1B19; --tile: #252220; --head: #0E0D0C; --line: #25211F; --line2: #2E2A27; --line3: #433C37; --text: #E2DBCF; --text-strong: #F6F0E6; --soft: #CEC6B8; --muted: #A79E90; --dim: #8A8276; --faint: #6F685E; --gold: #C8473A; --gold-text: #E4705F; --red: #C8473A; --radius: 4px; --f-display:'Marcellus', Georgia, serif; --f-text:'Jost', 'Segoe UI', Arial, sans-serif; --f-quote:'Cormorant Garamond', Georgia, serif}
+html body {font: 14px/1.6 var(--f-text); color:var(--text); background:var(--page); background-image:none}
+
+/* ---------- base di emergenza ---------- */
+html:not(.av-skin) body{font:400 14px/1.6 'AL Jost','Segoe UI',Arial,sans-serif; color:#E2DBCF; background:#0C0B0A radial-gradient(ellipse 70% 360px at 50% 0, rgba(200,71,58,.13), transparent 70%) no-repeat}
+html:not(.av-skin) ::selection{background:rgba(200,71,58,.3)}
+html:not(.av-skin) body>div:has(>.menuwrap){display:flex!important; align-items:center; height:56px; padding:0!important; background:#0E0D0C!important; border-bottom:1px solid #2E2A27; box-shadow:0 1px 0 rgba(200,71,58,.55), 0 8px 22px rgba(0,0,0,.35)}
+html:not(.av-skin) body>div:has(>.menuwrap)::before{content:'Avatar Legends'; flex:0 0 auto; margin:0 0 0 22px; font:400 17px/1 'AL Marcellus',Georgia,serif; letter-spacing:.14em; text-transform:uppercase; color:#F6F0E6}
+html:not(.av-skin) .menuwrap{background:none!important; border:0!important; box-shadow:none!important}
+html:not(.av-skin) body>div:has(>.menuwrap)>.menuwrap{flex:1 1 auto; display:flex!important; align-items:center; justify-content:flex-end; gap:6px; height:56px; padding:0 18px!important}
+html:not(.av-skin) body>.menuwrap{height:56px!important; padding:0!important; overflow:hidden}
+html:not(.av-skin) body>div:has(>.menuwrap)>.menuwrap>ul{display:flex!important; align-items:center; gap:6px; float:none!important; margin:0!important; padding:0!important}
+html:not(.av-skin) body>div:has(>.menuwrap)>.menuwrap>ul.right{order:1}
+html:not(.av-skin) body>div:has(>.menuwrap)>.menuwrap>ul.left{order:2; margin-left:8px!important; padding-left:12px!important; border-left:1px solid #2E2A27}
+html:not(.av-skin) .menuwrap>ul>li{position:relative; float:none!important; margin:0!important; list-style:none}
+html:not(.av-skin) .menuwrap>ul>li.menu>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #2E2A27; border-radius:5px; background:#191715 center/16px no-repeat; font-size:0!important; color:transparent!important; transition:border-color .2s, background-color .2s}
+html:not(.av-skin) .menuwrap>ul.left>li>a .nick{display:none!important}
+html:not(.av-skin) .menuwrap>ul>li.menu>a:hover{border-color:#C8473A; background-color:#252220}
+html:not(.av-skin) .menuwrap>ul.left>li:first-child>a{overflow:hidden; border-color:#C8473A; border-radius:50%}
+html:not(.av-skin) .menuwrap>ul.left>li:first-child>a img{display:block; width:34px; height:34px; object-fit:cover}
+html:not(.av-skin) .menuwrap>ul>li.menu>a em{position:absolute; top:-5px; right:-6px; padding:2px 5px; border-radius:8px; background:#C8473A; font:600 9px/1 'AL Jost',sans-serif!important; font-style:normal; color:#FFF4EC!important}
+html:not(.av-skin) .menuwrap>ul>li.menu>a::before{font:400 17px/1 'Ma Shan Zheng','KaiTi','STKaiti','BiauKai',serif; color:#CEC6B8; transition:color .2s}
+html:not(.av-skin) .menuwrap>ul>li.menu>a:hover::before{color:#F6F0E6}
+html:not(.av-skin) .menuwrap>ul.right>li.menu>a>span{display:none!important}
+html:not(.av-skin) .menuwrap>ul.left>li:nth-child(2)>a::before{content:'\4FE1'}
+html:not(.av-skin) .menuwrap>ul.left>li:nth-child(3)>a::before{content:'\8BDD'}
+html:not(.av-skin) .menuwrap>ul.left>li:nth-child(4)>a::before{content:'\544A'}
+html:not(.av-skin) .menuwrap>ul.left>li:nth-child(5)>a::before{content:'\7BA1'}
+html:not(.av-skin) .menuwrap>ul.left>li:nth-child(6)>a::before{content:'\5B88'}
+html:not(.av-skin) .menuwrap>ul.right>li.menu:has(+li.rss)>a::before{content:'\95E8'}
+html:not(.av-skin) .menuwrap>ul.right>li.rss>a::before{content:'\8BAF'}
+html:not(.av-skin) .menuwrap>ul.right>li.rss+li.menu>a::before{content:'\6C11'}
+html:not(.av-skin) .menuwrap>ul.right>li:not(.menu)>a{position:relative; display:grid!important; place-items:center; width:34px; height:34px; padding:0!important; border:1px solid #2E2A27; border-radius:5px; background:#191715; font-size:0!important; color:transparent!important; text-decoration:none!important}
+html:not(.av-skin) .menuwrap>ul.right>li:not(.menu)>a::before{content:'+'; font:300 21px/1 'AL Jost',sans-serif; color:#CEC6B8}
+html:not(.av-skin) .menuwrap>ul.right>li:not(.menu)>a:hover{border-color:#C8473A}
+html:not(.av-skin) .menuwrap>ul.right>li:empty{display:none}
+html:not(.av-skin) .menuwrap>ul.right>li.help>a::before{content:'\52A9'}
+html:not(.av-skin) .menuwrap li ul{background:#151312!important; border:1px solid #433C37!important; box-shadow:0 16px 34px rgba(0,0,0,.55)!important}
+html:not(.av-skin) .menuwrap li ul a, html:not(.av-skin) .menuwrap li ul a span{display:block; padding:7px 12px!important; font:400 13px/1.3 'AL Jost','Segoe UI',sans-serif!important; letter-spacing:.02em!important; text-transform:none!important; color:#E2DBCF!important; text-decoration:none!important}
+html:not(.av-skin) .menuwrap li ul a:hover{background:rgba(200,71,58,.12)!important; color:#F6F0E6!important}
+html:not(.av-skin) .menuwrap input{width:150px; padding:7px 14px; background:#100F0E!important; border:1px solid #2E2A27!important; border-radius:18px; color:#E2DBCF!important; font:13px 'AL Jost',sans-serif}
+html:not(.av-skin) .container{max-width:1180px; background:#100F0E; border-left:1px solid #25211F; border-right:1px solid #25211F}
+html:not(.av-skin) .container a{color:#E4705F}
+html:not(.av-skin) .container a:hover{color:#F6F0E6}
+html:not(.av-skin) .container>.header{margin:0 0 16px; padding:40px 20px 36px; text-align:center; background:linear-gradient(180deg, #171413, #0E0D0C) !important; border-bottom:1px solid #2E2A27}
+html:not(.av-skin) .container>h1.header{padding:58px 20px 50px}
+html:not(.av-skin) .container>.header::before{content:'Republic City \0000B7\000020Era di Korra'; display:block; margin:0 0 14px; font:500 10px/1 'AL Jost',sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#E4705F}
+html:not(.av-skin) .container>.header::after{content:''; display:block; width:120px; height:1px; margin:18px auto 0; background:linear-gradient(90deg, transparent, #C8473A, transparent)}
+html:not(.av-skin) .container>.header a, html:not(.av-skin) .container>.header span{background:none!important; font:400 40px/1.1 'AL Marcellus',Georgia,serif!important; letter-spacing:.12em; text-transform:uppercase; color:#F6F0E6!important; text-decoration:none!important}
+html:not(.av-skin) .container>h1.header a, html:not(.av-skin) .container>h1.header span{font-size:46px!important}
+html:not(.av-skin) .container a{text-decoration:none}
+html:not(.av-skin) ul.nav{margin:0 14px 12px; font:500 10px/1.6 'AL Jost',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#8A8276}
+html:not(.av-skin) ul.nav img, html:not(.av-skin) .navsub a img{display:none}
+html:not(.av-skin) ul.nav a{margin-right:16px}
+html:not(.av-skin) .navsub .buttons a{display:inline-block; margin:0 0 0 6px; padding:10px 16px; background:#C8473A; color:#FFF4EC!important; font:600 10px/1 'AL Jost',sans-serif; letter-spacing:.16em; text-transform:uppercase; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.av-skin) .skin_tbl{margin:0 14px 20px; background:#151312; border:1px solid #2E2A27}
+html:not(.av-skin) table.mback{width:100%; border:0; border-collapse:collapse; background:linear-gradient(90deg, rgba(200,71,58,.18), transparent 60%), #191715 !important}
+html:not(.av-skin) .mback_left, html:not(.av-skin) .mback_right{background:none!important; width:0}
+html:not(.av-skin) .mback_center{padding:15px 18px!important; background:none!important; border-bottom:1px solid #2E2A27}
+html:not(.av-skin) .mtitle, html:not(.av-skin) .mtitle a, html:not(.av-skin) .mback_center h1{margin:0; font:400 21px/1.2 'AL Marcellus',Georgia,serif!important; letter-spacing:.05em; color:#F6F0E6!important; text-transform:none!important; text-decoration:none!important}
+html:not(.av-skin) .mainbg{background:none!important}
+html:not(.av-skin) .mback_center{text-align:center}
+html:not(.av-skin) .board .mback_center{padding:20px 18px 18px!important}
+html:not(.av-skin) .board .mtitle, html:not(.av-skin) .board .mtitle a{letter-spacing:.16em!important; text-transform:uppercase!important}
+html:not(.av-skin) .board .mtitle::after{content:''; display:block; width:60px; height:1px; margin:10px auto 0; background:linear-gradient(90deg, transparent, #C8473A, transparent)}
+html:not(.av-skin) .big_list .aa img{display:none}
+html:not(.av-skin) .big_list .aa::before{content:''; display:block; width:11px; height:11px; margin:8px auto 0; border:1px solid #C8473A; transform:rotate(45deg)}
+html:not(.av-skin) .big_list .web a{text-decoration:none!important}
+html:not(.av-skin) .big_list .web a:hover{color:#E4705F!important}
+html:not(.av-skin) .big_list .yy em{font-style:normal; color:#F6F0E6}
+html:not(.av-skin) .big_list>li{background:none!important; border-color:#25211F!important}
+html:not(.av-skin) .big_list>li:hover{background:#191715!important}
+html:not(.av-skin) .big_list .web a{font:400 18px/1.25 'AL Marcellus',Georgia,serif; color:#F6F0E6!important}
+html:not(.av-skin) .big_list .desc{font:400 15px/1.5 'AL Cormorant',Georgia,serif; color:#A79E90}
+html:not(.av-skin) .big_list .zz, html:not(.av-skin) .big_list .zz a, html:not(.av-skin) .big_list .stats{font-size:11px; color:#8A8276}
+html:not(.av-skin) li.post{margin:0 0 14px; background:#151312!important; border:1px solid #2E2A27}
+html:not(.av-skin) li.post td.left{background:#121010!important; border-right:1px solid #25211F; color:#A79E90}
+html:not(.av-skin) li.post .nick a{font:400 18px/1.2 'AL Marcellus',Georgia,serif; color:#F6F0E6!important}
+html:not(.av-skin) li.post td.right, html:not(.av-skin) li.post table.color td{background:none!important; font:400 17px/1.75 'AL Cormorant',Georgia,serif; color:#E2DBCF}
+html:not(.av-skin) .title, html:not(.av-skin) .darkbar, html:not(.av-skin) .navsub{background:#191715!important; border-color:#2E2A27!important; color:#A79E90}
+html:not(.av-skin) .quote, html:not(.av-skin) .code{background:#191715!important; border:0!important; border-left:2px solid #C8473A!important; color:#CEC6B8}
+html:not(.av-skin) .quote_top, html:not(.av-skin) .code_top{font:500 10px/1.4 'AL Jost',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#A79E90}
+html:not(.av-skin) .container input[type=text], html:not(.av-skin) .container input[type=password], html:not(.av-skin) .container textarea, html:not(.av-skin) .container select{background:#100F0E; border:1px solid #2E2A27; color:#E2DBCF; font-family:'AL Jost',sans-serif}
+html:not(.av-skin) .container input.forminput, html:not(.av-skin) .container input[type=submit], html:not(.av-skin) .container input[type=button], html:not(.av-skin) .container button{padding:10px 20px; border:0; border-radius:0; background:#C8473A; color:#FFF4EC; font:600 10px/1 'AL Jost',sans-serif; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)}
+html:not(.av-skin) .container input.forminput:hover, html:not(.av-skin) .container input[type=submit]:hover{filter:brightness(1.12)}
+
+/* ---------- pagine di errore (ForumFree qui non carica i riquadri HTML: vale solo questo foglio) ---------- */
+html:not(.av-skin) body.error .container{position:relative; margin-top:57px!important; min-height:calc(100vh - 57px); padding-bottom:150px; box-sizing:border-box; background:#100F0E radial-gradient(ellipse 60% 420px at 50% 210px, rgba(200,71,58,.16), transparent 70%) no-repeat}
+html:not(.av-skin) body.error .container::after{content:''; position:absolute; left:0; right:0; bottom:0; height:120px; pointer-events:none; opacity:.9; background:linear-gradient(#0A0908,#0A0908) 0 100%/100% 26px no-repeat, linear-gradient(#0A0908,#0A0908) 3% 100%/5% 70px no-repeat, linear-gradient(#0A0908,#0A0908) 9% 100%/4% 98px no-repeat, linear-gradient(#0A0908,#0A0908) 14% 100%/6% 56px no-repeat, linear-gradient(#0A0908,#0A0908) 21% 100%/3% 112px no-repeat, linear-gradient(#0A0908,#0A0908) 26% 100%/7% 78px no-repeat, linear-gradient(#0A0908,#0A0908) 34% 100%/4% 60px no-repeat, linear-gradient(#0A0908,#0A0908) 40% 100%/5% 92px no-repeat, linear-gradient(#0A0908,#0A0908) 47% 100%/3% 120px no-repeat, linear-gradient(#0A0908,#0A0908) 52% 100%/6% 84px no-repeat, linear-gradient(#0A0908,#0A0908) 60% 100%/4% 64px no-repeat, linear-gradient(#0A0908,#0A0908) 66% 100%/5% 104px no-repeat, linear-gradient(#0A0908,#0A0908) 73% 100%/6% 72px no-repeat, linear-gradient(#0A0908,#0A0908) 80% 100%/3% 96px no-repeat, linear-gradient(#0A0908,#0A0908) 86% 100%/6% 58px no-repeat, linear-gradient(#0A0908,#0A0908) 93% 100%/4% 88px no-repeat, linear-gradient(#0A0908,#0A0908) 99% 100%/5% 66px no-repeat, linear-gradient(180deg, transparent, rgba(200,71,58,.10)) 0 100%/100% 120px no-repeat}
+html:not(.av-skin) body.error .container>.header{padding:26px 20px 18px!important; margin:0; background:none!important; border:0}
+html:not(.av-skin) body.error .container>.header a, html:not(.av-skin) body.error .container>.header span{font-size:26px!important}
+html:not(.av-skin) body.error .container>.header::before{margin-bottom:10px}
+html:not(.av-skin) body.error .container>.header::after{margin-top:12px}
+html:not(.av-skin) body.error .msg{position:relative; z-index:1; max-width:700px; margin:6px auto 0; padding:0 16px; text-align:center}
+html:not(.av-skin) body.error .msg::before{content:'\8FF7'; position:relative; z-index:2; display:grid; place-items:center; width:118px; height:118px; margin:34px auto 44px; border-radius:50%; background:radial-gradient(circle at 50% 38%, #E3805C 0, #C8473A 42%, #8A2C22 78%, #4A1A14 100%); box-shadow:0 0 0 12px #100F0E, 0 0 0 13px rgba(200,71,58,.6), 0 0 0 26px #100F0E, 0 0 0 27px rgba(200,71,58,.32), 0 0 0 40px #100F0E, 0 0 0 41px rgba(200,71,58,.14), 0 24px 70px rgba(200,71,58,.3); font:400 58px/1 'Ma Shan Zheng','KaiTi','STKaiti','BiauKai',serif; color:#FFF1E4; text-shadow:0 2px 0 rgba(0,0,0,.25)}
+html:not(.av-skin) body.error .msg .skin_tbl{position:relative; margin:0; overflow:hidden; background:linear-gradient(180deg, #191715, #141211); border:1px solid #433C37; box-shadow:0 30px 70px rgba(0,0,0,.45); clip-path:polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px)}
+html:not(.av-skin) body.error .msg .skin_tbl::before{content:''; display:block; height:4px; background:linear-gradient(90deg, transparent, #C8473A 14%, #C8473A 86%, transparent)}
+html:not(.av-skin) body.error .msg .skin_tbl::after{content:'\8FF7'; position:absolute; right:-22px; bottom:-70px; font:400 210px/1 'Ma Shan Zheng','KaiTi','STKaiti','BiauKai',serif; color:rgba(255,255,255,.03); pointer-events:none}
+html:not(.av-skin) body.error .msg table.mback{background:none!important}
+html:not(.av-skin) body.error .msg .mback_center{padding:26px 28px 6px!important; border:0; text-align:center}
+html:not(.av-skin) body.error .msg .mback_center::before{content:none}
+html:not(.av-skin) body.error .msg .mtitle{font-size:0!important; line-height:0!important}
+html:not(.av-skin) body.error .msg .mtitle::before{content:'Messaggio del forum'; display:block; margin:0 0 12px; font:500 10px/1 'AL Jost',sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#E4705F}
+html:not(.av-skin) body.error .msg .mtitle::after{content:'Strada sbarrata'; display:block; font:400 34px/1.15 'AL Marcellus',Georgia,serif; letter-spacing:.04em; color:#F6F0E6}
+html:not(.av-skin) body.error .msg .mainbg{position:relative; z-index:1; padding:0 34px 4px}
+html:not(.av-skin) body.error .msg ul.list{margin:0; padding:0; list-style:none}
+html:not(.av-skin) body.error .msg ul.list>li{padding:0; background:none!important; border:0!important; text-align:center; color:#CEC6B8}
+html:not(.av-skin) body.error .msg ul.list>li>br, html:not(.av-skin) body.error .msg ul.list .alert br{display:none}
+html:not(.av-skin) body.error .msg ul.list .alert{margin:0; padding:0; background:none!important; border:0!important; font-size:0!important}
+html:not(.av-skin) body.error .msg ul.list .alert::before{content:'Questa strada di Republic City non porta da nessuna parte: la pagina potrebbe essere stata spostata o cancellata, oppure non hai il permesso di vederla.'; display:block; max-width:500px; margin:14px auto 18px; font:italic 400 18px/1.55 'AL Cormorant',Georgia,serif; color:#CEC6B8}
+html:not(.av-skin) body.error .msg ul.list .alert b{display:inline-block; max-width:100%; padding:11px 18px; box-sizing:border-box; border:1px solid rgba(200,71,58,.4); border-left:3px solid #C8473A; background:rgba(200,71,58,.08); font:500 14px/1.5 'AL Jost',sans-serif; color:#F6F0E6}
+html:not(.av-skin) body.error .msg ul.list .alert b span{font:inherit}
+html:not(.av-skin) body.error .msg ul.list>li>div:not(.alert){margin:24px 0 0; padding:18px 0 0; border-top:1px solid #2E2A27}
+html:not(.av-skin) body.error .msg ul.list>li>div:not(.alert)>b{display:block; margin-bottom:10px; font:500 9.5px/1 'AL Jost',sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#8A8276}
+html:not(.av-skin) body.error .msg ul.list>li ul{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0; padding:0; list-style:none}
+html:not(.av-skin) body.error .msg ul.list>li ul li{margin:0; padding:0; list-style:none}
+html:not(.av-skin) body.error .msg ul.list>li ul a, html:not(.av-skin) body.error .msg ul.list>li ul a b{display:inline-block; padding:8px 13px; border:1px solid #433C37; font:500 9.5px/1.2 'AL Jost',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#CEC6B8!important; text-decoration:none!important; transition:border-color .2s, color .2s}
+html:not(.av-skin) body.error .msg ul.list>li ul a b{padding:0; border:0}
+html:not(.av-skin) body.error .msg ul.list>li ul a:hover{border-color:#C8473A; color:#F6F0E6!important}
+html:not(.av-skin) body.error .msg .darkbar{padding:22px 0 26px!important; background:none!important; border:0!important; text-align:center}
+html:not(.av-skin) body.error .msg .darkbar input{padding:13px 28px!important; font-size:10.5px!important}
+@media (max-width: 600px){html:not(.av-skin) body.error .msg .mainbg{padding:0 18px 4px} html:not(.av-skin) body.error .msg .mtitle::after{font-size:27px} html:not(.av-skin) body.error .msg::before{width:96px; height:96px; font-size:46px}}
+</style></head><body id="board" class="admin">
+<!-- AVATAR LEGENDS: grafica e script arrivano da GitHub (remonplague/Avatar-Legends) tramite jsDelivr, versione v22. Per aggiornare: pubblicare una nuova release su GitHub e cambiare @51cdc032221425b1090199a0ec08cdf82c70d980 qui e nel riquadro homepage. -->
+<!-- Avvio (dati salvati, tema, ingresso riservato): sta in al-boot.js, perche' i riquadri spezzano le parole lunghe dentro gli script scritti qui -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Avatar-Legends@51cdc032221425b1090199a0ec08cdf82c70d980/al-boot.js"></script>
+<!-- Ingresso riservato: stile della schermata per chi non ha un account -->
+<style>#al-gate {display:none} html.al-locked body>*:not(#al-gate) {display:none!important} html.al-locked body {overflow:hidden!important; padding: 0!important} html.al-locked #al-gate {display:flex; position:fixed; inset: 0; z-index: 9; align-items:center; justify-content:center; padding: 24px; background:radial-gradient(circle at 50% 30%, #B8402F 0 150px, rgba(184, 64, 47, .25) 151px 152px, transparent 153px), repeating-linear-gradient(0deg, transparent 0 13px, rgba(12, 11, 10, .9) 13px 18px) 50% calc(30% + 60px) / 320px 120px no-repeat, #0C0B0A; font-family:'Jost', 'Segoe UI', Arial, sans-serif; color: #E2DBCF} #al-gate .al-box {position:relative; width: 100%; max-width: 430px; text-align:center; background: #151312; padding: 40px 34px 32px; clip-path:polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); box-shadow: inset 0 0 0 1px #2E2A27} #al-gate .al-mark {display:flex; justify-content:center; margin: 0 0 18px; color: #C8473A} #al-gate h1 {margin: 0 0 10px; font: 400 34px/1.1 'Marcellus', Georgia, serif; letter-spacing:.14em; text-transform:uppercase; color: #F6F0E6} #al-gate .al-sub {margin: 0 0 22px; font: 500 10.5px/1.5 'Jost', sans-serif; letter-spacing:.32em; text-transform:uppercase; color: #E4705F} #al-gate p {margin: 0 0 26px; font: 400 17px/1.55 'Cormorant Garamond', Georgia, serif; color: #CEC6B8} #al-gate .al-actions {display:flex; gap: 10px; justify-content:center} #al-gate a.al-btn {flex: 1; display:inline-block; padding: 12px 16px; font: 500 11px 'Jost', sans-serif; letter-spacing:.2em; text-transform:uppercase; text-decoration:none; border: 1px solid #C8473A; color: #F6F0E6; background:transparent} #al-gate a.al-btn.is-main {background: #C8473A; color: #FFF4EC} #al-gate a.al-btn:hover {filter:brightness(1.12)}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Jost:wght@300;400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap"/>
+<link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap&amp;text=%E6%B0%B4%E5%9C%9F%E7%81%AB%E6%B0%94%E5%92%8C%E4%BA%BA%E5%9F%8E%E5%9B%9B%E7%81%B5%E4%B9%A6%E9%97%A8%E8%8C%B6%E5%BD%95%E6%88%91%E4%BF%A1%E8%AF%9D%E7%AE%A1%E5%AE%88%E6%B0%91%E5%8E%86%E5%AE%A2"/>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Avatar-Legends@51cdc032221425b1090199a0ec08cdf82c70d980/al.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/remonplague/Avatar-Legends@51cdc032221425b1090199a0ec08cdf82c70d980/al.js"></script>
+
+<div class="menuwrap"><ul class="left"><li class="Menu"><a href="/">Home</a></li></ul><ul class="right"><li class="Item"><a class="user1" href="/?act=Profile&amp;MID=1"><span class="nick">Skylark</span></a></li></ul></div>
+<div class="container"><div id="ffHtmlLogoStart"></div>
+<!-- AVATAR LEGENDS: riquadro vuoto. Tutto il codice sta nei file al.js e al.css su GitHub (remonplague/Avatar-Legends). -->
+
+<div id="ffHtmlLogoEnd"></div><link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Avatar-Legends@v22/al-home.css">
+<!-- AVATAR LEGENDS - HOMEPAGE: benvenuto, bacheca e quadrante delle Quattro Nazioni. Lo stile sta in al-home.css, gli script in al.js (GitHub). -->
+<section class="al-board"> 
+<div class="al-intro"> 
+<div class="al-era"><b>Era di Korra</b><small>Storia originale</small></div> 
+<h2 class="al-title">Benvenuti a Republic City</h2> 
+<span class="al-sub">La citt&agrave; che non dorme mai</span> 
+<p class="al-text">Dirigibili sulla baia, tram tra i grattacieli, dominatori e non dominatori fianco a fianco. Qualche anno dopo l&rsquo;ultima Avatar che tutti conoscono, Republic City corre veloce e cerca un nuovo equilibrio: i personaggi e le storie sono tutti originali, e la prossima leggenda la scrivete voi.</p> 
+<nav class="al-guides"><a href="/?pag=manuale">Manuale</a><a href="/?pag=mappa">Mappa</a><a href="/?f=65123096">Presentati</a><a class="is-main" href="/?f=65123098">Crea la scheda</a></nav> 
+</div> 
+<div class="al-notices"> 
+<h3 class="al-h"><span>Bacheca</span></h3> 
+<a class="al-notice" href="/?f=65123095"><i><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 3 8 3 8H3s3-2 3-8M10 20a2 2 0 0 0 4 0"/></svg></i><b>Grande apertura</b><small>Si alza il sipario</small><span>Republic City apre le porte: le prime storie della citt&agrave; iniziano adesso.</span></a> 
+<a class="al-notice" href="/?f=65123098"><i><svg viewBox="0 0 24 24"><path d="M8 3h11v14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h11v1a3 3 0 0 0 3 3M8 3a3 3 0 0 0-3 3v10M11 8h5M11 12h5"/></svg></i><b>Crea il personaggio</b><small>Lo Schedario</small><span>Archetipo, addestramento, principi: la scheda segue il sistema di Avatar Legends.</span></a> 
+<a class="al-notice" href="/?f=65123096"><i><svg viewBox="0 0 24 24"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8"/></svg></i><b>Presentatevi</b><small>Primi passi</small><span>Appena arrivati? Raccontateci chi siete e conoscete gli altri cittadini.</span></a> 
+</div> 
+<div class="al-latest"> 
+<h3 class="al-h"><span>Ultime attivit&agrave;</span></h3> 
+<div class="wg-hub"></div> 
+</div> 
+</section> 
+<section class="al-summit" id="al-summit"> 
+<div class="al-stage"> 
+<svg class="al-lines" viewBox="-500 -350 1000 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true"> 
+<circle cx="0" cy="0" r="252"/> 
+<circle class="al-l-dash" cx="0" cy="0" r="300"/> 
+<circle cx="0" cy="0" r="352"/> 
+<polygon class="al-l-acc" points="0,-252 352,0 0,252 -352,0"/> 
+<path d="M-480 0H480M0 -300V300"/> 
+</svg> 
+<div class="al-core" aria-live="polite"> 
+<span class="al-core-kanji">&#x548C;</span> 
+<b class="al-core-name">Quattro nazioni, un equilibrio</b> 
+<p class="al-core-desc">Passa su un elemento per conoscere la sua nazione, cliccalo per entrare.</p> 
+</div> 
+<a class="al-plate" data-f="65123108" href="/?f=65123108" style="--x: 0px; --y: -255px; --c: #3F7FA6"><span class="al-hitai"><span class="al-metal"><span class="al-kanji">&#x6C34;</span></span></span><b class="al-vname">Trib&ugrave; dell&rsquo;Acqua</b><small class="al-land">Poli Nord e Sud</small></a> 
+<a class="al-plate" data-f="65123109" href="/?f=65123109" style="--x: 352px; --y: 0px; --c: #6E8A3C"><span class="al-hitai"><span class="al-metal"><span class="al-kanji">&#x571F;</span></span></span><b class="al-vname">Regno della Terra</b><small class="al-land">Ba Sing Se e le province</small></a> 
+<a class="al-plate" data-f="65123110" href="/?f=65123110" style="--x: 0px; --y: 255px; --c: #B8432F"><span class="al-hitai"><span class="al-metal"><span class="al-kanji">&#x706B;</span></span></span><b class="al-vname">Nazione del Fuoco</b><small class="al-land">Le isole del Fuoco</small></a> 
+<a class="al-plate" data-f="65123111" href="/?f=65123111" style="--x: -352px; --y: 0px; --c: #C98F2B"><span class="al-hitai"><span class="al-metal"><span class="al-kanji">&#x6C14;</span></span></span><b class="al-vname">Nomadi dell&rsquo;Aria</b><small class="al-land">I templi dell&rsquo;aria</small></a> 
+</div> 
+</section>
+
+<ul class="board"></ul></div>
+<!-- AVATAR LEGENDS: riquadro vuoto. Tutto il codice sta nei file al.js e al.css su GitHub (remonplague/Avatar-Legends). -->
+
+</body></html>
