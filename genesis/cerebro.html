@@ -212,7 +212,7 @@ html.light .mare img{filter:grayscale(1) invert(1) contrast(.86) brightness(1.12
 /* pagine interne */
 #vista{min-height:100vh}
 .testa{position:relative;min-height:min(290px,40vh);display:flex;align-items:flex-end;padding:calc(var(--top) + 34px) 0 22px;overflow:hidden;isolation:isolate}.testa.bassa{min-height:min(240px,34vh)}
-.testa>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 64%;filter:grayscale(1) contrast(1.08) brightness(.82);-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}html.light .testa>img{filter:var(--ph)}.testa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(80deg,var(--vel) 18%,transparent 78%),linear-gradient(transparent 34%,var(--vel))}
+.testa>img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 64%;filter:grayscale(1) contrast(1.08) brightness(.82);-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}html.light .testa>img{filter:var(--ph)}.testa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(80deg,var(--vel) 18%,transparent 78%);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 .testa .w{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:end}.testa .gi{width:78px;height:78px;margin-bottom:4px}.testa .gi .ics{width:42px;height:42px}
 .testa .mt{font-size:clamp(38px,5.200vw,76px);line-height:.92;white-space:normal}.testa p{max-width:66ch;font-size:18px;line-height:1.42;color:var(--ink);text-shadow:var(--sh);margin-top:10px}
 .lq{display:flex;flex-wrap:wrap;gap:4px 22px;font:500 15px/1.4 var(--d)!important}.lq span{display:flex;align-items:center;gap:7px}.lq .ics{width:18px;height:18px;color:var(--m)}
@@ -1136,7 +1136,7 @@ function aure(r) { (r.matches && r.matches("[data-au]") ? [r] : $$("[data-au]", 
 const cielo = (() => {
   const cv = $("#cielo"), c = cv.getContext("2d"), box = $("#giorno-1"); let w = 0, h = 0, N = 0, P, vis = true, raf = 0, u = 0, t0 = 0, acceso = 0, sel = -1, dpr = 1, storia = "";
   function semina() {
-    w = box.clientWidth; h = box.clientHeight; dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = w * dpr; cv.height = h * dpr;
+    if (!box.clientWidth) return; w = box.clientWidth; h = box.clientHeight; dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = w * dpr; cv.height = h * dpr;
     const o = document.createElement("canvas"); o.width = w; o.height = Math.ceil(h * .5); const x = o.getContext("2d", { willReadFrequently: true }); let fs = 300; const L = w < 700 ? w * .9 : Math.min(w * .84, 1500);
     x.font = `850 ${fs}px Archivo, sans-serif`; if ("fontStretch" in x) x.fontStretch = "expanded"; if ("letterSpacing" in x) x.letterSpacing = "-9px"; fs *= L / x.measureText("Genesis").width; fs = Math.min(fs, h * .36); x.font = `850 ${fs}px Archivo, sans-serif`; if ("fontStretch" in x) x.fontStretch = "expanded"; if ("letterSpacing" in x) x.letterSpacing = (-.03 * fs) + "px"; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = "#fff"; x.fillText("Genesis", w / 2, Math.max(h * .22 + fs * .3, 86 + fs * .74));
     const D = x.getImageData(0, 0, o.width, o.height).data, pt = [], st = w < 700 ? 2 : 3; for (let j = 0; j < o.height; j += st) for (let i = 0; i < w; i += st) if (D[(j * o.width + i) * 4 + 3] > 120) pt.push(i, j);
@@ -1160,7 +1160,7 @@ const cielo = (() => {
   }
   const via = () => { if (!raf && vis) raf = requestAnimationFrame(disegna); };
   new IntersectionObserver(e => { vis = e[0].isIntersecting; via(); }).observe(box); let z; addEventListener("resize", () => { clearTimeout(z); z = setTimeout(() => { if (box.clientWidth !== w || Math.abs(box.clientHeight - h) > 90) { semina(); via(); } }, 200); });
-  return { semina, via, accendi(subito) { if (acceso) return; box.classList.remove("buio"); $("#contat").textContent = `menti accese la Notte. Oggi è il giorno ${giorno()}.`; if (subito || FERMO) { acceso = 2; for (let i = 0; i < N; i++) { P.x[i] = P.hx[i]; P.y[i] = P.hy[i]; } $("#conta").textContent = "11.340"; } else { acceso = 1; t0 = performance.now(); } $("#mente").innerHTML = "<span>Ogni punto è una mente. Avvicinati a una.</span>"; via(); } };
+  return { semina, via, get w() { return w; }, accendi(subito) { if (acceso) return; box.classList.remove("buio"); $("#contat").textContent = `menti accese la Notte. Oggi è il giorno ${giorno()}.`; if (subito || FERMO) { acceso = 2; for (let i = 0; i < N; i++) { P.x[i] = P.hx[i]; P.y[i] = P.hy[i]; } $("#conta").textContent = "11.340"; } else { acceso = 1; t0 = performance.now(); } $("#mente").innerHTML = "<span>Ogni punto è una mente. Avvicinati a una.</span>"; via(); } };
 })();
 
 /* ================= le due isole: curve di livello che respirano e si fondono ================= */
@@ -1169,7 +1169,7 @@ const isole = (() => {
   const gA = [[-.45, .05, 1, 1], [-1.6, -.8, .7, .8], [.35, -1.3, .6, .74], [-1.75, .8, .6, .72], [.4, 1.3, .64, .74], [1, -.1, .42, .42], [-.6, -1.85, .42, .44], [-.75, 1.9, .42, .44], [-2.55, .1, .36, .36], [1.15, 1.75, .34, .34]], gB = [[.1, 0, 1.1, 1], [1.2, .15, .85, .8], [-1.15, .4, .62, .72], [.2, -.95, .7, .78], [.6, 1.15, .62, .6], [1.9, -.7, .5, .42], [-.6, -1.5, .42, .36]];
   const riposo = () => 1 - .28 * lim((19.4 - kmOggi()) / 19.4, 0, 1);
   function campo(g, spig) { const f = new Float32Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const x = (i * G - w * .5) / ux, y = (j * G - cy) / ux; let v = 0; for (const [a, b, r, p] of g) { const d = spig ? (Math.abs(x - a) * .75 + Math.abs(y - b) * .75) ** 1.25 : (x - a) ** 2 + (y - b) ** 2; v += p * Math.exp(-d / (r * r)); } v += spig ? .06 * (Math.sin(x * 5.1 + Math.sin(y * 3)) + Math.sin(y * 6.3 - x * 2)) * Math.min(1, v * 2) : .085 * (Math.sin(x * 2 + y * 1.2) + Math.sin(y * 2.4 - x * .9 + 1) + .7 * Math.sin(x * 4.3 - y * 3.4)) * Math.min(1, v * 2.4); f[j * W + i] = v; } return f; }
-  function misura2() { w = box.clientWidth; h = w > 760 ? box.clientHeight : 360; if (!w) return; dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = w * dpr; cv.height = h * dpr; lato = w > 1100 ? Math.max(76, w / 2 - 665) + 336 + 12 : 0; cx = (w - lato) / 2 + (lato ? 24 : 0); cy = h * (w > 760 ? .535 : .5); ux = Math.min((w - lato) / (w > 760 ? 13.4 : 13), h / (w > 760 ? 9.3 : 8.6)); ultB = 9; box.style.setProperty("--cx", cx + "px"); W = Math.ceil(w / G) + 1; H = Math.ceil(h / G) + 1; A = campo(gA, 0); B = campo(gB, 1); D = new Float32Array(W * H); nodi(); prep(); }
+  function misura2() { if (!box.clientWidth) return; w = box.clientWidth; h = w > 760 ? box.clientHeight : 360; if (!w) return; dpr = Math.min(devicePixelRatio || 1, 1.5); cv.width = w * dpr; cv.height = h * dpr; lato = w > 1100 ? Math.max(76, w / 2 - 665) + 336 + 12 : 0; cx = (w - lato) / 2 + (lato ? 24 : 0); cy = h * (w > 760 ? .535 : .5); ux = Math.min((w - lato) / (w > 760 ? 13.4 : 13), h / (w > 760 ? 9.3 : 8.6)); ultB = 9; box.style.setProperty("--cx", cx + "px"); W = Math.ceil(w / G) + 1; H = Math.ceil(h / G) + 1; A = campo(gA, 0); B = campo(gB, 1); D = new Float32Array(W * H); nodi(); prep(); }
   const off = () => 3.75 * s, campiona = (f, j, x) => { const i = Math.floor(x); if (i < 0 || i >= W - 1) return 0; const k = x - i, o = j * W + i; return f[o] * (1 - k) + f[o + 1] * k; };
   /* terra vera: foreste e dune viste dall'alto, con il rilievo calcolato dal campo */
   const tex = {}; for (const [k, q] of [["selva", "&sat=-10&bri=18&con=10"], ["dune", "&sat=6&bri=4&con=16"]]) { const i = new Image(); i.referrerPolicy = "no-referrer"; i.onload = () => { tex[k] = i; prep(); via(); }; i.src = U(F[k], 1500, q); }
@@ -1221,7 +1221,7 @@ const isole = (() => {
   $("#avv").addEventListener("change", e => { const v = +e.target.value; rT = setTimeout(() => { sB = riposo(); $("#avv").value = 0; unite = 0; }, v > 96 ? 5200 : 2600); });
   new IntersectionObserver(e => { vis = e[0].isIntersecting; via(); }, { rootMargin: "80px" }).observe(box); let z; addEventListener("resize", () => { clearTimeout(z); z = setTimeout(() => { $$(".nodo").forEach(b => b._w = 0); misura2(); via(); }, 160); });
   addEventListener("tinta", via); s = sB = riposo();
-  return { get ms() { return costo; }, avvia() { misura2(); scegli("piazza"); }, scegli, misura: misura2, via };
+  return { get w() { return w; }, get ms() { return costo; }, avvia() { misura2(); scegli("piazza"); }, scegli, misura: misura2, via };
 })();
 function scegliIsola(k) { isole.scegli(k); if (!$("#lista").hidden) $('[data-v="mappa"]').click(); }
 
@@ -1315,7 +1315,7 @@ $("#turni").innerHTML = TURNI.map((t, i) => `<li><a href="#/giocata/${t[2]}">${v
     for (const l of ["a", "b"]) { $$(`#g${l} button`).forEach(b => b.setAttribute("aria-pressed", b.dataset.k === sel[l])); const k = sel[l], r = $("#r" + l); if (r.dataset.k !== k) { r.dataset.k = k; const i = document.createElement("div"); i.innerHTML = im(k, 900, "", `object-position:${FX[k]}% ${PG[k].op.split(" ")[1]}`).replace("lazy", "eager") + `<b>${GENI[k][0]}</b><span>${ico(PG[k].p)}${esc(PG[k].gene)}</span>`; r.append(i); requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add("on"))); while (r.children.length > 2) r.firstChild.remove(); if (r.children.length > 1) r.firstChild.classList.remove("on"); } } const A = GENI[sel.a], B = GENI[sel.b], ca = POT[PG[sel.a].p], cb = POT[PG[sel.b].p], q = chiaro() ? "l" : "c"; const s = seme(sel.a + sel.b); bande = Array.from({ length: 21 }, () => s() < .5 ? [ca[q], cb[q]] : [ink, s() < .5 ? ca[q] : cb[q]]); const id = sel.a + sel.b; basi = seq(id, 14).replace(/ /g, "");
     if (sel.a === sel.b) { $("#nato").textContent = "Un genitore solo non basta. Nemmeno a Krakoa."; $("#brac").innerHTML = `<p>Scegline un altro nella colonna accanto.</p>`; } else { $("#nato").textContent = `${A[1]}, ${B[2]}.`; const nn = 28 + Math.floor(seme("n" + id)() * 70); $("#brac").innerHTML = `<div class="bt"><b>F-0${nn}</b><span>arriva dal 2044</span>${gli("figlio " + nn)}</div>${gel(id, "var(--m)")}<div class="sq">${seq(id, 7)}</div><p><b>Il prezzo:</b> ${esc(B[3])}. Inverti i due e cambia tutto.</p><a class="btn pieno" href="#/manuale/creare">Scrivi la sua scheda</a>`; } gira(3200);
   }
-  nasce(); addEventListener("tinta", nasce); $(".figli").addEventListener("pointermove", () => gira(1500), { passive: true });
+  nasce(); addEventListener("tinta", nasce); addEventListener("rotta", () => { if (inCasa) gira(1600); }); $(".figli").addEventListener("pointermove", () => gira(1500), { passive: true });
   $("#ntr").innerHTML = ["caleb", "magnus", "luna"].map(k => `<a href="#/scheda/${k}" data-th="${esc(PG[k].th)}">${im(k, 560, "", `object-position:${FX[k]}% ${PG[k].op.split(" ")[1]}`)}${livello(PG[k].liv)}<span><b>${esc(PG[k].n)}</b><span>${esc({ caleb: "Figlio di Jean e Scott, che si sono lasciati a settembre.", magnus: "Figlio di Wanda. Del padre dice solo che cantava bene.", luna: "Figlia di Pietro, che per ora è in Portogallo." }[k])}</span></span></a>`).join("");
 })();
 
@@ -1375,6 +1375,9 @@ function cena() {
 }
 
 /* ================= avvio ================= */
+const box5 = () => $("#mappa").clientWidth;
+/* se sei entrato da una pagina interna, la home si misura la prima volta che la vedi */
+addEventListener("rotta", () => { if (!inCasa) return; if (!cielo.w) cielo.semina(); cielo.via(); if (box5() !== isole.w) isole.misura(); isole.via(); });
 if (LS.g("tema") === "giorno") { root.classList.add("light"); }
 lettere(); (() => {
   const p = LS.g("pot"); setPot(p === "collare" || !p ? null : p, true); if (!p) $("#mutn").textContent = "Nessuna mutazione"; if (!p) LS.s("pot", null);
