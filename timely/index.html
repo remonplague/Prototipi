@@ -897,7 +897,7 @@ uniform vec2 R,M,ra,rb,ro;uniform float T,A,S,K,E,L,W;uniform vec3 C;uniform sam
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 float f(vec2 p){float v=0.,k=.5;for(int i=0;i<5;i++){v+=k*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;k*=.5;}return v;}
-vec3 cov(sampler2D t,vec2 u,vec2 r){float c=R.x/R.y,i=r.x/r.y;u-=.5;if(c>i)u.y*=i/c;else u.x*=c/i;u=clamp(u+.5,.002,.998);return texture2D(t,vec2(u.x,1.-u.y)).rgb;}
+vec3 cov(sampler2D t,vec2 u,vec2 r){float k=R.x/R.y,c=min(k,.92),i=r.x/r.y;u-=.5;u.x*=k/c;if(c>i)u.y*=i/c;else u.x*=c/i;u=clamp(u+.5,.002,.998);return texture2D(t,vec2(u.x,1.-u.y)).rgb;}
 void main(){
   vec2 u=gl_FragCoord.xy/R,p=(u-.5)*vec2(R.x/R.y,1.);
   float y=p.y,e=smoothstep(.485,.16,abs(y));
@@ -907,7 +907,7 @@ void main(){
   float w=A*e*W*(.35+1.35*f(vec2(y*2.1-S,T*.05+3.)))+A*e*vic*.075;
   float d=abs(p.x-c)-w+(f(p*vec2(11.,6.)+vec2(S,T*.07))-.5)*.085*A*e+(1.-e)*.04;
   float ins=smoothstep(.004,-.004,d);
-  vec2 q=u-M*vec2(.05,.05)+(vec2(f(p*4.+T*.08),f(p*4.-T*.08))-.47)*.07*smoothstep(-.09,0.,d);
+  vec2 q=u-M*smoothstep(1.5,.6,length(M))*.06+(vec2(f(p*4.+T*.08),f(p*4.-T*.08))-.47)*.07*smoothstep(-.09,0.,d);
   vec3 t=mix(cov(a,q,ra),cov(b,q,rb),K);
   t=pow(t,vec3(.8))*(.86+.62*smoothstep(0.,-.11,d));
   vec3 z=cov(o,q+vec2(0.,sin(T*.7)*.012),ro);t=mix(t,t*.14+z*1.35,E*smoothstep(0.,-.03,d));
