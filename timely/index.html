@@ -902,24 +902,24 @@ const FS = `precision highp float;
 uniform vec2 R,M,ra,rb,ro;uniform float T,A,S,K,E,L,W;uniform vec3 C;uniform sampler2D a,b,o;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
-float f(vec2 p){float v=0.,k=.5;for(int i=0;i<5;i++){v+=k*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;k*=.5;}return v;}
+float f(vec2 p){float v=0.,k=.5;for(int i=0;i<4;i++){v+=k*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.1;k*=.5;}return v;}
 vec3 cov(sampler2D t,vec2 u,vec2 r){float k=R.x/R.y,c=min(k,.92),i=r.x/r.y;u-=.5;u.x*=k/c;if(c>i)u.y*=i/c;else u.x*=c/i;u=clamp(u+.5,.002,.998);return texture2D(t,vec2(u.x,1.-u.y)).rgb;}
 void main(){
   vec2 u=gl_FragCoord.xy/R,p=(u-.5)*vec2(R.x/R.y,1.);
   float y=p.y,e=smoothstep(.485,.16,abs(y));
   float c=(f(vec2(y*2.4+S,T*.03))-.47)*.5+(n(vec2(y*13.+S*3.,T*.06))-.5)*.075+(n(vec2(y*34.,S+T*.09))-.5)*.022;
-  if(abs(p.x-c)>.7){gl_FragColor=vec4(0.);return;}
+  if(abs(p.x-c)>.66||abs(y)>.499){gl_FragColor=vec4(0.);return;}
   float vic=exp(-pow(length(p-M)*3.2,2.));
   float w=A*e*W*(.35+1.35*f(vec2(y*2.1-S,T*.05+3.)))+A*e*vic*.075;
   float d=abs(p.x-c)-w+(f(p*vec2(11.,6.)+vec2(S,T*.07))-.5)*.085*A*e+(1.-e)*.04;
   float ins=smoothstep(.004,-.004,d);
-  vec2 q=u-M*smoothstep(1.5,.6,length(M))*.06+(vec2(f(p*4.+T*.08),f(p*4.-T*.08))-.47)*.07*smoothstep(-.09,0.,d);
-  vec3 t=mix(cov(a,q,ra),cov(b,q,rb),K);
+  vec3 t=vec3(0.);if(d<.006){vec2 q=u-M*smoothstep(1.5,.6,length(M))*.06+(vec2(f(p*4.+T*.08),f(p*4.-T*.08))-.47)*.07*smoothstep(-.09,0.,d);
+  t=cov(a,q,ra);if(K>0.)t=mix(t,cov(b,q,rb),K);
   t=pow(t,vec3(.8))*(.86+.62*smoothstep(0.,-.11,d));
-  vec3 z=cov(o,q+vec2(0.,sin(T*.7)*.012),ro);t=mix(t,t*.14+z*1.35,E*smoothstep(0.,-.03,d));
+  if(E>.004){vec3 z=cov(o,q+vec2(0.,sin(T*.7)*.012),ro);t=mix(t,t*.14+z*1.35,E*smoothstep(0.,-.03,d));}}
   float g=exp(-abs(d)*95.),g1=exp(-max(d,0.)*24.),g2=exp(-max(d,0.)*6.);
-  float r=1.-abs(2.*f(p*vec2(6.5,4.2)+vec2(S*2.,T*.05))-1.),r2=1.-abs(2.*f(p*vec2(13.,8.)-vec2(S,T*.09))-1.);
-  float fl=(pow(r,26.)*1.5+pow(r2,30.)*.9)*exp(-max(d,0.)*7.5)*step(0.,d)*(.65+.35*sin(T*9.+p.y*30.));
+  float fl=0.;if(d>0.&&d<.46){float r=1.-abs(2.*f(p*vec2(6.5,4.2)+vec2(S*2.,T*.05))-1.),r2=1.-abs(2.*f(p*vec2(13.,8.)-vec2(S,T*.09))-1.);
+  fl=(pow(r,26.)*1.5+pow(r2,30.)*.9)*exp(-d*7.5)*(.65+.35*sin(T*9.+p.y*30.));}
   vec3 hot=mix(mix(C,vec3(1.),.82),C*.55,L);
   float gl=(g1*.55+g2*.26)*A;
   vec3 col=t*ins+(1.-ins)*(C*gl+hot*fl*A)+hot*g*min(1.,A*3.);
@@ -1289,7 +1289,7 @@ const porte = (() => {
   L.innerHTML = K.map(k => { const b = BP[k]; return `<button type="button" data-b="${k}" data-th="${esc(SEZ[k].th)}">${ico(k)}<span><b>${esc(SEZ[k].n)}</b><span>${b.da}, livello ${b.liv}</span></span><span class="tacc" aria-hidden="true">${Array.from({ length: 5 }, (_, i) => `<i class="${i < b.liv ? "si" : ""}"></i>`).join("")}</span></button>`; }).join("");
   const dis = () => { const k = me.q, b = BP[k], z = SEZ[k], t = z.t[0]; $$("button", L).forEach(x => x.setAttribute("aria-pressed", x.dataset.b === k)); D.innerHTML = `<p class="nbp">Breakpoint ${b.num}<span>${LIV[b.liv]}</span></p><h3>${esc(z.n)}</h3><p>${esc(z.d)}</p><dl><div><dt>È uscito</dt><dd>${esc(b.usc)}</dd></div><div><dt>Serve</dt><dd>${esc(b.ser)}</dd></div></dl><div class="oro1">${orologio(b.oro[0], b.oro[1])}<p><b>${b.oro[1]} su ${b.oro[0]}</b>${esc(b.cond)}</p></div><div class="part"><span class="chi">${b.chi.map(p => `<a href="#/scheda/${p}" data-pg="${p}" data-th="${esc(PG[p].th)}" aria-label="${esc(PG[p].n)}">${viso(p)}</a>`).join("")}${"<i></i>".repeat(Math.min(3, b.posti))}</span><span class="ui">${b.posti === 1 ? "Un posto libero" : b.posti + " posti liberi"}</span></div><div class="r"><button type="button" class="btn pieno" id="parto">Parto anch’io</button><a class="btn" href="#/giocata/${t[0]}">Leggi la missione</a></div>`; $("#parto").onclick = () => { ioS({ miss: k }); $("#parto").outerHTML = `<a class="btn pieno" href="#/sezione/${k}">Sei in squadra: entra</a>`; $(".part i", D) && ($(".part i", D).outerHTML = `<span class="vi vu tu">${ico(POTERE || "volto")}</span>`); dice(`<b>${esc(SEZ[k].n)}.</b> Sei nella squadra con ${b.chi.map(p => PG[p].n.split(" ")[0]).join(", ").replace(/, ([^,]*)$/, " e $1")}. La cabina parte tra quattro minuti.`); c && c.guarda(b.o, 2200); }; if (IO().miss === k) $("#parto").outerHTML = `<a class="btn pieno" href="#/sezione/${k}">Sei in squadra: entra</a>`; };
   L.onclick = e => { const b = e.target.closest("[data-b]"); if (!b || b.dataset.b === me.q) return; me.q = b.dataset.b; dis(); if (c) { c.va(me.q); c.a = .25; setTimeout(() => { c.a = 1; c.w = .2 + BP[me.q].liv * .022; }, 340); c.pre(BP[me.q].o); setTimeout(() => c.guarda(BP[me.q].o, 1700, 1), 1900); } };
-  me.via = () => { if (c) return; me.c = c = Crepa($("#crepa7"), { foto: K, sem: 5.3, largo: .26, ris: .6 }); c.w = .26; const Z = $("#crepone"); Z.addEventListener("pointermove", e => c.puntatore(e), { passive: true }); Z.addEventListener("pointerleave", () => { c.tx = 9; }); Z.addEventListener("click", () => c.guarda(BP[me.q].o, 2400)); setInterval(() => { if (c.vede && inCasa && !document.hidden && Math.random() < .5) c.guarda(BP[me.q].o, 1300, 1); }, 5200); setTimeout(() => c.pre(BP[me.q].o), 3000); };
+  me.via = () => { if (c) return; me.c = c = Crepa($("#crepa7"), { foto: K, sem: 5.3, largo: .26, ris: .56 }); c.w = .26; const Z = $("#crepone"); Z.addEventListener("pointermove", e => c.puntatore(e), { passive: true }); Z.addEventListener("pointerleave", () => { c.tx = 9; }); Z.addEventListener("click", () => c.guarda(BP[me.q].o, 2400)); setInterval(() => { if (c.vede && inCasa && !document.hidden && Math.random() < .5) c.guarda(BP[me.q].o, 1300, 1); }, 5200); setTimeout(() => c.pre(BP[me.q].o), 3000); };
   dis(); addEventListener("tinta", dis); Object.assign($("#crepone").dataset, { th: "Vi vedo." }); $("#crepone").insertAdjacentHTML("beforeend", `<p class="sus">Premi, e guarda chi c’è dentro</p>` + persa("foto", "left:24%;bottom:12px"));
   const g7 = () => $("#gx7").innerHTML = `<button type="button" class="leg" id="prova7">${ico("breakpoint")}<span>Chiusi da te<b>${chiusi()}</b></span></button>`; g7(); addEventListener("io", g7); document.addEventListener("click", e => { if (e.target.closest("#prova7")) { dice("Ogni tanto se ne apre uno piccolo, sul bordo della pagina. Tienilo premuto finché si chiude: è un timbro sulla tessera."); fessura.apri(); } });
   return me;
