@@ -1873,6 +1873,15 @@ function boot() {
     if (spellTip && !t.closest(".sptip")) { spellTip.remove(); spellTip = null; }
     var tt = t.closest("[data-toast]"); if (tt) { e.preventDefault(); toast({ new: "<b>Prototipo.</b> Qui si apre una nuova discussione.", q: "<b>Prototipo.</b> La citazione finisce nella risposta rapida.", follow: "<b>Segui la discussione.</b> Un gufo ti avvisa a ogni risposta.", tb: "<b>Prototipo.</b> I pulsanti di ForumFree, con la grafica di Incantatio.", ban: "<b>Prototipo.</b> Qui c'è il banner del forum amico.", tpi: "<b>Prototipo.</b> Qui c'è il riquadro di ForumFree «Ti potrebbero interessare», tinto con i colori della skin." }[tt.getAttribute("data-toast")] || "Prototipo."); }
   });
+  /* htmlpreview aggiunge un <base> che porta i link "#…" fuori dalla pagina: passano tutti dal router */
+  d.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    e.preventDefault();
+    var h = a.getAttribute("href"); if (h === "#") h = "";
+    if (h === location.hash || (!h && (location.hash === "" || location.hash === "#"))) { go(); return; }
+    location.hash = h || "#";
+  });
   var typed = "";
   d.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) { e.preventDefault(); pop("cerca"); return; }
