@@ -2808,7 +2808,7 @@ function setEyes() {}
 function navOn(k) { qa("#rail [data-n]").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-n") === k); }); qa("#dots a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-n") === k); }); }
 
 /* ================= LA TESTATA: il lago, il campanile, la lanterna ================= */
-var HERO_IMG = "1734941932467-825ef7cc4096", HERO_AR = 1400 / 2489, HERO_Y = .5, TOWER = [.735, .48], LAKE_Y = .62, RUNEK = Object.keys(F.X.RUNE).filter(function (k) { return !/^t\d+$/.test(k); });
+var HERO_IMG = "1734941932467-825ef7cc4096", HERO_AR = 1400 / 2489, HERO_Y = .62, TOWER = [.748, .5], LAKE_Y = .62, RUNEK = Object.keys(F.X.RUNE).filter(function (k) { return !/^t\d+$/.test(k); });
 var ARTIK = F.X.ARTI_O;
 var DOLL = '<svg viewBox="0 0 70 130" aria-hidden="true"><defs><linearGradient id="dlG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5ecdc"/><stop offset=".6" stop-color="#d9c8ae"/><stop offset="1" stop-color="#b9a68a" stop-opacity=".2"/></linearGradient></defs>' +
   '<path class="dl-b" d="M35 6c-8 0-13 6-13 14 0 6 3 10 7 12-10 3-17 12-19 26l-4 40c-1 10 4 18 12 22l2 8h30l2-8c8-4 13-12 12-22l-4-40c-2-14-9-23-19-26 4-2 7-6 7-12 0-8-5-14-13-14z" fill="url(#dlG)" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>' +
