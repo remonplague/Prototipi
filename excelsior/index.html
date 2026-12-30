@@ -896,6 +896,7 @@ html.day :is(.zm,.tl,.ob-w,.tm,.e4) .btn:not(.red){background:rgba(0,0,0,.4)}
 .nyg .tl:nth-child(6) .gv{min-height:40px}.nyg .tl:nth-child(6) .tl-b>b{margin-bottom:6px}
 .st4 i,.mn-n a i,.four i,.stp i,.six i,.gh-n,#nav a,.cc-n em,.mv i,.tr .n{font-variation-settings:"opsz" 9}
 @media (max-width:760px){.tb-r .tb-i[data-pop=direttore],.tb-r a.tb-i,.tb-r .tb-sep,#bSnd{display:none}#tb{overflow:visible}.qd-m h2{font-size:7.500vw}#tb{gap:6px;padding:0 8px}#tb .tb-l{font-size:15px;padding:8px}#tb .tb-s{width:34px;padding:0 9px}#tb .tb-r{gap:4px}#tb .tb-i{width:31px;height:32px}.zm-q{padding-left:10px}.zm-q .kk{font-size:9.500px;letter-spacing:.1em;padding-right:0}.zm-s button{left:23px;font-size:9.500px;letter-spacing:.02em}.zm-b{gap:3px}.zm-b button{width:28px}.sp .tl-n{left:12px!important}.sp-v{font-size:19px}.pl b{font-size:11px}}
+.fc.lg{display:inline-block;margin:0;gap:0}
 </style>
 </head>
 <body class="v-home">
@@ -1695,7 +1696,7 @@ var curView = "", first = true, HOME = {}; NAV.forEach(function (n) { if (n[0]) 
 function parts() { return decodeURIComponent(location.hash.replace(/^#/, "")).split("/"); }
 function render() {
   var p = parts(), v = p[0], h = q("#home"), o = q("#other"); nmHide(1); B.classList.remove("lampon");
-  if (v === "" || HOME[v]) { if (!h.innerHTML) buildHome(); var was = curView; o.hidden = true; o.innerHTML = ""; h.hidden = false; B.className = "v-home"; curView = "home"; navOn(v); if (window.SKY) SKY.paint(); if (HOME[v]) setTimeout(function () { var e = q("#s-" + v); if (e) scrollTo({ top: e.getBoundingClientRect().top + scrollY - (v === "quotidiano-oggi" ? 54 : 34), behavior: was === "home" && MOTION ? "smooth" : "auto" }); }, was === "home" ? 0 : 70); else scrollTo({ top: 0, behavior: was === "home" && MOTION ? "smooth" : "auto" }); return; }
+  if (v === "" || HOME[v]) { if (!h.innerHTML) buildHome(); var was = curView; o.hidden = true; o.innerHTML = ""; h.hidden = false; B.className = "v-home"; dispatchEvent(new Event("resize")); curView = "home"; navOn(v); if (window.SKY) SKY.paint(); if (HOME[v]) setTimeout(function () { var e = q("#s-" + v); if (e) scrollTo({ top: e.getBoundingClientRect().top + scrollY - (v === "quotidiano-oggi" ? 54 : 34), behavior: was === "home" && MOTION ? "smooth" : "auto" }); }, was === "home" ? 0 : 70); else scrollTo({ top: 0, behavior: was === "home" && MOTION ? "smooth" : "auto" }); return; }
   var x = "", nav = "-", af = null;
   if (v === "luogo") { x = vLuogo(p[1]); nav = SEC[p[1]] ? SEC[p[1]].ar : "-"; }
   else if (v === "giocata") { x = vGiocata(p[1], p[2]); nav = SEC[p[1]] ? SEC[p[1]].ar : ""; af = function () { giocataLive(o, p[1], p[2]); }; }
