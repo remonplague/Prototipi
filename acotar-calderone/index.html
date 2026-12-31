@@ -591,6 +591,7 @@ function heroLive() {
 }
 /* la carta stampata da te finisce sulle copertine */
 function carta() { var c = LS.get("carta", null); H.style.setProperty("--mia", c ? 'url("' + c + '")' : "var(--pa)"); }
+document.addEventListener("error", function (e) { var i = e.target; if (!i || i.tagName !== "IMG" || !i.src || /^data:/.test(i.src)) return; var n = +(i.getAttribute("data-rip") || 0); if (n > 1) return; i.setAttribute("data-rip", n + 1); setTimeout(function () { var u = i.src.replace(/[?&]rip=\d/, ""); i.src = u + (u.indexOf("?") < 0 ? "?" : "&") + "rip=" + (n + 1); }, 500 + n * 1500); }, true);
 
 /* ================= LE SEZIONI ================= */
 var CORTI8 = QK, STAG = QK.slice(0, 4), SOLE = QK.slice(4);
