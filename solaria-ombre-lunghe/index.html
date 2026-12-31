@@ -291,6 +291,8 @@ function still() { return !MOTION || H.classList.contains("calm"); }
 function oggi() { return GG[NOW.getDay()] + " " + NOW.getDate() + " " + MESI[NOW.getMonth()]; }
 /* ---------- il cielo vero: Sole, Luna, segni, oroscopo (il calcolo è quello del forum) ---------- */
 var RAD = Math.PI / 180, SYN = 29.530588853;
+/* il carattere può arrivare dopo la pagina: si riprova finché c’è */
+function quandoFont(f, cb, n) { if (!d.fonts || !d.fonts.load) return; d.fonts.load(f).then(function (r) { if (r && r.length) cb(); else if ((n || 0) < 60) setTimeout(function () { quandoFont(f, cb, (n || 0) + 1); }, 250); }, function () { if ((n || 0) < 60) setTimeout(function () { quandoFont(f, cb, (n || 0) + 1); }, 500); }); }
 function giu(t) { return t / 864e5 + 2440587.5 - 2451545; } function gr(x) { x %= 360; return x < 0 ? x + 360 : x; }
 function lonS(t) { var n = giu(t), g = gr(357.528 + .9856003 * n) * RAD; return gr(280.46 + .9856474 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)); }
 function lonL(t) { var n = giu(t), M = gr(134.963 + 13.064993 * n) * RAD, D = gr(297.85 + 12.190749 * n) * RAD; return gr(218.316 + 13.176396 * n + 6.289 * Math.sin(M) + 1.274 * Math.sin(2 * D - M) + .658 * Math.sin(2 * D)); }
@@ -625,7 +627,7 @@ function heroLive() {
   function su(e) { var c = dr; dr = false; cv.classList.remove("gr"); mosso = performance.now(); if (c) { agg(); if (st.ty > 1.040) { st.ty = .5; theme(night(), true); return; } } if (giu0 && Math.hypot(e.clientX - giu0[0], e.clientY - giu0[1]) < 7) { var i = chi(e); if (i >= 0) { var p = G[i]; tocco = 2; if (i === 8) { trova(8); toast("<b>Elia Vesper.</b> Il sole gli passa accanto e per terra non c’è niente. <br>Alla colazione di stamattina erano in dodici.", 7000); } else if (p.m > .55) { trova(i); } else { st.tx = p.t; st.ty = .62; toast("<b>" + esc(p.c.n) + ".</b> Così sembra solo " + esc(fn(p.k)) + ". Aspetta che giri il sole."); } } } giu0 = null; }
   cv.addEventListener("pointerup", su); cv.addEventListener("pointercancel", function () { dr = false; giu0 = null; });
   cv.addEventListener("keydown", function (e) { var k = { ArrowLeft: [-.04, 0], ArrowRight: [.04, 0], ArrowUp: [0, -.08], ArrowDown: [0, .08] }[e.key]; if (!k) return; e.preventDefault(); tocco = 2; mosso = performance.now(); st.tx = clamp(st.tx + k[0], .03, .97); st.ty = clamp(st.ty + k[1], .1, .97); sporco = true; setTimeout(agg, 300); });
-  addEventListener("resize", sz); sz(); if (d.fonts && d.fonts.load) d.fonts.load("900 100px Elsie").then(function () { sz(); if (still()) dis(0); }); requestAnimationFrame(loop);
+  addEventListener("resize", sz); sz(); quandoFont("900 100px Elsie", function () { sz(); if (still()) dis(0); }); requestAnimationFrame(loop);
   window.PIAZZA = { stop: function () { on = false; }, start: function () { if (!on) { on = true; sz(); requestAnimationFrame(loop); } }, vai: function (x, y) { tocco = 2; mosso = performance.now(); st.tx = x; st.ty = y == null ? .6 : y; }, st: function () { return { x: st.x, y: st.y, m: G.map(function (p) { return +p.m.toFixed(2); }), trov: trov.slice(), P: G.map(function (p) { return [p.x, p.y, p.s, p.t]; }), hor: hor }; } };
 }
 function heroSec() {
@@ -713,7 +715,7 @@ function credLive() {
   function lp(t) { if (!cv.isConnected) return; requestAnimationFrame(lp); if (!vis || t - last < 32) return; last = t; if (Math.abs(tx - mx) < .001) return; mx += (tx - mx) * .12; dr(t); }
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis) dr(0); }).observe(cv); else vis = true;
   cv.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width, .04, .96); }); cv.addEventListener("click", function (e) { var r = cv.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width, .04, .96); }); SOLE.su.push(function (t) { if (cv.isConnected) { tx = .08 + t * .84; mx = still() ? tx : mx; if (vis) dr(0); } });
-  function gg() { sz(); dr(0); } gg(); addEventListener("resize", gg); if (d.fonts && d.fonts.load) d.fonts.load("900 100px Elsie").then(gg); if (!still()) requestAnimationFrame(lp);
+  function gg() { sz(); dr(0); } gg(); addEventListener("resize", gg); quandoFont("900 100px Elsie", gg); if (!still()) requestAnimationFrame(lp);
 }
 function txt(s) { return due(s.replace(/@[^@]*@/g, "")).replace(/\s+/g, " ").trim(); }
 function buildHome() {
@@ -931,7 +933,7 @@ function pgLive(o, k) {
   function loop(t) { if (!cv.isConnected) return; requestAnimationFrame(loop); if (d.hidden || scrollY > innerHeight || t - last < 24) return; last = t; if (!tocco && !still()) { tl = [.13 + .05 * Math.sin(t / 1900), .13 + .025 * Math.cos(t / 2300)]; } lp[0] += (tl[0] - lp[0]) * .3; lp[1] += (tl[1] - lp[1]) * .3; dis(); prova(); }
   function mv(e) { var r = cv.getBoundingClientRect(); tl = [clamp((e.clientX - r.left) / W, .02, .98), clamp((e.clientY - r.top) / h, .1, .97)]; if (still()) { lp = tl.slice(); dis(); last = 1e9; prova(); } }
   cv.addEventListener("pointerdown", function (e) { dr = true; tocco = true; t0 = last; cv.setPointerCapture(e.pointerId); mv(e); q("#mrH", o).classList.add("via"); }); cv.addEventListener("pointermove", function (e) { if (dr) mv(e); }); cv.addEventListener("pointerup", function () { dr = false; }); cv.addEventListener("pointercancel", function () { dr = false; });
-  addEventListener("resize", function () { if (cv.isConnected) { sz(); dis(); } }); SOLE.su.push(function () { if (cv.isConnected) dis(); }); sz(); dis(); if (d.fonts && d.fonts.load) d.fonts.load("400 20px 'Shadows Into Light Two'").then(function () { if (cv.isConnected) { sz(); dis(); } }); requestAnimationFrame(loop);
+  addEventListener("resize", function () { if (cv.isConnected) { sz(); dis(); } }); SOLE.su.push(function () { if (cv.isConnected) dis(); }); sz(); dis(); quandoFont("400 20px 'Shadows Into Light Two'", function () { if (cv.isConnected) { sz(); dis(); } }); requestAnimationFrame(loop);
   q("#pgS", o).addEventListener("click", function () { cardPng(c); }); window.MURO0 = { luce: function (x, y) { tocco = true; tl = [x, y]; }, copre: copre, ok: function () { return ok; } };
 }
 /* la sua ombra, da scaricare */
