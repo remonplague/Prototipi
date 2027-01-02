@@ -436,7 +436,7 @@ function tema(g){D.documentElement.classList.toggle('giorno',!!g);put('giorno',!
 D.addEventListener('click',function(e){var t=e.target,c=function(s){return t.closest(s)},b;
 if(t===velo||c('[data-chiudi]'))return chiudi();
 if(b=c('a[data-pop]')){e.preventDefault();return apri(b.dataset.pop,b.dataset.x)}
-if(b=c('a[href^="#"]')){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var h=b.getAttribute('href');if(h==='#x')return nota('Fuori dal prototipo.');chiudi();return vai(h)}
+if(b=c('a[href*="#"]')){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var h='#'+b.getAttribute('href').split('#').pop();if(h==='#x')return nota('Fuori dal prototipo.');chiudi();return vai(h)}
 if(b=c('[data-go]'))return vai(b.dataset.go);
 if(b=c('[data-pop]'))return apri(b.dataset.pop,b.dataset.x);
 if(b=c('[data-seg]')){var s=b.dataset.seg;if(seg.indexOf(s)<0)seg.unshift(s);put('seg',seg);return nota('Salvato nei segnalibri')}
